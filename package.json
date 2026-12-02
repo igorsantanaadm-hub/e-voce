@@ -1,0 +1,19 @@
+{
+  "name": "robo-evoce",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Robô do canal E Você?: giro de notícias checadas em 60 s, vídeo montado por IA e aprovação no Telegram",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "js-yaml": "4.1.0",
+    "playwright-core": "1.65.1"
+  },
+  "scripts": {
+    "test": "node robo/teste.js",
+    "ola": "node robo/ola.js",
+    "pautas": "node robo/pautas.js",
+    "video": "node robo/producao.js"
+  }
+}

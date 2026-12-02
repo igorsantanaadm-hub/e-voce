@@ -1,0 +1,67 @@
+name: Pautas da edição
+
+# Um debate por dia (horário de publicação em config.yml → edicoes: 19h).
+# O giro chega no Telegram umas 2 horas antes, para dar tempo de aprovar, produzir o vídeo e agendar.
+on:
+  schedule:
+    - cron: '37 19 * * *'   # 16h37 de Brasília: debate do dia (publica 19h)
+    - cron: '17 20 * * *'   # 17h17: repescagem (só trabalha se a das 16h37 falhou)
+    - cron: '47 20 * * *'   # 17h47: 2ª repescagem (o vídeo tem que sair)
+  workflow_dispatch:        # botão "Run workflow" para gerar um giro agora (vale para a próxima edição)
+
+permissions:
+  contents: write           # para salvar o giro e a memória de assuntos no repositório
+  actions: write            # para o agente revisor chamar a produção do vídeo quando aprova sozinho
+
+concurrency:
+  group: giro-dados
+  cancel-in-progress: false
+
+jobs:
+  pautas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Baixar o código (sempre a versão mais nova, com os últimos cliques salvos)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Testar as regras (se falhar, o robô não roda)
+        run: npm test
+
+      - name: Montar o giro
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}              # reserva da IA (grátis): entra se o Gemini falhar
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCAR: ${{ github.event_name == 'workflow_dispatch' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}                # agente revisor: chamar a produção do vídeo
+        run: node robo/pautas.js
+
+      - name: Salvar o giro e a memória
+        id: salvar
+        if: always()
+        run: |
+          git config user.name "robo-evoce"
+          git config user.email "robo-evoce@users.noreply.github.com"
+          git add pautas dados 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "pautas: giro de $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)" && git pull --rebase --autostash && git push)
+
+      - name: Avisar no Telegram se não conseguiu salvar
+        if: failure() && steps.salvar.outcome == 'failure'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node robo/aviso.js "salvar no repositório (pautas)" "O robô trabalhou, mas não conseguiu gravar o resultado no GitHub (git push). Abra a aba Actions e veja o passo 'Salvar'."

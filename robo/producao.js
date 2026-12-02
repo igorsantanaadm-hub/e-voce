@@ -1,0 +1,367 @@
+// 🎬 Robô E Você? — PRODUÇÃO DO VÍDEO
+// Giro aprovado → narração (Gemini; reserva Kokoro) + fotos ilustrativas (Pexels/Pixabay) + telas (HTML) + montagem (FFmpeg) → Telegram.
+// Nada é publicado daqui. Com o agente revisor (config revisor: sozinho), ele confere o vídeo e, limpo, aprova e chama o agendamento.
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const c = require('./comum');
+const r = require('./regras');
+const ag = require('./agenda');
+const fotosBanco = require('./fotos');
+const imagensIA = require('./imagens');
+const v = require('./visual');
+const voz = require('./voz');
+const video = require('./video');
+
+const BOTOES_VIDEO = id => ({ inline_keyboard: [
+  [{ text: '✅ Aprovar vídeo', callback_data: 'va|' + id }],
+  [{ text: '🔁 Refazer', callback_data: 'vr|' + id }, { text: '🗑 Descartar', callback_data: 'vd|' + id }],
+] });
+
+// ------------------------------------------------------------------ roteiro → frases e segmentos
+// FRASE = um pedaço de narração (áudio). SEGMENTO = uma legenda na tela.
+// Uma frase longa vira 2 ou 3 segmentos, repartindo a duração do áudio dela.
+function montarFrases(roteiro) {
+  const lista = [];
+  const add = (tipo, cena, tela, texto) => voz.frases(texto).forEach(f => lista.push({ tipo, cena, tela, texto: f }));
+  add('gancho', -1, roteiro.gancho_tela, roteiro.gancho_fala);
+  (roteiro.cenas || []).forEach((cena, i) => add('cena', i, cena.tela, cena.fala));
+  add('fechamento', -2, roteiro.fechamento_tela || 'Siga o *E Você?*', roteiro.fechamento_fala);
+  return lista;
+}
+
+// BLOCO = um trecho de narração gravado de uma vez (gancho, cada cena, fechamento): a fala sai corrida.
+// Cada bloco guarda as frases dele, que depois ganham a duração repartida pelo tamanho.
+function montarBlocos(roteiro) {
+  const blocos = [];
+  for (const f of montarFrases(roteiro)) {
+    const ultimo = blocos[blocos.length - 1];
+    if (ultimo && ultimo.tipo === f.tipo && ultimo.cena === f.cena) { ultimo.frases.push(f); ultimo.texto += ' ' + f.texto; }
+    else blocos.push({ tipo: f.tipo, cena: f.cena, texto: f.texto, frases: [f] });
+  }
+  return blocos;
+}
+
+// Depois que as frases ganham duração, viram os segmentos (legendas) do vídeo
+function montarSegmentos(frases) {
+  const segs = [];
+  for (const f of frases) {
+    const pedacos = voz.dividirLegenda(f.texto);
+    const durs = voz.repartirDuracao(pedacos, f.duracao);
+    pedacos.forEach((legenda, i) => segs.push({ tipo: f.tipo, cena: f.cena, tela: f.tela, legenda, duracao: durs[i] }));
+  }
+  return segs;
+}
+
+// Quantas fotos cada notícia ganha: uma a cada ~5 s de fala, de 1 a 3 (puro, testável).
+// Devolve, para cada segmento (legenda), o número da foto dentro da cena (0, 1, 2) e o grupo de zoom.
+const SEGUNDOS_POR_FOTO = 5;
+function planoDeFotos(segs) {
+  const durCena = new Map();
+  for (const s of segs) if (s.tipo === 'cena') durCena.set(s.cena, (durCena.get(s.cena) || 0) + s.duracao);
+  const nFotos = new Map([...durCena].map(([cena, d]) => [cena, Math.max(1, Math.min(3, Math.round(d / SEGUNDOS_POR_FOTO)))]));
+  const andado = new Map();
+  for (const s of segs) {
+    if (s.tipo !== 'cena') { s.foto = 0; s.zoomGrupo = String(s.cena); continue; }
+    const antes = andado.get(s.cena) || 0;
+    andado.set(s.cena, antes + s.duracao);
+    // a foto é a do momento em que a legenda começa (a legenda nunca é cortada no meio)
+    s.foto = Math.min(nFotos.get(s.cena) - 1, Math.floor(antes / durCena.get(s.cena) * nFotos.get(s.cena) + 1e-9));
+    s.zoomGrupo = s.cena + '-' + s.foto;
+  }
+  return nFotos;
+}
+
+// Zoom contínuo dentro de cada foto (e alternando o sentido, para variar)
+function calcularZoom(segs) {
+  const grupo = s => s.zoomGrupo != null ? s.zoomGrupo : String(s.cena);
+  const porCena = new Map();
+  for (const s of segs) porCena.set(grupo(s), (porCena.get(grupo(s)) || 0) + s.duracao);
+  const andado = new Map();
+  let ordem = 0; const sentido = new Map();
+  segs.forEach(s => {
+    const g = grupo(s);
+    if (!sentido.has(g)) sentido.set(g, ordem++ % 2 === 1);   // grupos alternados afastam / aproximam
+    const total = porCena.get(g) || s.duracao;
+    const antes = andado.get(g) || 0;
+    andado.set(g, antes + s.duracao);
+    const paraFora = sentido.get(g);
+    const a = antes / total, b = (antes + s.duracao) / total;
+    s.zoomInicio = paraFora ? 1 - a : a;
+    s.zoomFim = paraFora ? 1 - b : b;
+  });
+  return segs;
+}
+
+// Imagem n de uma cena: gerada por IA (config "imagens: ia", com o segredo CF_API_TOKEN) e, se não der, foto de banco.
+// A de IA vem marcada (ia: true) para a tela dizer "Imagem gerada por IA".
+async function imagemDaCena(cena, n, termo, destino, usadas) {
+  const cfg = c.lerConfig();
+  if ((cfg.imagens || 'ia') === 'ia' && process.env.CF_API_TOKEN && process.env.CF_ACCOUNT_ID) {
+    try {
+      await imagensIA.gerarImagem(imagensIA.promptDaImagem(cena, n), destino.replace(/\.jpg$/, '-ia.jpg'));
+      return { arquivo: destino.replace(/\.jpg$/, '-ia.jpg'), credito: '', ia: true };
+    } catch (e) {
+      imagensIA.USO.falhas++;
+      c.log('imagem de IA falhou (' + e.message.slice(0, 120) + '): usando foto de banco');
+    }
+  }
+  return fotosBanco.buscarFoto(termo, destino, usadas, cena.editoria);
+}
+
+// ------------------------------------------------------------------ principal
+async function produzir(pauta, pasta, opcoes = {}) {
+  const k = pauta.roteiro;
+  const blocos = montarBlocos(k);
+
+  // 1. narração: uma gravação por bloco (define a duração de tudo)
+  c.log('1/4 narração: ' + blocos.length + ' blocos');
+  const narr = await voz.gerar(blocos, c.lerConfig(), pasta);
+  const frases = [];
+  blocos.forEach((b, i) => {
+    const durs = voz.repartirDuracao(b.frases.map(f => f.texto), narr.audios[i].duracao);
+    b.frases.forEach((f, j) => { f.duracao = durs[j]; frases.push(f); });
+  });
+  const segs = montarSegmentos(frases);
+  const nFotos = planoDeFotos(segs);
+  calcularZoom(segs);
+
+  // 2. fotos ilustrativas: de 1 a 3 por notícia, conforme a duração (a abertura usa a 1ª da primeira notícia).
+  // Os termos da cena são usados em rodízio; o mesmo termo repetido traz outra foto (nunca repete foto no vídeo).
+  const prompts = [];
+  const fotos = [];   // fotos[cena][n]
+  const usadas = new Set();
+  for (const [i, cena] of (k.cenas || []).entries()) {
+    const termos = (cena.imagens && cena.imagens.length ? cena.imagens : [cena.imagem_prompt]).filter(Boolean);
+    fotos[i] = [];
+    // o editor tirou a imagem desta cena (não combinava): foto genérica da editoria, que nunca destoa (02/12/2026: antes
+    // ficava só a cor de fundo, e o Igor achou fraco)
+    if (cena.sem_imagem) {
+      c.log('2/4 notícia ' + (i + 1) + ': editor tirou a imagem; usando foto genérica da editoria');
+      fotos[i].push(await fotosBanco.buscarFoto(fotosBanco.reservaDaEditoria(cena.editoria), path.join(pasta, 'foto' + i + '-0.jpg'), usadas));
+      continue;
+    }
+    for (let n = 0; n < (nFotos.get(i) || 1); n++) {
+      const termo = termos[n % termos.length];
+      prompts.push(termo);
+      const destino = path.join(pasta, 'foto' + i + '-' + n + '.jpg');
+      const pronta = n === 0 && (opcoes.imagensProntas || {})[i];
+      if (pronta && fs.existsSync(pronta)) { fs.copyFileSync(pronta, destino); fotos[i].push({ arquivo: destino, credito: '' }); continue; }
+      // 1ª parte de cada notícia: VÍDEO de banco no fundo, se houver um que combine (02/12/2026: "algo mais dinâmico")
+      if (n === 0 && c.lerConfig().fundo_video !== false) {
+        const vid = await fotosBanco.buscarVideo(termo, destino.replace(/\.jpg$/, '.mp4'), usadas);
+        if (vid) { c.log('2/4 vídeo da notícia ' + (i + 1) + ': ' + termo); fotos[i].push(vid); continue; }
+      }
+      c.log('2/4 foto da notícia ' + (i + 1) + ' (' + (n + 1) + '/' + nFotos.get(i) + '): ' + termo);
+      // se a 2ª ou 3ª não vier, a cena continua com a anterior (nunca fica sem nada se a 1ª veio)
+      fotos[i].push((await imagemDaCena(cena, n, termo, destino, usadas)) || fotos[i][n - 1] || null);
+    }
+  }
+  const fotoDoSegmento = s => s.tipo === 'fechamento' ? null : ((fotos[s.tipo === 'gancho' ? 0 : s.cena] || [])[s.tipo === 'gancho' ? 0 : s.foto] || null);
+  // fonte na tela: os 2 veículos principais de cada notícia (o diferencial do canal: checagem aparecendo)
+  const fonteDaCena = cena => {
+    const n = (pauta.noticias || []).find(x => x.n === cena.noticia);
+    if (!n || !n.checagem) return '';
+    const nomes = [...new Set(r.fontesParaMostrar(n.checagem, n.fontes, c.lerConfig().veiculos_extras || []).map(f => r.nomeVeiculo(f.dominio)))];
+    return nomes.slice(0, 2).join(' · ');
+  };
+
+  // 3. telas (uma por legenda)
+  const total = (k.cenas || []).length;
+  const ed = pauta.edicao || {};
+  const rotulo = new Intl.DateTimeFormat('pt-BR', { timeZone: c.FUSO, weekday: 'short', day: '2-digit', month: '2-digit' })
+    .format(ed.publicar_em ? new Date(ed.publicar_em) : new Date()) + (ed.nome ? ' · ' + ed.nome : '');
+  const rotuloFechamento = ag.edicoes(c.lerConfig()).map(e => 'às ' + e.texto.replace(':', 'h')).join(' e ');
+  const principal = (k.cenas || [])[0] || {};
+  // dados de cada tela (os mesmos nos dois caminhos: animado e parado)
+  const dadosDe = s => {
+    const cena = s.tipo === 'cena' ? k.cenas[s.cena] : null;
+    return { tela: s.tela, editoria: cena ? cena.editoria : '', indice: s.cena + 1, total,
+      rotulo: s.tipo === 'fechamento' ? rotuloFechamento : rotulo, serie: k.serie || '',
+      destaque: cena ? cena.destaque : (s.tipo === 'gancho' ? principal.destaque : ''), fonte: cena ? fonteDaCena(cena) : '' };
+  };
+  const trilha = opcoes.semTrilha ? null : video.acharTrilha();
+  const audios = narr.audios.map(a => a.destino);
+  const destino = path.join(pasta, pauta.id + '.mp4');
+  const cfg = c.lerConfig();
+  let mp4 = null, animado = false, falhaAnimacao = '';
+
+  // 3 e 4 (padrão, 28/11/2026): vídeo ANIMADO — legenda palavra por palavra, manchete entrando, número contando, fotos trocando.
+  if (cfg.animacao !== false && !opcoes.semAnimacao) {
+    try {
+      const anim = require('./animacao');
+      const cenas = anim.linhaDoTempo(segs, fotoDoSegmento, dadosDe);
+      c.log('3/4 filmagem animada: ' + cenas.length + ' cenas');
+      const semSom = await anim.filmar(cenas, path.join(pasta, 'sem-som-animado.mp4'), cfg.video_fps || 24);
+      c.log('4/4 áudio');
+      mp4 = video.misturarAudio(semSom, audios, pasta, destino, trilha);
+      animado = true;
+    } catch (e) {
+      // nunca deixa de sair vídeo: volta para as telas paradas e avisa na legenda do Telegram
+      falhaAnimacao = e.message.slice(0, 160);
+      c.log('⚠️ animação falhou (' + falhaAnimacao + '): montando com as telas paradas');
+    }
+  }
+  if (!mp4) {
+    c.log('3/4 telas paradas: ' + segs.length);
+    await v.renderizar(segs.map((s, i) => {
+      const foto = fotoDoSegmento(s);
+      const img = foto && !foto.video ? foto : null;
+      return { html: v.htmlTela(s.tipo, Object.assign(dadosDe(s), { legenda: s.legenda, imagem: img && img.arquivo, credito: img && img.credito })),
+        destino: (s.tela_png = path.join(pasta, 'tela' + String(i).padStart(2, '0') + '.png')) };
+    }));
+    segs.forEach(s => { s.tela = s.tela_png; });
+    c.log('4/4 montagem');
+    mp4 = video.montar(segs, audios, pasta, destino, trilha);
+  }
+  const todas = [].concat(...fotos);
+  return { mp4, segs, frases, prompts, imagens: [...new Set(todas.filter(Boolean).map(f => f.arquivo))], semFoto: fotos.filter(l => !l[0]).length,
+    voz: narr.motor, trilha: trilha && trilha.info, animado, falhaAnimacao, checagem: video.conferir(mp4, cfg) };
+}
+
+// ------------------------------------------------------------------ fila de produção
+// Uma pauta precisa de vídeo quando foi aprovada e ainda não tem vídeo, ou quando você pediu para
+// refazer (🔁 ou "cena 2: ...") depois do último vídeo. O pedido fica gravado na pauta (producao_pedida),
+// então nenhum clique se perde mesmo que o GitHub cancele uma execução.
+// Giro que já venceu (notícia velha) não entra na fila: não adianta gastar minutos com ele.
+function precisaVideo(p, agora = Date.now()) {
+  if (!p || !['aprovada', 'com_video'].includes(p.status)) return false;
+  if (p.vence_em && new Date(agora).getTime() > Date.parse(p.vence_em)) return false;
+  if (p.status === 'aprovada' && !p.video) return true;
+  return !!p.producao_pedida && (!p.video || String(p.video.produzido_em || '') < String(p.producao_pedida));
+}
+function filaDeProducao(pautas, agora = Date.now()) {
+  return pautas.filter(p => precisaVideo(p, agora)).sort((a, b) => String(a.producao_pedida || a.aprovada_em || a.id)
+    .localeCompare(String(b.producao_pedida || b.aprovada_em || b.id)));
+}
+function lerPautas() {
+  if (!fs.existsSync(c.ARQ.pautas)) return [];
+  return fs.readdirSync(c.ARQ.pautas).filter(a => a.endsWith('.json')).sort()
+    .map(a => c.lerJson(path.join(c.ARQ.pautas, a), null)).filter(Boolean);
+}
+function escolherPauta() {
+  const pedida = (process.env.PAUTA || '').trim();
+  const todas = lerPautas();
+  if (pedida) { const p = todas.find(x => x.id === pedida); if (!p) throw new Error('pauta ' + pedida + ' não existe'); return p; }
+  const fila = filaDeProducao(todas);
+  if (!fila.length) throw new Error('nenhuma pauta aprovada esperando vídeo');
+  return fila[0];
+}
+
+async function principal() {
+  // Modo "só olhar a fila": o workflow usa para não instalar FFmpeg/Python à toa quando não há nada a fazer.
+  if (process.argv.includes('--tem-fila')) {
+    const tem = (process.env.PAUTA || '').trim() || filaDeProducao(lerPautas()).length ? 'sim' : 'nao';
+    c.log('fila de produção: ' + tem);
+    if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'tem=' + tem + '\n');
+    return;
+  }
+  let pauta;
+  try {
+    pauta = escolherPauta();
+    const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'video-'));
+    c.log('produzindo ' + pauta.id + ' — ' + pauta.tema);
+    const inicio = Date.now();
+    const res = await produzir(pauta, pasta);
+    const minutos = ((Date.now() - inicio) / 60000).toFixed(1);
+
+    const legenda = ['🎬 ' + pauta.id + ' · giro da ' + ((pauta.edicao && pauta.edicao.nome) || '?'),
+      '📌 ' + pauta.roteiro.titulo,
+      '⏱️ ' + res.checagem.duracao.toFixed(1) + ' s · ' + res.checagem.tamanho_mb + ' MB · feito em ' + minutos + ' min',
+      '🎙️ Voz: ' + res.voz + (res.trilha ? ' · 🎵 ' + res.trilha.titulo : ' · sem trilha'),
+      res.animado ? '🎞️ Animado (legenda palavra por palavra)' : (res.falhaAnimacao ? '⚠️ Animação falhou, saiu com telas paradas: ' + res.falhaAnimacao : ''),
+      res.semFoto ? '🖼️ ' + res.semFoto + ' cena(s) sem foto (fundo da cor da editoria)' : '',
+      res.checagem.problemas.length ? '⚠️ ' + res.checagem.problemas.join(' · ') : '✅ Checagem técnica: tudo certo',
+      (pauta.alertas || []).length ? '⚠️ Da pauta: ' + pauta.alertas.join(' · ') : '',
+      pauta.vence_em ? '⏳ Publique até ' + ag.diaHoraBR(pauta.vence_em) : '',
+      '', 'Para trocar uma foto, responda esta mensagem com termos em inglês: "cena 2: hospital corridor"'].filter(Boolean).join('\n');
+    if (process.env.SO_TESTE === 'true') {
+      // modo teste (workflow "Produzir vídeo" com "teste" marcado): manda o vídeo e NÃO muda a pauta nem os registros
+      await c.telegramArquivo('sendVideo', { caption: ('🧪 TESTE — não muda a pauta, sem botões\n' + legenda).slice(0, 1000), supports_streaming: true,
+        width: v.LARGURA, height: v.ALTURA, duration: Math.round(res.checagem.duracao) }, { video: res.mp4 });
+      c.log('teste enviado: ' + res.checagem.duracao.toFixed(1) + ' s, ' + res.checagem.tamanho_mb + ' MB');
+      return;
+    }
+    // agente revisor (config.yml → revisor): confere o vídeo no lugar do Igor
+    const cfg = c.lerConfig();
+    const rv = require('./revisor');
+    const modoRev = rv.modo(cfg);
+    let decisao = modoRev === 'desligado' ? null : rv.decidirVideo(pauta, res, cfg);   // 1º a checagem técnica (código)
+    if (decisao && decisao.acao === 'aprovar') {
+      // tecnicamente limpo: o revisor ASSISTE o vídeo (imagem e som) antes de decidir
+      c.log('revisor: assistindo o vídeo');
+      const visao = await rv.assistirVideo(cfg, pauta, res.mp4, res.segs);
+      decisao = rv.decidirVideo(pauta, res, cfg, new Date(), visao);
+      c.log('revisor do vídeo: ' + decisao.acao + (decisao.motivos.length ? ' — ' + decisao.motivos.join(' | ').slice(0, 300) : ''));
+    }
+    if (decisao && decisao.acao === 'refazer') {
+      // problema: 1ª vez troca as imagens ruins; 2ª vez, imagem ainda ruim fica de fora (o vídeo com defeito nem é mandado)
+      const trocadas = (decisao.trocas || []).map(x => require('./cliques').trocarImagem(pauta, 'cena ' + x.cena + ': ' + x.termos));
+      for (const i of decisao.semImagem || []) if (pauta.roteiro.cenas[i - 1]) pauta.roteiro.cenas[i - 1].sem_imagem = true;
+      if ((decisao.semImagem || []).length) trocadas.push('Na dúvida, fica de fora: notícia(s) ' + decisao.semImagem.join(', ') + ' sem imagem (fundo da editoria).');
+      pauta.revisor_video = { refeitos: ((pauta.revisor_video && pauta.revisor_video.refeitos) || 0) + 1, motivos: decisao.motivos,
+        trocas: decisao.trocas || [], sem_imagem: decisao.semImagem || [] };
+      pauta.producao_pedida = new Date().toISOString();
+      (pauta.historico = pauta.historico || []).push({ ts: pauta.producao_pedida, acao: 'revisor: refazer vídeo (' + decisao.motivos.join(' · ').slice(0, 150) + ')' });
+      c.salvarJson(path.join(c.ARQ.pautas, pauta.id + '.json'), pauta);
+      await c.telegram('🤖 Editor: o vídeo de ' + pauta.id + ' saiu com problema. Refazendo (' + pauta.revisor_video.refeitos + 'ª vez).\n' +
+        decisao.motivos.map(m => '• ' + m).join('\n') + (trocadas.length ? '\n🖼️ ' + trocadas.join(' ') : ''));
+      await c.dispararWorkflow('producao.yml', {});
+      return;
+    }
+    const aprovaSozinho = modoRev === 'sozinho' && decisao.acao === 'aprovar';
+    const notaRevisor = decisao ? '\n' + (decisao.acao === 'aprovar' && modoRev === 'sozinho'
+      ? '🤖 Editor aprovou o vídeo: agenda no horário da edição.' + ((decisao.avisos || []).length
+        ? '\nℹ️ ' + decisao.avisos.join(' · ').slice(0, 300) : '') : rv.textoDecisao(decisao, modoRev)) : '';
+    const msg = await c.telegramArquivo('sendVideo', { caption: (notaRevisor.trim() + '\n' + legenda).trim().slice(0, 1000), supports_streaming: true,
+      width: v.LARGURA, height: v.ALTURA, duration: Math.round(res.checagem.duracao),
+      reply_markup: aprovaSozinho ? undefined : BOTOES_VIDEO(pauta.id) }, { video: res.mp4 });
+
+    pauta.status = 'com_video';
+    pauta.video = {
+      produzido_em: new Date().toISOString(), duracao: res.checagem.duracao, tamanho_mb: res.checagem.tamanho_mb,
+      file_id: msg.video && msg.video.file_id, telegram_msg: msg.message_id, prompts: res.prompts,
+      minutos_producao: Number(minutos), voz: res.voz, trilha: res.trilha || null, problemas: res.checagem.problemas, versao: (pauta.video ? pauta.video.versao : 0) + 1,
+    };
+    (pauta.mensagens = pauta.mensagens || []).push(msg.message_id);
+    (pauta.historico = pauta.historico || []).push({ ts: new Date().toISOString(), acao: 'vídeo produzido' });
+    c.salvarJson(path.join(c.ARQ.pautas, pauta.id + '.json'), pauta);
+    c.acrescentarJsonl(c.ARQ.videos, {
+      video_id: pauta.id, data: new Date().toISOString(), status: 'aguardando_aprovacao', categoria: pauta.categoria,
+      duracao: res.checagem.duracao, gancho: pauta.roteiro.gancho_fala, titulo: pauta.roteiro.titulo,
+      cenas: (pauta.roteiro.cenas || []).length, imagens: res.imagens.length, minutos_producao: Number(minutos),
+      trilha: res.trilha ? res.trilha.arquivo : null,
+    });
+    // conta ao workflow onde está o arquivo, para ele guardar como artefato
+    if (process.env.GITHUB_ENV) fs.appendFileSync(process.env.GITHUB_ENV, 'VIDEO_ID=' + pauta.id + '\nVIDEO_MP4=' + res.mp4 + '\n');
+    // aprovado pelo revisor: o mesmo caminho do ✅ Aprovar vídeo; o agendamento fica com os cliques (lá estão as chaves da Meta e do Buffer)
+    if (aprovaSozinho) {
+      const k = require('./cliques');
+      const ap = k.aplicarAcao(pauta, 'va', c.horaBR(), new Date().toISOString());
+      if (ap.salvar) {
+        pauta.revisor_agendar = new Date().toISOString();
+        pauta.historico.push({ ts: pauta.revisor_agendar, acao: 'vídeo aprovado pelo agente revisor' });
+        c.salvarJson(path.join(c.ARQ.pautas, pauta.id + '.json'), pauta);
+        for (const reg of ap.registros || []) c.acrescentarJsonl(c.ARQ[reg.arquivo], reg.dados);
+        // os cliques começam quando esta produção terminar de salvar (mesmo grupo "giro-dados")
+        if (!(await c.dispararWorkflow('cliques.yml', {})))
+          await c.telegram('⚠️ ' + pauta.id + ': vídeo aprovado pelo revisor, mas não consegui chamar o agendamento. ' +
+            'Ele sai na próxima rodada de segurança dos cliques (até 3 h) — ou rode "Cliques do Telegram" na aba Actions.');
+      } else await c.telegram('⚠️ ' + pauta.id + ': o revisor aprovou o vídeo, mas a pauta não aceitou (' + ap.aviso + '). Aprove você.', BOTOES_VIDEO(pauta.id));
+    }
+    c.log('pronto: ' + res.checagem.duracao.toFixed(1) + ' s, ' + res.checagem.tamanho_mb + ' MB, ' + fotosBanco.USO.fotos + ' fotos');
+    // Ainda tem pauta esperando vídeo? Pede a próxima produção (ela começa quando esta terminar de salvar).
+    // Um vídeo por execução: assim cada vídeo fica guardado como artefato com o próprio nome.
+    const resto = filaDeProducao(lerPautas());
+    if (resto.length) {
+      c.log('ainda há ' + resto.length + ' na fila de produção: chamando a próxima');
+      await c.dispararWorkflow('producao.yml', {});
+    }
+  } catch (e) {
+    await c.avisarErro('produção do vídeo' + (pauta ? ' (' + pauta.id + ')' : ''), e);
+    process.exit(1);
+  }
+}
+
+if (require.main === module) principal();
+module.exports = { planoDeFotos, SEGUNDOS_POR_FOTO, montarFrases, montarBlocos, montarSegmentos, calcularZoom, produzir, precisaVideo, filaDeProducao, BOTOES_VIDEO };

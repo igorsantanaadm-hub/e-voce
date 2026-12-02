@@ -1,0 +1,151 @@
+# ⚙️ CONFIGURAÇÃO DO ROBÔ E VOCê?
+# Pode editar pelo próprio site do GitHub: clique no lápis ✏️ e depois em "Commit changes".
+# Cuidado: mantenha os espaços do começo das linhas e os ":" como estão.
+
+# ---------------------------------------------------------------- IA
+modelo: gemini-3.5-flash-lite     # modelo principal do Google AI Studio
+modelo_reserva: gemini-3.6-flash  # usado quando o principal está sobrecarregado (deixe vazio para não usar)
+pausa_ia_seg: 4                   # pausa entre chamadas à IA (evita o limite por minuto da cota grátis)
+# Reserva Groq (01/12/2026): se o Gemini falhar de vez, a mesma pergunta vai para o Groq (grátis, sem cartão; segredo GROQ_API_KEY).
+# Sem o segredo, o robô segue só com o Gemini. Para desligar a reserva, deixe groq_modelo vazio.
+groq_modelo: openai/gpt-oss-120b          # texto (triagem, checagem, roteiro, revisão)
+groq_modelo_visao: qwen/qwen3.8-27b       # olha quadros do vídeo quando o Gemini não consegue assistir
+groq_raciocinio: medium                   # low = gasta menos cota; high = pensa mais
+
+# ---------------------------------------------------------------- edição (1 debate por dia, 02/12/2026)
+# "publica": horário no Instagram, Facebook, YouTube e TikTok. O robô começa umas 2 h e meia antes (16h37 no pautas.yml).
+# Se mudar o horário aqui, mude também o cron do .github/workflows/pautas.yml.
+edicoes:
+  - nome: dia
+    publica: "19:00"            # noite: hora em que mais gente comenta
+validade_horas: 24                # tema de debate dura mais que notícia, mas não publica depois de 1 dia
+
+# ---------------------------------------------------------------- agente revisor (30/11/2026)
+# Faz a revisão no seu lugar: aprova a pauta, confere e aprova o vídeo e agenda no horário da edição (as 4 redes).
+# Achou problema: corrige o roteiro sozinho. Não consertou? NA DÚVIDA, FICA DE FORA (01/12/2026): corta a notícia
+# (ou a imagem) e segue; sem notícias suficientes, descarta o giro e busca outro. Em "sozinho" ele nunca espera você.
+#   sozinho   = faz tudo sem esperar você (você só recebe os avisos)
+#   sombra    = só diz no Telegram o que faria; quem aprova é você
+#   desligado = como era antes (você aprova tudo)
+# 🛑 Para frear o robô na hora: troque para "desligado" aqui pelo site do GitHub (lápis ✏️ → Commit changes).
+revisor: sozinho
+revisor_tentativas: 2             # quantas vezes ele tenta corrigir o roteiro antes de chamar você
+
+# ---------------------------------------------------------------- pautas
+# E Você? = UM tema por vídeo, contado em partes (o fato, um lado, o outro lado, a pergunta).
+noticias_por_giro: 2              # o robô checa até 2 temas bons e a IA escolhe o melhor para o debate
+noticias_minimo: 1                # 1 tema checado já basta
+cenas_por_noticia: 4              # quantas partes o tema pode ter no vídeo
+candidatas_checadas: 4            # quantos temas o robô checa, no máximo (1 a 2 créditos da Tavily cada)
+# O giro tem que sair (01/12/2026): faltando notícia, o robô checa mais candidatas e depois amplia a janela de tempo.
+candidatas_extras: 3              # quantas notícias a mais ele checa em cada rodada extra (1 a 2 créditos da Tavily cada)
+janela_horas_extra: 72            # na última rodada extra, aceita notícias das últimas X horas
+janela_horas: 36                  # só notícias publicadas nas últimas X horas
+max_candidatos: 120               # quantas manchetes a IA analisa na triagem
+dias_busca: 4                     # a Tavily procura matérias dos últimos X dias
+materias_texto_completo: 3        # quantas matérias a IA lê inteiras na checagem (as outras, só o trecho)
+memoria_horas: 240                # não repete assunto já usado num giro nas últimas X horas (a não ser que haja fato novo)
+
+# Editorias dos temas (a cor da etiqueta na tela)
+editorias:
+  - política
+  - economia
+  - trabalho
+  - segurança
+  - educação
+  - saúde
+  - costumes
+  - meio ambiente
+
+# Fontes de notícia. "url" = feed RSS; "busca" = busca no Google News (últimas 24 h).
+fontes:
+  - nome: g1 Política
+    url: https://g1.globo.com/rss/g1/politica/
+  - nome: g1 Economia
+    url: https://g1.globo.com/rss/g1/economia/
+  - nome: Agência Brasil
+    url: https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml
+  - nome: Agência Câmara
+    url: https://www.camara.leg.br/noticias/rss/ultimas-noticias
+  - nome: Agência Senado
+    url: https://www12.senado.leg.br/noticias/feed/todasnoticias
+  - nome: Google News – Brasil
+    url: https://news.google.com/rss/headlines/section/topic/NATION?hl=pt-BR&gl=BR&ceid=BR:pt-419
+  - nome: Google News – Congresso
+    busca: 'Congresso OR Câmara OR Senado proposta votação'
+  - nome: Google News – Polêmica
+    busca: 'polêmica OR debate OR divide proposta projeto'
+  - nome: Google News – Bolso
+    busca: 'imposto OR "salário mínimo" OR aposentadoria OR "escala 6x1"'
+  - nome: Google News – Sociedade
+    busca: 'STF decisão OR "segurança pública" OR educação OR escola proposta'
+
+# Veículos reconhecidos a mais (o robô já conhece a grande imprensa; veja RECONHECIDOS em robo/regras.js).
+# Uma notícia só é confirmada com pelo menos 1 veículo reconhecido ou fonte oficial. Escreva o endereço sem www.
+veiculos_extras: []
+# Quantos veículos RECONHECIDOS (de grupos diferentes) a notícia precisa, além de ter 2 veículos independentes.
+# 1 = equilíbrio (a grande imprensa + outro site); 2 = mais rigor, mas em dias comuns pode não sair giro (26/11/2026).
+veiculos_reconhecidos_minimo: 1
+
+# Sites que NÃO contam como veículo (fóruns e agregadores que só repetem notícia dos outros)
+fontes_ignoradas:
+  - bcharts.com.br
+
+# ---------------------------------------------------------------- vídeo
+duracao_min_seg: 40               # um tema com os dois lados precisa de tempo (02/12/2026)
+duracao_max_seg: 70
+# Vídeo animado (28/11/2026): legenda palavra por palavra, manchete entrando, número contando, fotos trocando.
+# false = volta às telas paradas com zoom (o robô também volta sozinho se a animação falhar).
+animacao: true
+# Imagens (28/11/2026): "ia" = gerada por IA para cada notícia (Cloudflare, grátis; marcada "Imagem gerada por IA"), com foto de
+# banco de reserva se falhar; "banco" = só fotos de banco (Pexels/Pixabay). A de IA precisa do segredo CF_API_TOKEN.
+imagens: ia
+fundo_video: true                 # 1ª parte de cada notícia com vídeo de banco no fundo (Pixabay/Pexels), quando houver um que combine
+passos_imagem: 4                  # qualidade da imagem de IA (4 = padrão; 8 = máximo, gasta o dobro da cota)
+video_fps: 24                     # quadros por segundo do vídeo animado (24 = cinema; mais = mais minutos do GitHub)
+# Voz: "gemini" (mais natural; 1 pedido por vídeo na cota grátis) ou "kokoro" (roda no servidor).
+# Se o Gemini falhar, o vídeo sai com o Kokoro (avisa no Telegram). Rode "Amostras de voz" para ouvir as opções.
+voz_motor: gemini
+voz_gemini_modelo: gemini-3.1-flash-tts-preview
+voz_gemini: Kore                  # voz firme e calma; outras: Charon, Puck, Aoede, Orus...
+voz_gemini_estilo: "Narre em português do Brasil como quem puxa uma conversa séria: voz firme, calma e neutra, sem dramatizar e sem ironia. Dê o mesmo tom aos dois lados do debate e faça a pergunta final de verdade, convidando a pessoa a responder."
+voz: pf_dora                      # voz do Kokoro (reserva). Outras em português: pf_dora, pm_santa
+velocidade_voz: 1.08              # velocidade do Kokoro (1.0 = normal)
+
+# ---------------------------------------------------------------- publicação
+# Buffer (YouTube e TikTok). Instagram e Facebook o robô publica direto, pela Meta.
+# buffer_auto: rede → NOME da conta como aparece no "Teste do Buffer". Vazio = não agenda sozinho.
+# ⚠️ Preencha só depois de rodar o "Teste do Buffer" e conferir o nome (proteção contra postar na conta errada).
+buffer_auto: {}                   # preencha depois do Teste do Buffer, ex.:  tiktok: "nome exato"  e  youtube: "nome exato"
+# redes que vão no pacote manual (você sobe no Buffer e toca em "✅ Agendado no Buffer")
+youtube_categoria: "25"           # categoria do vídeo no YouTube (obrigatória no Buffer): 25 = Notícias e política
+buffer_manual: []                 # vazio: YouTube e TikTok vão no automático, no mesmo horário do Instagram
+
+# ---------------------------------------------------------------- travas
+# Palavras que geram ALERTA (o E Você? não toma lado: nada de adjetivo de opinião, rótulo político ofensivo nem imputação de crime)
+palavras_proibidas:
+  - absurdo
+  - absurda
+  - vergonha
+  - vergonhoso
+  - lamentável
+  - escandaloso
+  - golpista
+  - genocida
+  - bandido
+  - ladrão
+  - corrupto
+  - mentiu
+  - mentiroso
+  - criminoso
+  - chocante
+  - inacreditável
+  - mamata
+  - farra
+  - vagabundo
+  - parasita
+  - petralha
+  - bolsominion
+  - esquerdopata
+  - fascista
+  - doutrinação

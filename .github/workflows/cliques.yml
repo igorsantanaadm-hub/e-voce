@@ -1,0 +1,81 @@
+name: Cliques do Telegram
+
+on:
+  repository_dispatch:            # a recepção da Cloudflare chama na hora do clique ou do horário agendado
+    types: [telegram, agendada]
+  schedule:
+    # Rede de segurança a cada 3 h: quem chama o robô na hora do clique é a recepção da Cloudflare.
+    # Esta rodada só pega o que escapou (disparo que o GitHub não atendeu, agendada perdida).
+    - cron: '33 */3 * * *'       # Brasília 21h33, 0h33, 3h33, 6h33, 9h33, 12h33, 15h33, 18h33
+  workflow_dispatch:              # botão "Run workflow" para ler os cliques na hora
+
+permissions:
+  contents: write                 # para salvar as pautas e o offset
+  actions: write                  # para disparar a produção do vídeo e baixar o MP4 guardado (publicação)
+
+# Mesmo grupo das pautas: os dois nunca rodam ao mesmo tempo (os dois gravam em dados/)
+concurrency:
+  group: giro-dados
+  cancel-in-progress: false
+
+jobs:
+  cliques:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Baixar o código (sempre a versão mais nova, com os últimos cliques salvos)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm                # guarda as dependências entre execuções (economiza minutos)
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Testar as regras (se falhar, o robô não roda)
+        run: npm test
+
+      - name: Ler e processar os cliques
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}              # reserva da IA (grátis): entra se o Gemini falhar
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}                  # publicação no Instagram e no Facebook
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          ROBO_WORKER_SECRET: ${{ secrets.ROBO_WORKER_SECRET }}  # recepção da Cloudflare
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}            # TikTok agendado sozinho pelo Buffer
+        run: node robo/cliques.js
+
+      - name: Salvar pautas e offset
+        id: salvar
+        if: always()
+        run: |
+          git config user.name "robo-evoce"
+          git config user.email "robo-evoce@users.noreply.github.com"
+          git add pautas dados telegram_offset.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "cliques: $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)" && git pull --rebase --autostash && git push)
+
+      - name: Avisar no Telegram se não conseguiu salvar
+        if: failure() && steps.salvar.outcome == 'failure'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node robo/aviso.js "salvar no repositório (cliques)" "O robô trabalhou, mas não conseguiu gravar o resultado no GitHub (git push). Abra a aba Actions e veja o passo 'Salvar'."
+
+      # Só depois de salvar: confirmar apaga os cliques já lidos (do Telegram ou da fila da Cloudflare). Se algo acima falhou,
+      # eles voltam na próxima rodada (e um post que já saiu é reconhecido pela legenda, sem publicar de novo).
+      - name: Confirmar os cliques (Telegram ou recepção)
+        if: always() && steps.salvar.outcome == 'success'
+        env:
+          ROBO_WORKER_SECRET: ${{ secrets.ROBO_WORKER_SECRET }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node robo/cliques.js --confirmar

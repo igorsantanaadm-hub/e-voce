@@ -1,0 +1,63 @@
+name: Métricas dos giros
+
+# Só LÊ números (Instagram e Facebook pela Meta; TikTok e YouTube pelo Buffer). Não publica nada.
+on:
+  schedule:
+    - cron: '17 1 * * *'     # todo dia 22h17 de Brasília: coleta os números (guarda em dados/metricas.jsonl)
+    - cron: '17 12 * * 1'    # segunda 9h17: coleta e manda o relatório da semana no Telegram
+  workflow_dispatch:
+    inputs:
+      tarefa:
+        description: 'coletar (só guarda) · relatorio (só manda) · tudo (coleta e manda)'
+        type: choice
+        options: [tudo, coletar, relatorio]
+        default: tudo
+
+permissions:
+  contents: write            # para salvar dados/metricas.jsonl
+
+concurrency:
+  group: giro-dados
+  cancel-in-progress: false
+
+jobs:
+  metricas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: Testar as regras (se falhar, o robô não roda)
+        run: npm test
+
+      - name: Coletar e/ou relatar
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # agenda diária só coleta; a de segunda e o botão (padrão "tudo") também mandam o relatório
+          TAREFA: ${{ inputs.tarefa || (github.event.schedule == '17 12 * * 1' && 'tudo') || 'coletar' }}
+        run: node robo/metricas.js "$TAREFA"
+
+      - name: Salvar os números
+        id: salvar
+        if: always()
+        run: |
+          git config user.name "robo-evoce"
+          git config user.email "robo-evoce@users.noreply.github.com"
+          git add dados/metricas.jsonl 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "métricas: $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)" && git pull --rebase --autostash && git push)
+
+      - name: Avisar no Telegram se não conseguiu salvar
+        if: failure() && steps.salvar.outcome == 'failure'
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node robo/aviso.js "salvar no repositório (métricas)" "O robô leu os números, mas não conseguiu gravar no GitHub (git push)."

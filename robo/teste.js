@@ -1,0 +1,825 @@
+// ✅ Testes do Robô E Você? — rodam sem internet e sem chaves. Rodar: npm test
+// Se um teste falhar, o workflow para antes de rodar o robô.
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const c = require('./comum');
+const r = require('./regras');
+const agd = require('./agenda');
+const k = require('./cliques');
+const pa = require('./pautas');
+const pr = require('./producao');
+const vz = require('./voz');
+const v = require('./visual');
+const ft = require('./fotos');
+const rt = require('./rotina');
+
+let n = 0;
+const t = (nome, f) => { f(); n++; console.log('✅ ' + nome); };
+// Os testes do MOTOR (herdados do Giro 60) usam o formato de giro (2 edições, 3 a 5 notícias, 1 cena cada, 30 a 75 s):
+// assim testam a lógica, não o formato do canal. O formato de verdade do E Você? é testado à parte, com cfgReal.
+const cfgReal = c.lerConfig();
+const cfg = { ...cfgReal, edicoes: [{ nome: 'manhã', publica: '07:30' }, { nome: 'noite', publica: '18:30' }],
+  validade_horas: 9, youtube_categoria: '25', duracao_min_seg: 30, duracao_max_seg: 75,
+  noticias_por_giro: 5, noticias_minimo: 3, cenas_por_noticia: 1 };
+
+// ------------------------------------------------------------------ um giro de exemplo (3 notícias)
+const fonte = (n, dominio, titulo, trecho) => ({ n, dominio, url: 'https://' + dominio + '/materia-' + n, titulo, trecho, completo: '' });
+function noticiaTeste(num, editoria, assunto, fontes) {
+  return { n: num, manchete: assunto, veiculo: 'g1', link: 'https://g1.globo.com/x', assunto, editoria, nota: 8, fontes,
+    checagem: { fato_central: assunto + '.', ressalvas: '', lados: '', data_do_fato: 'hoje', veredito: 'PASSA', motivo: '',
+      afirmacoes: [{ texto: assunto, status: 'CONFIRMADO', fontes: fontes.map(f => f.n) }] } };
+}
+function pautaTeste() {
+  const noticias = [
+    noticiaTeste(1, 'economia', 'Inflação de outubro fica em 0,4%', [fonte(1, 'g1.globo.com', 'Inflação de outubro é de 0,4%', 'O IPCA subiu 0,4% em outubro, segundo o IBGE.'),
+      fonte(2, 'folha.uol.com.br', 'IPCA de outubro: 0,4%', 'A inflação oficial ficou em 0,4% no mês.')]),
+    noticiaTeste(2, 'política', 'Senado aprova projeto da reforma do setor elétrico', [fonte(1, 'agenciabrasil.ebc.com.br', 'Senado aprova reforma elétrica', 'Placar de 52 a 18.'),
+      fonte(2, 'senado.leg.br', 'Plenário aprova reforma do setor elétrico', 'O projeto teve 52 votos favoráveis.')]),
+    noticiaTeste(3, 'esportes', 'Seleção vence amistoso por 2 a 0', [fonte(1, 'ge.globo.com', 'Seleção vence por 2 a 0', 'Gols no segundo tempo.'),
+      fonte(2, 'cnnbrasil.com.br', 'Brasil bate rival por 2 a 0', 'Vitória no amistoso.')]),
+  ];
+  return {
+    id: 'E261124-1', criada_em: '2026-11-24T08:37:00.000Z', status: 'aguardando', categoria: 'giro',
+    edicao: { nome: 'manhã', texto: '07:30', publicar_em: '2026-11-24T10:30:00.000Z' }, vence_em: '2026-11-24T17:37:00.000Z',
+    tema: 'teste', noticias, duracao_estimada: 50, alertas: [], historico: [],
+    roteiro: {
+      gancho_fala: 'Inflação desacelera: zero vírgula quatro por cento em outubro.', gancho_tela: 'Giro da manhã',
+      cenas: [
+        { noticia: 1, editoria: 'economia', fala: 'A inflação de outubro ficou em zero vírgula quatro por cento, segundo o IBGE. É a menor taxa para o mês em três anos.', tela: 'Inflação de outubro: 0,4%', imagem_prompt: 'supermarket shelves prices' },
+        { noticia: 2, editoria: 'política', fala: 'O Senado aprovou a reforma do setor elétrico por cinquenta e dois votos a dezoito. O texto segue para a Câmara.', tela: 'Senado aprova reforma elétrica', imagem_prompt: 'power lines sunset' },
+        { noticia: 3, editoria: 'esportes', fala: 'A seleção brasileira venceu o amistoso por dois a zero, com gols no segundo tempo.', tela: 'Seleção vence por 2 a 0', imagem_prompt: 'soccer stadium night' },
+      ],
+      fechamento_fala: r.FECHAMENTO_FALA, fechamento_tela: r.FECHAMENTO_TELA,
+      titulo: 'Inflação desacelera e Senado aprova reforma | E Você?', descricao: 'As principais notícias desta terça em 60 segundos.',
+      pergunta: 'Qual notícia de hoje mais afeta você? 👇', hashtags: ['noticias', 'economia', 'brasil'],
+    },
+  };
+}
+
+// ================================================================== configuração e datas
+t('config.yml: tem os campos que o robô precisa', () => {
+  for (const campo of ['modelo', 'edicoes', 'validade_horas', 'noticias_por_giro', 'noticias_minimo', 'candidatas_checadas', 'editorias',
+    'fontes', 'duracao_min_seg', 'duracao_max_seg', 'palavras_proibidas'])
+    assert.ok(cfgReal[campo] !== undefined, 'falta "' + campo + '" no config.yml');
+  assert.ok(cfgReal.editorias.length >= 4, 'poucas editorias');
+  assert.ok(cfgReal.fontes.length >= 3 && cfgReal.fontes.every(f => f.nome && (f.url || f.busca)), 'fonte de notícia sem nome ou sem url/busca');
+  assert.ok(cfgReal.noticias_minimo <= cfgReal.noticias_por_giro && cfgReal.noticias_por_giro <= cfgReal.candidatas_checadas);
+  assert.ok(cfgReal.duracao_min_seg < cfgReal.duracao_max_seg, 'duração mínima maior que a máxima');
+  for (const e of cfgReal.edicoes) assert.match(String(e.publica), /^\d{2}:\d{2}$/, 'horário da edição ' + e.nome + ' fora do formato HH:MM');
+});
+
+t('ID do giro: padrão G<AAMMDD>-<n> no dia de Brasília', () => {
+  assert.strictEqual(c.novoId(2, new Date('2026-11-20T15:00:00Z')), 'E261120-2');
+  assert.strictEqual(c.novoId(1, new Date('2026-11-21T01:30:00Z')), 'E261120-1');   // 22h30 do dia 20 em Brasília
+  assert.ok(c.ID_VALIDO.test('E261120-12'));
+  assert.ok(!c.ID_VALIDO.test('S261120-1') && !c.ID_VALIDO.test('../segredo'));
+});
+
+t('datas: formato brasileiro', () => {
+  assert.strictEqual(c.dataBR(new Date('2026-11-20T15:00:00Z')), '20/11/2026');
+  assert.strictEqual(c.horaBR(new Date('2026-11-20T15:07:00Z')), '12h07');
+});
+
+t('JSONL: grava, lê e pula linha estragada sem travar', () => {
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'giro-'));
+  const arq = path.join(pasta, 'dados', 'teste.jsonl');
+  assert.deepStrictEqual(c.lerJsonl(arq), []);
+  c.acrescentarJsonl(arq, { id: 'E261120-1', assunto: 'inflação' });
+  fs.appendFileSync(arq, '{isso não é json\n');
+  c.acrescentarJsonl(arq, { id: 'E261120-2', assunto: 'Senado' });
+  const linhas = c.lerJsonl(arq);
+  assert.strictEqual(linhas.length, 2);
+  assert.strictEqual(linhas[1].assunto, 'Senado');
+  fs.rmSync(pasta, { recursive: true, force: true });
+});
+
+t('Telegram: mensagem longa é dividida em partes de até 3900 caracteres, sem cortar linha', () => {
+  const texto = Array(100).fill('x'.repeat(100)).join('\n');
+  const partes = c.dividirMensagem(texto);
+  assert.ok(partes.length >= 3);
+  for (const p of partes) assert.ok(p.length <= 3900);
+  assert.strictEqual(partes.join('\n'), texto);
+});
+
+t('Telegram: campo vazio não vai no envio de arquivo (vídeo aprovado pelo editor ia com botões "undefined", 02/12)', () => {
+  const campos = c.camposDoFormulario({ caption: 'oi', duration: 48, reply_markup: undefined, thumb: null,
+    teclado: { inline_keyboard: [[{ text: 'ok', callback_data: 'x' }]] } });
+  assert.deepStrictEqual(campos.map(x => x[0]), ['caption', 'duration', 'teclado']);
+  assert.strictEqual(campos[1][1], '48');
+  assert.strictEqual(JSON.parse(campos[2][1]).inline_keyboard[0][0].text, 'ok');
+  assert.ok(!campos.some(([, v]) => v === 'undefined' || v === 'null'));
+});
+
+t('segredo: falta de segredo dá erro claro (sem mostrar valor nenhum)', () => {
+  delete process.env.SEGREDO_QUE_NAO_EXISTE;
+  assert.throws(() => c.segredo('SEGREDO_QUE_NAO_EXISTE'), /falta o segredo SEGREDO_QUE_NAO_EXISTE/);
+});
+
+// ================================================================== edições e agenda
+t('edições: pautas das 5h37 são da manhã (7h30); das 15h37 são da noite (18h30)', () => {
+  const manha = agd.edicaoDaRodada(cfg, new Date('2026-11-24T08:37:00Z'));      // 5h37 de Brasília
+  assert.deepStrictEqual([manha.nome, manha.publicar_em], ['manhã', '2026-11-24T10:30:00.000Z']);
+  const noite = agd.edicaoDaRodada(cfg, new Date('2026-11-24T18:37:00Z'));      // 15h37
+  assert.deepStrictEqual([noite.nome, noite.publicar_em], ['noite', '2026-11-24T21:30:00.000Z']);
+  const tarde = agd.edicaoDaRodada(cfg, new Date('2026-11-25T00:00:00Z'));      // 21h: a próxima é a manhã de amanhã
+  assert.deepStrictEqual([tarde.nome, tarde.publicar_em], ['manhã', '2026-11-25T10:30:00.000Z']);
+});
+
+t('E Você?: um debate por dia, pautas das 16h37 publicam às 19h; um tema contado em até 4 partes', () => {
+  const e = agd.edicaoDaRodada(cfgReal, new Date('2026-11-24T19:37:00Z'));      // 16h37 de Brasília
+  assert.deepStrictEqual([e.nome, e.publicar_em], ['dia', '2026-11-24T22:00:00.000Z']);
+  assert.strictEqual(cfgReal.noticias_minimo, 1);
+  const p = pautaTeste();
+  const parte = (n, fala) => ({ noticia: n, fala, tela: fala, imagens: ['empty parliament chamber'] });
+  const k = pa.arrumarRoteiro({ gancho_fala: 'x', cenas: [parte(1, 'o fato'), parte(1, 'quem defende'), parte(1, 'quem critica'),
+    parte(1, 'e você?'), parte(1, 'quinta parte sobra'), parte(9, 'inventada')] }, p.noticias, r.serieDaEdicao('dia'), cfgReal.cenas_por_noticia);
+  assert.deepStrictEqual(k.cenas.map(x => x.fala), ['o fato', 'quem defende', 'quem critica', 'e você?']);
+  assert.strictEqual(k.serie, 'Debate do dia');
+});
+
+t('agenda: entende horário escrito no fuso de Brasília', () => {
+  const agora = new Date('2026-11-20T15:00:00Z');   // sexta 20/11, 12h00 de Brasília
+  assert.strictEqual(agd.interpretarHorario('19h', agora).iso, '2026-11-20T22:00:00.000Z');
+  assert.strictEqual(agd.interpretarHorario('9h', agora).iso, '2026-11-21T12:00:00.000Z');
+  assert.strictEqual(agd.interpretarHorario('amanhã 8h30', agora).iso, '2026-11-21T11:30:00.000Z');
+  assert.strictEqual(agd.interpretarHorario('25/12 9:15', agora).iso, '2026-12-25T12:15:00.000Z');
+  assert.ok(agd.interpretarHorario('qualquer hora', agora).erro);
+  assert.ok(agd.interpretarHorario('31/02 9h', agora).erro);
+});
+
+t('agenda: próximo horário de edição livre pula o que já está agendado', () => {
+  const agora = new Date('2026-11-24T12:00:00Z');   // 9h: a manhã já passou
+  const noite = agd.proximoLivre(cfg, [], agora);
+  assert.strictEqual(noite, '2026-11-24T21:30:00.000Z');
+  assert.strictEqual(agd.proximoLivre(cfg, [noite], agora), '2026-11-25T10:30:00.000Z');
+  assert.strictEqual(agd.quandoHora(7, agora, 30), '2026-11-25T10:30:00.000Z');
+});
+
+// ================================================================== coleta e regras de checagem
+t('RSS: lê título, link, data e veículo; tira " - Veículo" do título e pula rede social', () => {
+  const xml = '<rss><channel>' +
+    '<item><title>Senado aprova reforma &amp; segue &#8220;rápido&#8221; - g1</title><link>https://g1.globo.com/a</link>' +
+    '<pubDate>Tue, 24 Nov 2026 08:00:00 GMT</pubDate><source url="https://g1.globo.com">g1</source></item>' +
+    '<item><title><![CDATA[Dólar cai 1%]]></title><link>https://x.com/b</link><pubDate>Tue, 24 Nov 2026 07:00:00 GMT</pubDate><source>X</source></item>' +
+    '<item><title>Sem data</title><link>https://a.com</link></item></channel></rss>';
+  const itens = r.lerRss(xml, 'Feed');
+  assert.strictEqual(itens.length, 1);
+  assert.strictEqual(itens[0].titulo, 'Senado aprova reforma & segue “rápido”');
+  assert.strictEqual(itens[0].veiculo, 'g1');
+  assert.strictEqual(itens[0].dominioVeiculo, 'g1.globo.com', 'o site do veículo vem do <source url>: é o que a regra de fontes usa');
+  assert.ok(r.ehReconhecido(itens[0].dominioVeiculo));
+  assert.strictEqual(itens[0].data, Date.parse('2026-11-24T08:00:00Z'));
+});
+
+t('coleta: rodízio entre os feeds (um feed grande não toma todas as vagas)', () => {
+  assert.deepStrictEqual(r.intercalar([['a1', 'a2', 'a3'], ['b1'], [], ['c1', 'c2']]), ['a1', 'b1', 'c1', 'a2', 'c2', 'a3']);
+  assert.deepStrictEqual(r.intercalar([]), []);
+});
+
+t('coleta: coluna, horóscopo e publicidade nunca viram notícia', () => {
+  assert.ok(r.naoENoticia('VÍDEOS: Bom Dia DF de terça-feira'));
+  assert.ok(r.naoENoticia('Horóscopo do dia: veja o seu signo'));
+  assert.ok(r.naoENoticia('Opinião: o governo errou'));
+  assert.ok(r.naoENoticia('Conteúdo patrocinado: conheça o novo carro'));
+  assert.ok(!r.naoENoticia('Senado aprova reforma do setor elétrico'));
+});
+
+t('sites: redes sociais não contam; .gov.br e .leg.br são oficiais; subdomínios contam como 1 veículo', () => {
+  assert.ok(r.naoConta('pt.wikipedia.org') && r.naoConta('instagram.com') && !r.naoConta('g1.globo.com'));
+  assert.ok(r.naoConta('bcharts.com.br', ['bcharts.com.br']));
+  assert.ok(r.ehOficial('www12.senado.leg.br') && r.ehOficial('agenciagov.ebc.gov.br') && r.ehOficial('ibge.gov.br'));
+  assert.ok(!r.ehOficial('g1.globo.com'));
+  assert.strictEqual(r.grupoSite('g1.globo.com'), r.grupoSite('oglobo.globo.com'));
+  assert.strictEqual(r.nomeVeiculo('www.folha.uol.com.br'), 'Folha');
+  assert.strictEqual(r.nomeVeiculo('ge.globo.com'), 'ge');
+});
+
+t('checagem: 2 veículos independentes confirmam; 1 veículo só rebaixa e derruba o fato central', () => {
+  const fontes = [fonte(1, 'g1.globo.com', 'A', 'texto um'), fonte(2, 'oglobo.globo.com', 'B', 'texto dois'), fonte(3, 'folha.uol.com.br', 'C', 'texto três')];
+  const so1 = r.aplicarRegras({ veredito: 'PASSA', afirmacoes: [{ texto: 'x', status: 'CONFIRMADO', fontes: [1, 2] }] }, fontes);
+  assert.strictEqual(so1.afirmacoes[0].status, 'FONTE ÚNICA');
+  assert.strictEqual(so1.veredito, 'NÃO PUBLICAR');
+  const dois = r.aplicarRegras({ veredito: 'PASSA', afirmacoes: [{ texto: 'x', status: 'CONFIRMADO', fontes: [1, 3] }] }, fontes);
+  assert.strictEqual(dois.veredito, 'PASSA');
+  assert.deepStrictEqual(dois.afirmacoes[0].veiculos, ['g1', 'Folha']);
+});
+
+t('checagem: 2 veículos independentes com o mínimo de RECONHECIDOS do config; site desconhecido nunca confirma sozinho', () => {
+  const fontes = [fonte(1, 'g1.globo.com', 'A', 'um'), fonte(2, 'oglobo.globo.com', 'B', 'dois'), fonte(3, 'agendadopoder.com.br', 'C', 'três'),
+    fonte(4, 'folha.uol.com.br', 'D', 'quatro'), fonte(5, 'vietnam.vn', 'E', 'cinco')];
+  const caso = (ns, minimo) => r.aplicarRegras({ veredito: 'PASSA', afirmacoes: [{ texto: 'x', status: 'CONFIRMADO', fontes: ns }] }, fontes, [], minimo);
+  // valem em qualquer configuração
+  assert.strictEqual(caso([3, 5]).veredito, 'NÃO PUBLICAR', '2 sites desconhecidos não confirmam');
+  assert.strictEqual(caso([1, 2]).veredito, 'NÃO PUBLICAR', 'g1 + O Globo são o mesmo grupo: 1 veículo só');
+  assert.strictEqual(caso([1, 4]).veredito, 'PASSA', 'g1 + Folha confirmam');
+  assert.strictEqual(caso([1, 4, 5]).afirmacoes[0].reconhecidos, 2);
+  // padrão (26/11): 1 reconhecido + outro veículo independente confirma
+  assert.strictEqual(caso([1, 2, 3]).veredito, 'PASSA', 'globo + outro site independente: com mínimo 1, passa');
+  // rigor máximo (config veiculos_reconhecidos_minimo: 2)
+  assert.strictEqual(caso([1, 2, 3], 2).veredito, 'NÃO PUBLICAR', 'com mínimo 2, precisa de 2 grupos reconhecidos');
+  assert.strictEqual(cfg.veiculos_reconhecidos_minimo, 1);
+  const comExtra = r.aplicarRegras({ veredito: 'PASSA', afirmacoes: [{ texto: 'x', status: 'CONFIRMADO', fontes: [1, 3] }] }, fontes, ['agendadopoder.com.br']);
+  assert.strictEqual(comExtra.veredito, 'PASSA', 'veículo acrescentado em config.yml → veiculos_extras passa a contar');
+  assert.ok(r.ehReconhecido('www.reuters.com') && !r.ehReconhecido('mancheterio.com.br'));
+});
+
+t('fontes para o público: só veículos reconhecidos ou oficiais aparecem (site desconhecido conta, mas não aparece)', () => {
+  const fontes = [fonte(1, 'vietnam.vn', 'A', 'um'), fonte(2, 'exame.com', 'B', 'dois'), fonte(3, 'noticias.uol.com.br', 'C', 'três')];
+  const checagem = { afirmacoes: [{ status: 'CONFIRMADO', fontes: [1, 2, 3] }] };
+  assert.deepStrictEqual(r.fontesParaMostrar(checagem, fontes).map(f => f.dominio), ['exame.com', 'noticias.uol.com.br']);
+  // sem nenhum reconhecido (não deveria ter passado na checagem), mostra o que tiver
+  assert.strictEqual(r.fontesParaMostrar({ afirmacoes: [{ status: 'CONFIRMADO', fontes: [1] }] }, fontes).length, 1);
+});
+
+t('coleta: episódio de podcast não vira notícia', () => {
+  assert.ok(r.naoENoticia('Covid: o crescimento acelerado no número de casos - O Assunto #1852'));
+  assert.ok(r.naoENoticia('Ep. 45: a eleição americana'));
+  assert.ok(!r.naoENoticia('Lula assina 25 decretos'));
+});
+
+t('checagem: texto de agência republicado em 2 sites conta como 1; fonte oficial confirma sozinha; veto da IA vale', () => {
+  const igual = 'Brasília - O Senado aprovou nesta terça-feira o projeto que reorganiza o setor elétrico, com 52 votos a favor e 18 contra.';
+  const fontes = [fonte(1, 'istoe.com.br', 'Senado aprova', igual), fonte(2, 'terra.com.br', 'Senado aprova', igual), fonte(3, 'senado.leg.br', 'Plenário aprova', 'outro texto')];
+  const agencia = r.aplicarRegras({ veredito: 'PASSA', afirmacoes: [{ texto: 'x', status: 'CONFIRMADO', fontes: [1, 2] }] }, fontes);
+  assert.strictEqual(agencia.veredito, 'NÃO PUBLICAR');
+  const oficial = r.aplicarRegras({ veredito: 'PASSA', afirmacoes: [{ texto: 'x', status: 'CONFIRMADO', fontes: [3] }] }, fontes);
+  assert.strictEqual(oficial.veredito, 'PASSA');
+  const veto = r.aplicarRegras({ veredito: 'NÃO PUBLICAR', afirmacoes: [{ texto: 'x', status: 'CONFIRMADO', fontes: [1, 3] }] }, fontes);
+  assert.strictEqual(veto.veredito, 'NÃO PUBLICAR');
+  const inventada = r.aplicarRegras({ veredito: 'PASSA', afirmacoes: [{ texto: 'x', status: 'CONFIRMADO', fontes: [9] }] }, fontes);
+  assert.strictEqual(inventada.veredito, 'NÃO PUBLICAR');
+});
+
+t('assunto repetido: mesma notícia com outras palavras é barrada; outra notícia não', () => {
+  assert.ok(r.mesmoAssunto('Senado aprova reforma do setor elétrico', 'Reforma do setor elétrico é aprovada pelo Senado'));
+  assert.ok(!r.mesmoAssunto('Senado aprova reforma do setor elétrico', 'Seleção vence amistoso contra o Japão'));
+  const lista = [{ titulo: 'Senado aprova reforma elétrica', trecho: 'reforma do setor elétrico' }, { titulo: 'Receita de bolo', trecho: 'farinha' }];
+  assert.strictEqual(r.relevantes(lista, 'Senado aprova reforma do setor elétrico').length, 1);
+  assert.ok(r.emPortugues('O governo anunciou nesta terça que a taxa de juros não vai mudar até o fim do ano'));
+  assert.ok(!r.emPortugues('The government announced on Tuesday that interest rates will not change'));
+});
+
+t('montar o giro: até N notícias, no máximo 2 da mesma editoria, sem assunto repetido; completa se faltar', () => {
+  const a = (assunto, editoria) => ({ assunto, manchete: assunto, editoria });
+  const lista = [a('Inflação de outubro fica em 0,4%', 'economia'), a('Dólar cai e fecha em R$ 5', 'economia'), a('Petrobras anuncia dividendos', 'economia'),
+    a('Inflação oficial de outubro é 0,4%', 'economia'), a('Senado aprova reforma', 'política'), a('Seleção vence amistoso', 'esportes')];
+  const giro = r.escolherNoticias(lista.map(x => Object.assign({}, x)), 4);
+  assert.deepStrictEqual(giro.map(x => x.assunto), ['Inflação de outubro fica em 0,4%', 'Dólar cai e fecha em R$ 5', 'Senado aprova reforma', 'Seleção vence amistoso']);
+  assert.deepStrictEqual(giro.map(x => x.n), [1, 2, 3, 4]);
+  // só economia disponível: completa com a 3ª de economia (melhor do que giro curto)
+  const so = r.escolherNoticias([a('Dólar cai', 'economia'), a('Bolsa sobe', 'economia'), a('Petrobras lucra', 'economia')], 3);
+  assert.strictEqual(so.length, 3);
+});
+
+t('ordem de checagem: equilibra editorias antes de gastar crédito com a 3ª da mesma', () => {
+  const x = (titulo, editoria) => ({ titulo, editoria });
+  const ordem = pa.ordemDeChecagem([x('a', 'economia'), x('b', 'economia'), x('c', 'economia'), x('d', 'mundo')], 3);
+  assert.deepStrictEqual(ordem.map(o => o.titulo), ['a', 'b', 'd']);
+});
+
+// ================================================================== roteiro e travas
+t('roteiro: duração estimada pela quantidade de palavras', () => {
+  assert.strictEqual(r.estimarDuracao({ gancho_fala: 'um dois três quatro cinco', cenas: [{ fala: 'seis sete oito nove dez' }], fechamento_fala: '' }), 6);
+});
+
+t('travas: giro certo passa sem alerta de número, opinião ou cena faltando', () => {
+  const p = pautaTeste();
+  const alertas = r.travas(p.roteiro, p.noticias, Object.assign({}, cfg, { duracao_min_seg: 10 }));
+  assert.deepStrictEqual(alertas, []);
+});
+
+t('travas: algarismo na fala, número inventado na tela, opinião e notícia sem cena dão alerta', () => {
+  const p = pautaTeste();
+  assert.deepStrictEqual(r.travas(Object.assign({}, p.roteiro, { cenas: p.roteiro.cenas.map((c, i) => i ? c : Object.assign({}, c, { fala: 'Os casos de Covid-19 subiram.' })) }), p.noticias, Object.assign({}, cfg, { duracao_min_seg: 10 })), [], 'Covid-19 não é número na fala');
+  p.roteiro.cenas[0].fala = 'A inflação foi de 0,4% em outubro, um absurdo.';
+  p.roteiro.cenas[1].tela = 'Senado aprova por 60 votos';
+  p.roteiro.cenas.pop();
+  const alertas = r.travas(p.roteiro, p.noticias, cfg).join(' | ');
+  assert.ok(alertas.includes('algarismo'), alertas);
+  assert.ok(alertas.includes('número 60'), alertas);
+  assert.ok(alertas.includes('"absurdo"'), alertas);
+  assert.ok(alertas.includes('só 2 notícia(s) no roteiro'), alertas);
+});
+
+// ================================================================== conteúdo, fase 1 (25/11)
+t('abertura: lista ("X, Y e mais") e abertura longa dão alerta; 1 fato curto passa', () => {
+  const base = pautaTeste();
+  const al = g => r.travas(Object.assign({}, base.roteiro, { gancho_fala: g }), base.noticias, Object.assign({}, cfg, { duracao_min_seg: 10 })).join(' | ');
+  assert.ok(al('Governo demite policial, casos de covid sobem e mais no E Você?.').includes('forma de lista'));
+  assert.ok(al('Inflação desacelera e Senado aprova reforma e mais coisas hoje no país.').includes('abertura longa'));
+  assert.strictEqual(al('Covid volta a subir: dezessete mil casos por semana.'), '');
+});
+
+t('roteiro flexível: a IA escolhe 3 a 5 na ordem de impacto; o código tira repetida e inventada, põe fechamento da série', () => {
+  const p = pautaTeste();
+  const k = pa.arrumarRoteiro({ gancho_fala: 'x', cenas: [
+    { noticia: 3, fala: 'a', tela: 'a', imagens: ['soccer stadium', 'football fans', 'trophy', 'extra'], destaque: '2 a 0' },
+    { noticia: 1, fala: 'b', tela: 'b', imagem_prompt: 'supermarket' },
+    { noticia: 3, fala: 'repetida', tela: 'c', imagens: ['x'] },
+    { noticia: 9, fala: 'inventada', tela: 'd', imagens: ['y'] }] }, p.noticias, r.serieDaEdicao('noite'));
+  assert.deepStrictEqual(k.cenas.map(x => x.noticia), [3, 1], 'mantém a ordem de impacto da IA, sem repetida nem inventada');
+  assert.deepStrictEqual(k.cenas[0].imagens, ['soccer stadium', 'football fans', 'trophy']);
+  assert.strictEqual(k.cenas[0].imagem_prompt, 'soccer stadium');
+  assert.deepStrictEqual(k.cenas[1].imagens, ['supermarket']);
+  // E Você?: uma edição só, sempre a série "Debate do dia", que fecha chamando para o comentário
+  assert.strictEqual(k.serie, 'Debate do dia');
+  assert.ok(k.fechamento_fala.includes('Discorda?') && k.fechamento_fala.includes('Comenta aqui'));
+  assert.strictEqual(r.serieDaEdicao('dia').nome, 'Debate do dia');
+  const sep = pa.separarNoticias(p.noticias, k);
+  assert.deepStrictEqual(sep.usadas.map(n => n.n), [3, 1]);
+  assert.deepStrictEqual(sep.fora.map(n => n.n), [2]);
+});
+
+t('seleção: no máximo 1 notícia de violência por giro (na escolha e na ordem de checagem)', () => {
+  const a = (assunto, editoria, violencia) => ({ assunto, manchete: assunto, editoria, violencia });
+  const giro = r.escolherNoticias([a('Ataque em escola deixa feridos', 'Brasil', true), a('Guerra: bombardeio em cidade', 'mundo', true),
+    a('Inflação de outubro fica em 0,4%', 'economia', false), a('Vacina nova contra dengue aprovada', 'saúde e ciência', false)], 4);
+  assert.strictEqual(giro.filter(x => x.violencia).length, 1);
+  assert.strictEqual(giro.length, 3);
+  const ordem = pa.ordemDeChecagem([{ titulo: 'a', editoria: 'Brasil', violencia: true }, { titulo: 'b', editoria: 'mundo', violencia: true },
+    { titulo: 'c', editoria: 'economia' }], 3);
+  assert.deepStrictEqual(ordem.map(o => o.titulo), ['a', 'c', 'b']);
+});
+
+t('fotos por notícia: 1 a cada ~5 s (até 3), trocando no começo de uma legenda; o zoom recomeça a cada foto', () => {
+  const seg = (tipo, cena, duracao) => ({ tipo, cena, duracao });
+  const segs = [seg('gancho', -1, 2), seg('cena', 0, 4), seg('cena', 0, 4), seg('cena', 0, 4), seg('cena', 1, 3), seg('cena', 2, 30), seg('fechamento', -2, 3)];
+  const n = pr.planoDeFotos(segs);
+  assert.deepStrictEqual([n.get(0), n.get(1), n.get(2)], [2, 1, 3]);
+  assert.deepStrictEqual(segs.map(s => s.foto), [0, 0, 0, 1, 0, 0, 0]);
+  pr.calcularZoom(segs);
+  assert.strictEqual(segs[3].zoomGrupo, '0-1');
+  assert.ok(segs[3].zoomInicio === 0 || segs[3].zoomInicio === 1, 'foto nova começa o zoom do zero');
+});
+
+t('visual: destaque grande, fonte na tela e nome da série na abertura', () => {
+  const h = v.htmlTela('cena', { tela: 'Covid volta a subir', destaque: '17 mil', fonte: 'g1 · Folha', imagem: '/tmp/f.jpg', credito: 'Pexels', editoria: 'saúde e ciência', indice: 1, total: 4 });
+  assert.ok(h.includes('<div class="destaque">17 mil</div>') && h.includes('Fonte: g1 · Folha'));
+  assert.ok(v.htmlTela('cena', { tela: 'x', destaque: 'Reforma da previdência aprovada', indice: 1, total: 1 }).includes('font-size:54px'), 'destaque longo diminui');
+  const sem = v.htmlTela('cena', { tela: 'x', fonte: 'Agência Brasil', indice: 2, total: 4 });
+  assert.ok(sem.includes('Fonte: Agência Brasil') && !sem.includes('class="destaque"'));
+  assert.ok(v.htmlTela('gancho', { tela: 'x', serie: 'Resumo do dia' }).includes('>Resumo do dia<'));
+  assert.ok(!v.htmlTela('cena', { tela: 'x', destaque: '<b>oi</b>', indice: 1, total: 1 }).includes('<b>oi</b>'), 'destaque é texto, nunca HTML');
+});
+
+t('nome do canal: "E Você?" fica como está no título, na tela e na fala', () => {
+  const k = r.nomeDoCanal({ titulo: 'Recesso de 55 dias: justo? | E Você?', gancho_fala: 'E você?', cenas: [{ fala: 'x', tela: 'E Você? hoje' }] });
+  assert.strictEqual(k.titulo, 'Recesso de 55 dias: justo? | E Você?');
+  assert.strictEqual(k.cenas[0].tela, 'E Você? hoje');
+});
+
+t('números: formatos brasileiro e inglês são entendidos', () => {
+  assert.deepStrictEqual([...r.numeros('1.000 pessoas, 3,5% e 2,000 metros')], [1000, 3.5, 2000]);
+});
+
+// ================================================================== legenda
+t('legenda por rede: lista as manchetes, veículos sem link no Instagram, link no YouTube, aviso de IA e #evoce', () => {
+  const p = pautaTeste();
+  const ig = r.legendaRede(p, 'instagram'), yt = r.legendaRede(p, 'youtube');
+  assert.ok(ig.startsWith(p.roteiro.titulo) && !yt.includes(p.roteiro.titulo));
+  assert.ok(ig.includes('• Inflação de outubro: 0,4%') && ig.includes('• Seleção vence por 2 a 0'));
+  assert.ok(ig.includes('Fontes: g1, Folha, Agência Brasil, Senado, CNN Brasil'), ig);
+  assert.ok(!ig.includes('https://') && yt.includes('https://g1.globo.com/materia-1'));
+  // g1 e ge são do mesmo grupo (globo.com): aparece uma vez só
+  assert.strictEqual((ig.match(/\bg1\b/g) || []).length, 1);
+  for (const l of [ig, yt]) assert.ok(l.includes(r.AVISO_IA) && l.includes('#evoce') && l.length <= 2200);
+  assert.deepStrictEqual(r.hashtagsFinais(['#Debate', 'congresso', 'EVoce']), ['#Debate', '#congresso', '#EVoce']);
+});
+
+// ================================================================== Telegram e cliques
+t('Telegram: mensagem do giro mostra edição, validade, cada notícia com checagem e fontes, roteiro e alertas', () => {
+  const p = pautaTeste();
+  p.alertas = ['teste de alerta'];
+  p.duracao_estimada = 52;
+  const msg = pa.formatarPauta(p);
+  for (const trecho of ['edição da manhã', 'Vale até', '1️⃣ [economia]', '✅ Inflação', 'g1 https://g1.globo.com/materia-1', 'ABERTURA:', 'FIM:', '⚠️ Alertas', 'teste de alerta'])
+    assert.ok(msg.includes(trecho), 'faltou "' + trecho + '"');
+});
+
+t('cliques: só aceita botões no formato certo (prefixo G)', () => {
+  assert.deepStrictEqual(k.lerCallback('ap|E261124-1'), { acao: 'ap', id: 'E261124-1' });
+  assert.strictEqual(k.lerCallback('ap|S261124-1'), null);
+  assert.strictEqual(k.lerCallback('xx|E261124-1'), null);
+  assert.strictEqual(k.lerCallback('ap|../../x'), null);
+});
+
+t('cliques: aprovar grava as notícias (com fontes) e pede o vídeo; descartar fecha o giro', () => {
+  const p = pautaTeste();
+  const res = k.aplicarAcao(p, 'ap', '06h10', '2026-11-24T09:10:00.000Z');
+  assert.strictEqual(p.status, 'aprovada');
+  assert.ok(res.produzir && pr.precisaVideo(p, '2026-11-24T09:10:00.000Z'));
+  const noticias = res.registros.filter(x => x.arquivo === 'noticias');
+  assert.strictEqual(noticias.length, 3);
+  assert.deepStrictEqual(noticias[0].dados.fontes.map(f => f.veiculo), ['g1', 'Folha']);
+  assert.ok(res.registros.some(x => x.arquivo === 'temas' && x.dados.status === 'no_giro'));
+  assert.ok(k.aplicarAcao(p, 'de', '06h11').aviso.includes('já aprovada'));
+  const d = pautaTeste();
+  k.aplicarAcao(d, 'de', '06h10', '2026-11-24T09:10:00.000Z');
+  assert.strictEqual(d.status, 'descartada');
+  assert.ok(k.aplicarAcao(null, 'ap', '06h10').aviso.includes('não encontrada'));
+});
+
+t('cliques: giro vencido não é aprovado nem publicado (notícia velha)', () => {
+  const p = pautaTeste();
+  assert.ok(k.aplicarAcao(p, 'ap', '15h00', '2026-11-24T18:00:00.000Z').aviso.includes('venceu'));
+  assert.strictEqual(p.status, 'aguardando');
+  const pronto = Object.assign(pautaTeste(), { status: 'video_aprovado', video: {} });
+  assert.ok(k.aplicarAcao(pronto, 'pb', '15h00', '2026-11-24T18:00:00.000Z').aviso.includes('venceu'));
+  assert.ok(k.aplicarAcao(pronto, 'pb', '06h50', '2026-11-24T09:50:00.000Z').publicar);
+  // agendar para depois da validade é recusado
+  const tarde = k.aplicarAcao(pronto, 'a2', '06h50', '2026-11-24T09:50:00.000Z', { cfg, ocupados: [] });   // noite 18h30 > vence 14h37
+  assert.ok(tarde.aviso && tarde.aviso.includes('validade'));
+  assert.strictEqual(pronto.agendado, undefined);
+});
+
+t('publicação: 📅 agenda no horário da edição do giro; cancelar tira o agendamento', () => {
+  const p = Object.assign(pautaTeste(), { status: 'video_aprovado', video: {} });
+  const res = k.aplicarAcao(p, 'a3', '06h50', '2026-11-24T09:50:00.000Z', { cfg, ocupados: [] });
+  assert.strictEqual(p.agendado, '2026-11-24T10:30:00.000Z');
+  assert.strictEqual(res.agenda, p.agendado);
+  const r0 = k.aplicarAcao(p, 'a0', '06h55', '2026-11-24T09:55:00.000Z');
+  assert.strictEqual(p.agendado, undefined);
+  assert.strictEqual(r0.agenda, null);
+  const teclado = k.AGENDA('E261124-1', 'ter., 24/11, 07:30 (edição)', agd.edicoes(cfg));
+  assert.deepStrictEqual(teclado.inline_keyboard[1].map(b => b.text), ['🌅 07:30', '🌆 18:30', '⌨️ Outro']);
+});
+
+t('cliques: ajustar abre o submenu; "cena 2: ..." troca a busca da foto; resposta de horário é entendida', () => {
+  const p = pautaTeste();
+  assert.strictEqual(k.aplicarAcao(p, 'aj', '06h10').botoes, 'submenu');
+  assert.ok(k.aplicarAcao(p, 'gc', '06h10').reescrever.includes('abertura'));
+  assert.ok(k.trocarImagem(p, 'cena 2: wind turbines').includes('cena 2'));
+  assert.strictEqual(p.roteiro.cenas[1].imagem_prompt, 'wind turbines');
+  assert.ok(k.trocarImagem(p, 'abertura: newspaper').includes('abertura'));
+  assert.strictEqual(p.roteiro.cenas[0].imagem_prompt, 'newspaper');
+  assert.ok(k.trocarImagem(p, 'cena 9: x').includes('não achei'));
+  assert.strictEqual(k.trocarImagem(p, 'fale mais do Senado'), null);
+  const m = { text: 'hoje 8h', reply_to_message: { text: '🕗 horário para E261124-1\n\nResponda…' } };
+  assert.deepStrictEqual(k.lerHorarioEscrito(m), { id: 'E261124-1', texto: 'hoje 8h' });
+  assert.deepStrictEqual(k.lerComando('/fila'), { comando: 'fila', resto: '' });
+});
+
+t('Buffer: pacote com horário, título e legenda de cada rede; "Agendado no Buffer" registra as redes', () => {
+  const p = Object.assign(pautaTeste(), { status: 'video_aprovado', video: {}, agendado: '2026-11-24T10:30:00.000Z' });
+  const txt = k.textoBuffer(p, p.agendado);
+  assert.ok(txt.includes('07:30') && txt.includes('TÍTULO DO YOUTUBE') && txt.includes(p.roteiro.titulo));
+  const r1 = k.aplicarAcao(p, 'bf', '06h50', '2026-11-24T09:50:00.000Z');
+  assert.deepStrictEqual(r1.registros.map(x => x.dados.rede), ['youtube', 'tiktok']);
+  assert.ok(k.aplicarAcao(p, 'bf', '06h51').aviso.includes('já estava'));
+});
+
+t('Buffer automático: post agendado com marcação de IA; só rede com conta configurada', () => {
+  const b = require('./buffer');
+  const e = b.montarEntrada({ canalId: 'c1', servico: 'tiktok', texto: 'oi', titulo: 'T', videoUrl: 'https://w/midia/x.mp4', quando: '2026-11-24T10:30:00.000Z' });
+  assert.strictEqual(e.mode, 'customScheduled');
+  assert.deepStrictEqual(e.metadata, { tiktok: { isAiGenerated: true } });
+  const yt = b.montarEntrada({ canalId: 'c2', servico: 'youtube', texto: 'oi', titulo: 'T', videoUrl: 'u', quando: null });
+  assert.strictEqual(yt.metadata.youtube.categoryId, '25', 'o YouTube exige categoria (o Buffer recusa sem ela)');
+  assert.strictEqual(String(cfg.youtube_categoria), '25');
+  assert.deepStrictEqual(b.redesAutomaticas({ buffer_auto: { tiktok: '', youtube: ' canal ' } }), [{ servico: 'youtube', nome: 'canal' }]);
+  // proteção: o automático só posta nas contas do E Você? (nunca nas do Jararaca, que já esteve na mesma chave)
+  for (const x of b.redesAutomaticas(cfg)) assert.ok(!/jararaca|sabia/i.test(x.nome), 'buffer_auto aponta para conta de outro canal: ' + x.nome);
+});
+
+t('Meta: legenda do Instagram é a do giro; aviso claro quando o token não é "nunca expira"', () => {
+  const meta = require('./meta');
+  const leg = meta.legendaDaPauta(pautaTeste());
+  assert.ok(leg.startsWith('Inflação desacelera') && leg.includes(r.AVISO_IA));
+  assert.ok(meta.textoValidade({ valido: true, nunca: true }).includes('nunca expira'));
+  assert.ok(meta.textoValidade({ valido: false, erro: 'Session has expired' }).includes('vencido'));
+});
+
+// ================================================================== produção, voz, visual, fotos
+t('produção: roteiro vira frases (áudio) e segmentos (legendas) com zoom contínuo; fechamento fixo', () => {
+  const frases = pr.montarFrases(pautaTeste().roteiro);
+  assert.strictEqual(frases[0].tipo, 'gancho');
+  assert.strictEqual(frases[frases.length - 1].tipo, 'fechamento');
+  assert.strictEqual(frases[frases.length - 1].tela, r.FECHAMENTO_TELA);
+  frases.forEach(f => { f.duracao = 2; });
+  const segs = pr.calcularZoom(pr.montarSegmentos(frases));
+  for (let i = 1; i < segs.length; i++) if (segs[i].cena === segs[i - 1].cena)
+    assert.ok(Math.abs(segs[i].zoomInicio - segs[i - 1].zoomFim) < 0.001, 'zoom pula entre segmentos');
+  const bl = pr.montarBlocos(pautaTeste().roteiro);
+  assert.deepStrictEqual(bl.map(b => b.tipo + b.cena), ['gancho-1', 'cena0', 'cena1', 'cena2', 'fechamento-2']);
+});
+
+t('produção: fila pega aprovados sem vídeo e pedidos de refazer, na ordem do pedido; giro vencido fica de fora', () => {
+  const agora = '2026-11-24T09:30:00Z';
+  const ap = Object.assign(pautaTeste(), { id: 'E261124-1', status: 'aprovada', aprovada_em: '2026-11-24T09:00:00Z' });
+  const ok = Object.assign(pautaTeste(), { id: 'E261124-2', status: 'com_video', video: { produzido_em: '2026-11-24T08:00:00Z' } });
+  const refazer = Object.assign(pautaTeste(), { id: 'E261124-3', status: 'com_video', video: { produzido_em: '2026-11-24T08:00:00Z' }, producao_pedida: '2026-11-24T08:50:00Z' });
+  const velho = Object.assign(pautaTeste(), { id: 'E261123-1', status: 'aprovada', aprovada_em: '2026-11-23T09:00:00Z', vence_em: '2026-11-23T17:00:00Z' });
+  assert.deepStrictEqual(pr.filaDeProducao([ok, ap, refazer, velho], agora).map(p => p.id), ['E261124-3', 'E261124-1']);
+});
+
+t('voz: separa frases, corta a legenda em lugar natural e reparte a duração', () => {
+  assert.deepStrictEqual(vz.frases('Primeira frase. Segunda frase! Terceira?'), ['Primeira frase.', 'Segunda frase!', 'Terceira?']);
+  const pedacos = vz.dividirLegenda('O Senado aprovou a reforma do setor elétrico por cinquenta e dois votos a dezoito nesta terça.');
+  for (const p2 of pedacos.slice(0, -1)) {
+    const ultima = p2.split(' ').pop().toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
+    assert.ok(!['de', 'da', 'do', 'que', 'em', 'por', 'com', 'a', 'o', 'e'].includes(ultima), 'legenda termina em "' + ultima + '"');
+  }
+  const d = vz.repartirDuracao(['abc', 'defghij', 'kl'], 5);
+  assert.strictEqual(Math.round(d.reduce((a, b) => a + b, 0) * 1000) / 1000, 5);
+  const sil = vz.lerSilencios('silence_start: 2.1\nsilence_end: 2.5\nsilence_start: 9.8\nsilence_end: 10.2\n');
+  assert.deepStrictEqual(vz.escolherCortes(sil, 12, [20, 60, 20]), [2.3, 10]);
+});
+
+t('visual: tela mostra manchete, editoria, progresso, foto com crédito; texto perigoso é neutralizado', () => {
+  const h = v.htmlTela('cena', { tela: 'Inflação de *outubro*: 0,4%', legenda: 'segundo o IBGE', imagem: '/tmp/f.jpg', credito: 'Pexels / Ana',
+    editoria: 'economia', indice: 2, total: 5, rotulo: 'ter., 24/11 · manhã' });
+  assert.ok(h.includes('<b class="am">outubro</b>') && h.includes('<b class="am">0,4%</b>'));
+  assert.ok(h.includes('Imagem ilustrativa · Pexels / Ana') && h.includes('economia') && h.includes(v.corEditoria('economia')));
+  assert.strictEqual((h.match(/<i class="agora">/g) || []).length, 1);
+  assert.strictEqual((h.match(/<i class="feito">/g) || []).length, 1);
+  const sem = v.htmlTela('cena', { tela: 'x', editoria: 'mundo', indice: 3, total: 5 });
+  assert.ok(sem.includes('class="semfoto"'));
+  const ataque = v.htmlTela('cena', { tela: '<script>alert(1)</script>', indice: 1, total: 3 });
+  assert.ok(!ataque.includes('<script>alert') && ataque.includes('&lt;script&gt;'));
+  assert.ok(v.htmlTela('fechamento', { rotulo: 'às 07h30 e 18h30' }).includes('07h30'));
+  assert.strictEqual(v.corEditoria('Política'), v.corEditoria('politica'));
+});
+
+t('fotos: retrato posado e comida fora de contexto são recusados; a foto precisa ser do assunto', () => {
+  assert.ok(ft.fotoServe('empty senate chamber seats', 'senate chamber empty seats'));
+  assert.ok(!ft.fotoServe('young woman portrait smiling', 'hospital corridor'));
+  assert.ok(!ft.fotoServe('pancakes with honey', 'stack of coins'));
+  assert.ok(!ft.fotoServe('beach sunset', 'hospital corridor'));
+  assert.ok(ft.fotoServe('Soccer stadium lights at night', 'soccer stadium night'));
+  // 02/12: adjetivo/nacionalidade sai das buscas mais largas (quase nenhuma foto tem a etiqueta "brazilian")
+  assert.deepStrictEqual(ft.termosDeBusca('brazilian real banknotes'), ['brazilian real banknotes', 'real banknotes', 'real']);
+  assert.deepStrictEqual(ft.termosDeBusca('brazilian ministry of finance building brasilia'),
+    ['brazilian ministry of finance building brasilia', 'ministry finance', 'ministry']);
+  assert.ok(ft.fotoServe('government ministry building', 'brazilian ministry of finance building brasilia'), 'o substantivo principal basta');
+  assert.ok(!ft.fotoServe('brazilian flag beach', 'brazilian ministry of finance building'), 'só o adjetivo não basta');
+  assert.strictEqual(ft.reservaDaEditoria('Economia'), 'money coins');
+  assert.strictEqual(ft.reservaDaEditoria('saúde e ciência'), 'hospital');
+  assert.strictEqual(ft.reservaDaEditoria('qualquer'), 'newspaper');
+  // vídeo de fundo: o arquivo mais perto de 1080 de altura, sem passar de 25 MB
+  assert.strictEqual(ft.escolherArquivoDeVideo([{ url: 'a', altura: 360 }, { url: 'b', altura: 2160, bytes: 90e6 }, { url: 'c', altura: 1080, bytes: 12e6 },
+    { url: 'd', altura: 720 }]).url, 'c');
+  assert.strictEqual(ft.escolherArquivoDeVideo([{ url: 'a', altura: 360 }]), null);
+  const comVideo = v.htmlAnimado({ tipo: 'cena', duracao: 3, legendas: [], fotos: [{ arquivo: '/tmp/a.mp4', credito: 'Pixabay', video: true, inicio: 0, fim: 3 }],
+    dados: { tela: 'x', indice: 1, total: 1 } });
+  assert.ok(comVideo.includes('<video class="fx"') && comVideo.includes('muted') && comVideo.includes('Vídeo ilustrativo'));
+  // 25/11: a busca curta usa o ASSUNTO (as 1ªs palavras), não o cenário; e a foto tem de casar com o assunto
+  assert.deepStrictEqual(ft.termosDeBusca('satellite in space orbit'), ['satellite in space orbit', 'satellite']);
+  assert.ok(!ft.fotoServe('full moon night sky space', 'satellite in space orbit'), 'a Lua não serve para notícia de satélite');
+  assert.ok(ft.fotoServe('satellite orbiting the earth', 'satellite in space orbit'));
+});
+
+// ================================================================== métricas (25/11)
+const mt = require('./metricas');
+t('métricas: nomes de cada rede viram os mesmos campos; tempo do Instagram em segundos', () => {
+  assert.deepStrictEqual(mt.normalizar({ views: 120, reach: 90, likes: 7, comments: 2, shares: 3, saved: 1, ig_reels_avg_watch_time: 18400 }),
+    { visualizacoes: 120, alcance: 90, curtidas: 7, comentarios: 2, compartilhamentos: 3, salvamentos: 1, tempo_medio_s: 18.4 });
+  assert.deepStrictEqual(mt.normalizar({ blue_reels_play_count: 50, post_impressions_unique: 40 }), { visualizacoes: 50, alcance: 40 });
+  assert.deepStrictEqual(mt.lerInsights({ data: [{ name: 'views', values: [{ value: 9 }] }, { name: 'reach', total_value: { value: 4 } }] }), { views: 9, reach: 4 });
+  assert.deepStrictEqual(mt.lerMetricasBuffer([{ name: 'views', value: 30 }, { type: 'likes', value: 2 }]), { views: 30, likes: 2 });
+  // nomes reais devolvidos pelo Buffer em 25/11/2026
+  assert.deepStrictEqual(mt.normalizar({ Reactions: 4, Comments: 1, 'Video Views': 210, Shares: 2, Reach: 150, 'Avg. Watch Time (sec)': 21.37 }),
+    { visualizacoes: 210, alcance: 150, curtidas: 4, comentarios: 1, compartilhamentos: 2, tempo_medio_s: 21.4 });
+});
+
+t('métricas: acha os posts de cada rede (Meta e Buffer) e para de medir depois de 14 dias', () => {
+  const p = Object.assign(pautaTeste(), { status: 'video_aprovado', video: { duracao: 50 },
+    redes: { instagram: { id: 'ig1', quando: '2026-11-25T13:00:00Z' }, facebook: { id: 'fb1', quando: '2026-11-25T12:00:00Z' } },
+    buffer_auto: { tiktok: { id: 'tt1', quando: null, criado_em: '2026-11-25T13:00:00Z' } } });
+  const ps = mt.postsPublicados([p], Date.parse('2026-11-26T00:00:00Z'));
+  assert.deepStrictEqual(ps.map(x => x.rede + ':' + x.post).sort(), ['facebook:fb1', 'instagram:ig1', 'tiktok:tt1']);
+  assert.strictEqual(ps[0].duracao, 50);
+  assert.strictEqual(mt.postsPublicados([p], Date.parse('2026-12-20T00:00:00Z')).length, 0);
+});
+
+t('métricas: relatório soma as redes por giro, compara edições e mostra retenção em %', () => {
+  const l = (id, rede, edicao, views, tempo) => ({ data: '2026-11-25T22:17:00Z', id, rede, edicao, editoria: 'economia', titulo: 'T ' + id, duracao: 50,
+    numeros: { visualizacoes: views, curtidas: 1, tempo_medio_s: tempo } });
+  const txt = mt.relatorio([l('G1', 'instagram', 'manhã', 100, 25), l('G1', 'tiktok', 'manhã', 300), l('G2', 'instagram', 'noite', 50, 10),
+    Object.assign(l('G1', 'instagram', 'manhã', 1), { data: '2026-11-24T22:17:00Z' })], new Date('2026-11-25T23:00:00Z'));
+  assert.ok(txt.includes('450 visualizações no total'), txt);
+  assert.ok(txt.includes('Instagram: 75 views · assistem 35% do vídeo'), txt);
+  assert.ok(txt.includes('manhã 400 (1) · noite 50 (1)'), txt);
+  assert.ok(txt.indexOf('G1') < txt.indexOf('G2'));
+  assert.ok(mt.relatorio([]).includes('ainda não há números'));
+});
+
+// ================================================================== vídeo animado (28/11)
+const an = require('./animacao');
+t('animação: cada palavra ganha seu tempo dentro da legenda (soma exata, palavra longa dura mais)', () => {
+  const ws = an.palavrasComTempo('Covid volta a subir.', 1, 2);
+  assert.deepStrictEqual(ws.map(w => w.p), ['Covid', 'volta', 'a', 'subir.']);
+  assert.strictEqual(ws[0].inicio, 1);
+  assert.strictEqual(ws[ws.length - 1].fim, 3);
+  for (let i = 1; i < ws.length; i++) assert.strictEqual(ws[i].inicio, ws[i - 1].fim, 'sem buraco entre palavras');
+  assert.ok(ws[3].fim - ws[3].inicio > ws[2].fim - ws[2].inicio, '"subir." (com ponto) dura mais que "a"');
+  assert.deepStrictEqual(an.palavrasComTempo('', 0, 1), []);
+});
+
+t('animação: segmentos viram cenas com tempo local, legendas e janelas de foto', () => {
+  const segs = [{ tipo: 'gancho', cena: -1, legenda: 'Abre.', duracao: 2 },
+    { tipo: 'cena', cena: 0, legenda: 'um dois', duracao: 3, foto: 0 }, { tipo: 'cena', cena: 0, legenda: 'três quatro', duracao: 3, foto: 1 },
+    { tipo: 'cena', cena: 0, legenda: 'cinco', duracao: 2, foto: 1 }, { tipo: 'fechamento', cena: -2, legenda: 'Fim.', duracao: 2 }];
+  const fotoDe = s => s.tipo === 'fechamento' ? null : { arquivo: s.tipo === 'gancho' ? 'a.jpg' : ['a.jpg', 'b.jpg'][s.foto], credito: 'X' };
+  const cenas = an.linhaDoTempo(segs, fotoDe, s => ({ tela: s.tipo }));
+  assert.deepStrictEqual(cenas.map(cn => cn.tipo + ':' + cn.duracao + '@' + cn.inicioGlobal), ['gancho:2@0', 'cena:8@2', 'fechamento:2@10']);
+  assert.deepStrictEqual(cenas[1].legendas.map(l => [l.inicio, l.fim]), [[0, 3], [3, 6], [6, 8]], 'tempo local da cena');
+  assert.deepStrictEqual(cenas[1].fotos.map(f => [f.arquivo, f.inicio, f.fim]), [['a.jpg', 0, 3], ['b.jpg', 3, 8]], 'fotos iguais seguidas se juntam');
+  assert.deepStrictEqual(cenas[2].fotos, []);
+  // quadros: somados dão o vídeo inteiro, sem escorregar do áudio
+  const q = an.quadrosDasCenas(cenas, 24);
+  assert.strictEqual(q.reduce((s, x) => s + x.quantos, 0), 12 * 24);
+  assert.strictEqual(q[1].primeiro, 48);
+});
+
+t('animação: o número do destaque conta até o valor; nome com número, ano e palavra ficam parados', () => {
+  assert.strictEqual(an.contagem('17 mil', 1), '17 mil');
+  assert.strictEqual(an.contagem('17 mil', 0), '0 mil');
+  assert.strictEqual(an.contagem('4,64%', 1), '4,64%');
+  assert.strictEqual(an.contagem('R$ 56 bi', 0.5), 'R$ 49 bi');
+  assert.strictEqual(an.contagem('1.200 mortos', 1), '1.200 mortos');
+  for (const fixo of ['Fim da 6x1', '3ª alta', '2026', 'Golpes com IA']) assert.strictEqual(an.contagem(fixo, 0.3), fixo, fixo);
+});
+
+t('animação: a página da cena tem a manchete palavra por palavra, os dados da legenda e texto sempre neutralizado', () => {
+  assert.deepStrictEqual(v.palavrasDaManchete('Inflação sobe *0,22%* no E Você?').map(w => w.p + (w.am ? '*' : '')), ['Inflação', 'sobe', '0,22%*', 'no', 'E', 'Você?']);
+  const cena = { tipo: 'cena', duracao: 4, legendas: [{ inicio: 0, fim: 4, palavras: an.palavrasComTempo('O <b>dólar</b> cai', 0, 4) }],
+    fotos: [{ arquivo: '/tmp/a.jpg', credito: 'Pexels', inicio: 0, fim: 4 }],
+    dados: { tela: '<script>x</script>', editoria: 'economia', destaque: '5%', fonte: 'g1 · Folha', indice: 2, total: 3 } };
+  const h = v.htmlAnimado(cena);
+  assert.ok(h.includes('window.setT') && h.includes('class="fx"') && h.includes('<i class="agora"><b></b></i>'));
+  assert.ok(!h.includes('<script>x</script>') && h.includes('&lt;script&gt;'), 'manchete é texto, nunca HTML');
+  assert.ok(!/"O <b>/.test(h) && h.includes('\\u003cb>'), 'legenda vai como dado, sem virar HTML no meio do roteiro');
+  assert.ok(v.htmlAnimado({ tipo: 'fechamento', duracao: 2, legendas: [], fotos: [], dados: { rotulo: 'às 07h30' } }).includes('07h30'));
+  assert.strictEqual(cfg.animacao, true);
+});
+
+t('imagem de IA: descrição da cena + foco de cada termo; estilo proíbe rosto reconhecível e texto; tela diz "gerada por IA"', () => {
+  const im = require('./imagens');
+  const cena = { imagem_ia: 'a supermarket aisle with price tags', imagens: ['supermarket prices', 'shopping cart'] };
+  assert.strictEqual(im.promptDaImagem(cena, 0), 'a supermarket aisle with price tags');
+  assert.ok(im.promptDaImagem(cena, 1).includes('focus on: shopping cart'));
+  assert.strictEqual(im.promptDaImagem({ imagens: ['gas station'] }, 0), 'gas station', 'sem descrição, usa o termo de busca');
+  assert.ok(/no recognizable faces/.test(im.ESTILO) && /No text/.test(im.ESTILO));
+  const h = v.htmlAnimado({ tipo: 'cena', duracao: 3, legendas: [], fotos: [{ arquivo: '/tmp/a.jpg', credito: '', ia: true, inicio: 0, fim: 3 }],
+    dados: { tela: 'x', indice: 1, total: 1 } });
+  assert.ok(h.includes('"ia":true') && h.includes('Imagem gerada por IA'), 'a página sabe que a imagem é de IA e mostra o aviso');
+  assert.ok(h.includes('class="sombra cima"'), 'tela cheia: imagem no fundo com escurecimento');
+  assert.strictEqual(cfg.imagens, 'ia');
+  const k = pa.arrumarRoteiro({ cenas: [{ noticia: 1, imagens: ['a'], imagem_ia: '' }] }, pautaTeste().noticias, r.serieDaEdicao('manhã'));
+  assert.strictEqual(k.cenas[0].imagem_ia, 'a', 'sem descrição de IA, cai no termo de busca');
+});
+
+t('trilhas: catálogo só com músicas próprias que existem na pasta; sorteio não repete a última', () => {
+  const tr = require('./trilhas');
+  const cat = tr.lerCatalogo();
+  assert.ok(cat.length >= 2);
+  for (const x of cat) assert.ok(fs.existsSync(path.join(tr.PASTA, x.arquivo)) && /própria/.test(x.licenca), x.arquivo);
+  for (let i = 0; i < 20; i++) assert.notStrictEqual(tr.sortearTrilha(cat, [cat[0].arquivo]).arquivo, cat[0].arquivo);
+  assert.strictEqual(tr.sortearTrilha([], []), null);
+});
+
+t('resumo diário: mostra os giros do dia e avisa aprovado sem vídeo', () => {
+  const noAr = Object.assign(pautaTeste(), { id: 'E261124-1', status: 'video_aprovado', redes: { instagram: {} } });
+  const travada = Object.assign(pautaTeste(), { id: 'E261124-2', status: 'aprovada', aprovada_em: '2026-11-24T19:00:00Z',
+    criada_em: '2026-11-24T18:37:00Z', vence_em: '2026-11-25T03:37:00Z', edicao: { nome: 'noite', publicar_em: '2026-11-24T21:30:00Z' } });
+  const txt = rt.resumo([noAr, travada], cfg, new Date('2026-11-25T00:37:00Z'));
+  assert.ok(txt.includes('Giros de hoje: 2 de 2') && txt.includes('E261124-1 (manhã): 🚀 no ar'));
+  assert.ok(txt.includes('sem vídeo: E261124-2'), txt);
+});
+
+t('agente revisor: aprova pauta limpa, corrige com alerta e, sem conserto, decide sozinho (na dúvida, fica de fora)', () => {
+  const rv = require('./revisor');
+  const sozinho = Object.assign({}, cfg, { revisor: 'sozinho', revisor_tentativas: 2 });
+  const antes = new Date('2026-11-24T09:00:00Z');
+  assert.strictEqual(rv.modo({}), 'desligado', 'sem a linha no config, fica desligado');
+  assert.strictEqual(rv.modo({ revisor: 'qualquer' }), 'desligado');
+  assert.strictEqual(rv.modo(cfg), cfg.revisor);
+  const limpa = Object.assign(pautaTeste(), { alertas: [], revisor: { problemas: [] } });
+  assert.strictEqual(rv.decidirPauta(limpa, 0, sozinho, antes).acao, 'aprovar');
+  const comAlerta = Object.assign(pautaTeste(), { alertas: ['palavra proibida: "absurdo"'], revisor: { problemas: ['revisor: título enganoso'] } });
+  const d = rv.decidirPauta(comAlerta, 0, sozinho, antes);
+  assert.strictEqual(d.acao, 'ajustar');
+  assert.ok(d.instrucao.includes('absurdo') && d.instrucao.includes('título enganoso'), 'a correção leva todos os problemas');
+  assert.strictEqual(rv.decidirPauta(comAlerta, 0, Object.assign({}, sozinho, { revisor: 'sombra' }), antes).acao, 'chamar', 'em sombra quem decide é o Igor');
+  // esgotou as correções: título com problema de conteúdo → o código troca por texto seguro
+  const ts = rv.decidirPauta(comAlerta, 2, sozinho, antes);
+  assert.strictEqual(ts.acao, 'texto_seguro');
+  assert.deepStrictEqual(ts.campos, ['titulo']);
+  const p1 = pautaTeste(); p1.roteiro.titulo = 'Título que promete demais'; rv.aplicarTextoSeguro(p1, ['titulo', 'pergunta', 'descricao']);
+  assert.ok(!/promete/.test(p1.roteiro.titulo) && p1.roteiro.pergunta.endsWith('?') && p1.roteiro.descricao.includes('Inflação'));
+  assert.deepStrictEqual(p1.texto_seguro, ['titulo', 'pergunta', 'descricao']);
+  // palavra proibida achada na fala da cena 2 → corta a notícia daquela cena
+  const pp = pautaTeste(); pp.roteiro.cenas[1].fala = 'Um projeto absurdo passou no Senado.';
+  Object.assign(pp, { alertas: ['palavra proibida: "absurdo"'], revisor: { problemas: [] } });
+  const corte = rv.decidirPauta(pp, 2, sozinho, antes);
+  assert.strictEqual(corte.acao, 'cortar');
+  assert.deepStrictEqual(corte.noticias, [pp.roteiro.cenas[1].noticia]);
+  // já cortou 2 vezes e não sabe onde está o problema → descarta e busca outro; na 3ª tentativa da edição, sai com o que tem
+  const sem = Object.assign(pautaTeste(), { alertas: ['opinião/adjetivo: trecho que toma lado'], revisor: { problemas: [] }, cortes: 2 });
+  assert.strictEqual(rv.decidirPauta(sem, 2, sozinho, antes).acao, 'descartar');
+  assert.strictEqual(rv.decidirPauta(Object.assign(sem, { descartes_edicao: 2 }), 2, sozinho, antes).acao, 'aprovar');
+  // problema só de forma não segura o giro
+  const forma = Object.assign(pautaTeste(), { alertas: ['abertura longa (12 palavras; o ideal é até 9)'], revisor: { problemas: [] } });
+  const df = rv.decidirPauta(forma, 2, sozinho, antes);
+  assert.strictEqual(df.acao, 'aprovar');
+  assert.ok(/forma/.test(df.avisos[0]));
+  // a IA da revisão não respondeu: valem as travas do código
+  const semRevisao = Object.assign(pautaTeste(), { alertas: ['revisão automática não rodou (503): confira'] });
+  assert.strictEqual(rv.decidirPauta(semRevisao, 0, sozinho, antes).acao, 'aprovar', 'sem IA, decidem as travas do código');
+  assert.strictEqual(rv.decidirSemRevisor(Object.assign(pautaTeste(), { alertas: [] }), sozinho).acao, 'aprovar');
+  assert.strictEqual(rv.decidirSemRevisor(Object.assign(pautaTeste(), { alertas: ['palavra proibida: "absurdo"'] }), sozinho).acao, 'descartar');
+  assert.strictEqual(rv.decidirPauta(limpa, 0, sozinho, new Date('2026-11-25T00:00:00Z')).acao, 'descartar', 'giro vencido não sai');
+  assert.ok(/aprovou/.test(rv.textoDecisao({ acao: 'aprovar', motivos: [] }, 'sozinho')));
+  assert.ok(/sombra/.test(rv.textoDecisao({ acao: 'aprovar', motivos: [] }, 'sombra')));
+});
+
+t('agente revisor: vídeo limpo aprova; com problema refaz; quebrado não vai ao ar', () => {
+  const rv = require('./revisor');
+  const sozinho = Object.assign({}, cfg, { revisor: 'sozinho' });
+  const antes = new Date('2026-11-24T09:00:00Z');
+  const ok = { checagem: { problemas: [], duracao: 50 } };
+  const ruim = { checagem: { problemas: ['vídeo sem áudio'], duracao: 50 } };
+  assert.strictEqual(rv.decidirVideo(pautaTeste(), ok, sozinho, antes).acao, 'aprovar');
+  assert.strictEqual(rv.decidirVideo(pautaTeste(), ruim, sozinho, antes).acao, 'refazer');
+  assert.strictEqual(rv.decidirVideo(Object.assign(pautaTeste(), { revisor_video: { refeitos: 1 } }), ruim, sozinho, antes).acao, 'falhou', 'sem som não vai ao ar');
+  const longo = { checagem: { problemas: ['longo demais: 82.0 s'], duracao: 82 } };
+  assert.strictEqual(rv.decidirVideo(Object.assign(pautaTeste(), { revisor_video: { refeitos: 1 } }), longo, sozinho, antes).acao, 'aprovar', 'defeito que refazer não conserta: sai');
+  assert.strictEqual(rv.decidirVideo(pautaTeste(), { checagem: { problemas: [] }, falhaAnimacao: 'x' }, sozinho, antes).acao, 'refazer');
+  assert.strictEqual(rv.decidirVideo(pautaTeste(), ok, sozinho, new Date('2026-11-25T00:00:00Z')).acao, 'descartar', 'vencido não sai');
+});
+
+t('agente revisor assiste o vídeo: imagem ruim → troca; ainda ruim → fica de fora; sem conseguir assistir → aprova com aviso', () => {
+  const rv = require('./revisor');
+  const sozinho = Object.assign({}, cfg, { revisor: 'sozinho' });
+  const antes = new Date('2026-11-24T09:00:00Z');
+  const ok = { checagem: { problemas: [], duracao: 50 } };
+  assert.strictEqual(rv.decidirVideo(pautaTeste(), ok, sozinho, antes, { problemas: [], trocas: [] }).acao, 'aprovar');
+  const viu = { problemas: ['no vídeo: 14s, foto da Lua numa notícia de satélite'], trocas: [{ cena: 2, termos: 'satellite in orbit' }] };
+  const d = rv.decidirVideo(pautaTeste(), ok, sozinho, antes, viu);
+  assert.strictEqual(d.acao, 'refazer');
+  assert.deepStrictEqual(d.trocas, [{ cena: 2, termos: 'satellite in orbit' }]);
+  const d2 = rv.decidirVideo(Object.assign(pautaTeste(), { revisor_video: { refeitos: 1 } }), ok, sozinho, antes, viu);
+  assert.strictEqual(d2.acao, 'refazer', 'imagem ainda ruim: refaz sem ela');
+  assert.deepStrictEqual(d2.semImagem, [2]);
+  const semImg = pautaTeste(); semImg.roteiro.cenas[1].sem_imagem = true; semImg.revisor_video = { refeitos: 2 };
+  assert.strictEqual(rv.decidirVideo(semImg, ok, sozinho, antes, viu).acao, 'aprovar', 'depois de tirar a imagem, sai');
+  const cego = { problemas: [], trocas: [], avisos: ['o revisor não conseguiu assistir o vídeo (429)'] };
+  const dc = rv.decidirVideo(pautaTeste(), ok, sozinho, antes, cego);
+  assert.strictEqual(dc.acao, 'aprovar', 'sem conseguir ver, vale a checagem técnica');
+  assert.ok(/assistir/.test(dc.avisos[0]));
+  // faixas de tempo de cada notícia (para o Groq olhar os quadros certos)
+  const fx = rv.faixasDasCenas([{ tipo: 'gancho', cena: -1, duracao: 3 }, { tipo: 'cena', cena: 0, duracao: 5 }, { tipo: 'cena', cena: 0, duracao: 4 }, { tipo: 'cena', cena: 1, duracao: 6 }]);
+  assert.deepStrictEqual(fx.get(0), { ini: 3, fim: 12 });
+  assert.deepStrictEqual(fx.get(1), { ini: 12, fim: 18 });
+  // a troca usa o mesmo caminho do "cena 2: termos" do Igor
+  const p = pautaTeste();
+  assert.ok(/trocada/.test(k.trocarImagem(p, 'cena 2: satellite in orbit')));
+  assert.deepStrictEqual(p.roteiro.cenas[1].imagens, ['satellite in orbit']);
+  // linha do tempo: em que segundo começa cada parte
+  const lt = rv.linhaDoTempo([{ tipo: 'gancho', cena: -1, duracao: 3 }, { tipo: 'cena', cena: 0, duracao: 5 }, { tipo: 'cena', cena: 0, duracao: 4 },
+    { tipo: 'cena', cena: 1, duracao: 10 }, { tipo: 'fechamento', cena: -2, duracao: 3 }], { cenas: [{ noticia: 1 }] });
+  assert.deepStrictEqual(lt, ['ABERTURA (imagem da notícia 1): 0s a 3s', 'NOTÍCIA 1: 3s a 12s', 'NOTÍCIA 2: 12s a 22s', 'FECHAMENTO: 22s a 25s']);
+});
+
+t('agente revisor: agenda no horário da edição; edição passada e ainda válido → publica agora', () => {
+  const pronta = () => Object.assign(pautaTeste(), { status: 'video_aprovado', video: { duracao: 50 }, revisor_agendar: '2026-11-24T09:00:00Z' });
+  // edição 10h30 UTC (7h30), agora 9h UTC: agenda para a edição
+  assert.deepStrictEqual(k.planoDoRevisor(pronta(), cfg, [], new Date('2026-11-24T09:00:00Z')), { agendar: '2026-11-24T10:30:00.000Z' });
+  // edição já passou, giro vale até 17h37 UTC: o próximo horário livre (18h30 = 21h30 UTC) passa da validade → publica agora
+  assert.deepStrictEqual(k.planoDoRevisor(pronta(), cfg, [], new Date('2026-11-24T12:00:00Z')), { publicarAgora: true });
+  assert.deepStrictEqual(k.planoDoRevisor(pronta(), cfg, [], new Date('2026-11-24T18:00:00Z')), { vencida: true });
+  assert.strictEqual(k.planoDoRevisor(Object.assign(pronta(), { agendado: '2026-11-24T10:30:00Z' }), cfg, [], new Date('2026-11-24T09:00:00Z')), null, 'já agendado');
+  assert.strictEqual(k.planoDoRevisor(Object.assign(pronta(), { revisor_agendar: undefined }), cfg, [], new Date('2026-11-24T09:00:00Z')), null, 'aprovado pelo Igor: ele agenda');
+});
+
+t('reserva Groq: formato do Gemini vira JSON Schema; sem a chave, não entra', () => {
+  const sv = require('./servicos');
+  const js = sv.paraJsonSchema({ type: 'OBJECT', properties: { itens: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+    id: { type: 'INTEGER' }, editoria: { type: 'STRING', enum: ['a', 'b'] } }, required: ['id'] } } }, required: ['itens'] });
+  assert.deepStrictEqual(js, { type: 'object', properties: { itens: { type: 'array', items: { type: 'object',
+    properties: { id: { type: 'integer' }, editoria: { type: 'string', enum: ['a', 'b'] } }, required: ['id'] } } }, required: ['itens'] });
+  const guardada = process.env.GROQ_API_KEY;
+  delete process.env.GROQ_API_KEY;
+  assert.strictEqual(sv.groqPronto(cfg), false, 'sem o segredo, segue só com o Gemini');
+  process.env.GROQ_API_KEY = 'x';
+  assert.strictEqual(sv.groqPronto(cfg), !!cfg.groq_modelo);
+  assert.strictEqual(sv.groqPronto(Object.assign({}, cfg, { groq_modelo: '' })), false, 'groq_modelo vazio desliga a reserva');
+  if (guardada === undefined) delete process.env.GROQ_API_KEY; else process.env.GROQ_API_KEY = guardada;
+});
+
+t('editor: acha onde está o problema e corta a notícia', () => {
+  const rv = require('./revisor');
+  const p = pautaTeste();
+  const k = p.roteiro;
+  assert.deepStrictEqual(rv.localizar('revisor: notícia 3: frase que toma lado', k).noticias, [3]);
+  assert.deepStrictEqual(rv.localizar('cena 1: o número 9 da tela não aparece nas matérias', k).noticias, [k.cenas[0].noticia]);
+  assert.deepStrictEqual(rv.localizar('revisor: título: isca enganosa', k).campos, ['titulo']);
+  assert.deepStrictEqual(rv.localizar('notícia 99: não existe', k).noticias, []);
+  const sobram = rv.cortarNoticias(p, [2], ['opinião']);
+  assert.strictEqual(sobram, 2);
+  assert.ok(!p.noticias.some(n => n.n === 2) && p.cortadas[0].n === 2 && p.cortes === 1);
+});
+
+console.log('\n' + n + ' testes passaram.');

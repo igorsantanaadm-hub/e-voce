@@ -1,0 +1,20 @@
+[
+  {
+    "arquivo": "propria-pulso.mp3",
+    "id": "propria-pulso",
+    "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+    "autor": "Robô Jararaca (ferramentas/compor.py)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+    "adicionada_em": "2026-11-24T00:00:00.000Z"
+  },
+  {
+    "arquivo": "propria-documentario.mp3",
+    "id": "propria-documentario",
+    "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+    "autor": "Robô Jararaca (ferramentas/compor.py)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+    "adicionada_em": "2026-11-24T00:00:00.000Z"
+  }
+]

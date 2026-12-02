@@ -1,0 +1,78 @@
+# CLAUDE.md — Robô E Você?
+
+## O que é este repositório
+Robô que produz **1 vídeo de debate por dia** (publica 19h) para o canal **E Você?** — bio: "Os temas que dividem o Brasil,
+com dados e fontes. Aqui o debate é seu: discorde à vontade." Vídeo vertical de 40 a 70 s sobre UM tema do noticiário, em
+partes (o fato, quem defende, quem critica, a pergunta "E você?"), narrado por IA, com imagens ilustrativas.
+Criado em 02/12/2026 a partir do motor do **Giro 60** (mesmo código; `cenas_por_noticia: 4` faz um tema virar várias partes).
+Publica no Instagram e no Facebook (API da Meta) e no YouTube e no TikTok (Buffer). Quem aprova é o **editor**
+(agente revisor, `robo/revisor.js`); o Igor só recebe os avisos no Telegram.
+
+O **motor** (Telegram, cliques, Cloudflare, produção, voz, Meta, Buffer, editor automático) veio do Giro 60, que juntou o
+do **Sabia Não?** com a coleta e checagem do **Jararaca**. O que vale para todos leva **[motor]** no diário.
+
+Documentos: `docs/configurar.md` (contas e segredos), `docs/meta.md` (Meta e Cloudflare), `docs/custos.md` (cotas).
+
+## Quem é o dono
+Igor: pouca experiência com programação, constrói com IA. Portanto:
+- Explique em português simples o que vai fazer **antes** de fazer, e o que ele precisa clicar, passo a passo.
+- Código simples, com comentários em português. Prefira 1 arquivo claro a 5 abstrações.
+- Antes de adicionar **qualquer serviço, conta ou dependência nova**, pergunte e diga se tem custo ou limite grátis.
+
+## Regras que não se quebram
+1. **Custo zero.** Nada que exija cartão de crédito. Cotas em `docs/custos.md` (várias são somadas com os outros robôs).
+2. **Sem risco para as contas e grátis** (revisto em 28/11/2026). Publicar só pelas APIs oficiais (Meta, Buffer). Ler dado público
+   (RSS, Google News, página de matéria) pode, mesmo sem API. Nunca robô que imita gente para postar, seguir ou curtir.
+3. **IA da operação: qualquer uma, desde que grátis** (revisto em 28/11/2026). Hoje: Gemini (texto e voz), Cloudflare (imagem)
+   e **Groq de reserva** (01/12/2026): se o Gemini falhar de vez, a mesma pergunta vai para o Groq (`servicos.js → groq`).
+4. **Segredos só no GitHub Secrets.** Nunca em arquivo, log ou commit. Nunca imprima variáveis de ambiente.
+5. **Testes rodam sem chaves nem internet** (`npm test`). Todo workflow roda os testes antes; se falhar, o robô não roda.
+6. **Aprovação pelo agente revisor** (revisto em 30/11/2026; antes: "nada sem aprovação humana"). O `robo/revisor.js` aprova pauta
+   e vídeo (ele ASSISTE o vídeo pelo Gemini; reserva: Groq olha quadros) e agenda no horário da edição; quem decide é o código
+   (`decidirPauta`/`decidirVideo`), a IA só aponta problemas. Revisto em 01/12/2026: em `revisor: sozinho` **nunca espera o Igor**.
+   **Na dúvida, fica de fora**: notícia com problema de conteúdo que a correção não resolve é cortada; imagem que não
+   combina sai (fundo da editoria). **O giro tem que sair**: faltando notícia, o robô volta a procurar (rodadas extras,
+   repescagens, novo giro se o editor descartar); a checagem nunca afrouxa. Freio de emergência: `revisor: desligado`.
+7. **Notícia estraga.** Cada giro tem `vence_em` (config `validade_horas`); depois disso o robô não produz nem publica.
+
+## Linha editorial (checada por código, não só por prompt)
+- **O canal NUNCA toma lado** (02/12/2026). Mostra o fato, o melhor argumento e o dado de CADA lado (tempo parecido,
+  sempre atribuído: "segundo a Câmara", "dizem os críticos") e devolve a pergunta ao público. Sem opinião, ironia,
+  deboche, rótulo político ou adjetivo de valor (lista em `palavras_proibidas`).
+- Tema bom: fato concreto e recente que divide opiniões e mexe com muita gente (gastos de políticos, impostos, trabalho,
+  aposentadoria, segurança, educação…). **Fora**: tema que ataca grupo por religião, raça, origem, gênero ou orientação
+  sexual; crime individual; tragédia; briga pessoal entre políticos.
+- A pergunta é sobre a MEDIDA ou o TEMA, nunca sobre um político ou partido, e não induz a resposta.
+- Abertura: o fato mais forte, até 9 palavras. A última parte termina com a pergunta falada ("E você? …").
+- **Nunca imputar crime sem condenação**: "investigado", "suspeito", "acusado de".
+- O tema: fato central confirmado por **2 veículos independentes** ou **1 fonte oficial** (.gov.br, .leg.br, .jus.br…);
+  os lados só com o que as matérias registram (`checagem.lados`). Agência republicada conta como 1 veículo.
+- Imagens neutras: nunca rosto de político ou pessoa real gerado por IA, nunca bandeira, cor ou símbolo de partido.
+  Imagem de IA marcada "Imagem gerada por IA" e com rótulo de IA ligado nas redes.
+- Legenda da narração palavra por palavra e telas animadas. Números por extenso na fala, em algarismos na tela.
+- Legenda da rede sempre com os veículos e o aviso de IA (montada por código em `legendaRede`).
+
+## Arquitetura
+- **GitHub Actions** faz tudo: `pautas.yml` (16h37 + repescagens 17h17 e 17h47), `cliques.yml`, `producao.yml`, `rotina.yml`,
+  `recepcao.yml`, e os testes manuais (`teste.yml`, `meta.yml`, `buffer.yml`, `amostra_voz.yml`).
+- **Telegram** é a interface; a **recepção na Cloudflare** (`cloudflare/`) acorda o robô na hora do clique e do agendamento.
+- **Estado em arquivos no repo**, gravados pelo workflow: `pautas/<id>.json` (um giro), `dados/temas.jsonl`
+  (cada manchete usada ou barrada, e por quê), `dados/noticias.jsonl` (o que foi ao ar, com fontes), `dados/videos.jsonl`.
+- **MP4 nunca no repo**: artefato do Actions (7 dias) + cópia no Telegram.
+- Node 22, `js-yaml` e `playwright-core` (Chrome do servidor). FFmpeg e Kokoro só na produção.
+
+## Fluxo de um giro
+`pautas.js`: RSS (rodízio entre feeds) → filtro de não-notícia e assunto repetido → triagem pela IA (nota, assunto,
+editoria) → checagem uma a uma (Tavily + Gemini + `aplicarRegras`) até juntar 2 temas → roteiro (a IA escolhe 1 tema, em até 4 partes) → travas + revisão → agente revisor (corrige até 2×, aprova sozinho) → produção → revisor assiste o vídeo → agenda 19h.
+Com `revisor: desligado`, os botões do Telegram (`cliques.js`) voltam a esperar o Igor.
+
+## Convenções
+- Fuso `America/Sao_Paulo`. Cron em UTC e **fora da hora cheia**.
+- IDs: `E<AAMMDD>-<n>` (ex.: `E261203-1`).
+- Edições e horários em `config.yml → edicoes`; se mudar, mude também o cron do `pautas.yml`.
+- Erros: avisar no Telegram com o nome do passo. Nunca falhar em silêncio.
+- **Quem guarda é o código, não a IA.**
+
+## Diário de bordo (obrigatório)
+Ao terminar cada tarefa: acrescente em `docs/diario.md` data, o que foi feito, decisões e problemas (máximo 5 linhas).
+Mensagens de commit em português, explicando o porquê. Serviço novo → anotar em `docs/custos.md`.
