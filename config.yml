@@ -18,6 +18,9 @@ groq_raciocinio: medium                   # low = gasta menos cota; high = pensa
 edicoes:
   - nome: dia
     publica: "19:00"            # noite: hora em que mais gente comenta
+# 🏁 Largada (02/12/2026): a recepção da Cloudflare começa as pautas no minuto certo (o horário do GitHub atrasa).
+# Hora de Brasília. Se mudar, mude também o cron do pautas.yml e rode de novo "Instalar a recepção (Cloudflare)".
+largadas: ["16:37"]
 validade_horas: 24                # tema de debate dura mais que notícia, mas não publica depois de 1 dia
 
 # ---------------------------------------------------------------- agente revisor (30/11/2026)

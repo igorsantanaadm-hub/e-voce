@@ -15,8 +15,10 @@
 //   GET  /desinstalar?chave=…      → desliga o webhook (o robô volta a buscar de 2 em 2 horas)
 //
 // Segredos (wrangler secret put): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, GITHUB_TOKEN, ROBO_SECRET, WEBHOOK_SECRET
-// Variável (wrangler.toml): GITHUB_REPO = "dono/repositorio"
+// Variáveis: GITHUB_REPO = "dono/repositorio" (wrangler.toml); LARGADAS = "HH:MM,…" (config.yml → largadas, na instalação)
+// Largada (02/12/2026): no horário de cada largada, chama o GitHub para rodar a "Pautas da edição" (largada.mjs).
 import { DurableObject } from 'cloudflare:workers';
+import { proximaLargada, largadaVencida } from './largada.mjs';
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
 const texto = (t, status = 200) => new Response(t, { status, headers: { 'content-type': 'text/plain; charset=utf-8' } });
@@ -102,7 +104,9 @@ export default {
       const r = await tg(env, 'setWebhook', { url: url.origin + '/telegram', secret_token: String(env.WEBHOOK_SECRET || '').trim(),
         allowed_updates: ['callback_query', 'message'], drop_pending_updates: false, max_connections: 5 });
       const info = await tg(env, 'getWebhookInfo', {});
-      return texto('Bot: ' + bot + '\n' + (r.ok ? '✅ webhook ligado: ' + url.origin + '/telegram\nCliques esperando no Telegram: ' + ((info.result || {}).pending_update_count || 0) + ' (chegam aqui em seguida).' : '⚠️ ' + r.description));
+      const lg = await central.fetch('https://central/largada').then(x => x.json()).catch(() => ({}));
+      return texto('Bot: ' + bot + '\n' + (r.ok ? '✅ webhook ligado: ' + url.origin + '/telegram\nCliques esperando no Telegram: ' + ((info.result || {}).pending_update_count || 0) + ' (chegam aqui em seguida).' +
+        '\nPróxima largada das pautas: ' + (lg.proxima || 'nenhuma (falta largadas no config.yml)') : '⚠️ ' + r.description));
     }
 
     return texto('📰 E Você?: recepção no ar.');
@@ -119,6 +123,13 @@ export class Central extends DurableObject {
     if (caminho === '/midia/guardar') return this.guardarMidia(new URL(req.url).searchParams.get('nome'), await req.arrayBuffer());
     if (caminho === '/midia/ler') return this.lerMidia(new URL(req.url).searchParams.get('nome'));
     const corpo = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
+    // largada: se o despertador ainda não está ligado (Worker recém-instalado), liga agora
+    if ((await st.getAlarm()) === null) await this.programar((await st.get('agenda')) || {});
+    if (caminho === '/largada') {
+      const prox = proximaLargada(this.env.LARGADAS, Date.now()), ultima = await st.get('ultima_largada');
+      return json({ ok: true, largadas: this.env.LARGADAS || '', proxima: prox ? new Date(prox).toISOString() : null,
+        ultima: ultima ? new Date(ultima).toISOString() : null, despertador: await st.getAlarm() });
+    }
 
     if (caminho === '/guardar') {
       // chave com zeros à esquerda: a listagem sai na ordem dos cliques
@@ -185,9 +196,11 @@ export class Central extends DurableObject {
     return new Response(saida, { headers: { 'content-type': tipo, 'content-length': String(m.tamanho), 'cache-control': 'public, max-age=3600' } });
   }
 
-  // acorda no horário mais cedo da agenda
+  // acorda no horário mais cedo da agenda ou da próxima largada
   async programar(agenda) {
     const horas = Object.values(agenda).map(Date.parse).filter(Number.isFinite);
+    const largada = proximaLargada(this.env.LARGADAS, Date.now());
+    if (largada) horas.push(largada);
     if (horas.length) await this.ctx.storage.setAlarm(Math.min(...horas));
     else await this.ctx.storage.deleteAlarm();
   }
@@ -197,6 +210,7 @@ export class Central extends DurableObject {
     const agenda = (await st.get('agenda')) || {};
     const agora = Date.now();
     const vencidas = Object.keys(agenda).filter(id => Date.parse(agenda[id]) <= agora + 5000);
+    let falhou = false;
     if (vencidas.length) {
       try {
         await disparar(this.env, 'agendada');   // o robô publica tudo o que venceu (lê o horário na própria pauta)
@@ -204,10 +218,22 @@ export class Central extends DurableObject {
         await st.put('agenda', agenda);
       } catch (e) {
         console.log('disparo do agendamento falhou: ' + e.message + ' — tento de novo em 2 min');
-        await st.setAlarm(agora + 120000);
-        return;
+        falhou = true;
       }
     }
+    // largada: chama a "Pautas da edição" (se o giro desta edição já existe, o robô só confere e para)
+    const largada = largadaVencida(this.env.LARGADAS, agora, (await st.get('ultima_largada')) || 0);
+    if (largada) {
+      try {
+        await disparar(this.env, 'largada');
+        await st.put('ultima_largada', largada);
+        console.log('largada dada (' + new Date(largada).toISOString() + ')');
+      } catch (e) {
+        console.log('largada falhou: ' + e.message + ' — tento de novo em 2 min (vale por 30 min)');
+        falhou = true;
+      }
+    }
+    if (falhou) { await st.setAlarm(agora + 120000); return; }
     await this.programar(agenda);
   }
 }

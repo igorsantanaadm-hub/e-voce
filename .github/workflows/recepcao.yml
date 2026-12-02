@@ -58,6 +58,10 @@ jobs:
           # senha do webhook derivada da senha do robô (assim você só cria uma)
           WEBHOOK_SECRET=$(printf '%s' "$ROBO_SECRET-webhook" | sha256sum | cut -c1-48)
           echo "::add-mask::$WEBHOOK_SECRET"
+          # largadas das pautas (hora de Brasília), lidas do config.yml → largadas
+          LARGADAS=$(node -e "const y=require('js-yaml').load(require('fs').readFileSync('../config.yml','utf8'));console.log((y.largadas||[]).join(','))")
+          echo "largadas: $LARGADAS"
+          sed -i "s/^LARGADAS = .*/LARGADAS = \"$LARGADAS\"/" wrangler.toml
           npx --yes wrangler@4.20.0 deploy | tee deploy.log
           URL=$(grep -oE 'https://[a-zA-Z0-9.-]+\.workers\.dev' deploy.log | head -1)
           [ -n "$URL" ] || { echo "::error::não achei o endereço do Worker na saída do deploy (abra Workers & Pages uma vez no painel da Cloudflare)"; exit 1; }

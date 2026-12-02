@@ -7,6 +7,8 @@ on:
     - cron: '37 19 * * *'   # 16h37 de Brasília: debate do dia (publica 19h)
     - cron: '17 20 * * *'   # 17h17: repescagem (só trabalha se a das 16h37 falhou)
     - cron: '47 20 * * *'   # 17h47: 2ª repescagem (o vídeo tem que sair)
+  repository_dispatch:      # 🏁 largada: a recepção da Cloudflare chama no minuto certo (02/12/2026); o cron acima fica de reserva
+    types: [largada]
   workflow_dispatch:        # botão "Run workflow" para gerar um giro agora (vale para a próxima edição)
 
 permissions:

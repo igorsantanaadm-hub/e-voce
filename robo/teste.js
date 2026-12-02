@@ -823,4 +823,32 @@ t('editor: acha onde está o problema e corta a notícia', () => {
   assert.ok(!p.noticias.some(n => n.n === 2) && p.cortadas[0].n === 2 && p.cortes === 1);
 });
 
-console.log('\n' + n + ' testes passaram.');
+// ================================================================== largada (Cloudflare, 02/12/2026)
+t('largada: cada horário do config.yml tem o cron de reserva no pautas.yml (Brasília = UTC−3)', () => {
+  const yml = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'pautas.yml'), 'utf8');
+  assert.ok(Array.isArray(cfgReal.largadas) && cfgReal.largadas.length, 'falta largadas no config.yml');
+  for (const h of cfgReal.largadas) {
+    const [hh, mm] = String(h).split(':').map(Number);
+    assert.ok(yml.includes("cron: '" + mm + ' ' + ((hh + 3) % 24) + " * * *'"), 'sem cron de reserva para a largada ' + h);
+  }
+  assert.ok(/repository_dispatch:[\s\S]*largada/.test(yml), 'pautas.yml não atende a largada');
+});
+
+// largada.mjs é do Worker (módulo ES): carrega à parte e só então fecha a contagem
+import('../cloudflare/largada.mjs').then(L => {
+  t('largada: próxima no minuto certo, de hoje ou de amanhã, e nunca a mesma duas vezes', () => {
+    const ms = s => Date.parse(s);
+    assert.deepStrictEqual(L.horarios('05:37, 15:37,x,25:00'), ['05:37', '15:37']);
+    // 02/12 às 4h (Brasília) = 07:00 UTC → a próxima é 5h37 de hoje = 08:37 UTC
+    assert.strictEqual(new Date(L.proximaLargada('05:37,15:37', ms('2026-12-02T07:00:00Z'))).toISOString(), '2026-12-02T08:37:00.000Z');
+    // 23h de Brasília (02:00 UTC do dia 3) → amanhã 5h37 = 03/12 08:37 UTC
+    assert.strictEqual(new Date(L.proximaLargada('05:37,15:37', ms('2026-12-03T02:00:00Z'))).toISOString(), '2026-12-03T08:37:00.000Z');
+    assert.strictEqual(L.proximaLargada('', ms('2026-12-02T07:00:00Z')), null);
+    // despertador tocou 3 min depois: ainda dá a largada; se já foi dada, não repete; 40 min depois, deixa para a reserva
+    const v = L.largadaVencida('05:37', ms('2026-12-02T08:40:00Z'));
+    assert.strictEqual(new Date(v).toISOString(), '2026-12-02T08:37:00.000Z');
+    assert.strictEqual(L.largadaVencida('05:37', ms('2026-12-02T08:40:00Z'), v), null);
+    assert.strictEqual(L.largadaVencida('05:37', ms('2026-12-02T09:17:00Z')), null);
+  });
+  console.log('\n' + n + ' testes passaram.');
+}).catch(e => { console.error(e); process.exit(1); });

@@ -5,6 +5,8 @@ compatibility_date = "2025-09-01"
 
 [vars]
 GITHUB_REPO = "igorsantanaadm-hub/e-voce"
+# horários da largada das pautas (Brasília): a instalação copia de config.yml → largadas
+LARGADAS = ""
 
 # a "central": fila de cliques + agenda, num objeto durável com SQLite (incluído no plano grátis)
 [[durable_objects.bindings]]
