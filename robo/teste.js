@@ -384,6 +384,7 @@ t('legenda por rede: lista as manchetes, veículos sem link no Instagram, link n
   assert.ok(!ig.includes('https://') && yt.includes('https://g1.globo.com/materia-1'));
   // g1 e ge são do mesmo grupo (globo.com): aparece uma vez só
   assert.strictEqual((ig.match(/\bg1\b/g) || []).length, 1);
+  assert.ok(ig.includes(r.AVISO_IA_META) && !yt.includes(r.AVISO_IA_META), 'aviso de IA só onde a rede não marca (02/12)');
   for (const l of [ig, yt]) assert.ok(l.includes(r.AVISO_IA) && l.includes('#evoce') && l.length <= 2200);
   assert.deepStrictEqual(r.hashtagsFinais(['#Debate', 'congresso', 'EVoce']), ['#Debate', '#congresso', '#EVoce']);
 });
@@ -538,7 +539,7 @@ t('visual: tela mostra manchete, editoria, progresso, foto com crédito; texto p
   assert.ok(sem.includes('class="semfoto"'));
   const ataque = v.htmlTela('cena', { tela: '<script>alert(1)</script>', indice: 1, total: 3 });
   assert.ok(!ataque.includes('<script>alert') && ataque.includes('&lt;script&gt;'));
-  assert.ok(v.htmlTela('fechamento', { rotulo: 'às 07h30 e 18h30' }).includes('07h30'));
+  assert.ok(v.htmlTela('fechamento', {}).includes('discorde à vontade'), 'fechamento com a bio do canal');
   assert.strictEqual(v.corEditoria('Política'), v.corEditoria('politica'));
 });
 
@@ -651,7 +652,7 @@ t('animação: a página da cena tem a manchete palavra por palavra, os dados da
   assert.ok(h.includes('window.setT') && h.includes('class="fx"') && h.includes('<i class="agora"><b></b></i>'));
   assert.ok(!h.includes('<script>x</script>') && h.includes('&lt;script&gt;'), 'manchete é texto, nunca HTML');
   assert.ok(!/"O <b>/.test(h) && h.includes('\\u003cb>'), 'legenda vai como dado, sem virar HTML no meio do roteiro');
-  assert.ok(v.htmlAnimado({ tipo: 'fechamento', duracao: 2, legendas: [], fotos: [], dados: { rotulo: 'às 07h30' } }).includes('07h30'));
+  assert.ok(v.htmlAnimado({ tipo: 'fechamento', duracao: 2, legendas: [], fotos: [], dados: {} }).includes('discorde à vontade'));
   assert.strictEqual(cfg.animacao, true);
 });
 

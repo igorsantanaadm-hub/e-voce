@@ -281,7 +281,11 @@ function travas(roteiro, noticias, cfg) {
 // ------------------------------------------------------------------ legenda de cada rede
 // Instagram, Facebook e TikTok: link na legenda NÃO abre, então as fontes vão só com o nome do veículo.
 // YouTube: o título vai em campo próprio (não repete) e os links abrem, então as fontes vão com o link.
-const AVISO_IA = 'Vídeo narrado por IA. Os dados de cada lado foram checados em 2 veículos (ou fonte oficial). O canal não toma lado: o debate é seu. Imagens ilustrativas.';
+// 02/12/2026 (Igor): o aviso de IA sai da legenda onde a própria rede marca o vídeo como IA (TikTok e YouTube,
+// marcados pelo Buffer). A API da Meta não tem essa marcação, então Instagram e Facebook continuam com AVISO_IA_META.
+const AVISO_IA = 'Os dados de cada lado foram checados em 2 veículos (ou fonte oficial). O canal não toma lado: o debate é seu. Imagens ilustrativas.';
+const AVISO_IA_META = 'Vídeo narrado por IA.';
+const REDES_SEM_MARCA_IA = ['instagram', 'facebook'];
 const TAG_MARCA = 'evoce';
 const LIMITE_LEGENDA = { youtube: 5000, instagram: 2200, facebook: 2200, tiktok: 2200 };
 
@@ -323,14 +327,14 @@ function legendaRede(pauta, rede) {
   const linhas = [];
   if (rede !== 'youtube') linhas.push(String(k.titulo || '').trim(), '');
   linhas.push(String(k.descricao || '').trim(), '');
-  linhas.push('📰 Neste giro:');
+  linhas.push('🗣️ Neste debate:');
   for (const c of k.cenas || []) linhas.push('• ' + semAsterisco(c.tela));
   if (String(k.pergunta || '').trim()) linhas.push('', String(k.pergunta).trim());
   linhas.push('');
   const fontes = fontesDoGiro(pauta);
   if (rede === 'youtube') { linhas.push('Fontes:'); for (const f of fontes) linhas.push('• ' + nomeVeiculo(f.dominio) + ' — ' + f.url); }
   else linhas.push('Fontes: ' + [...new Set(fontes.map(f => nomeVeiculo(f.dominio)))].join(', '));
-  linhas.push('', AVISO_IA, '', hashtagsFinais(k.hashtags).join(' '));
+  linhas.push('', (REDES_SEM_MARCA_IA.includes(rede) ? AVISO_IA_META + ' ' : '') + AVISO_IA, '', hashtagsFinais(k.hashtags).join(' '));
   let texto = linhas.join('\n');
   if (rede === 'youtube') texto = texto.replace(/[<>]/g, '');   // o YouTube recusa descrição com < ou >
   return texto.slice(0, LIMITE_LEGENDA[rede] || 2200);
@@ -340,5 +344,5 @@ module.exports = {
   norm, palavras, host, limpa, naoConta, ehOficial, ehReconhecido, RECONHECIDOS, grupoSite, nomeVeiculo, emPortugues, chaves, mesmoAssunto, relevantes,
   dec, lerRss, naoENoticia, intercalar, STATUS, aplicarRegras, fontesUsadas, escolherNoticias,
   PALAVRAS_POR_SEG, FECHAMENTO_FALA, FECHAMENTO_TELA, SERIES, serieDaEdicao, nomeDoCanal, estimarDuracao, numeros, travas,
-  legendaRede, hashtagsFinais, fontesDoGiro, fontesParaMostrar, AVISO_IA,
+  legendaRede, hashtagsFinais, fontesDoGiro, fontesParaMostrar, AVISO_IA, AVISO_IA_META,
 };
