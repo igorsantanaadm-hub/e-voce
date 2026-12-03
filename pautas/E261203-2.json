@@ -1,0 +1,401 @@
+{
+  "id": "E261203-2",
+  "criada_em": "2026-12-03T22:07:17.053Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-04T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-04T23:00:00.000Z",
+  "tema": "Possível aumento do salário mínimo com revisão do PIB",
+  "noticias": [
+    {
+      "manchete": "Salário mínimo 2027 pode aumentar com revisão do PIB de 2025; veja o valor",
+      "veiculo": "tmc.com.br",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1BMjJHd1kzajRpMkxZX1g1RXZ1VS1VNkUxMFBaZGg0WXBIVkdubHVWSWZwNWZZMVMyWTNybF9menVYRXRxcmNkSTVnYlpKd2dUZ29GMHI1WkYyOW9mdGdnSXVyTE1oSXl5S2RjNjRFM2ZIT3IzQXFhajhJSjZGZw?oc=5",
+      "assunto": "Possível aumento do salário mínimo com revisão do PIB",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O salário mínimo de 2027 pode chegar a R$ 1.744 com a revisão do PIB de 2025 e a consideração da inflação projetada, conforme simulações.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "independentes": 5,
+            "oficial": false,
+            "veiculos": [
+              "istoedinheiro.com.br",
+              "jcconcursos.com.br",
+              "Exame",
+              "UOL",
+              "tmc.com.br"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O IBGE informou em 2 de dezembro de 2026 que a economia cresceu 2,5% em 2025, acima dos 2,3% divulgados anteriormente.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "istoedinheiro.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O novo valor do salário mínimo ainda depende da inflação e o INPC de novembro será divulgado em 11 de dezembro.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "istoedinheiro.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "O salário mínimo de 2027 pode alcançar R$ 1.744 devido à revisão do PIB de 2025 divulgada pelo IBGE, segundo simulações.",
+        "ressalvas": "O valor trata-se de uma simulação e depende da divulgação oficial do INPC de novembro e de posterior fixação por decreto.",
+        "lados": "As matérias apresentam dados técnicos de simulação financeira e projeções oficiais sem registrar contrapontos ou debate político no trecho fornecido.",
+        "data_do_fato": "02/12/2026",
+        "veredito": "PASSA",
+        "motivo": "A notícia é recente, baseada em dados oficiais divulgados pelo IBGE e confirmada pelas matérias fornecidas, tratando-se de projeções oficiais e simulações matemáticas.",
+        "ajustes": [
+          "rebaixei \"O IBGE informou em 2 de dezembro de 2026 que a eco…\" (só 1 veículo independente, sem fonte oficial)",
+          "rebaixei \"O novo valor do salário mínimo ainda depende da in…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Salário mínimo 2027 pode ir a R$ 1.744 com revisão do PIB de 2025 - ISTOÉ DINHEIRO",
+          "url": "https://istoedinheiro.com.br/salario-minimo-2027-revisao-pib-1744",
+          "dominio": "istoedinheiro.com.br",
+          "data": "Wed, 02 Dec 2026 21:36:12 GMT",
+          "trecho": "A regra utiliza o resultado do PIB apurado pelo IBGE até o último dia útil do ano e divulgado no ano anterior à aplicação do aumento real. A revisão apresentada em dezembro, portanto, entra na conta do próximo reajuste. A Lei nº 15.077/2024 vinculou o ganho real aos limites do arcabouço fiscal no período de 2025 a 2030. Com a revisão para 2,5%, o PIB de 2025 alcança o teto considerado para o aumento acima da inflação. Simulações do salário mínimo com o novo PIB [...] O IBGE informou nesta quarta-feira, 2 de dezembro, que a economia cresceu 2,5% em 2025, acima dos 2,3% divulgados anteriormente. Como esse resultado entra no cálculo do piso de 2027, o aumento acima da inflação passa a alcançar o teto permitido pela legislação. O novo valor ainda depende da inflação. O INPC de novembro será divulgado em 11 de dezembro, e o piso oficial será estabelecido por decreto para vigorar a partir de 1",
+          "completo": "02/12/2026 - 18:36 O salário mínimo de 2027 pode chegar a R$ 1.744 se o INPC acumulado em 12 meses até novembro atingir os 4,93% considerados no projeto de Orçamento. A simulação incorpora a revisão do PIB de 2025 , que eleva o ganho real usado no reajuste. O IBGE informou nesta quarta-feira, 2 de dezembro, que a economia cresceu 2,5% em 2025 , acima dos 2,3% divulgados anteriormente. Como esse resultado entra no cálculo do piso de 2027, o aumento acima da inflação passa a alcançar o teto permitido pela legislação. O novo valor ainda depende da inflação. O INPC de novembro será divulgado em 11 de dezembro , e o piso oficial será estabelecido por decreto para vigorar a partir de 1º de janeiro de 2027 . Como fica a previsão do salário mínimo de 2027 A proposta de Orçamento enviada ao Congresso em agosto estimava o mínimo em R$ 1.741 , com inflação de 4,93% e ganho real de 2,3%. Mantida a mesma hipótese para o INPC, a aplicação do PIB revisado leva o cálculo a R$ 1.744. Esse resultado é uma simulação condicionada à inflação . O piso de 2026, de R$ 1.621 , é multiplicado pelo fator de correção do INPC e, depois, pelo ganho real. Quando há centavos, o resultado é arredondado para o real inteiro seguinte. Como funciona o reajuste do salário mínimo A Lei nº 14.663/2023 determina a reposição do INPC acumulado nos 12 meses encerrados em novembro do ano anterior ao reajuste. O componente de ganho real considera o crescimento do PIB de dois anos antes; para 2027, a referência é 2025. A regra utiliza o resultado do PIB apurado pelo IBGE até o último dia útil do ano e divulgado no ano anterior à aplicação do aumento real. A revisão apresentada em dezembro, portanto, entra na conta do próximo reajuste. A Lei nº 15.077/2024 vinculou o ganho real aos limites do arcabouço fiscal no período de 2025 a 2030. Com a revisão para 2,5%, o PIB de 2025 alcança o teto considerado para o aumento acima da inflação. Simulações do salário mínimo com o novo PIB Até outubro, o INPC acumulado em 12 meses estava em 4,49%. Os cenários apresentados pelo Economia Real mostram como diferentes resultados para novembro alterariam o valor do piso: INPC hipotético de novembro INPC em 12 meses Piso com ganho real de 2,3% Piso com ganho real de 2,5% --- --- --- --- 0,03% 4,49% R$ 1.733 R$ 1.737 0,22% 4,69% R$ 1.737 R$ 1.740 0,32% 4,79% R$ 1.738 R$ 1.742 0,47% 4,95% R$ 1.741 R$ 1.744 0,84% 5,34% R$ 1.747 R$ 1.751 Os valores são simulações, sem definição do piso oficial . Nos cenários da tabela, a revisão do PIB acrescenta de R$ 3 a R$ 4 ao salário mínimo em relação ao cálculo com o ganho real anterior. Com o novo percentual, uma alta de 0,26% no INPC de novembro já levaria o piso a R$ 1.741. Na hipótese anterior, seria necessária uma variação de aproximadamente 0,45% no mês. Qual é o impacto nas contas públicas O Relatório de Riscos Fiscais da União, do Tesouro Nacional, estima que cada R$ 1 de aumento no salário mínimo tenha impacto fiscal líquido de R$ 405 milhões em 2027 . A conta desconta o crescimento da arrecadação previdenciária. Aplicada à diferença de R$ 3 a R$ 4 entre os cenários, essa sensibilidade indica impacto líquido adicional de aproximadamente R$ 1,2 bilhão a R$ 1,6 bilhão nas contas do governo central. O que muda para INSS, BPC e contribuições O novo piso altera o valor de aposentadorias, pensões e auxílios do INSS de um salário mínimo . O BPC/Loas , pago a idosos e pessoas com deficiência que atendam aos requisitos do benefício, acompanha o reajuste. A mudança repercute na parcela mínima do seguro-desemprego e no valor do abono salarial do PIS/Pasep , calculado proporcionalmente aos meses trabalhados no ano-base. As contribuições previdenciárias vinculadas ao piso são recalculadas. É o caso do MEI, na regra geral de 5% do mínimo , e dos contribuintes individuais e facultativos que recolhem pelo plano simplificado de 11% . Benefícios do INSS acima do mínimo seguem a correção pelo INPC acumulado de janeiro a dezembro de 2026 , sem o ganho real decorrente da revisão do PIB. O índice de dezembro, necessário para fechar essa conta, está previsto para 12 de janeiro de 2027 . Leia mais Calendário Pé-de-Meia: veja as datas de pagamento em dezembro de 2026 Bolsa Família dezembro 2026: pagamento unificado em 10 de dezembro Dólar hoje encerra dia estável em sessão sem maiores gatilhos, após divulgação de PIB CAOA Chery Tiggo 9 chega com sete lugares, tração integral e preços a partir de R$ 249.990",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Revisão do PIB pode elevar salário mínimo de 2027 em até R$ 4",
+          "url": "https://jcconcursos.com.br/noticia/empregos/revisao-do-pib-pode-elevar-salario-minimo-de-2027-em-ate-r-4-146934",
+          "dominio": "jcconcursos.com.br",
+          "data": "Thu, 03 Dec 2026 17:00:00 GMT",
+          "trecho": "Boa notícia para todos os trabalhadores brasileiros. A revisão do Produto Interno Bruto (PIB) de 2025 divulgada pelo Instituto Brasileiro de Geografia e",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Salário mínimo deve ir a R$ 1.744 em 2027 e subir menos em 2028 e 2029; veja a conta",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNWFMzRmh0ajVYTDJ3alRBWmZjcVM3MS1IMzVCalloSUNHQzZSTmd1TkdycXhVN0lBWnota01sb2c2RldfS2pLOUFwcG8tUG53NWtlbTlrNmdLTmV1YXJ4Z0JDWDQxNUN5MkhyNy05MHdZbkVMVGV6dGZoMXpLd2pPaGxSZU5ybzd2a1prLWxTTzlYUlZSX3dDbklxWmZzVHdGRlpvV19NdHBOWFc3eWVkUXo4djVidDJiRDNrN1RMOTY3UQ?oc=5",
+          "dominio": "exame.com",
+          "data": "2026-12-03",
+          "trecho": "Salário mínimo deve ir a R$ 1.744 em 2027 e subir menos em 2028 e 2029; veja a conta",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Revisão do PIB eleva reajuste do salário mínimo de 2027; veja novo valor previsto",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQMzJ5aFotckpFdUNoV2dFdUIxbGd4NGFfYk5Vd1VtVjlCTG5jSFlpQzhSMGZGb1ctTW15LUFCeUVHN2V3UUJ2aFpRYW1EZkxNNDFxc3NFdEluOUpvRHFJUDNzcl9NTDZMUDlwNnZndHE1aFpZZHRJbHB3bEpDQTViMG1UUVoybmY4dGF6YUNxZWFpRXJJYU95dlBBaXV2VFR3OE95TUFKRmxGUlhjNU92T3VvNktiNDk1czhwV1M0TTVwMkVzZ0FPZkNjdkNBNlnSAd4BQVVfeXFMTmktS0VnRGVhSFlEeEV2TWtnU01nNUsyYWgtb0RaVU1NdnB5Z0xxSTZWNHUydEhNb3U1UHpKQi1ySnNnN0QzWjFIQTdRbkVBajJUU0Y2Q0huWS1xYlRFbkxpS0FiTlBleTNUXzlUWTV5UVB4WlJoTFlVMDRWNGhXRDQwQVRrVjNRVlZEVEtfZUptNW0wekxERXBiVl9LSG1JTjZMbDFKdHBZUms2emY2WjQ2Qy1zYTFGMjQ4bmc0UWJQU0poOGJqMHhCbVZCYU5zQkJrZlY1ci1PZjgtQ2ZB?oc=5",
+          "dominio": "economiareal.uol.com.br",
+          "data": "2026-12-02",
+          "trecho": "Revisão do PIB eleva reajuste do salário mínimo de 2027; veja novo valor previsto",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Salário mínimo 2027 pode aumentar com revisão do PIB de 2025; veja o valor",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1BMjJHd1kzajRpMkxZX1g1RXZ1VS1VNkUxMFBaZGg0WXBIVkdubHVWSWZwNWZZMVMyWTNybF9menVYRXRxcmNkSTVnYlpKd2dUZ29GMHI1WkYyOW9mdGdnSXVyTE1oSXl5S2RjNjRFM2ZIT3IzQXFhajhJSjZGZw?oc=5",
+          "dominio": "tmc.com.br",
+          "data": "2026-12-03",
+          "trecho": "Salário mínimo 2027 pode aumentar com revisão do PIB de 2025; veja o valor",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [
+    {
+      "manchete": "Regras para aposentadoria mudam em 2027",
+      "veiculo": "G1",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTVdmUS1ma2VlZnMyY3FpYlQ4SFJ6Nmt1SkNQSXo3bUp5bndNR21EMHZyVUF0WG9Zb01HREM4bXllbmhwbzd3enozMTgwUElmUmMydTRfRmVnZ1ZFTUlWeEo5bWRSZm1panBCNk1IX1BTa3J5X3hwOHJPb3JkVmVhaXhkYXpCOFpnNTB4dXc5MFFwb2F0bV9mRUhxNlR1RS1UYzZ3Q3Z1MVhXMzdIQ2VwNUxpMW9XQXMtUGMtQW4tTnkzZzVC0gHTAUFVX3lxTE5rcGhwT1lFNkl0M3JIb05vZVVnVkdKSTJaYVFROGdKZWxKYWFkVUFsMlhTUVBwSnRVc2lYaEtkMkx1RGRKaHNPQm1ET1Nrb2xZc2VuQUxINWw5NmZHTmJvTENPbXhlRUd4cG9GLTVxQXY1REJjdzZFWkJWc0EwMWhwOFdHbHNVSnA4blMyN2Y2c3dJbFMwZWExbl9pTHhrUzRKRjJBTURuQUU1QUE4a1pua3JlcnRLbmFKSE8yaUZENlc1amdnQ3NkaFM0a0RramNPVzA?oc=5",
+      "assunto": "Mudanças nas regras para aposentadoria programadas para 2027",
+      "editoria": "trabalho",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "As regras para aposentadoria pelo INSS terão novos critérios a partir de 1º de janeiro de 2027, como parte do cronograma da Reforma da Previdência de 2019.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ],
+            "independentes": 5,
+            "oficial": false,
+            "veiculos": [
+              "abcmais.com",
+              "UOL",
+              "g1",
+              "jornaldaorla.com.br",
+              "acidadeon.com"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "As mudanças atingem as modalidades de transição da idade mínima progressiva e da regra dos pontos.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              2
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "UOL"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A idade mínima passará a ser de 60 anos para mulheres e 65 anos para homens na modalidade de idade mínima progressiva.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              2
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "UOL"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A pontuação mínima exigida na regra dos pontos subirá para 94 pontos para mulheres e 104 para homens.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              2
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "UOL"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "As regras de transição da aposentadoria pelo INSS, incluindo idade mínima progressiva e regra dos pontos, terão novos requisitos a partir de 1º de janeiro de 2027.",
+        "ressalvas": "O texto não traz controvérsias ou debate público, apenas explica o calendário já previsto em lei da Reforma da Previdência.",
+        "lados": "As matérias não registram um debate ou conflito de lados, limitando-se a detalhar o cronograma técnico e legal estabelecido pela Emenda Constitucional 103 de 2019.",
+        "data_do_fato": "01/01/2027",
+        "veredito": "PASSA",
+        "motivo": "A notícia é recente (divulgada em dezembro de 2026), confirma um fato programado e fundamentado por fontes oficiais e legislação vigente.",
+        "ajustes": [
+          "rebaixei \"As mudanças atingem as modalidades de transição da…\" (só 1 veículo independente, sem fonte oficial)",
+          "rebaixei \"A idade mínima passará a ser de 60 anos para mulhe…\" (só 1 veículo independente, sem fonte oficial)",
+          "rebaixei \"A pontuação mínima exigida na regra dos pontos sub…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "O que muda para se aposentar em 2027? Veja os novos requisitos do INSS e como calcular",
+          "url": "https://www.abcmais.com/pais/o-que-muda-para-se-aposentar-em-2027-veja-os-novos-requisitos-do-inss-e-como-calcular",
+          "dominio": "abcmais.com",
+          "data": "Thu, 03 Dec 2026 19:00:00 GMT",
+          "trecho": "As regras para se aposentar vão mudar novamente, como em todos os anos desde a Reforma da Previdência. A partir de 1º de janeiro de 2027, uma parte dos",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Regras para aposentadoria mudam em 2027; veja novas exigências do INSS",
+          "url": "https://economia.uol.com.br/noticias/redacao/2026/12/01/regras-para-aposentadoria-mudam-em-2027-veja-novas-exigencias-do-inss.ghtm",
+          "dominio": "economia.uol.com.br",
+          "data": "Tue, 01 Dec 2026 08:30:00 GMT",
+          "trecho": "Agência da Previdência Social As regras para aposentadoria pelo INSS (Instituto Nacional do Seguro Social) terão novos critérios a partir de 1º de janeiro de 2027. As mudanças atingem duas modalidades de transição: a idade mínima progressiva e a regra dos pontos, que exigirão mais tempo de vida ou de contribuição dos trabalhadores. O que muda nas regras de aposentadoria em 2027? [...] Os requisitos da idade mínima progressiva aumentarão em relação a 2026. Atualmente, as mulheres precisam ter 59 anos e seis meses de idade e 30 anos de contribuição; em 2027, a idade mínima será de 60 anos. Para os homens, são exigidos 64 anos e seis meses de idade e 35 anos de contribuição; no próximo ano, o mínimo aumenta para 65 anos. O tempo de contribuição exigido permanece o mesmo em ambos os casos. [...] As alterações fazem parte do cronograma previsto na Reforma da Previdência de 2019. A idade mínim",
+          "completo": "Agência da Previdência Social As regras para aposentadoria pelo INSS (Instituto Nacional do Seguro Social) terão novos critérios a partir de 1º de janeiro de 2027. As mudanças atingem duas modalidades de transição: a idade mínima progressiva e a regra dos pontos, que exigirão mais tempo de vida ou de contribuição dos trabalhadores. O que muda nas regras de aposentadoria em 2027? As alterações fazem parte do cronograma previsto na Reforma da Previdência de 2019. A idade mínima subirá seis meses para homens e mulheres, enquanto a pontuação necessária para solicitar o benefício aumentará um ponto para ambos os sexos. Os novos requisitos serão aplicados a partir de janeiro de 2027. Os requisitos da idade mínima progressiva aumentarão em relação a 2026. Atualmente, as mulheres precisam ter 59 anos e seis meses de idade e 30 anos de contribuição; em 2027, a idade mínima será de 60 anos. Para os homens, são exigidos 64 anos e seis meses de idade e 35 anos de contribuição; no próximo ano, o mínimo aumenta para 65 anos. O tempo de contribuição exigido permanece o mesmo em ambos os casos. A pontuação mínima também subirá um ponto para cada sexo. Em 2026, são exigidos 93 pontos para mulheres e 103 pontos para homens, mantidos os tempos mínimos de contribuição de 30 e 35 anos, respectivamente. Já em 2027, o total de pontos exigido será de 94 para mulheres e 104 para homens. Por que as regras mudam? As alterações são consequência da Reforma da Previdência, aprovada em 2019. A Emenda Constitucional 103 estabeleceu regras de transição para trabalhadores que já contribuíam com a Previdência Social antes da mudança na legislação, mas ainda não tinham cumprido os requisitos para se aposentar. O objetivo foi permitir uma adaptação gradual às novas exigências, em vez de aplicar imediatamente todos os critérios. O aumento dos requisitos foi previsto para ocorrer ano a ano. Por isso, as mudanças de 2027 não representam uma nova reforma ou uma decisão recente do governo, mas a continuidade do calendário estabelecido em 2019. Até quando as regras vão mudar? As duas modalidades de transição têm cronogramas diferentes de aumento dos requisitos. Na idade mínima progressiva, a exigência para as mulheres continuará subindo seis meses por ano até chegar a 62 anos, em 2031. Para os homens, o limite de 65 anos já será atingido em 2027. Idade mínima para as mulheres continuará aumentando até 2031. Em 2028, serão exigidos 60 anos e seis meses; em 2029, 61 anos; em 2030, 61 anos e seis meses; e, finalmente, 62 anos a partir de 2031. Para os homens, a exigência será de 65 anos a partir de 2027, sem novos aumentos. A regra dos pontos continuará aumentando até atingir 100 pontos para mulheres e 105 para homens. A pontuação exigida para os homens chegará ao limite em 2028. Para as mulheres, o aumento continuará até 2033. Quem será afetado pelas mudanças? As novas exigências valem para os segurados que já contribuíam para o INSS antes de 13 de novembro de 2019. Esse grupo pode utilizar as regras de transição previstas na reforma, desde que cumpra os requisitos específicos de cada modalidade. Quem começou a contribuir a partir de 14 de novembro de 2019 segue as regras permanentes da Previdência. Nesse caso, a aposentadoria programada exige idade mínima de 62 anos para mulheres e 65 anos para homens, além de pelo menos 15 anos de contribuição para mulheres e 20 anos para homens. Nem todas as modalidades de aposentadoria terão alterações em 2027. As regras de pedágio de 50% e 100%, por exemplo, não estão sujeitas ao aumento anual de idade ou pontuação. A aposentadoria por idade também mantém seus critérios atuais. Quem completar os requisitos em 2026 ainda poderá se aposentar pelas regras antigas? Os trabalhadores que cumprirem todos os requisitos até 31 de dezembro de 2026 terão direito adquirido à aposentadoria pelas regras vigentes naquele ano. Isso significa que poderão solicitar o benefício posteriormente, mesmo que as exigências tenham aumentado em 2027. Por exemplo, uma mulher que completar 93 pontos e 30 anos de contribuição até o fim de 2026 poderá pedir a aposentadoria pela regra dos pontos mesmo depois da entrada em vigor dos novos critérios. O direito adquirido depende do cumprimento de todas as exigências da modalidade escolhida. Não basta ter alcançado a idade mínima ou o tempo de contribuição isoladamente: é necessário preencher todos os critérios previstos na legislação. Como consultar quanto falta para se aposentar? O trabalhador pode consultar as regras aplicáveis ao seu caso pelo Meu INSS. A plataforma oferece um simulador que utiliza as informações do CNIS (Cadastro Nacional de Informações Sociais) para calcular o tempo de contribuição e indicar as modalidades de aposentadoria disponíveis. Para fazer a consulta, basta acessar o site ou aplicativo Meu INSS, entrar com a conta gov.br e procurar a opção \"Simular Aposentadoria\". A simulação não garante a concessão do benefício. O resultado é uma estimativa baseada nos dados disponíve",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Regras para aposentadoria mudam em 2027",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTVdmUS1ma2VlZnMyY3FpYlQ4SFJ6Nmt1SkNQSXo3bUp5bndNR21EMHZyVUF0WG9Zb01HREM4bXllbmhwbzd3enozMTgwUElmUmMydTRfRmVnZ1ZFTUlWeEo5bWRSZm1panBCNk1IX1BTa3J5X3hwOHJPb3JkVmVhaXhkYXpCOFpnNTB4dXc5MFFwb2F0bV9mRUhxNlR1RS1UYzZ3Q3Z1MVhXMzdIQ2VwNUxpMW9XQXMtUGMtQW4tTnkzZzVC0gHTAUFVX3lxTE5rcGhwT1lFNkl0M3JIb05vZVVnVkdKSTJaYVFROGdKZWxKYWFkVUFsMlhTUVBwSnRVc2lYaEtkMkx1RGRKaHNPQm1ET1Nrb2xZc2VuQUxINWw5NmZHTmJvTENPbXhlRUd4cG9GLTVxQXY1REJjdzZFWkJWc0EwMWhwOFdHbHNVSnA4blMyN2Y2c3dJbFMwZWExbl9pTHhrUzRKRjJBTURuQUU1QUE4a1pua3JlcnRLbmFKSE8yaUZENlc1amdnQ3NkaFM0a0RramNPVzA?oc=5",
+          "dominio": "g1.globo.com",
+          "data": "2026-12-03",
+          "trecho": "Regras para aposentadoria mudam em 2027",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Aposentadoria de servidores muda em 2027: veja regras que passam a valer",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOakhVRUR0SFh6ek5PV2RoVkNmZkRHblJaUGlYT3BqRmdpV0VMT0U2R0tvbFIxVnZscHdOWTRTX3NlbTc4S3g5QTJ2cXlRUnZQS2h5ZzBkSVRiZmxueUZxa3k3WENMZXBNdXFkUEFBNkViaVE1dkFjRXlWeFpNOElUN1p6Zl9jbmttaFpfS0JpNUZQdzJSczRPNld4LWpJa1VRUU4zUldtVVhuU3RTQ3U5VV9wUTdHZHJTOE5r?oc=5",
+          "dominio": "acheconcursos.com.br",
+          "data": "2026-12-03",
+          "trecho": "Aposentadoria de servidores muda em 2027: veja regras que passam a valer",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Aposentadoria do INSS muda em 2027; veja as novas regras e quem será afetado",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQQVdMVXNTa1JKZldiTWM2UXEwZHRGNXlBZzI4V0lrbU5oZlRDREoyS3c1OURJTW4tTWRWMUtQcXRaVXJpRXUzbHFaTTJic3NIWFN3YVJlc3pJcDlGdWFqaDl5ODFlR3o4YUNaQUJvdGsyVndxdzRVTGN6cldCb2hxMA?oc=5",
+          "dominio": "jornaldaorla.com.br",
+          "data": "2026-12-02",
+          "trecho": "Aposentadoria do INSS muda em 2027; veja as novas regras e quem será afetado",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 6,
+          "titulo": "Aposentadoria em 2027: veja o que muda nas regras do INSS",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQRnY4Mm0yQmc5RGZieGp2enlWMUk1MTZXYloweHhxTzI0Z2pVb3NnSWs1OXRtY0JNMDhOZGw4V1A3bW50cklpQVVIY0ZKMFBMTHIteDhrbFpTNEtTa1dOZDBGV1VIQ2RBNG9ONFg1NVh6SndDSWo5NUktNFJzMHFfY2xjSWhDTl8tZGpDWi1YLW5XbGw0NEJ6c0lYcjBpTVRHOFE2QWJ0TQ?oc=5",
+          "dominio": "acidadeon.com",
+          "data": "2026-12-01",
+          "trecho": "Aposentadoria em 2027: veja o que muda nas regras do INSS",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 2
+    }
+  ],
+  "roteiro": {
+    "gancho_fala": "O salário mínimo pode chegar a mil setecentos e quarenta e quatro reais.",
+    "gancho_tela": "R$ 1.744 em 2027",
+    "cenas": [
+      {
+        "noticia": 1,
+        "fala": "A projeção financeira considera a revisão do Produto Interno Bruto divulgada pelo Instituto Brasileiro de Geografia e Estatística. O cálculo técnico avalia o cenário econômico para o ano de dois mil e vinte e sete.",
+        "tela": "Revisão do PIB",
+        "editoria": "economia",
+        "destaque": "PIB e IBGE",
+        "imagens": [
+          "brazilian money banknotes",
+          "financial calculation sheet"
+        ],
+        "imagem_ia": "A close up shot of brazilian real banknotes on a wooden table with a calculator, soft natural light.",
+        "imagem_prompt": "brazilian money banknotes"
+      },
+      {
+        "noticia": 1,
+        "fala": "O valor final também leva em conta a inflação projetada para o período. Conforme os dados apresentados, a quantia exata ainda depende de trâmites oficiais e de fixação por decreto.",
+        "tela": "Inflação e decreto",
+        "editoria": "economia",
+        "destaque": "Projeção oficial",
+        "imagens": [
+          "economic growth chart",
+          "inflation numbers screen"
+        ],
+        "imagem_ia": "A digital financial graph showing upward trends on a computer screen, clean office background.",
+        "imagem_prompt": "economic growth chart"
+      },
+      {
+        "noticia": 1,
+        "fala": "E você? O valor previsto para o salário mínimo atende às necessidades básicas?",
+        "tela": "Sua opinião",
+        "editoria": "economia",
+        "destaque": "Salário mínimo",
+        "imagens": [
+          "official government document",
+          "calendar deadline"
+        ],
+        "imagem_ia": "A calendar showing the month of december with a pen resting on it, neutral office setting.",
+        "imagem_prompt": "official government document"
+      }
+    ],
+    "titulo": "Salário mínimo de 2027 pode chegar a R$ 1.744 | E Você?",
+    "descricao": "Projeção indica que o salário mínimo de 2027 pode alcançar R$ 1.744 com base na revisão do PIB e da inflação. Confira os detalhes.",
+    "pergunta": "O valor previsto para o salário mínimo é suficiente? 👇",
+    "hashtags": [
+      "salariominimo",
+      "economia",
+      "brasil"
+    ],
+    "fechamento_fala": "Discorda? Comenta aqui. E segue o E Você? para o próximo debate.",
+    "fechamento_tela": "Discorde à *vontade*",
+    "serie": "Debate do dia"
+  },
+  "duracao_estimada": 43,
+  "alertas": [
+    "abertura longa (13 palavras; o ideal é até 9)"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-03T22:07:17.053Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-03T22:10:29.572Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-03T22:10:52.250Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-03T22:10:59.202Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-03T22:11:01.322Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-03T22:11:01.323Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: falta de uma das partes: anotícia 1 apresenta apenas projeções técnicas e falta o registro dos dois lados sobre o impacto ou a suficiência do valor."
+    ],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): abertura longa (13 palavras; o ideal é até 9)",
+      "ficou assim (forma, não conteúdo): revisor: falta de uma das partes: anotícia 1 apresenta apenas projeções técnicas e falta o registro dos dois lados sobre o impacto ou a suficiência do valor."
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (3 problemas)",
+      "ajustar (3 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-03T22:10:59.202Z"
+  },
+  "versao": 3,
+  "telegram_msg": 16,
+  "mensagens": [
+    15,
+    16
+  ],
+  "aprovada_em": "2026-12-03T22:11:01.322Z",
+  "producao_pedida": "2026-12-03T22:11:01.322Z"
+}
