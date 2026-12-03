@@ -1,0 +1,402 @@
+{
+  "id": "E261203-1",
+  "criada_em": "2026-12-03T19:49:12.075Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-03T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-04T19:49:12.075Z",
+  "tema": "Governo é cobrado sobre regras e impactos da nova jornada de trabalho",
+  "noticias": [
+    {
+      "manchete": "Dino dá cinco dias para governo esclarecer regras da nova jornada de trabalho",
+      "veiculo": "A Crítica de Campo Grande",
+      "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1EbTM1U3RBZVl6Mm1EZnIzZUNfdEhCMV9QTVZTcmdkcFFTLWdXRTJhZlAwZ1lfbExiWkExRTRJek9iUUlka0tGU3lrNFpiZjljMkNNM1psYWVyRGNPVERaSnkxZ3prVTk3UjBocXJTUFhROUN3?oc=5",
+      "assunto": "Governo é cobrado sobre regras e impactos da nova jornada de trabalho",
+      "editoria": "trabalho",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O ministro Flávio Dino deu o prazo de cinco dias para o governo explicar as regras e a regulamentação do fim da escala 6x1 e da nova jornada de trabalho.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "independentes": 5,
+            "oficial": false,
+            "veiculos": [
+              "band.com.br",
+              "Agência Brasil",
+              "g1",
+              "Exame",
+              "CNN Brasil"
+            ],
+            "reconhecidos": 5
+          },
+          {
+            "texto": "O ministro do Trabalho e Emprego, Luiz Marinho, afirmou que categorias com jornada abaixo de 40 horas não terão redução da carga horária, mas devem garantir dois dias de descanso.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "portalcontabilsc.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "O ministro Flávio Dino deu cinco dias para o governo esclarecer as regras e a base legal dos atos que regulamentaram o fim da escala 6x1.",
+        "ressalvas": "A matéria principal foca na cobrança do STF, mas os detalhes técnicos sobre a aplicação das portarias e adequações de jornada vêm de uma única fonte e não foram detalhados nas demais.",
+        "lados": "Não há debate registrado nas matérias, apenas a determinação do STF e os esclarecimentos do Ministério do Trabalho sobre as portarias.",
+        "data_do_fato": "02/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central sobre a cobrança de prazo pelo ministro do STF está amplamente confirmado por várias fontes e manchetes, sendo um evento recente e relevante.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Portal Contábil SC",
+          "url": "https://portalcontabilsc.com.br/noticias/governo-vai-publicar-nesta-semana-portarias-com-regras-para-jornada-de-trabalho-5x2-telemarketing-tera-norma-propria",
+          "dominio": "portalcontabilsc.com.br",
+          "data": "Tue, 01 Dec 2026 19:00:00 GMT",
+          "trecho": "Segundo o ministro, a expectativa é que sejam editadas “duas ou três” portarias nesta semana, mas o número ainda não está definido. As medidas buscam esclarecer como as empresas deverão distribuir a jornada de trabalho ao longo da semana e garantir o segundo dia de descanso aos funcionários. [...] Marinho explicou que categorias que já cumprem jornadas inferiores a 40 horas semanais, como jornalistas e operadores de telemarketing, não terão redução obrigatória da carga horária, mas precisarão adequar as escalas caso ainda trabalhem seis dias por semana. — Jornada de trabalho, quem trabalha menos de 40 horas não tem nada a adequar. Mas, se você trabalha seis dias por semana, tem, sim, que adequar a escala de jornada para conceder a segunda folga — afirmou o ministro. [...] Para acompanhar a implementação das novas regras, o governo fará mudanças no eSocial, sistema pelo qual as empresas p",
+          "completo": "Ministro do Trabalho diz que categorias com jornada abaixo de 40 horas não terão redução da carga horária, mas devem garantir dois dias de descanso – Arte: André Mello O governo federal vai publicar ao longo da semana novas portarias para orientar empresas e trabalhadores sobre o fim da escala 6×1. Uma delas, prevista para sair até quarta-feira (dia 2), deve trazer regras para o setor de telemarketing. O anúncio foi feito nesta segunda-feira (dia 30) pelo ministro do Trabalho e Emprego, Luiz Marinho. Segundo o ministro, a expectativa é que sejam editadas “duas ou três” portarias nesta semana, mas o número ainda não está definido. As medidas buscam esclarecer como as empresas deverão distribuir a jornada de trabalho ao longo da semana e garantir o segundo dia de descanso aos funcionários. Marinho explicou que categorias que já cumprem jornadas inferiores a 40 horas semanais, como jornalistas e operadores de telemarketing, não terão redução obrigatória da carga horária, mas precisarão adequar as escalas caso ainda trabalhem seis dias por semana. — Jornada de trabalho, quem trabalha menos de 40 horas não tem nada a adequar. Mas, se você trabalha seis dias por semana, tem, sim, que adequar a escala de jornada para conceder a segunda folga — afirmou o ministro. No caso do telemarketing, cuja jornada semanal é de 36 horas, as empresas poderão negociar coletivamente o aumento da carga horária diária para distribuir o trabalho em cinco dias, em vez de seis. Segundo Marinho, o setor exige uma atenção especial por reunir atividades que precisam funcionar também aos fins de semana e feriados. Luiz Marinho, ministro do Trabalho e Emprego — Foto: Fabio Rodrigues-Pozzebom O ministro mencionou ainda a possibilidade de, futuramente, a jornada semanal da categoria ser reduzida para 30 horas, o equivalente a seis horas diárias em cinco dias de trabalho. Não há, contudo, anúncio de uma medida nesse sentido. A possibilidade de compensação de horas também vale para os profissionais que terão a jornada semanal reduzida de 44 para 42 horas neste primeiro momento. Mediante acordo coletivo, esses trabalhadores poderão cumprir uma jornada diária de oito horas e 24 minutos para garantir os dois dias de descanso na semana. Para acompanhar a implementação das novas regras, o governo fará mudanças no eSocial, sistema pelo qual as empresas prestam informações trabalhistas, a partir desta terça-feira. Os empregadores terão de informar a carga horária semanal dos funcionários e o número de dias de descanso concedidos. O preenchimento será obrigatório. Fonte: Extra",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Como fica o salário com a jornada 5x2? Veja o que muda no cálculo",
+          "url": "https://timesbrasil.com.br/brasil/fim-de-semana-como-fica-o-salario-com-a-jornada-5x2-veja-o-que-muda-no-calculo",
+          "dominio": "timesbrasil.com.br",
+          "data": "Sun, 29 Nov 2026 19:00:00 GMT",
+          "trecho": "O salário mensal será mantido, mas o valor da hora trabalhada aumentará com a redução da jornada. Horas extras e adicionais terão novos valores de referência,",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Dino dá cinco dias para governo explicar regras do fim da escala 6x1",
+          "url": "https://www.band.com.br/economia/dino-da-cinco-dias-para-governo-explicar-regras-do-fim-da-escala-6x1",
+          "dominio": "band.com.br",
+          "data": "Thu, 03 Dec 2026 14:00:00 GMT",
+          "trecho": "O que o governo terá de explicar sobre o fim da escala 6x1. Dino cobra a apresentação da base legal de cada ponto das regras publicadas no mês passado, com o",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "STF dá cinco dias para governo explicar regulamentação da escala 5x2",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMWtOTVMzLXJBVVdyMGJTZ0MtLU5BWnQ2SnVtTXpkVkd4ZDhXT0ZOQ3dTZ3AxM3l0ZFRyYmNHYXhtd0pqUlJ3R3p4bUladTJCSzNDNXlNdmJiY1FSYkxJNTlwWExRS2hlVmtUTzZQWmdJeUNHU1dxcjR0Y2NWblA2VVVZUXdYbFZJTkEwVDF2YmNWMU44bTl5RFoxdUFyV0dPOWhzS1lfS0gtN2VGVWo0T3JoTWtDSVptVzlJMg?oc=5",
+          "dominio": "tvbrasil.ebc.com.br",
+          "data": "2026-12-02",
+          "trecho": "STF dá cinco dias para governo explicar regulamentação da escala 5x2",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Escala 6x1: Dino dá cinco dias para governo explicar regras de decreto de Lula",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNel9ncVFjbmlKdm0xR21BY3NTa1ZEV0tlckxYdnJKQ3ROekZDZEc3ZnNMeGJaMk9jSmdmekJOd0k3dkx1eGh1RnFWYmdRUmdXWkl1M1dVdE1CcjBmWVBrUy1udDUtcWg5R1JZSGNHamYxaW5DTV9ucnZjV2l1ZnJ0UXFIeld5MDQ1TkxEZUxkakJOMThUa3d5cDA5MS1sSnhiZmU0QVluaWtPb3dGVG11amxpMUpndkstWTIxakxWbS1vZ2U5VzM5Zm50Q2nSAdsBQVVfeXFMUHRiYXhfNzljRmctODBxZU9mZ1dWa2xuUlU1VTdvZFZsTTVSYWpudGZrSmkwc01TZWkxby16OFRiUmwtXzBHQ3VDNUJReHJTZHJLOFc4RHdXbV9BTjA2YU01cDVKWFl4MGxvUHc4eXBWNlBId0liQUs2MGRpaUdyUW1fQVo5cVBqR3kyZzcweG5zbFVidVZHdC1MbkxfdC0wVEoxRGYtVGZLcUVuWnRISXdDbjVlcXhrSXcya0RYcXA1bVB1eFFFNWFNcE11bWI2MER3cWN4U0k0TjZB?oc=5",
+          "dominio": "g1.globo.com",
+          "data": "2026-12-02",
+          "trecho": "Escala 6x1: Dino dá cinco dias para governo explicar regras de decreto de Lula",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 6,
+          "titulo": "Fim da escala 6x1: Flávio Dino dá cinco dias para governo explicar regras de transição",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOUJqTmR3UFJmQXNJRlg3N19Pb010SXpDZFliVURwdEh4bTktTDU2SjNUZllUclNjOS1tWUFRM3RRZ3dleVowejB0X0RWaldrdDFWaGxRQ0VuWHJydHlCaVFGX0gwOWQ0LVo3bU9LVElZRVBaRW5JbHJTM2FiTVM4UVcxZG51NkhKajd2ZHVzc3VqRWJVQmE0UWRUc3d6R1BVMWZkODBrTXVHT1JLUVlQMg?oc=5",
+          "dominio": "exame.com",
+          "data": "2026-12-02",
+          "trecho": "Fim da escala 6x1: Flávio Dino dá cinco dias para governo explicar regras de transição",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 7,
+          "titulo": "Dino dá 5 dias para governo explicar atos que regulamentaram o fim da 6x1",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYkROdUZhVno0c3l5NmNycjdoWDVnQm5pZkdPeTNxdFNWU3R1eFIzWnl1MDlZYlZaSEFFNXpGanh3elk0UjhPZkgySExsc0pkdEwtcE9rZHl6Y0NhVTUzcnlnVWJRWjhrWjJKUzdRY3NRdnZSVWN6bUM4bW11b2ZRaWRSc2dRQXdaOHloV0JuUXBJZTg0RjFQX3VBcUJ6WDEwSF9lb2Y5RmJ2RXBJNUVEbm1R?oc=5",
+          "dominio": "cnnbrasil.com.br",
+          "data": "2026-12-02",
+          "trecho": "Dino dá 5 dias para governo explicar atos que regulamentaram o fim da 6x1",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [
+    {
+      "manchete": "PL das Big Techs opõe relator e deputados em debate sobre censura",
+      "veiculo": "O Antagonista",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPd0tGa2g5azNNSWlzZlJSZjUwb2V6RG9aeDV5R0dkc1ZBbFcyWFpzUVd5SFBqeWFVNW0wcEY3QUpDUUpBSkwxODFHdEEzMWJSWFNMVVBTdmY5QVFGMmJwb3lTQ19mY1lJVkVWYVJ6eVhHQV90d216NnJjTWlFcy1SOGRuMkNsSHFyaXNDbDZaZ2RvOE5qUlZGUmVSU3FMRTlVRmU0?oc=5",
+      "assunto": "Projeto de lei das Big Techs divide deputados em debate sobre censura",
+      "editoria": "costumes",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O Projeto de Lei 4.675/2025, conhecido como PL das Big Techs ou PL dos Mercados Digitais, avança na Câmara dos Deputados em dezembro de 2026.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "independentes": 4,
+            "oficial": false,
+            "veiculos": [
+              "011news.com.br",
+              "lexlegal.com.br",
+              "otempo.com.br",
+              "oantagonista.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A proposta amplia os poderes do Conselho Administrativo de Defesa Econômica (Cade) para prevenir práticas que prejudiquem a concorrência e regular mercados digitais.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              2
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "lexlegal.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O relator da proposta é o deputado Aliel Machado (PV-PR).",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "011news.com.br",
+              "lexlegal.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O debate sobre o projeto opõe o relator e parlamentares, envolvendo discussões sobre regulação, censura e os poderes estatais.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1,
+              2,
+              4
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "011news.com.br",
+              "lexlegal.com.br",
+              "oantagonista.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "O Projeto de Lei 4.675/2025 (PL das Big Techs) avança na Câmara dos Deputados em dezembro de 2026, gerando debate e divergências entre o relator e parlamentares sobre os rumos da proposta.",
+        "ressalvas": "O texto detalhado das discussões específicas sobre censura relatadas na manchete possui pouca profundidade nas matérias de apoio, focando majoritariamente nas questões de concorrência e atuação do Cade.",
+        "lados": "Segundo as matérias, de um lado o relator e defensores da proposta argumentam que o texto trata de concorrência econômica e pode gerar economia expressiva para consumidores e pequenos empresários. De outro, a oposição e parlamentares resistem à ampliação de poderes regulatórios do Estado e levantam alertas sobre riscos de censura e intervenção.",
+        "data_do_fato": "02/12/2026 e 03/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está confirmado pelas matérias recentes que tratam do avanço do PL das Big Techs e da divisão entre os deputados.",
+        "ajustes": [
+          "rebaixei \"A proposta amplia os poderes do Conselho Administr…\" (só 1 veículo independente, sem fonte oficial)",
+          "rebaixei \"O relator da proposta é o deputado Aliel Machado (…\" (só 0 veículo reconhecido entre 011news.com.br, lexlegal.com.br)",
+          "rebaixei \"O debate sobre o projeto opõe o relator e parlamen…\" (só 0 veículo reconhecido entre 011news.com.br, lexlegal.com.br, oantagonista.com.br)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "PL das Big Techs avança na Câmara sob alertas de censura e intervenção ...",
+          "url": "https://011news.com.br/pl-das-big-techs-avanca-na-camara-sob-alertas-de-censura-e-intervencao-estatal",
+          "dominio": "011news.com.br",
+          "data": "Wed, 02 Dec 2026 19:00:00 GMT",
+          "trecho": "O Projeto de Lei 4.675/2025, apelidado de “PL das Big Techs” e enviado ... Deputados nesta quarta-feira (2). Relatada pelo deputado Aliel Machado (PV",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Câmara deve votar PL das big techs nesta semana: entenda o projeto e o que pode mudar – Lex Legal",
+          "url": "https://lexlegal.com.br/camara-deve-votar-pl-das-big-techs-nesta-semana-entenda-o-projeto-e-o-que-pode-mudar",
+          "dominio": "lexlegal.com.br",
+          "data": "Tue, 01 Dec 2026 09:00:00 GMT",
+          "trecho": "O governo Lula e parlamentares de esquerda defendem que a concentração econômica limita a capacidade de crescimento das empresas brasileiras e aumenta a dependência tecnológica do país. Na oposição, incluindo setores da extrema direita bolsonarista, há resistência à ampliação dos poderes regulatórios do Estado e questionamentos sobre possíveis interferências no funcionamento das plataformas. [...] Veja também: Big techs dos EUA influenciaram sanção de Trump contra o Brasil Caso seja aprovado por maioria simples na Câmara, o projeto seguirá para o Senado. O resultado da discussão determinará o grau de intervenção que o Brasil poderá exercer sobre empresas que controlam parte da infraestrutura econômica digital do país. O desafio será impedir abusos de poder econômico sem criar obstáculos à inovação, à livre iniciativa e à entrada de novos concorrentes. [...] “A regulação da comunicação so",
+          "completo": "Câmara deve votar PL das big techs nesta semana: entenda o projeto e o que pode mudar Câmara deve votar PL das big techs nesta semana: entenda o projeto e o que pode mudar Da Redação de LexLegal Um pequeno empresário que depende de aplicativos para vender seus produtos tem pouca margem para negociar as taxas cobradas pelas plataformas. Um desenvolvedor que pretende comercializar um aplicativo precisa obedecer às regras impostas pelas empresas que controlam as lojas digitais. Para os consumidores, a concentração desses mercados pode significar preços maiores, menos opções de serviços e dificuldades para trocar de fornecedor. É sobre essas relações comerciais que a Câmara dos Deputados deve decidir nesta semana, com a previsão de votação do Projeto de Lei 4.675/2025, conhecido como PL dos Mercados Digitais. A proposta amplia os poderes do Conselho Administrativo de Defesa Econômica (Cade) para prevenir práticas que prejudiquem a concorrência e estabelece a possibilidade de impor obrigações específicas às grandes empresas de tecnologia. Leia também: Precisamos regular as big techs, mas também refletir sobre o papel do Cade A previsão de votação foi anunciada pelo relator, deputado Aliel Machado (PV-PR), após negociação com o presidente da Câmara, Hugo Motta (Republicanos-PB). A proposta tramita em regime de urgência, mas ainda enfrenta resistência de parlamentares da oposição e de representantes do setor de tecnologia. “Esse é um projeto que não trata de regulamentação de conteúdo. É um projeto que pode trazer uma economia de até R$ 50 bilhões para os brasileiros, para os pequenos empresários, para os consumidores. É um projeto de lei que vem sendo debatido há mais de dois anos pelo governo federal e depois encaminhado a essa Casa”, afirmou Aliel Machado. A estimativa de economia está associada à expectativa de redução de preços e taxas cobradas pelas plataformas em um ambiente de maior concorrência. Trata-se, entretanto, de uma projeção econômica, e não de uma redução de custos garantida pela legislação. A proposta altera a Lei de Defesa da Concorrência, de 2011, e cria uma estrutura especializada em mercados digitais dentro do Cade. A principal mudança está na possibilidade de atuação preventiva do órgão, com a imposição de obrigações destinadas a evitar problemas concorrenciais antes que os prejuízos se consolidem. Atualmente, parte importante da atuação do Cade envolve investigações sobre condutas empresariais e análises de fusões e aquisições. Nos mercados digitais, entretanto, o tempo necessário para concluir uma investigação pode favorecer empresas que já concentram usuários, dados e infraestrutura tecnológica. O projeto estabelece critérios para identificar companhias com relevância sistêmica, expressão utilizada para definir empresas cuja posição econômica permite influenciar o funcionamento de determinados mercados. Entre os requisitos estão faturamento anual superior a R$ 50 bilhões no mundo ou R$ 5 bilhões no Brasil, além de características relacionadas ao controle de mercados, plataformas e ecossistemas digitais. O faturamento, isoladamente, não será suficiente para enquadrar uma empresa. O Cade deverá realizar uma avaliação individualizada, fundamentar suas decisões e assegurar a participação das companhias nos processos administrativos. Google, Apple, Amazon e Mercado Livre podem ser afetados A legislação poderá alcançar empresas que controlam sistemas operacionais, lojas de aplicativos, mecanismos de busca, publicidade digital, comércio eletrônico e serviços de computação em nuvem. Também poderão ser avaliadas plataformas de transporte, hospedagem e entrega de alimentos, como Uber, Airbnb e iFood. Entre as possíveis obrigações estão a transparência de critérios utilizados pelas plataformas, a portabilidade de dados, que permite transferir informações entre serviços, e a interoperabilidade, que possibilita a comunicação entre sistemas de empresas diferentes. O Cade poderá ainda estabelecer restrições ao favorecimento de produtos próprios, à contratação conjunta obrigatória de serviços e ao uso de recursos tecnológicos que direcionem indevidamente as escolhas dos consumidores. Um dos conflitos está na situação de empresas que administram plataformas e, simultaneamente, comercializam produtos ou serviços que concorrem com os de outros fornecedores presentes nesses ambientes. O projeto procura estabelecer limites para essa dupla atuação, sem proibir automaticamente os modelos de negócio existentes. Governo e oposição divergem sobre poderes do Cade A principal divergência política está na extensão das competências que serão atribuídas à autoridade responsável pela defesa da concorrência. O governo Lula e parlamentares de esquerda defendem que a concentração econômica limita a capacidade de crescimento das empresas brasileiras e aumenta a dependência tecnológica do país. Na oposição, incluindo setores da extrema direita bolsonarista, há resistência à ampliação dos poderes regulatórios do Estado e que",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Câmara rejeita adiar PL das big techs, que pode baratear apps e anúncios em até R$ 50 bi por ano",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNSk9JTDBIY3ZxR2hpaVkxa1lrRDBBUlA1TVZNeHBHT094aUFwMURPTEVUeVgwWU80bmg2NUM4VFdYWjNMOXl2cGVMcTlkbXJCNXgwVlRDU1BsSEpfWmxSQTh4aHFSaDg2VVdYVHA1MW1aZGhUaFZRS0FzRm9RWlQtUWE4UDd3U1NQSG1CS3cyc3VmeEYyS3RsVzVWS3FTMmNkZGNZQlAtMlp0ejNleG1lZ1JPUWM5OEZlS1hXdDV3RENWNnc4THI0bUpDNUd6NHdUd2pFelVB?oc=5",
+          "dominio": "otempo.com.br",
+          "data": "2026-12-03",
+          "trecho": "Câmara rejeita adiar PL das big techs, que pode baratear apps e anúncios em até R$ 50 bi por ano",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "PL das Big Techs opõe relator e deputados em debate sobre censura",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPd0tGa2g5azNNSWlzZlJSZjUwb2V6RG9aeDV5R0dkc1ZBbFcyWFpzUVd5SFBqeWFVNW0wcEY3QUpDUUpBSkwxODFHdEEzMWJSWFNMVVBTdmY5QVFGMmJwb3lTQ19mY1lJVkVWYVJ6eVhHQV90d216NnJjTWlFcy1SOGRuMkNsSHFyaXNDbDZaZ2RvOE5qUlZGUmVSU3FMRTlVRmU0?oc=5",
+          "dominio": "oantagonista.com.br",
+          "data": "2026-12-03",
+          "trecho": "PL das Big Techs opõe relator e deputados em debate sobre censura",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 2
+    }
+  ],
+  "roteiro": {
+    "gancho_fala": "O Supremo deu cinco dias para o governo.",
+    "gancho_tela": "Prazo de 5 dias",
+    "cenas": [
+      {
+        "noticia": 1,
+        "fala": "O ministro Flávio Dino determinou o prazo de cinco dias para o governo explicar os atos sobre a escala seis por um. A decisão exige esclarecimentos sobre as regras e a base legal das medidas.",
+        "tela": "A decisão do STF",
+        "editoria": "Trabalho",
+        "destaque": "Cinco dias",
+        "imagens": [
+          "supreme court building brazil",
+          "workplace documents"
+        ],
+        "imagem_ia": "A modern government office desk with documents and a glowing computer screen, soft neutral lighting",
+        "imagem_prompt": "supreme court building brazil"
+      },
+      {
+        "noticia": 1,
+        "fala": "Segundo a determinação oficial, o objetivo é entender a regulamentação e a aplicação das novas regras trabalhistas. O tribunal busca clareza sobre os atos publicados.",
+        "tela": "O pedido do STF",
+        "editoria": "Trabalho",
+        "destaque": "Esclarecimentos",
+        "imagens": [
+          "modern office workers",
+          "business meeting room"
+        ],
+        "imagem_ia": "An office interior with blurred background and a wooden table, professional and clean atmosphere",
+        "imagem_prompt": "modern office workers"
+      },
+      {
+        "noticia": 1,
+        "fala": "A medida coloca foco na transparência das normas anunciadas. O governo agora precisa apresentar os detalhes legais exigidos pela corte.",
+        "tela": "Acompanhamento do tema",
+        "editoria": "Trabalho",
+        "destaque": "Novas regras",
+        "imagens": [
+          "empty parliament hall",
+          "business chart on screen"
+        ],
+        "imagem_ia": "An empty meeting room with rows of chairs and soft natural light coming through a large window",
+        "imagem_prompt": "empty parliament hall"
+      },
+      {
+        "noticia": 1,
+        "fala": "E você? O prazo de cinco dias do Supremo para o governo esclarecer a escala seis por um é adequado? 👇",
+        "tela": "E Você?",
+        "editoria": "Trabalho",
+        "destaque": "Prazo do STF",
+        "imagens": [
+          "question mark sign",
+          "city skyline at dusk"
+        ],
+        "imagem_ia": "A minimalist desk setup with a notebook and a pen under soft warm lighting",
+        "imagem_prompt": "question mark sign"
+      }
+    ],
+    "titulo": "Escala 6x1: STF cobra esclarecimentos do governo | E Você?",
+    "descricao": "O ministro Flávio Dino deu cinco dias para o governo esclarecer as regras sobre o fim da escala 6x1. Qual a sua opinião?",
+    "pergunta": "Escala 6x1: o prazo do STF para explicações é adequado? 👇",
+    "hashtags": [
+      "trabalho",
+      "escala6por1",
+      "stf",
+      "economia"
+    ],
+    "fechamento_fala": "Discorda? Comenta aqui. E segue o E Você? para o próximo debate.",
+    "fechamento_tela": "Discorde à *vontade*",
+    "serie": "Debate do dia"
+  },
+  "duracao_estimada": 50,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-03T19:49:12.075Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-03T19:51:50.231Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-03T19:52:20.796Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- detalhe "
+    },
+    {
+      "ts": "2026-12-03T19:52:26.261Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-03T19:52:28.224Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-03T19:52:28.225Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: O texto da abertura e muito vago e nao revela logo de cara o fato principal sobre a escala 6x1 e o STF.",
+      "revisor: notícia 1: As cenas 2 e 3 repetem o mesmo argumento sobre a exigencia declareza e transparencia nos atos do governo."
+    ],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): revisor: abertura: O texto da abertura e muito vago e nao revela logo de cara o fato principal sobre a escala 6x1 e o STF.",
+      "ficou assim (forma, não conteúdo): revisor: notícia 1: As cenas 2 e 3 repetem o mesmo argumento sobre a exigencia declareza e transparencia nos atos do governo."
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (3 problemas)",
+      "ajustar (2 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-03T19:52:26.261Z"
+  },
+  "versao": 3,
+  "telegram_msg": 10,
+  "mensagens": [
+    9,
+    10
+  ],
+  "aprovada_em": "2026-12-03T19:52:28.224Z",
+  "producao_pedida": "2026-12-03T19:52:28.224Z"
+}
