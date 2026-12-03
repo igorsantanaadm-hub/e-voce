@@ -54,7 +54,7 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
 
 ## Arquitetura
 - **GitHub Actions** faz tudo: `pautas.yml` (16h37 + repescagens 17h17 e 17h47), `cliques.yml`, `producao.yml`, `rotina.yml`,
-  `recepcao.yml`, e os testes manuais (`teste.yml`, `meta.yml`, `buffer.yml`, `amostra_voz.yml`).
+  `recepcao.yml`, `encomenda.yml` (pauta sob encomenda: `/pauta <tema>`, mesmo caminho e mesmo editor), e os testes manuais (`teste.yml`, `meta.yml`, `buffer.yml`, `amostra_voz.yml`).
 - **Telegram** é a interface; a **recepção na Cloudflare** (`cloudflare/`) acorda o robô na hora do clique e do agendamento.
 - **Estado em arquivos no repo**, gravados pelo workflow: `pautas/<id>.json` (um giro), `dados/temas.jsonl`
   (cada manchete usada ou barrada, e por quê), `dados/noticias.jsonl` (o que foi ao ar, com fontes), `dados/videos.jsonl`.

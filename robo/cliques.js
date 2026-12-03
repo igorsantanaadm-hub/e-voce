@@ -1,7 +1,7 @@
 // 👆 Robô E Você? — CLIQUES DO TELEGRAM (motor copiado do Robô Sabia Não?)
 // Roda na hora do clique (recepção da Cloudflare) e, por segurança, de 3 em 3 horas.
 // Botões do giro: ✅ Aprovar · ✏️ Ajustar (nova abertura, mais curto, instrução livre) · 🗑 Descartar
-// Comandos: /fila · /ajuda
+// Comandos: /pauta <assunto> (pauta sob encomenda) · /fila · /ajuda
 // Responder a mensagem de um giro com um texto = pedir um ajuste livre no roteiro.
 // Vídeo aprovado → 📤 Publicar agora · 🕗 Agendar (Instagram e Facebook pela Meta; YouTube e TikTok pelo Buffer).
 // Notícia estraga: depois de "vence_em" (config validade_horas) o robô não publica mais o giro.
@@ -155,7 +155,9 @@ function acaoPublicar(pauta, acao, agora, ctx = {}) {
 // O horário da edição deste giro (se ainda não passou); senão, o próximo horário de edição livre
 function horarioDaEdicao(pauta, cfg, ocupados, agora = new Date()) {
   const iso = pauta.edicao && pauta.edicao.publicar_em;
-  if (iso && Date.parse(iso) > new Date(agora).getTime() + 5 * 60000) return iso;
+  // nunca dois vídeos no mesmo horário (ex.: pauta sob encomenda e giro do dia na mesma edição): ocupado → próximo livre
+  const ocupado = iso && (ocupados || []).some(o => Date.parse(o) === Date.parse(iso));
+  if (iso && !ocupado && Date.parse(iso) > new Date(agora).getTime() + 5 * 60000) return iso;
   return ag.proximoLivre(cfg, ocupados, new Date(agora));
 }
 
@@ -264,12 +266,14 @@ function resumoFila(pautas) {
 }
 
 const AJUDA = ['🤖 Comandos do Robô E Você?',
+  '/pauta <assunto> — o robô faz um debate com esse tema AGORA, com as regras de sempre (ex.: /pauta fim da escala 6x1). ' +
+    'Entra na edição das 19h de amanhã (ou na próxima livre); o debate de hoje continua.',
   '/fila — como estão os giros (esperando, em produção, agendados)',
   '/ajuda — esta lista',
   '',
   'Para ajustar o texto de um giro com suas palavras: responda a mensagem do giro.',
   'Para trocar uma foto: responda a mensagem do VÍDEO com "cena 2: termos em inglês".',
-  'Os giros chegam às 5h37 (edição da manhã) e às 15h37 (edição da noite).'].join('\n');
+  'O debate do dia chega por volta das 16h37 (publica às 19h).'].join('\n');
 
 // ------------------------------------------------------------------ Telegram
 async function botoesNaMensagem(msgId, botoes) {
@@ -489,6 +493,16 @@ async function agendarPeloRevisor(cfg) {
   }
 }
 
+// Registros que a pauta sob encomenda deixou para dados/ (memória de assuntos, notícias aprovadas): grava e apaga da pauta
+function gravarPendentes(pautas = todasPautas()) {
+  for (const p of pautas) {
+    if (!p.dados_pendentes) continue;
+    for (const reg of p.dados_pendentes) if (c.ARQ[reg.arquivo]) c.acrescentarJsonl(c.ARQ[reg.arquivo], reg.dados);
+    delete p.dados_pendentes;
+    salvarPauta(p);
+  }
+}
+
 // a produção está rodando ou na fila do GitHub? (para não pedir de novo à toa)
 async function producaoRodando() {
   const repo = process.env.GITHUB_REPOSITORY, token = process.env.GITHUB_TOKEN;
@@ -582,6 +596,18 @@ async function principal() {
         await avisarAgenda(pauta.id, pauta.agendado);
         await c.telegram(res.mensagem, PRONTA(pauta.id));
         await pacoteBuffer(pauta, pauta.agendado);
+      } else if (cmd && cmd.comando === 'pauta') {
+        // pauta sob encomenda: chama o workflow "Pauta sob encomenda", que faz UM giro com esse assunto agora
+        const pedido = require('./encomenda').limparPedido(cmd.resto);
+        if (!pedido) { await c.telegram('Escreva o assunto depois do comando. Ex.: /pauta fim da escala 6x1'); continue; }
+        if (await c.dispararWorkflow('encomenda.yml', { pauta: pedido, origem: 'telegram' })) {
+          await c.telegram('📝 Pauta recebida: "' + pedido.slice(0, 200) + '".\nO robô vai checar agora, com as regras de sempre (os dois lados, ' +
+            '2 veículos ou fonte oficial) e o editor automático. O resultado chega aqui em uns 5 a 10 minutos; se não passar, ele explica o motivo.');
+        } else {
+          // não deu para chamar agora: o pedido fica escrito aqui para você mandar de novo ou rodar pelo GitHub
+          await c.telegram('⚠️ Não consegui começar a pauta "' + pedido.slice(0, 200) + '" agora. Mande o /pauta de novo daqui a pouco, ' +
+            'ou faça pelo GitHub: aba Actions → "Pauta sob encomenda" → "Run workflow".');
+        }
       } else if (cmd && cmd.comando === 'fila') {
         await c.telegram(resumoFila(todasPautas()));
       } else if (m.reply_to_message) {
@@ -616,6 +642,9 @@ async function principal() {
       process.exitCode = 1;
     }
   }
+
+  // pauta sob encomenda: o encomenda.yml não grava em dados/ (roda fora do grupo "giro-dados"); quem grava é esta rodada
+  gravarPendentes();
 
   // vídeos aprovados pelo agente revisor: agendar no horário da edição
   await agendarPeloRevisor(cfg);
@@ -663,4 +692,4 @@ if (require.main === module) {
     .catch(async e => { await c.avisarErro('cliques', e); process.exit(1); });
 }
 module.exports = { lerCallback, lerComando, aplicarAcao, trocarImagem, registrosNoticias, resumoFila, pautaDaMensagem, lerHorarioEscrito,
-  motivoNaoPublica, vencida, horarioDaEdicao, textoBuffer, planoDoRevisor, principal, confirmar, BOTOES, SUBMENU, PRONTA, AGENDA, BUFFER };
+  motivoNaoPublica, vencida, horarioDaEdicao, textoBuffer, planoDoRevisor, gravarPendentes, principal, confirmar, BOTOES, SUBMENU, PRONTA, AGENDA, BUFFER };

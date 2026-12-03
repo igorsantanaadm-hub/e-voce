@@ -1,0 +1,88 @@
+name: Pauta sob encomenda
+
+# Você manda o tema e o robô faz UM debate com ele, pelo mesmo caminho das pautas do dia (triagem, checagem dos
+# dois lados, roteiro, travas e o editor automático). Entra na próxima edição das 19h que ainda não tem giro.
+# Dois jeitos de pedir:
+#   - aqui: aba Actions → "Pauta sob encomenda" → "Run workflow" → escreva o tema → botão verde
+#   - no Telegram: /pauta <tema>   (o robô dos cliques chama este workflow)
+on:
+  workflow_dispatch:
+    inputs:
+      pauta:
+        description: 'Tema ou fato do debate (ex.: fim da escala 6x1)'
+        type: string
+        required: true
+      origem:
+        description: 'De onde veio o pedido (não precisa mexer)'
+        type: string
+        default: github
+
+permissions:
+  contents: write         # para salvar a pauta no repositório
+  actions: write          # para chamar a produção do vídeo quando o editor aprova
+
+# Grupo próprio: o pedido nunca é cancelado por um clique que chegue enquanto ele espera
+# (no grupo "giro-dados", um clique na fila cancelaria o pedido pendente).
+# Por isso ele só grava pautas/<id>.json; o que vai para dados/ o robô dos cliques grava depois.
+concurrency:
+  group: evoce-encomenda
+  cancel-in-progress: false
+
+jobs:
+  encomenda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}              # reserva da IA (grátis): entra se o Gemini falhar
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}                # chamar a produção do vídeo
+      # o texto entra por variável (nunca colado direto no comando), para nenhum caractere virar comando
+      PAUTA: ${{ inputs.pauta }}
+      ORIGEM: ${{ inputs.origem }}
+    steps:
+      - name: Baixar o código (sempre a versão mais nova)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Testar as regras (se falhar, o robô não roda)
+        run: npm test
+
+      - name: Montar o debate (checagem e editor automático)
+        run: node robo/encomenda.js
+
+      - name: Salvar a pauta (antes de mandar, para os botões já acharem ela)
+        id: salvar
+        run: |
+          git config user.name "robo-evoce"
+          git config user.email "robo-evoce@users.noreply.github.com"
+          git add pautas 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "encomenda: pauta de $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)" && git pull --rebase --autostash && git push)
+
+      - name: Mandar no Telegram
+        run: node robo/encomenda.js --enviar
+
+      - name: Salvar o número da mensagem
+        id: salvar2
+        run: |
+          git add pautas 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "encomenda: enviada" && git pull --rebase --autostash && git push)
+
+      - name: Chamar a produção do vídeo (se o editor aprovou)
+        run: node robo/encomenda.js --produzir
+
+      - name: Avisar no Telegram se não conseguiu salvar
+        if: failure() && (steps.salvar.outcome == 'failure' || steps.salvar2.outcome == 'failure')
+        run: node robo/aviso.js "salvar no repositório (pauta sob encomenda)" "O robô trabalhou, mas não conseguiu gravar o resultado no GitHub (git push). Abra a aba Actions e veja o passo 'Salvar'."

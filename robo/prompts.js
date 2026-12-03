@@ -139,4 +139,15 @@ sem revisão humana. Você recebe os FATOS CHECADOS da notícia, a narração e 
   com erro de português ou número diferente dos fatos. Se estiver bom, lista vazia. Não invente problema nem aponte gosto.
 Responda em JSON.`;
 
-module.exports = { TRIAGEM, CHECAGEM, ROTEIRO, REVISAO, REVISOR_FINAL, REVISOR_VIDEO, REVISOR_QUADROS };
+// Pauta sob encomenda (03/12/2026): o Igor manda um assunto (/pauta no Telegram) e a IA só o transforma numa manchete,
+// no formato que a triagem e a checagem recebem. Ela NÃO checa nada: quem decide se vira pauta é a checagem, como sempre.
+const ENCOMENDA = `Você é o editor-chefe do "E Você?" (os temas que dividem o Brasil, com dados e fontes; o canal nunca toma lado).
+O dono do canal mandou um pedido de pauta, em poucas palavras. Transforme o pedido em UMA manchete de notícia para a
+equipe pesquisar e checar:
+- titulo: a manchete, neutra e sem adjetivo, do jeito que um jornal escreveria (até 15 palavras). Use só o que o pedido diz:
+  NÃO invente número, data, nome nem resultado. Se o pedido é só um tema ("escala 6x1"), escreva o tema em forma de
+  manchete do que está em discussão (ex.: "Proposta que acaba com a escala 6x1 divide opiniões").
+- assunto: o tema em até 12 palavras, neutro, bom para buscar matérias sobre ele (palavras que os jornais usariam).
+Não opine, não tome lado e não diga se o tema serve: isso é decidido depois, pelas regras do canal.`;
+
+module.exports = { TRIAGEM, CHECAGEM, ROTEIRO, REVISAO, REVISOR_FINAL, REVISOR_VIDEO, REVISOR_QUADROS, ENCOMENDA };

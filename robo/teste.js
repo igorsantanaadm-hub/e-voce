@@ -823,6 +823,58 @@ t('editor: acha onde está o problema e corta a notícia', () => {
   assert.ok(!p.noticias.some(n => n.n === 2) && p.cortadas[0].n === 2 && p.cortes === 1);
 });
 
+// ================================================================== pauta sob encomenda (/pauta, 03/12/2026)
+t('encomenda: entra na primeira edição sem giro; nunca dois vídeos no mesmo horário', () => {
+  const agora = new Date('2026-12-03T13:00:00Z');   // 10h de Brasília
+  const hoje19 = '2026-12-03T22:00:00.000Z', amanha19 = '2026-12-04T22:00:00.000Z';
+  const giro = (iso, status = 'aguardando') => ({ edicao: { publicar_em: iso }, status });
+  assert.strictEqual(pa.edicaoLivre(cfgReal, [], agora).publicar_em, hoje19, 'sem giro: a edição de hoje');
+  assert.strictEqual(pa.edicaoLivre(cfgReal, [giro(hoje19)], agora).publicar_em, amanha19, 'hoje já tem giro: amanhã');
+  assert.strictEqual(pa.edicaoLivre(cfgReal, [giro(hoje19, 'descartada')], agora).publicar_em, hoje19, 'giro descartado libera a edição');
+  assert.strictEqual(pa.edicaoLivre(cfgReal, [giro(hoje19), giro(amanha19)], agora).publicar_em, '2026-12-05T22:00:00.000Z');
+  // encomenda (desdeAmanha): o debate de hoje fica; o pedido vai para a 1ª edição livre a partir de amanhã
+  assert.strictEqual(pa.edicaoLivre(cfgReal, [], agora, true).publicar_em, amanha19, 'pedido de manhã: amanhã, não hoje');
+  assert.strictEqual(pa.edicaoLivre(cfgReal, [giro(amanha19)], agora, true).publicar_em, '2026-12-05T22:00:00.000Z', 'amanhã ocupado: depois de amanhã');
+  assert.strictEqual(pa.edicaoLivre(cfgReal, [], new Date('2026-12-04T01:00:00Z'), true).publicar_em, amanha19, '22h do dia 3: dia 4');
+  // a encomenda ocupa a edição: a rodada normal daquela edição vê que já tem giro e não faz outro
+  assert.ok(pa.jaTemGiro([Object.assign(giro(hoje19), { encomenda: { pedido: 'x' } })], { publicar_em: hoje19 }));
+  // um tema em 4 partes entra uma vez só no giro (antes vinha repetido 4 vezes)
+  assert.strictEqual(pa.separarNoticias([{ n: 1 }], { cenas: [{ noticia: 1 }, { noticia: 1 }, { noticia: 1 }] }).usadas.length, 1);
+  // agendamento: horário da edição já ocupado por outro vídeo → próximo horário livre
+  const p = pautaTeste();
+  assert.strictEqual(k.horarioDaEdicao(p, cfg, [], new Date('2026-11-24T09:00:00Z')), '2026-11-24T10:30:00.000Z');
+  assert.strictEqual(k.horarioDaEdicao(p, cfg, ['2026-11-24T10:30:00Z'], new Date('2026-11-24T09:00:00Z')), '2026-11-24T21:30:00.000Z');
+});
+
+t('encomenda: /pauta, pedido limpo, mensagem do Telegram e workflow seguro', () => {
+  const en = require('./encomenda');
+  assert.deepStrictEqual(k.lerComando('/pauta fim da escala 6x1'), { comando: 'pauta', resto: 'fim da escala 6x1' });
+  assert.strictEqual(en.limparPedido('  fim   da\n escala 6x1 '), 'fim da escala 6x1');
+  assert.strictEqual(en.limparPedido('   '), '');
+  assert.strictEqual(en.limparPedido('a'.repeat(900)).length, en.LIMITE);
+  // aprovada pelo editor: o giro completo, a decisão e o aviso da produção
+  const p = Object.assign(pautaTeste(), { status: 'aprovada',
+    encomenda: { pedido: 'fim da escala 6x1', modo: 'sozinho', decisao: { acao: 'aprovar', motivos: [], avisos: [] }, repetido: true } });
+  const txt = en.textoEncomenda(p);
+  assert.ok(txt.includes('você pediu: "fim da escala 6x1"') && txt.includes('Roteiro') && txt.includes('Editor aprovou') && txt.includes('produção'));
+  assert.ok(txt.includes('parecido com um que já foi ao ar'));
+  // descartada pelo editor: explica o motivo e não mostra roteiro
+  const d = Object.assign(pautaTeste(), { status: 'descartada',
+    encomenda: { pedido: 'x', modo: 'sozinho', decisao: { acao: 'descartar', motivos: ['opinião na notícia 1'] } } });
+  const td = en.textoEncomenda(d);
+  assert.ok(td.includes('opinião na notícia 1') && td.includes('Não vira vídeo') && !td.includes('Roteiro'));
+  // workflow: texto só por env, grupo próprio, testes antes, salva só pautas/
+  const txtYml = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'encomenda.yml'), 'utf8');
+  const wf = require('js-yaml').load(txtYml);
+  const job = wf.jobs.encomenda;
+  assert.ok(wf.on.workflow_dispatch.inputs.pauta.required);
+  assert.strictEqual(job.env.PAUTA, '${{ inputs.pauta }}');
+  assert.ok(job.steps.every(s => !String(s.run || '').includes('inputs.')), 'pedido colado no comando');
+  assert.ok(wf.concurrency.group !== 'giro-dados' && wf.concurrency['cancel-in-progress'] === false);
+  assert.ok(job.steps.some(s => s.run === 'npm test'));
+  assert.ok(job.steps.filter(s => /git add/.test(s.run || '')).every(s => /git add pautas 2/.test(s.run) && !/dados/.test(s.run)));
+});
+
 // ================================================================== largada (Cloudflare, 02/12/2026)
 t('largada: cada horário do config.yml tem o cron de reserva no pautas.yml (Brasília = UTC−3)', () => {
   const yml = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'pautas.yml'), 'utf8');

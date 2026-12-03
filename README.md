@@ -9,6 +9,10 @@ Os temas que dividem o Brasil, com dados e fontes. Aqui o debate é seu: discord
 4. O **editor automático** (`robo/revisor.js`) confere, manda produzir, assiste o vídeo e agenda para **19h**:
    Instagram e Facebook pela Meta, YouTube e TikTok pelo Buffer. O Igor só recebe os avisos no Telegram.
 
+**Pauta sob encomenda:** mande `/pauta <tema>` no Telegram (ou rode "Pauta sob encomenda" na aba Actions). O robô faz um
+debate com esse tema pelo mesmo caminho (triagem, checagem dos dois lados, roteiro, editor automático) e ele entra na
+primeira edição das 19h livre a partir de amanhã (o debate de hoje continua). Se o tema não passar, o robô explica o motivo no Telegram.
+
 Para ligar: `docs/configurar.md`. Regras e arquitetura: `CLAUDE.md`. Cotas grátis: `docs/custos.md`.
 
 Testes (sem internet e sem chaves): `npm test`.

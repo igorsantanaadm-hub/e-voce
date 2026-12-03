@@ -27,6 +27,18 @@ function lerPautas() {
 }
 const jaTemGiro = (pautas, edicao) => pautas.some(p => p.edicao && p.edicao.publicar_em === edicao.publicar_em && p.status !== 'descartada');
 
+// Primeira edição (de hoje em diante) que ainda não tem giro. A pauta sob encomenda (encomenda.js) entra nela:
+// o canal segue com 1 debate por edição, e a rodada normal daquela edição vê que já tem giro e não faz outro.
+// desdeAmanha (pauta sob encomenda, decisão do Igor 03/12/2026): o pedido SOMA, não troca o debate de hoje,
+// então pula as edições do dia do pedido e vai para a primeira livre a partir de amanhã.
+function edicaoLivre(cfg, pautas, agora = new Date(), desdeAmanha = false) {
+  const diaDoPedido = c.novoId(0, agora);
+  const ocupada = e => jaTemGiro(pautas, e) || (desdeAmanha && c.novoId(0, new Date(e.publicar_em)) === diaDoPedido);
+  let e = ag.edicaoDaRodada(cfg, agora);
+  for (let i = 0; e && i < 60 && ocupada(e); i++) e = ag.edicaoDaRodada(cfg, new Date(Date.parse(e.publicar_em) - 20 * 60000));
+  return e;
+}
+
 // Próximo número de pauta do dia
 function proximoNumero(agora = new Date()) {
   const prefixo = c.novoId(0, agora).replace(/-0$/, '-');
@@ -207,7 +219,8 @@ function arrumarRoteiro(k, noticias, serie, porNoticia = 1) {
 
 // Notícias que entraram no roteiro (na ordem dele) e as que a IA deixou de fora (ficam guardadas para um ajuste)
 function separarNoticias(todas, roteiro) {
-  const usadas = (roteiro.cenas || []).map(x => todas.find(n => n.n === x.noticia)).filter(Boolean);
+  // sem repetir: no E Você? o mesmo tema tem várias partes (cenas_por_noticia), mas entra uma vez só no giro
+  const usadas = [...new Set((roteiro.cenas || []).map(x => todas.find(n => n.n === x.noticia)).filter(Boolean))];
   return { usadas, fora: todas.filter(n => !usadas.includes(n)) };
 }
 
@@ -247,6 +260,64 @@ async function refazerRoteiro(cfg, pauta, instrucao) {
   pauta.alertas = r.travas(novo, pauta.noticias, cfg).concat(await revisar(cfg, novo, pauta.noticias));
   (pauta.historico = pauta.historico || []).push({ ts: new Date().toISOString(), acao: 'ajuste: ' + instrucao.slice(0, 120) });
   return pauta;
+}
+
+// ------------------------------------------------------------------ peças do giro (usadas pela rodada e pela pauta sob encomenda)
+// Notícia que passou na checagem, no formato que o giro guarda
+function noticiaAprovada(x, checagem, fontes) {
+  return { manchete: x.titulo, veiculo: x.veiculo, link: x.link, assunto: x.assunto, editoria: x.editoria, nota: x.nota, violencia: !!x.violencia, checagem,
+    fontes: fontes.map(({ n, titulo, url, dominio, data, trecho, completo, manchete }) => ({ n, titulo, url, dominio, data, trecho, completo, manchete: !!manchete })) };
+}
+
+// Roteiro + travas + revisão: o giro pronto (ainda "aguardando"; quem decide é o agente revisor ou o Igor)
+async function montarGiro(cfg, candidatas, edicao, id, agora = new Date()) {
+  const hoje = agora.toISOString();
+  const roteiro = await escrever(cfg, candidatas, edicao);
+  // a IA escolhe as notícias e a ordem de impacto: o giro guarda as usadas (na ordem dela) e as que ficaram de fora
+  const { usadas: noticias, fora: noticiasFora } = separarNoticias(candidatas, roteiro);
+  return {
+    id, criada_em: hoje, status: 'aguardando', categoria: 'giro', edicao,
+    // vale X horas depois de criado, e nunca menos que 1 h depois do horário da edição (giro feito à mão de manhã para a noite)
+    vence_em: new Date(Math.max(agora.getTime() + (cfg.validade_horas || 9) * 3600000, Date.parse(edicao.publicar_em) + 3600000)).toISOString(),
+    tema: noticias.map(n => n.assunto).join(' · '),
+    noticias, noticias_fora: noticiasFora, roteiro, duracao_estimada: r.estimarDuracao(roteiro),
+    alertas: r.travas(roteiro, noticias, cfg).concat(await revisar(cfg, roteiro, noticias)),
+    historico: [{ ts: hoje, acao: 'criada' }],
+  };
+}
+
+// Registros para dados/: { arquivo, dados }. Quem grava é gravarRegistros (ou, na encomenda, o cliques.js depois)
+const registrosDoGiro = (pauta, quando) => pauta.noticias.map(n => ({ arquivo: 'temas', dados: { data: quando, id: pauta.id, manchete: n.manchete,
+  veiculo: n.veiculo, link: n.link, assunto: n.assunto, editoria: n.editoria, nota: n.nota, status: 'no_giro' } }));
+const gravarRegistros = regs => { for (const reg of regs || []) c.acrescentarJsonl(c.ARQ[reg.arquivo], reg.dados); };
+
+// Agente revisor (config.yml → revisor): revisa, corrige, corta e decide. Devolve { modo, decisao, registros }.
+// Em "desligado", decisao = null (o Igor decide pelos botões).
+async function passarNoRevisor(cfg, pauta) {
+  const rv = require('./revisor');
+  const modo = rv.modo(cfg);
+  if (modo === 'desligado') return { modo, decisao: null, registros: [] };
+  // quantos giros desta edição o editor já descartou (no 3º, o giro sai com o que tem)
+  pauta.descartes_edicao = lerPautas().filter(p => p.edicao && p.edicao.publicar_em === pauta.edicao.publicar_em && p.status === 'descartada').length;
+  // se o revisor quebrar (IA fora do ar), decide pelas travas do código: o giro não fica esperando ninguém
+  let decisao;
+  try { decisao = await rv.revisarPauta(cfg, pauta); }
+  catch (e) { c.log('revisor quebrou: ' + e.message); decisao = rv.decidirSemRevisor(pauta, cfg); }
+  const registros = (pauta.cortadas || []).map(n => ({ arquivo: 'temas', dados: { data: new Date().toISOString(), id: pauta.id, manchete: n.manchete,
+    veiculo: n.veiculo, link: n.link, assunto: n.assunto, editoria: n.editoria, status: 'barrada', motivo: 'cortada pelo editor: ' + (n.motivos || []).join(' · ').slice(0, 200) } }));
+  return { modo, decisao, registros };
+}
+
+// Aprovado pelo revisor: o mesmo caminho do ✅ Aprovar. Devolve os registros para dados/.
+function aprovarPeloRevisor(pauta) {
+  const res = require('./cliques').aplicarAcao(pauta, 'ap', c.horaBR(), new Date().toISOString());
+  if (!res.salvar) throw new Error('o revisor aprovou, mas a pauta não aceitou: ' + res.aviso);
+  pauta.historico.push({ ts: new Date().toISOString(), acao: 'aprovada pelo agente revisor' });
+  return res.registros || [];
+}
+function descartarPeloEditor(pauta) {
+  pauta.status = 'descartada';
+  pauta.historico.push({ ts: new Date().toISOString(), acao: 'descartada pelo editor' });
 }
 
 // ------------------------------------------------------------------ mensagem do Telegram
@@ -326,8 +397,7 @@ async function principal() {
         c.acrescentarJsonl(c.ARQ.temas, Object.assign(registro, { status: 'barrada', motivo: 'checagem: ' + String(checagem.motivo).slice(0, 200) }));
         continue;
       }
-      aprovadas.push({ manchete: x.titulo, veiculo: x.veiculo, link: x.link, assunto: x.assunto, editoria: x.editoria, nota: x.nota, violencia: !!x.violencia, checagem,
-        fontes: fontes.map(({ n, titulo, url, dominio, data, trecho, completo, manchete }) => ({ n, titulo, url, dominio, data, trecho, completo, manchete: !!manchete })) });
+      aprovadas.push(noticiaAprovada(x, checagem, fontes));
     } };
     const ordem = ordemDeChecagem(escolhidas, escolhidas.length);
     const limite = cfg.candidatas_checadas || 8, extras = cfg.candidatas_extras || 8;
@@ -357,46 +427,23 @@ async function principal() {
 
     // 4 e 5. roteiro e revisão
     passo = 'roteiro';
-    const candidatas = r.escolherNoticias(aprovadas, meta);
-    const roteiro = await escrever(cfg, candidatas, edicao);
-    // a IA escolhe de 3 a 5 e a ordem de impacto: o giro guarda as usadas (na ordem dela) e as que ficaram de fora
-    const { usadas: noticias, fora: noticiasFora } = separarNoticias(candidatas, roteiro);
-    const id = c.novoId(proximoNumero(agora), agora);
-    const pauta = {
-      id, criada_em: hoje, status: 'aguardando', categoria: 'giro', edicao,
-      // vale X horas depois de criado, e nunca menos que 1 h depois do horário da edição (giro feito à mão de manhã para a noite)
-      vence_em: new Date(Math.max(agora.getTime() + (cfg.validade_horas || 9) * 3600000, Date.parse(edicao.publicar_em) + 3600000)).toISOString(),
-      tema: noticias.map(n => n.assunto).join(' · '),
-      noticias, noticias_fora: noticiasFora, roteiro, duracao_estimada: r.estimarDuracao(roteiro),
-      alertas: r.travas(roteiro, noticias, cfg).concat(await revisar(cfg, roteiro, noticias)),
-      historico: [{ ts: hoje, acao: 'criada' }],
-    };
+    const pauta = await montarGiro(cfg, r.escolherNoticias(aprovadas, meta), edicao, c.novoId(proximoNumero(agora), agora), agora);
+    const id = pauta.id, noticias = pauta.noticias;
     c.salvarJson(path.join(c.ARQ.pautas, id + '.json'), pauta);
-    for (const n of noticias) c.acrescentarJsonl(c.ARQ.temas, { data: hoje, id, manchete: n.manchete, veiculo: n.veiculo, link: n.link,
-      assunto: n.assunto, editoria: n.editoria, nota: n.nota, status: 'no_giro' });
+    gravarRegistros(registrosDoGiro(pauta, hoje));
 
     // 6. agente revisor (config.yml → revisor): revisa, corrige e decide no lugar do Igor
+    passo = 'revisor';
     const rv = require('./revisor');
-    const modoRev = rv.modo(cfg);
-    let decisao = null;
-    if (modoRev !== 'desligado') {
-      passo = 'revisor';
-      // quantos giros desta edição o editor já descartou (no 3º, o giro sai com o que tem)
-      pauta.descartes_edicao = lerPautas().filter(p => p.edicao && p.edicao.publicar_em === edicao.publicar_em && p.status === 'descartada').length;
-      // se o revisor quebrar (IA fora do ar), decide pelas travas do código: o giro não fica esperando ninguém
-      try { decisao = await rv.revisarPauta(cfg, pauta); }
-      catch (e) { c.log('revisor quebrou: ' + e.message); decisao = rv.decidirSemRevisor(pauta, cfg); }
-      for (const n of pauta.cortadas || []) c.acrescentarJsonl(c.ARQ.temas, { data: new Date().toISOString(), id, manchete: n.manchete, veiculo: n.veiculo,
-        link: n.link, assunto: n.assunto, editoria: n.editoria, status: 'barrada', motivo: 'cortada pelo editor: ' + (n.motivos || []).join(' · ').slice(0, 200) });
-      c.salvarJson(path.join(c.ARQ.pautas, id + '.json'), pauta);
-    }
+    const { modo: modoRev, decisao, registros: cortadas } = await passarNoRevisor(cfg, pauta);
+    gravarRegistros(cortadas);
+    c.salvarJson(path.join(c.ARQ.pautas, id + '.json'), pauta);
     const aprovaSozinho = modoRev === 'sozinho' && decisao && decisao.acao === 'aprovar';
 
     // 6b. descartado pelo editor (na dúvida, fica de fora): o giro não sai assim, e o robô já busca outro
     if (modoRev === 'sozinho' && decisao && decisao.acao === 'descartar') {
       passo = 'descarte pelo editor';
-      pauta.status = 'descartada';
-      pauta.historico.push({ ts: new Date().toISOString(), acao: 'descartada pelo editor' });
+      descartarPeloEditor(pauta);
       c.salvarJson(path.join(c.ARQ.pautas, id + '.json'), pauta);
       const buscou = await c.dispararWorkflow('pautas.yml', {});
       await c.telegram('🗑 ' + id + ' — ' + rv.textoDecisao(decisao, modoRev) + '\n' +
@@ -416,11 +463,9 @@ async function principal() {
     // 8. aprovada pelo revisor: o mesmo caminho do ✅ Aprovar, e já chama a produção do vídeo
     if (aprovaSozinho) {
       passo = 'aprovação pelo revisor';
-      const res = k.aplicarAcao(pauta, 'ap', c.horaBR(), new Date().toISOString());
-      if (!res.salvar) throw new Error('o revisor aprovou, mas a pauta não aceitou: ' + res.aviso);
-      pauta.historico.push({ ts: new Date().toISOString(), acao: 'aprovada pelo agente revisor' });
+      const registros = aprovarPeloRevisor(pauta);
       c.salvarJson(path.join(c.ARQ.pautas, id + '.json'), pauta);
-      for (const reg of res.registros || []) c.acrescentarJsonl(c.ARQ[reg.arquivo], reg.dados);
+      gravarRegistros(registros);
       // a produção espera esta rodada salvar no repositório (mesmo grupo "giro-dados") e então começa
       if (!(await c.dispararWorkflow('producao.yml', {})))
         await c.avisarErro('revisor — chamar a produção', 'a pauta ' + id + ' foi aprovada, mas não consegui começar a produção. ' +
@@ -439,4 +484,6 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { arrumarRoteiro, separarNoticias, principal, coletar, formatarPauta, escrever, revisar, refazerRoteiro, assuntosUsados, proximoNumero, ordemDeChecagem, jaTemGiro, blocoNoticias };
+module.exports = { arrumarRoteiro, separarNoticias, principal, coletar, formatarPauta, escrever, revisar, refazerRoteiro, assuntosUsados, proximoNumero, ordemDeChecagem, jaTemGiro, blocoNoticias,
+  // usados pela pauta sob encomenda (encomenda.js)
+  lerPautas, edicaoLivre, triagem, pesquisarNoticia, checar, noticiaAprovada, montarGiro, registrosDoGiro, gravarRegistros, passarNoRevisor, aprovarPeloRevisor, descartarPeloEditor };

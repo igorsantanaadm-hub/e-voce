@@ -16,3 +16,9 @@
   "largada": no horário de config.yml → largadas, chama a "Pautas da edição" na hora (repository_dispatch "largada").
 - O cron do pautas.yml fica de reserva; se o giro da edição já existe, a rodada só confere e para. Lógica em
   cloudflare/largada.mjs (testada); a instalação grava os horários no wrangler.toml. Precisa rodar "Instalar a recepção".
+
+## 03/12/2026 — pauta sob encomenda (/pauta)
+- `/pauta <tema>` (ou "Run workflow" do `encomenda.yml`): o tema passa pela mesma triagem, checagem, roteiro e editor automático; não passou → motivo no Telegram.
+- Decisão: 1 debate por edição; a encomenda SOMA (não troca o debate de hoje): ocupa a 1ª edição sem giro a partir de amanhã (`edicaoLivre(..., desdeAmanha)`) e a rodada normal dela não roda. Grupo de concorrência próprio; só grava `pautas/` (dados/ via `dados_pendentes`, gravados pelo cliques.js).
+- [motor] `horarioDaEdicao`: horário já ocupado → próximo livre (nunca 2 vídeos juntos). `separarNoticias` não repete mais o tema das 4 partes.
+- pautas.js: montagem, revisor e aprovação separados em funções (`montarGiro`, `passarNoRevisor`, `aprovarPeloRevisor`) usadas pelos dois.
