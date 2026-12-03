@@ -119,10 +119,13 @@ velocidade_voz: 1.08              # velocidade do Kokoro (1.0 = normal)
 # Buffer (YouTube e TikTok). Instagram e Facebook o robô publica direto, pela Meta.
 # buffer_auto: rede → NOME da conta como aparece no "Teste do Buffer". Vazio = não agenda sozinho.
 # ⚠️ Preencha só depois de rodar o "Teste do Buffer" e conferir o nome (proteção contra postar na conta errada).
-buffer_auto: {}                   # preencha depois do Teste do Buffer, ex.:  tiktok: "nome exato"  e  youtube: "nome exato"
+# Conta do Buffer do E Você?: evocecanal@gmail.com. A chave (BUFFER_API_KEY) foi criada em 03/12/2026 e VENCE EM 03/12/2027:
+# antes disso, gere outra em Buffer → Settings → API e troque o segredo no GitHub.
+buffer_auto:                      # TikTok entra aqui quando for conectado no Buffer (tiktok: "nome exato")
+  youtube: "E Você?"
 # redes que vão no pacote manual (você sobe no Buffer e toca em "✅ Agendado no Buffer")
 youtube_categoria: "25"           # categoria do vídeo no YouTube (obrigatória no Buffer): 25 = Notícias e política
-buffer_manual: []                 # rede que não está em buffer_auto nem aqui NÃO é publicada (hoje: nem YouTube nem TikTok)
+buffer_manual: []                 # rede que não está em buffer_auto nem aqui NÃO é publicada (hoje: o TikTok)
 
 # ---------------------------------------------------------------- travas
 # Palavras que geram ALERTA (o E Você? não toma lado: nada de adjetivo de opinião, rótulo político ofensivo nem imputação de crime)
