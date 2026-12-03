@@ -1,4 +1,4 @@
-// 🖼️ Fotos e VÍDEOS ilustrativos de banco (Pixabay; Pexels se houver chave). Mesmas chaves do Robô Jararaca.
+// 🖼️ Fotos e VÍDEOS ilustrativos de banco (Pixabay). Mesmas chaves do Robô Jararaca.
 // Imagem gerada por IA (robo/imagens.js) é a 1ª opção quando ligada; este arquivo cuida do banco de imagens:
 //   - vídeo de fundo para cada notícia (02/12/2026: "o fundo continua só com cor, gostaria de algo mais dinâmico");
 //   - foto, de reserva; e, se nada servir, uma foto genérica da editoria (fundo só de cor só em último caso).
@@ -50,13 +50,6 @@ const RESERVA_EDITORIA = { 'economia': 'money coins', 'politica': 'government bu
 const reservaDaEditoria = ed => RESERVA_EDITORIA[norm(ed).trim()] || 'newspaper';
 
 // ------------------------------------------------------------------ fotos
-async function pexels(termo, evitar) {
-  const r = await c.buscar('https://api.pexels.com/v1/search?query=' + encodeURIComponent(termo) + '&per_page=20',
-    { headers: { Authorization: process.env.PEXELS_API_KEY } }, 30000);
-  if (!r.ok) throw new Error('Pexels HTTP ' + r.status);
-  const f = sortear(((await r.json()).photos || []).filter(x => !evitar.has('pexels:' + x.id) && fotoServe(x.alt || '', termo)));
-  return f && { id: 'pexels:' + f.id, url: f.src.large2x || f.src.large, credito: 'Pexels' + (f.photographer ? ' / ' + f.photographer : '') };
-}
 // sem filtro de orientação: com "vertical" o Pixabay devolvia quase nada (a imagem é cortada para a tela cheia)
 async function pixabay(termo, evitar) {
   const r = await c.buscar('https://pixabay.com/api/?key=' + process.env.PIXABAY_API_KEY + '&q=' + encodeURIComponent(termo) +
@@ -66,7 +59,7 @@ async function pixabay(termo, evitar) {
   return f && { id: 'pixabay:' + f.id, url: f.largeImageURL || f.webformatURL, credito: 'Pixabay' + (f.user ? ' / ' + f.user : '') };
 }
 
-const bancosDeFoto = () => [process.env.PEXELS_API_KEY && pexels, process.env.PIXABAY_API_KEY && pixabay].filter(Boolean);
+const bancosDeFoto = () => [process.env.PIXABAY_API_KEY && pixabay].filter(Boolean);
 
 async function baixar(url, destino, maxMB = 40) {
   const r = await c.buscar(url, {}, 120000);
@@ -82,7 +75,7 @@ async function baixar(url, destino, maxMB = 40) {
 // Devolve { arquivo, credito, id } ou null.
 async function buscarFoto(termo, destino, evitar = new Set(), editoria) {
   const bancos = bancosDeFoto();
-  if (!bancos.length) { USO.sem_foto++; c.log('sem PEXELS_API_KEY nem PIXABAY_API_KEY: cena sem foto'); return null; }
+  if (!bancos.length) { USO.sem_foto++; c.log('sem PIXABAY_API_KEY: cena sem foto'); return null; }
   const termos = termosDeBusca(termo).concat(editoria ? [reservaDaEditoria(editoria)] : []);
   for (const t of termos) for (const banco of bancos) {
     try {
@@ -114,21 +107,10 @@ async function pixabayVideo(termo, evitar) {
   const arq = escolherArquivoDeVideo(Object.values(h.videos || {}).map(v => ({ url: v.url, altura: v.height, bytes: v.size })));
   return arq && { id: 'pixabayv:' + h.id, url: arq.url, credito: 'Pixabay' + (h.user ? ' / ' + h.user : ''), duracao: h.duration };
 }
-async function pexelsVideo(termo, evitar) {
-  const r = await c.buscar('https://api.pexels.com/videos/search?query=' + encodeURIComponent(termo) + '&per_page=20',
-    { headers: { Authorization: process.env.PEXELS_API_KEY } }, 30000);
-  if (!r.ok) throw new Error('Pexels vídeos HTTP ' + r.status);
-  // o Pexels não manda etiquetas: a URL da página traz o assunto ("…/video/fumaca-floresta-123/")
-  const h = sortear(((await r.json()).videos || []).filter(x => !evitar.has('pexelsv:' + x.id) && x.duration >= 5 &&
-    fotoServe(String(x.url || '').replace(/[-/]/g, ' '), termo)));
-  if (!h) return null;
-  const arq = escolherArquivoDeVideo((h.video_files || []).filter(v => /mp4/.test(v.file_type || 'mp4')).map(v => ({ url: v.link, altura: Math.min(v.height, v.width) })));
-  return arq && { id: 'pexelsv:' + h.id, url: arq.url, credito: 'Pexels' + (h.user && h.user.name ? ' / ' + h.user.name : ''), duracao: h.duration };
-}
 
 // Procura e baixa um vídeo de fundo. Devolve { arquivo, credito, id, video: true } ou null.
 async function buscarVideo(termo, destino, evitar = new Set()) {
-  const bancos = [process.env.PEXELS_API_KEY && pexelsVideo, process.env.PIXABAY_API_KEY && pixabayVideo].filter(Boolean);
+  const bancos = [process.env.PIXABAY_API_KEY && pixabayVideo].filter(Boolean);
   for (const t of termosDeBusca(termo)) for (const banco of bancos) {
     try {
       const v = await banco(t, evitar);
