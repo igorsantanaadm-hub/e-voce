@@ -22,3 +22,9 @@
 - Decisão: 1 debate por edição; a encomenda SOMA (não troca o debate de hoje): ocupa a 1ª edição sem giro a partir de amanhã (`edicaoLivre(..., desdeAmanha)`) e a rodada normal dela não roda. Grupo de concorrência próprio; só grava `pautas/` (dados/ via `dados_pendentes`, gravados pelo cliques.js).
 - [motor] `horarioDaEdicao`: horário já ocupado → próximo livre (nunca 2 vídeos juntos). `separarNoticias` não repete mais o tema das 4 partes.
 - pautas.js: montagem, revisor e aprovação separados em funções (`montarGiro`, `passarNoRevisor`, `aprovarPeloRevisor`) usadas pelos dois.
+
+## 03/12/2026 — Buffer: chave própria e aviso de "nada publicado"
+- O Teste do Buffer falhou: faltava o segredo `BUFFER_API_KEY`. O Igor tem mais de uma conta no Buffer, então a doc não diz
+  mais "mesma chave": a chave é a da conta onde estão o YouTube (@canalevocebr) e o TikTok do E Você? (criados hoje).
+- Corrigido o comentário de `buffer_manual` no config.yml: com `buffer_auto` vazio e `buffer_manual: []`, YouTube e TikTok
+  não recebem nada (o comentário dizia que iam no automático). Só doc e comentário; nenhum código mudou.

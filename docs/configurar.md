@@ -11,7 +11,6 @@ Secrets and variables → Actions → New repository secret** (nome exatamente c
 | `TAVILY_API_KEY` | ⚠️ de preferência uma conta Tavily **nova**, só do E Você? (ver `docs/custos.md`) |
 | `PEXELS_API_KEY` e `PIXABAY_API_KEY` | mesmas do Jararaca (fotos) |
 | `CF_ACCOUNT_ID` e `CF_WORKERS_TOKEN` | mesmos do Sabia (Cloudflare) |
-| `BUFFER_API_KEY` | mesma chave do Buffer (enxerga todas as organizações da conta) |
 | `GROQ_API_KEY` | reserva da IA (01/12/2026): console.groq.com → API Keys → Create API Key (grátis, sem cartão). Sem ele, o robô segue só com o Gemini |
 
 ## 2. Segredos novos, só do E Você?
@@ -23,15 +22,19 @@ Secrets and variables → Actions → New repository secret** (nome exatamente c
 | `META_TOKEN` | token da **Página do E Você?** — `docs/meta.md`, parte 1 (marque também as Páginas antigas!) |
 | `ROBO_PAT` | token do GitHub só com acesso ao repositório **evoce** — `docs/meta.md`, parte 2 |
 | `ROBO_WORKER_SECRET` | uma senha nova inventada, 30+ letras e números, sem espaço — `docs/meta.md`, parte 2 |
+| `BUFFER_API_KEY` | chave da conta do Buffer **onde estão conectados o YouTube e o TikTok do E Você?**. Há mais de uma conta no Buffer: não copie a de outro robô sem conferir. Na conta certa: Buffer → Settings → API → gerar chave. Sem ela, nada vai para o YouTube nem para o TikTok |
 
 ## 3. Testes, nesta ordem (aba Actions → escolher → Run workflow)
 
 1. **Teste do Telegram** → chega "👋 Olá, sou o Robô E Você?" com a edição das 19h.
 2. **Teste da Meta** → chega "✅ Meta conectada" com o nome da Página **E Você?** (se vier outra Página, o token está errado).
 3. **Instalar a recepção (Cloudflare)** → no log, confira a linha **Bot: @…** com o bot **do E Você?**.
-4. **Teste do Buffer** → lista as contas conectadas. Anote o nome exato do TikTok e do YouTube do E Você?.
-   Depois, em `config.yml → buffer_auto`, escreva esses nomes e mude `buffer_manual` para `[]`.
-   Enquanto estiver vazio, o robô manda o pacote manual (você sobe no Buffer e toca em "✅ Agendado no Buffer").
+4. **Teste do Buffer** → lista os canais da conta do Buffer dessa chave. Confira que aparecem o TikTok e o YouTube **do E Você?**
+   (se aparecerem canais de outro robô, a chave é da conta errada). Anote o nome exato de cada um e escreva em
+   `config.yml → buffer_auto` (ex.: `tiktok: "nome exato"`, `youtube: "nome exato"`).
+   ⚠️ Com `buffer_auto` vazio **e** `buffer_manual: []`, o YouTube e o TikTok **não recebem nada**. Para mandar o pacote
+   manual enquanto o automático não está ligado, ponha as redes em `buffer_manual` (ex.: `[tiktok, youtube]`): você sobe
+   no Buffer e toca em "✅ Agendado no Buffer".
 5. **Pautas da edição** → Run workflow: gera um giro agora (para a próxima edição); o editor automático aprova, produz e agenda sozinho.
    Depois do primeiro vídeo, rode **Amostras de voz** para escolher a voz.
 
