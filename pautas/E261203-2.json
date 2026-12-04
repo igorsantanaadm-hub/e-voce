@@ -380,6 +380,14 @@
     {
       "ts": "2026-12-04T13:53:47.645Z",
       "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-04T14:02:02.770Z",
+      "acao": "agendado para 2026-12-04T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-04T14:02:06.692Z",
+      "acao": "youtube agendado pelo Buffer"
     }
   ],
   "descartes_edicao": 0,
@@ -441,5 +449,13 @@
     "versao": 1,
     "aprovado_em": "2026-12-04T13:53:47.643Z"
   },
-  "revisor_agendar": "2026-12-04T13:53:47.645Z"
+  "agendado": "2026-12-04T22:00:00.000Z",
+  "buffer_auto": {
+    "youtube": {
+      "id": "6b12c7deb8335b08b407fa82",
+      "quando": "2026-12-04T22:00:00.000Z",
+      "conta": "E Você?",
+      "criado_em": "2026-12-04T14:02:06.692Z"
+    }
+  }
 }
