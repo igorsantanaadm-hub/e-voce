@@ -283,11 +283,10 @@
         "editoria": "Trabalho",
         "destaque": "Cinco dias",
         "imagens": [
-          "supreme court building brazil",
-          "workplace documents"
+          "brazilian supreme court building brasilia"
         ],
-        "imagem_ia": "A modern government office desk with documents and a glowing computer screen, soft neutral lighting",
-        "imagem_prompt": "supreme court building brazil"
+        "imagem_ia": "brazilian supreme court building brasilia",
+        "imagem_prompt": "brazilian supreme court building brasilia"
       },
       {
         "noticia": 1,
@@ -368,6 +367,10 @@
     {
       "ts": "2026-12-03T19:52:28.225Z",
       "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-04T13:51:42.539Z",
+      "acao": "revisor: refazer vídeo (no vídeo: Falta de imagens em todas as partes do vídeo, apenas texto estático e fundo roxo de 0s a 47s.)"
     }
   ],
   "descartes_edicao": 0,
@@ -398,5 +401,18 @@
     10
   ],
   "aprovada_em": "2026-12-03T19:52:28.224Z",
-  "producao_pedida": "2026-12-03T19:52:28.224Z"
+  "producao_pedida": "2026-12-04T13:51:42.539Z",
+  "revisor_video": {
+    "refeitos": 1,
+    "motivos": [
+      "no vídeo: Falta de imagens em todas as partes do vídeo, apenas texto estático e fundo roxo de 0s a 47s."
+    ],
+    "trocas": [
+      {
+        "cena": 1,
+        "termos": "brazilian supreme court building brasilia"
+      }
+    ],
+    "sem_imagem": []
+  }
 }
