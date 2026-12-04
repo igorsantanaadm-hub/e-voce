@@ -10,7 +10,10 @@ const MODELO = '@cf/black-forest-labs/flux-1-schnell';
 // estilo fixo acrescentado pelo código: foto de jornal, composição vertical (a imagem quadrada é cortada para a tela cheia)
 const ESTILO = ', photojournalism style, realistic photo, natural light, dramatic but sober, vertical composition with the main ' +
   'subject in the center, shallow depth of field, high detail. No text, no letters, no logos, no watermark, ' +
-  'no recognizable faces: people only from behind, far away or out of focus';
+  'no recognizable faces: people only from behind, far away or out of focus. Correct natural anatomy: ' +
+  'people and animals with normal proportions, one head each, never fused together';
+// Na segunda tentativa em diante, reforça o que mais dá errado (corpos fundidos ou deformados)
+const REFORCO = '. Every person and animal is complete, clearly separate from the others, with correct natural anatomy';
 
 const USO = { imagens: 0, falhas: 0 };
 
@@ -49,4 +52,58 @@ async function gerarImagem(prompt, destino, { seed, passos } = {}) {
   throw new Error('Cloudflare: ' + ultimo);
 }
 
-module.exports = { gerarImagem, promptDaImagem, USO, ESTILO, MODELO };
+// ------------------------------------------------------------------ conferência da imagem (04/12/2026)
+// Veio do Sabia Não: lá saiu cabra de duas cabeças e um cavalo num vídeo de cabras. A IA (Gemini; reserva: Groq que enxerga)
+// olha cada imagem pronta: sujeito certo, nada a mais, anatomia normal, sem letras nem rosto reconhecível.
+// Reprovou: gera de novo (config.yml → tentativas_imagem). Não passou nunca: a cena usa a foto de banco, como já fazia.
+// Se a conferência não responder (cota, internet), segue sem ela no resto do vídeo: melhor do que travar.
+const CONFERENCIA = { desligada: false };
+const SCHEMA_CONFERE = { type: 'OBJECT', properties: {
+  aprovada: { type: 'BOOLEAN' },
+  problemas: { type: 'ARRAY', items: { type: 'STRING' } },
+}, required: ['aprovada', 'problemas'] };
+
+// Arruma a resposta da IA: só aprova se ela disse "aprovada" com todas as letras (puro, testável).
+function lerVeredito(resp) {
+  const problemas = (Array.isArray(resp && resp.problemas) ? resp.problemas : []).map(x => String(x).trim()).filter(Boolean);
+  const aprovada = !!resp && resp.aprovada === true;
+  return { aprovada, problemas: aprovada ? [] : (problemas.length ? problemas : ['imagem reprovada pela conferência']) };
+}
+
+async function conferirImagem(arquivo, prompt, cfg) {
+  const s = require('./servicos');
+  const P = require('./prompts');
+  const pedido = 'DESCRIÇÃO PEDIDA:\n' + prompt;
+  try {
+    const foto = { mime: 'image/jpeg', data: fs.readFileSync(arquivo).toString('base64') };
+    return lerVeredito(await s.gemini(cfg, P.CONFERE_IMAGEM, pedido, SCHEMA_CONFERE, 0, 'Conferência da imagem', [foto]));
+  } catch (e) {
+    if (!(process.env.GROQ_API_KEY && cfg.groq_modelo_visao)) throw e;
+    c.log('Conferência da imagem: Gemini falhou (' + e.message.slice(0, 120) + '); tentando o Groq');
+    return lerVeredito(await s.groq(cfg, P.CONFERE_IMAGEM, pedido, SCHEMA_CONFERE, 'Conferência da imagem', [arquivo]));
+  }
+}
+
+// Gera e confere. Devolve { aprovada, tentativas, problemas }. gerar e conferir podem ser trocados nos testes (sem internet).
+async function gerarConferida(prompt, destino, { cfg, gerar = gerarImagem, conferir = conferirImagem } = {}) {
+  cfg = cfg || c.lerConfig();
+  const usar = cfg.conferir_imagens !== false && !CONFERENCIA.desligada;
+  const max = usar ? Math.max(1, Math.min(8, Number(cfg.tentativas_imagem) || 3)) : 1;
+  let problemas = [];
+  for (let t = 1; t <= max; t++) {
+    await gerar(t === 1 ? prompt : prompt + REFORCO, destino);
+    if (!usar || CONFERENCIA.desligada) return { aprovada: true, tentativas: t, problemas: [] };
+    let v;
+    try { v = await conferir(destino, prompt, cfg); } catch (e) {
+      CONFERENCIA.desligada = true;   // não insiste nas próximas imagens deste vídeo
+      c.log('conferência das imagens indisponível (' + e.message.slice(0, 120) + '): o vídeo segue sem ela');
+      return { aprovada: true, tentativas: t, problemas: [] };
+    }
+    if (v.aprovada) return { aprovada: true, tentativas: t, problemas: [] };
+    problemas = v.problemas;
+    c.log('imagem de IA reprovada na tentativa ' + t + '/' + max + ': ' + problemas.join('; '));
+  }
+  return { aprovada: false, tentativas: max, problemas };
+}
+
+module.exports = { gerarImagem, promptDaImagem, gerarConferida, conferirImagem, lerVeredito, USO, ESTILO, REFORCO, MODELO, CONFERENCIA };

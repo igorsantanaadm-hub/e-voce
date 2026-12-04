@@ -907,6 +907,8 @@ import('../cloudflare/largada.mjs').then(L => {
   });
   return filmagemComDefeito();
 }).then(() => {
+  return testesConferencia();
+}).then(() => {
   console.log('\n' + n + ' testes passaram.');
 }).catch(e => { console.error(e); process.exit(1); });
 
@@ -922,4 +924,51 @@ async function filmagemComDefeito() {
   await assert.rejects(anim.filmar([cena], destino, 24, async () => { throw new Error('Chrome não encontrado'); }), /Chrome não encontrado/);
   await new Promise(ok => setTimeout(ok, 300));   // dá tempo de um erro solto do FFmpeg aparecer (e derrubar o teste)
   n++; console.log('✅ animação: filmagem com defeito devolve o erro de verdade (para voltar às telas paradas)');
+}
+
+// Conferência das imagens de IA (04/12/2026, veio do Sabia Não): gerador e conferente de mentira, sem internet.
+async function testesConferencia() {
+  const im = require('./imagens');
+  const ta = async (nome, f) => { await f(); n++; console.log('✅ ' + nome); };
+  const cfgImg = extra => Object.assign({}, c.lerConfig(), { conferir_imagens: true, tentativas_imagem: 3 }, extra);
+  const falso = respostas => {
+    const pedidos = []; let i = 0;
+    return { pedidos, gerar: async (p, d) => { pedidos.push(p); return d; },
+      conferir: async () => { const r = respostas[i++]; if (r instanceof Error) throw r; return r; } };
+  };
+  await ta('conferência da imagem: só aprova quando a IA diz "aprovada" com todas as letras', async () => {
+    assert.deepStrictEqual(im.lerVeredito({ aprovada: true, problemas: [] }), { aprovada: true, problemas: [] });
+    assert.deepStrictEqual(im.lerVeredito({ aprovada: false, problemas: ['pessoa com três braços'] }).problemas, ['pessoa com três braços']);
+    assert.strictEqual(im.lerVeredito({ aprovada: false, problemas: [] }).problemas.length, 1);
+    assert.strictEqual(im.lerVeredito(null).aprovada, false);
+    assert.strictEqual(im.lerVeredito({ aprovada: 'sim' }).aprovada, false);
+    assert.ok(im.ESTILO.includes('one head each'), 'o estilo pede anatomia normal');
+    assert.ok(require('./prompts').CONFERE_IMAGEM.includes('anatomia'));
+  });
+  await ta('imagem reprovada é gerada de novo, com reforço de anatomia, até passar', async () => {
+    im.CONFERENCIA.desligada = false;
+    const f = falso([{ aprovada: false, problemas: ['corpos fundidos'] }, { aprovada: true, problemas: [] }]);
+    const res = await im.gerarConferida('a goat', 'x.jpg', { cfg: cfgImg(), gerar: f.gerar, conferir: f.conferir });
+    assert.deepStrictEqual([res.aprovada, res.tentativas], [true, 2]);
+    assert.deepStrictEqual(f.pedidos, ['a goat', 'a goat' + im.REFORCO]);
+  });
+  await ta('imagem que nunca passa: para nas tentativas do config e devolve reprovada (a cena vai para a foto de banco)', async () => {
+    im.CONFERENCIA.desligada = false;
+    const ruim = { aprovada: false, problemas: ['cavalo no lugar da cabra'] };
+    const f = falso([ruim, ruim, ruim, ruim]);
+    const res = await im.gerarConferida('a goat', 'x.jpg', { cfg: cfgImg(), gerar: f.gerar, conferir: f.conferir });
+    assert.strictEqual(f.pedidos.length, 3);
+    assert.strictEqual(res.aprovada, false);
+    assert.deepStrictEqual(res.problemas, ['cavalo no lugar da cabra']);
+  });
+  await ta('conferência fora do ar: o vídeo segue e para de conferir; conferir_imagens: false nem confere', async () => {
+    im.CONFERENCIA.desligada = false;
+    const f = falso([new Error('HTTP 429')]);
+    assert.strictEqual((await im.gerarConferida('a goat', 'x.jpg', { cfg: cfgImg(), gerar: f.gerar, conferir: f.conferir })).aprovada, true);
+    assert.strictEqual(im.CONFERENCIA.desligada, true);
+    im.CONFERENCIA.desligada = false;
+    const f2 = falso([]);
+    const res = await im.gerarConferida('a goat', 'x.jpg', { cfg: cfgImg({ conferir_imagens: false }), gerar: f2.gerar, conferir: f2.conferir });
+    assert.deepStrictEqual([res.aprovada, res.tentativas, f2.pedidos.length], [true, 1, 1]);
+  });
 }

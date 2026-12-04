@@ -25,7 +25,8 @@ async function gemini(cfg, sistema, pedido, schema, _temperatura, rotulo, anexos
 async function geminiSo(cfg, sistema, pedido, schema, rotulo, anexos) {
   const body = {
     systemInstruction: { parts: [{ text: sistema }] },
-    contents: [{ role: 'user', parts: anexos.map(a => ({ file_data: { mime_type: a.mime, file_uri: a.uri } })).concat([{ text: pedido }]) }],
+    contents: [{ role: 'user', parts: anexos.map(a => a.data ? { inline_data: { mime_type: a.mime, data: a.data } }   // imagem pequena vai junto (conferência)
+      : { file_data: { mime_type: a.mime, file_uri: a.uri } }).concat([{ text: pedido }]) }],
     generationConfig: { responseMimeType: 'application/json', responseSchema: schema },
   };
   const modelos = [cfg.modelo, cfg.modelo_reserva].filter(Boolean);

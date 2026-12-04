@@ -68,7 +68,8 @@ ESTRUTURA (escolha {NMIN} a {NMAX} tema da lista: o que rende o melhor debate co
   fala (2 a 4 frases curtas, ~20 a 40 palavras),
   tela (frase curta na tela, até 7 palavras; números em ALGARISMOS; ex.: "Quem defende:", "Quem critica:"),
   destaque (o dado da parte para aparecer GRANDE: "55 dias", "R$ 46 mil", "6x1", ou até 3 palavras; vazio se não houver),
-  imagem_ia (DESCRIÇÃO EM INGLÊS, 1 ou 2 frases, de uma cena CONCRETA e neutra que ilustre a parte: lugar, objeto, clima.
+  imagem_ia (DESCRIÇÃO EM INGLÊS, 1 ou 2 frases, com UM sujeito principal dito pelo nome exato ("a goat", nunca
+  "an animal"; o gerador não lê a fala e inventa), sem dois bichos ou pessoas parecidos encostados (o gerador funde), de uma cena CONCRETA e neutra que ilustre a parte: lugar, objeto, clima.
   NUNCA rosto de pessoa real, político ou famoso (pessoas só de costas, ao longe ou desfocadas), nunca texto, logotipo,
   bandeira ou cor de partido; ex. "an empty parliament plenary with rows of blue seats, soft morning light"),
   imagens (1 a 3 TERMOS DE BUSCA EM INGLÊS, 2 a 5 palavras, coisa ou lugar, nunca pessoa específica nem partido;
@@ -150,4 +151,17 @@ equipe pesquisar e checar:
 - assunto: o tema em até 12 palavras, neutro, bom para buscar matérias sobre ele (palavras que os jornais usariam).
 Não opine, não tome lado e não diga se o tema serve: isso é decidido depois, pelas regras do canal.`;
 
-module.exports = { TRIAGEM, CHECAGEM, ROTEIRO, REVISAO, REVISOR_FINAL, REVISOR_VIDEO, REVISOR_QUADROS, ENCOMENDA };
+
+// Conferência de cada imagem gerada por IA (o Gemini olha a imagem), antes de entrar no vídeo (04/12/2026).
+const CONFERE_IMAGEM = `Você confere imagens geradas por IA para um vídeo de notícias. Vem a DESCRIÇÃO pedida e a IMAGEM.
+Reprove (aprovada = false) se acontecer qualquer um destes:
+- o sujeito principal da descrição (objeto, lugar, bicho) não aparece, ou aparece outro no lugar;
+- aparece um bicho de outra espécie que a descrição não cita (bichos pequenos e distantes no fundo não contam);
+- anatomia errada: pessoa ou bicho com duas cabeças, corpos grudados ou fundidos, braços, pernas, patas ou dedos a mais
+  ou a menos, cara deformada;
+- rosto de pessoa nítido e reconhecível (só valem pessoas de costas, ao longe ou desfocadas);
+- letras, palavras, números, logotipos, bandeiras ou cores de partido visíveis.
+Estilo, cores, enquadramento e pequenos detalhes que não mudam o sentido NÃO são motivo para reprovar.
+Em "problemas", escreva cada problema em português, curto (ex.: "pessoa com três braços"). Aprovada = lista vazia.`;
+
+module.exports = { TRIAGEM, CHECAGEM, ROTEIRO, REVISAO, REVISOR_FINAL, REVISOR_VIDEO, REVISOR_QUADROS, ENCOMENDA, CONFERE_IMAGEM };

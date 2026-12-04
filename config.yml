@@ -105,6 +105,8 @@ animacao: true
 imagens: ia
 fundo_video: true                 # 1ª parte de cada notícia com vídeo de banco no fundo (Pixabay/Pexels), quando houver um que combine
 passos_imagem: 4                  # qualidade da imagem de IA (4 = padrão; 8 = máximo, gasta o dobro da cota)
+conferir_imagens: true            # a IA olha cada imagem de IA e manda refazer se vier deformada ou com o sujeito errado (false = não confere)
+tentativas_imagem: 3              # quantas vezes no máximo cada imagem é gerada até passar; não passou = foto de banco (1 a 8)
 video_fps: 24                     # quadros por segundo do vídeo animado (24 = cinema; mais = mais minutos do GitHub)
 # Voz: "gemini" (mais natural; 1 pedido por vídeo na cota grátis) ou "kokoro" (roda no servidor).
 # Se o Gemini falhar, o vídeo sai com o Kokoro (avisa no Telegram). Rode "Amostras de voz" para ouvir as opções.

@@ -99,7 +99,9 @@ async function imagemDaCena(cena, n, termo, destino, usadas) {
   const cfg = c.lerConfig();
   if ((cfg.imagens || 'ia') === 'ia' && process.env.CF_API_TOKEN && process.env.CF_ACCOUNT_ID) {
     try {
-      await imagensIA.gerarImagem(imagensIA.promptDaImagem(cena, n), destino.replace(/\.jpg$/, '-ia.jpg'));
+      // a imagem é conferida pela IA e refeita se vier deformada ou com o sujeito errado (imagens.gerarConferida)
+      const feita = await imagensIA.gerarConferida(imagensIA.promptDaImagem(cena, n), destino.replace(/\.jpg$/, '-ia.jpg'), { cfg });
+      if (!feita.aprovada) throw new Error('reprovada ' + feita.tentativas + 'x na conferência: ' + feita.problemas.join(', '));
       return { arquivo: destino.replace(/\.jpg$/, '-ia.jpg'), credito: '', ia: true };
     } catch (e) {
       imagensIA.USO.falhas++;
