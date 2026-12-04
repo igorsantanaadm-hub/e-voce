@@ -1,7 +1,7 @@
 {
   "id": "E261203-1",
   "criada_em": "2026-12-03T19:49:12.075Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "categoria": "giro",
   "edicao": {
     "nome": "dia",
@@ -371,6 +371,18 @@
     {
       "ts": "2026-12-04T13:51:42.539Z",
       "acao": "revisor: refazer vídeo (no vídeo: Falta de imagens em todas as partes do vídeo, apenas texto estático e fundo roxo de 0s a 47s.)"
+    },
+    {
+      "ts": "2026-12-04T13:59:45.968Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-04T13:59:45.971Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-04T13:59:45.972Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "descartes_edicao": 0,
@@ -398,7 +410,8 @@
   "telegram_msg": 10,
   "mensagens": [
     9,
-    10
+    10,
+    23
   ],
   "aprovada_em": "2026-12-03T19:52:28.224Z",
   "producao_pedida": "2026-12-04T13:51:42.539Z",
@@ -414,5 +427,38 @@
       }
     ],
     "sem_imagem": []
-  }
+  },
+  "video": {
+    "produzido_em": "2026-12-04T13:59:45.968Z",
+    "duracao": 52.583333,
+    "tamanho_mb": 2.6,
+    "file_id": "BAACAgEAAxkDAAMXaxLHUe_usiqPbaxITYgklGoRc2kAAoYJAAKMkJhEpgk1ftrkEqY9BA",
+    "telegram_msg": 23,
+    "prompts": [
+      "brazilian supreme court building brasilia",
+      "brazilian supreme court building brasilia",
+      "brazilian supreme court building brasilia",
+      "modern office workers",
+      "business meeting room",
+      "empty parliament hall",
+      "business chart on screen",
+      "question mark sign",
+      "city skyline at dusk"
+    ],
+    "minutos_producao": 1.8,
+    "voz": "Gemini (Kore)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "id": "propria-pulso",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-04T13:59:45.971Z"
+  },
+  "revisor_agendar": "2026-12-04T13:59:45.972Z"
 }
