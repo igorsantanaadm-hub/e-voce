@@ -190,7 +190,10 @@ async function metricasBuffer(b, idPost) {
   const r = (await b.api(consulta, { v: d.argEhObjeto ? { id: idPost } : idPost }))[d.campo];
   if (!r) throw new Error('o Buffer não achou o post ' + idPost);
   if (r.status && !/sent|published/i.test(String(r.status))) throw new Error('post ainda não saiu no Buffer (status ' + r.status + ')');
-  return lerMetricasBuffer(r.metrics);
+  // 04/12: sem data de atualização = o Buffer ainda não recebeu números da rede (até ~24 h depois de sair).
+  // Antes isso virava "0 em tudo" e parecia que o vídeo não tinha visualização nenhuma.
+  if (!r.metricsUpdatedAt) throw new Error('o Buffer ainda não recebeu os números deste post');
+  return Object.assign(lerMetricasBuffer(r.metrics), { metricsUpdatedAt: r.metricsUpdatedAt });
 }
 
 async function coletar() {
@@ -225,6 +228,12 @@ async function coletar() {
     }
     c.acrescentarJsonl(ARQ, linha);
   }
+  // seguidores de cada rede (1 linha por rede e por dia em dados/seguidores.jsonl). Falha aqui não apaga os números acima.
+  try {
+    const s = await require('./seguidores').coletar();
+    const graves = s.erros.filter(e => !/sem YOUTUBE_API_KEY/.test(e));   // chave do YouTube ainda não cadastrada: só no log
+    if (graves.length) await c.avisarErro('seguidores', new Error(graves.join('; ')));
+  } catch (e) { await c.avisarErro('seguidores', e); }
   return posts.length;
 }
 

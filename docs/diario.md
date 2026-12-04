@@ -43,3 +43,6 @@
 - Agora cada imagem de IA é conferida logo depois de gerada (imagens.gerarConferida): o Gemini olha a imagem (reserva: Groq que enxerga) e reprova sujeito errado, bicho a mais, anatomia errada, rosto reconhecível e letras/logos. Refaz até tentativas_imagem (3); não passou, a cena usa a foto de banco, como já fazia.
 - Roteiro: imagem_ia com UM sujeito pelo nome exato e sem bichos/pessoas parecidos encostados. Estilo pede anatomia normal. servicos.gemini aceita imagem junto (inline_data).
 - config.yml: conferir_imagens, tentativas_imagem. Grátis (cota do Gemini; ~1 pedido a mais por imagem). Testes novos de conferência.
+- 04/12/2026: métricas completas (pedido do Igor, para a aba Métricas da Central). Novo robo/seguidores.js: 1 vez por dia grava em dados/seguidores.jsonl os seguidores do Instagram e do Facebook (Meta) e os inscritos do YouTube (YouTube Data API, chave grátis YOUTUBE_API_KEY; sem ela só pula — passo a passo em docs/youtube.md). Roda no fim do coletor das 22h17.
+- O Buffer não informa seguidores (nenhum campo na API) e não há fonte grátis simples para o TikTok: TikTok fica sem seguidores por enquanto.
+- Buffer: post sem "metricsUpdatedAt" agora vira "o Buffer ainda não recebeu os números" em vez de 0 em tudo (os zeros do TikTok eram isso: as contas do TikTok ainda não têm posts).

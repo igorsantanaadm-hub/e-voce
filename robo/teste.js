@@ -609,6 +609,22 @@ t('métricas: relatório soma as redes por giro, compara edições e mostra rete
   assert.ok(mt.relatorio([]).includes('ainda não há números'));
 });
 
+// ================================================================== seguidores (04/12)
+const sg = require('./seguidores');
+t('seguidores: dia de Brasília, não grava duas vezes no mesmo dia, só aceita número de verdade', () => {
+  assert.strictEqual(sg.diaBR(new Date('2026-12-05T01:17:00Z')), '2026-12-04', '22h17 de Brasília ainda é o dia 04');
+  const linhas = [{ dia: '2026-12-04', rede: 'instagram', n: 10 }, { dia: '2026-12-03', rede: 'facebook', n: 5 }, { dia: '2026-12-04', rede: 'youtube', erro: 'x' }];
+  assert.deepStrictEqual([...sg.jaGravadas(linhas, '2026-12-04')], ['instagram']);
+  assert.deepStrictEqual([sg.numero(12), sg.numero('340'), sg.numero(0), sg.numero(null), sg.numero('abc'), sg.numero(-1), sg.numero(undefined)],
+    [12, 340, 0, null, null, null, null]);
+});
+t('seguidores: acha o canal do YouTube no Buffer pelo nome do config.yml', () => {
+  const canais = [{ service: 'tiktok', name: 'canal', serviceId: 't1' }, { service: 'youtube', name: 'Outro', serviceId: 'UCa' }, { service: 'youtube', name: 'Meu canal', serviceId: 'UCb' }];
+  assert.strictEqual(sg.canalYoutube(canais, 'Meu canal'), 'UCb');
+  assert.strictEqual(sg.canalYoutube(canais, 'Não existe'), '', 'com 2 canais e nome errado, não chuta');
+  assert.strictEqual(sg.canalYoutube([canais[1]], 'Nome velho'), 'UCa', 'com 1 canal só, usa ele');
+});
+
 // ================================================================== vídeo animado (28/11)
 const an = require('./animacao');
 t('animação: cada palavra ganha seu tempo dentro da legenda (soma exata, palavra longa dura mais)', () => {

@@ -1,6 +1,6 @@
 name: Métricas dos giros
 
-# Só LÊ números (Instagram e Facebook pela Meta; TikTok e YouTube pelo Buffer). Não publica nada.
+# Só LÊ números (Instagram e Facebook pela Meta; TikTok e YouTube pelo Buffer; seguidores de cada rede). Não publica nada.
 on:
   schedule:
     - cron: '17 1 * * *'     # todo dia 22h17 de Brasília: coleta os números (guarda em dados/metricas.jsonl)
@@ -40,6 +40,7 @@ jobs:
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}   # seguidores do YouTube (chave grátis; sem ela, só pula)
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           # agenda diária só coleta; a de segunda e o botão (padrão "tudo") também mandam o relatório
@@ -53,6 +54,7 @@ jobs:
           git config user.name "robo-evoce"
           git config user.email "robo-evoce@users.noreply.github.com"
           git add dados/metricas.jsonl 2>/dev/null || true
+          git add dados/seguidores.jsonl 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "métricas: $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)" && git pull --rebase --autostash && git push)
 
       - name: Avisar no Telegram se não conseguiu salvar
