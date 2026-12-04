@@ -188,7 +188,7 @@ function fotos(t){
 }
 // vídeo de fundo: a cada quadro vai para o instante certo (em loop) e espera a imagem chegar
 function videos(t){
-  return Promise.all($('video.fx').map(vd=>{ const k=$('.fx').indexOf(vd), f=C.fotos[k]; if(!f||!vd.duration) return null;
+  return Promise.all($$('video.fx').map(vd=>{ const k=$$('.fx').indexOf(vd), f=C.fotos[k]; if(!f||!vd.duration) return null;
     const alvo=Math.max(0,t-f.inicio)%Math.max(.5,vd.duration-.1); if(Math.abs(vd.currentTime-alvo)<.001) return null;
     return new Promise(ok=>{ const fim=()=>{vd.removeEventListener('seeked',fim);ok();}; vd.addEventListener('seeked',fim); setTimeout(fim,1500); vd.currentTime=alvo; }); }));
 }
@@ -213,7 +213,7 @@ window.addEventListener('load',()=>{
   const pronto=()=>{ document.querySelectorAll('[data-caber]').forEach(caixa=>{ const t=caixa.firstElementChild;
       let tam=parseFloat(getComputedStyle(t).fontSize);
       while((t.scrollWidth>caixa.clientWidth||t.scrollHeight>caixa.clientHeight)&&tam>28){tam-=3;t.style.fontSize=tam+'px';} });
-    const vids=$('video.fx').map(vd=>vd.readyState>=2?null:new Promise(ok=>{vd.addEventListener('loadeddata',ok,{once:true});vd.addEventListener('error',ok,{once:true});setTimeout(ok,10000);}));
+    const vids=$$('video.fx').map(vd=>vd.readyState>=2?null:new Promise(ok=>{vd.addEventListener('loadeddata',ok,{once:true});vd.addEventListener('error',ok,{once:true});setTimeout(ok,10000);}));
     Promise.all(vids).then(()=>window.setT(0)).then(()=>{ document.body.dataset.pronto='1'; }); };
   const espera=Promise.all(['900 80px Archivo','800 60px Archivo','600 30px Archivo'].map(f=>document.fonts.load(f).catch(()=>null)));
   Promise.race([espera.then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,8000))]).then(pronto,pronto);

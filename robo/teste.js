@@ -565,6 +565,9 @@ t('fotos: retrato posado e comida fora de contexto são recusados; a foto precis
   const comVideo = v.htmlAnimado({ tipo: 'cena', duracao: 3, legendas: [], fotos: [{ arquivo: '/tmp/a.mp4', credito: 'Pixabay', video: true, inicio: 0, fim: 3 }],
     dados: { tela: 'x', indice: 1, total: 1 } });
   assert.ok(comVideo.includes('<video class="fx"') && comVideo.includes('muted') && comVideo.includes('Vídeo ilustrativo'));
+  // 04/12/2026: na página animada, $ pega UM elemento e $$ pega a LISTA. $('video.fx').map quebrava toda cena
+  // ("Cannot read properties of null"), a página nunca ficava pronta e a filmagem caía sempre.
+  assert.ok(!/(?<!\$)\$\('[^']*'\)\.(map|indexOf|forEach|filter)\(/.test(comVideo), 'use $$ (lista) antes de .map/.indexOf na página animada');
   // 25/11: a busca curta usa o ASSUNTO (as 1ªs palavras), não o cenário; e a foto tem de casar com o assunto
   assert.deepStrictEqual(ft.termosDeBusca('satellite in space orbit'), ['satellite in space orbit', 'satellite']);
   assert.ok(!ft.fotoServe('full moon night sky space', 'satellite in space orbit'), 'a Lua não serve para notícia de satélite');
@@ -902,5 +905,21 @@ import('../cloudflare/largada.mjs').then(L => {
     assert.strictEqual(L.largadaVencida('05:37', ms('2026-12-02T08:40:00Z'), v), null);
     assert.strictEqual(L.largadaVencida('05:37', ms('2026-12-02T09:17:00Z')), null);
   });
+  return filmagemComDefeito();
+}).then(() => {
   console.log('\n' + n + ' testes passaram.');
 }).catch(e => { console.error(e); process.exit(1); });
+
+// 04/12/2026: se a filmagem animada falha (cena que não fica pronta, Chrome que não abre), o erro VOLTA para a produção,
+// que monta com as telas paradas. Antes, a queixa do FFmpeg estourava solta e derrubava o robô (sem plano B).
+async function filmagemComDefeito() {
+  const anim = require('./animacao');
+  const cena = { tipo: 'gancho', duracao: 1, legendas: [], fotos: [], dados: { tela: 'x' }, inicioGlobal: 0 };
+  const destino = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'teste-filma-')), 'sem-som.mp4');
+  const naoFicaPronta = async () => ({ close: async () => {}, newPage: async () => ({
+    goto: async () => {}, waitForFunction: async () => { throw new Error('Timeout 20000ms exceeded'); } }) });
+  await assert.rejects(anim.filmar([cena], destino, 24, naoFicaPronta), /cena 1 \(gancho\) não ficou pronta/);
+  await assert.rejects(anim.filmar([cena], destino, 24, async () => { throw new Error('Chrome não encontrado'); }), /Chrome não encontrado/);
+  await new Promise(ok => setTimeout(ok, 300));   // dá tempo de um erro solto do FFmpeg aparecer (e derrubar o teste)
+  n++; console.log('✅ animação: filmagem com defeito devolve o erro de verdade (para voltar às telas paradas)');
+}

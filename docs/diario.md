@@ -28,3 +28,12 @@
   mais "mesma chave": a chave é a da conta onde estão o YouTube (@canalevocebr) e o TikTok do E Você? (criados hoje).
 - Corrigido o comentário de `buffer_manual` no config.yml: com `buffer_auto` vazio e `buffer_manual: []`, YouTube e TikTok
   não recebem nada (o comentário dizia que iam no automático). Só doc e comentário; nenhum código mudou.
+
+## 04/12/2026 — [motor] filmagem animada caía sempre (e o plano B não rodava)
+- Sintoma: toda "Produzir vídeo" falhava com "FFmpeg (filmagem): Output file does not contain any stream" (ex.: e-voce 47316566232, varzeiro 47317003069).
+- Causa 1: na página da cena animada (visual.js → SCRIPT_ANIM), o trecho do vídeo de fundo usava `$('video.fx').map`; `$` pega UM elemento
+  (ou nada), só `$$` pega a lista. Dava erro em TODA cena, com ou sem vídeo, a página nunca ficava "pronta" e o Chrome desistia em 20 s,
+  antes do 1º quadro. Por isso o FFmpeg reclamava de vídeo vazio. Corrigido para `$$`. O Sabia Não não tem esse trecho (grava os quadros em arquivo).
+- Causa 2: em `filmar`, a queixa do FFmpeg ficava solta (promessa rejeitada sem ninguém esperando) e o Node encerrava o robô inteiro,
+  mesmo com a produção já indo para as telas paradas. Agora o erro de verdade volta para a produção, o FFmpeg é encerrado e o plano B roda.
+- Testes novos: a página animada não usa `$(...).map`; `filmar` com cena que não fica pronta ou sem Chrome devolve o erro sem derrubar o processo.

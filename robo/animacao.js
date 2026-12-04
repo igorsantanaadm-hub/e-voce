@@ -84,34 +84,52 @@ function quadrosDasCenas(cenas, fps) {
 // ================================================================== filmagem (Chrome + FFmpeg)
 
 // Filma todas as cenas num MP4 sem som. Devolve o caminho do arquivo.
-async function filmar(cenas, destino, fps = 24) {
+// Se algo der errado no meio (Chrome, página que não fica pronta, FFmpeg), devolve o erro VERDADEIRO para quem chamou,
+// que volta às telas paradas (robo/producao.js). 04/12/2026: antes, a queixa do FFmpeg ("Output file does not contain
+// any stream", porque não recebeu nenhum quadro) estourava solta e derrubava o robô inteiro, sem deixar o plano B rodar.
+async function filmar(cenas, destino, fps = 24, abrirNavegador = v.abrirNavegador) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'giro-anim-'));
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-r', String(fps), destino]);
-  let erroFF = '';
+  let erroFF = '', fechou = false;
   ff.stderr.on('data', d => { erroFF += d; });
-  const terminou = new Promise((ok, falha) => ff.on('close', cod => cod === 0 ? ok() : falha(new Error('FFmpeg (filmagem): ' + erroFF.slice(0, 300)))));
-  const escrever = buf => new Promise(ok => { if (ff.stdin.write(buf)) ok(); else ff.stdin.once('drain', ok); });
-  const nav = await v.abrirNavegador();
+  ff.stdin.on('error', () => {});   // FFmpeg saiu antes da hora: o motivo aparece no "terminou", não aqui
+  const terminou = new Promise((ok, falha) => {
+    ff.on('error', e => { fechou = true; falha(new Error('FFmpeg (filmagem) não abriu: ' + e.message)); });
+    ff.on('close', cod => { fechou = true; cod === 0 ? ok() : falha(new Error('FFmpeg (filmagem): ' + erroFF.slice(0, 300))); });
+  });
+  terminou.catch(() => {});         // ninguém fica com erro solto: quem decide o que fazer é o código abaixo
+  const escrever = buf => new Promise((ok, falha) => {
+    if (fechou) return falha(new Error('FFmpeg (filmagem) parou no meio: ' + erroFF.slice(0, 300)));
+    if (ff.stdin.write(buf)) ok(); else ff.stdin.once('drain', ok);
+  });
   const inicio = Date.now();
-  let total = 0;
+  let total = 0, nav = null;
   try {
+    nav = await abrirNavegador();
     const pag = await nav.newPage({ viewport: { width: v.LARGURA, height: v.ALTURA } });
     const quadros = quadrosDasCenas(cenas, fps);
     for (const [i, cn] of cenas.entries()) {
       const html = path.join(pasta, 'cena' + i + '.html');
       fs.writeFileSync(html, v.htmlAnimado(cn));
       await pag.goto('file://' + html);
-      await pag.waitForFunction(() => document.body.dataset.pronto === '1', null, { timeout: 20000 });
+      try {
+        await pag.waitForFunction(() => document.body.dataset.pronto === '1', null, { timeout: 20000 });
+      } catch (e) {
+        throw new Error('a cena ' + (i + 1) + ' (' + cn.tipo + ') não ficou pronta no Chrome em 20 s');
+      }
       for (let q = 0; q < quadros[i].quantos; q++) {
         await pag.evaluate(t => window.setT(t), q / fps);
         await escrever(await pag.screenshot({ type: 'jpeg', quality: 88 }));
         total++;
       }
     }
+  } catch (e) {
+    ff.kill('SIGKILL');             // sem quadro bom, não adianta esperar o FFmpeg
+    throw e;
   } finally {
     ff.stdin.end();
-    await nav.close();
+    if (nav) await nav.close().catch(() => {});
   }
   await terminou;
   c.log('filmagem: ' + total + ' quadros em ' + Math.round((Date.now() - inicio) / 1000) + ' s');
