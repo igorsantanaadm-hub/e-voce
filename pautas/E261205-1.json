@@ -5,7 +5,7 @@
   "tema": "Mãe quer jogar fora brinquedo velho, mas filho não deixa",
   "template": "quem_esta_errado",
   "criada_em": "2026-12-05T13:03:45.535Z",
-  "status": "com_video",
+  "status": "descartada",
   "aprovada_em": "2026-12-05T13:03:45.535Z",
   "producao_pedida": "2026-12-05T13:03:45.535Z",
   "edicao": {
@@ -122,6 +122,10 @@
     {
       "ts": "2026-12-05T13:05:38.616Z",
       "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-05T13:42:24.502Z",
+      "acao": "vídeo descartado"
     }
   ],
   "video": {
