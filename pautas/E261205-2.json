@@ -5,7 +5,7 @@
   "tema": "O envelope esquecido no ônibus",
   "template": "e_se_fosse_voce",
   "criada_em": "2026-12-05T14:15:38.201Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-05T14:15:38.201Z",
   "producao_pedida": "2026-12-05T14:15:38.201Z",
   "edicao": {
@@ -192,6 +192,36 @@
     {
       "ts": "2026-12-05T14:15:38.201Z",
       "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-05T14:20:14.713Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-05T14:20:14.716Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-05T14:20:14.717Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-05T14:20:14.713Z",
+    "duracao": 55.633333,
+    "tamanho_mb": 6,
+    "file_id": "BAACAgEAAxkDAAMoaxQdnmi0DuykAmljLtnTySDARLcAAvkJAAIrBaFEbIWJuYk3izc9BA",
+    "telegram_msg": 40,
+    "prompts": [],
+    "minutos_producao": 3,
+    "voz": "Edge (grátis)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-05T14:20:14.716Z"
+  },
+  "mensagens": [
+    40
+  ],
+  "revisor_agendar": "2026-12-05T14:20:14.717Z"
 }
