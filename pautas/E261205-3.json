@@ -1,0 +1,387 @@
+{
+  "id": "E261205-3",
+  "criada_em": "2026-12-05T19:37:15.474Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-05T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-06T19:37:15.474Z",
+  "tema": "Votação da Lei da Dosimetria no STF",
+  "noticias": [
+    {
+      "manchete": "Lei da Dosimetria no STF atinge 5 a 0 a favor de regras que beneficiam Bolsonaro",
+      "veiculo": "Aratu On",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZ0F1V1RZQUMtSFB4VkZLelZLRkhSV25nQzFwY2NuU1dRRXgyX2JoVGhBNGhUcTVUczBPR3V6OVZPeFJhak9pODFNcTdrVklmODRFMUVrbmJQZGZqZGpMYmowMzdWWk1kbXJjV2RDZkFjXzZQZmdPa2xoUXhjcEU5UlZIM09EdlZCT21EZkxOSVhaNXZpWnR6RkpJSlJlcm1TNEVBTkMwUXdhaDZyRnQweDB2Zw?oc=5",
+      "assunto": "Votação da Lei da Dosimetria no STF",
+      "editoria": "política",
+      "nota": 8,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O STF atingiu 5 votos a favor da validade integral da Lei da Dosimetria no plenário virtual.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "independentes": 5,
+            "oficial": false,
+            "veiculos": [
+              "CNN Brasil",
+              "InfoMoney",
+              "BBC",
+              "Folha",
+              "g1"
+            ],
+            "reconhecidos": 5
+          },
+          {
+            "texto": "O voto do ministro Alexandre de Moraes foi seguido por Dias Toffoli, Gilmar Mendes, Cristiano Zanin e Kassio Nunes Marques.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              5
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "CNN Brasil",
+              "g1"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O entendimento do relator sinaliza limites à redução de penas e aponta critérios que podem influenciar o recálculo das punições do ex-presidente Jair Bolsonaro e demais condenados.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "independentes": 4,
+            "oficial": false,
+            "veiculos": [
+              "CNN Brasil",
+              "BBC",
+              "Folha",
+              "g1"
+            ],
+            "reconhecidos": 4
+          }
+        ],
+        "fato_central": "Segundo o STF, o julgamento da Lei da Dosimetria atingiu 5 votos a favor da validade integral da norma no plenário virtual, com o voto do relator Alexandre de Moraes acompanhado por Toffoli, Gilmar Mendes, Zanin e Nunes Marques, abrindo discussão sobre limites e impactos no recálculo de penas de condenados.",
+        "ressalvas": "O julgamento ocorre no plenário virtual e ainda não foi totalmente concluído por todos os ministros.",
+        "lados": "Segundo as matérias, o relator e os ministros acompanhantes apontam a autonomia do Legislativo e a constitucionalidade das regras de dosimetria e progressão, ressalvando a necessidade de análise individual e de critérios sobre a cumulação de penas e o contexto de multidão que podem excluir líderes e financiadores.",
+        "data_do_fato": "05/12/2026",
+        "veredito": "PASSA",
+        "motivo": "Fato recente, confirmado pelas matérias com ampla cobertura de veículos de imprensa e respaldo de votação no STF.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Lei da Dosimetria: voto de Moraes sinaliza limites à redução de penas | CNN Brasil",
+          "url": "https://www.cnnbrasil.com.br/politica/lei-da-dosimetria-voto-de-moraes-sinaliza-limites-a-reducao-de-penas",
+          "dominio": "cnnbrasil.com.br",
+          "data": "Sat, 05 Dec 2026 07:05:29 GMT",
+          "trecho": "O ministro Alexandre de Moraes, do STF (Supremo Tribunal Federal), votou pela validade integral da Lei da Dosimetria, mas indicou critérios que podem limitar seu alcance. Eles podem influenciar o recálculo das penas do ex-presidente Jair Bolsonaro (PL) e dos demais condenados pela trama golpista. [...] Lei da Dosimetria: voto de Moraes sinaliza limites à redução de penas Embora tenha votado pela validade integral da norma, ministro defende a análise individual da conduta dos condenados e aponta circunstâncias em que as penas pelos crimes da trama golpista poderão continuar sendo somadas Fernanda Fonseca, da CNN Brasil, Brasília O ministro Alexandre de Moraes durante sessão plenária do STF [...] Moraes reafirmou que seria inconstitucional conceder anistia ou indulto, ainda que parcial, aos condenados pela tentativa de golpe. Para ele, alterar a legislação penal, competência do Congresso, ",
+          "completo": "Lei da Dosimetria: voto de Moraes sinaliza limites à redução de penas Embora tenha votado pela validade integral da norma, ministro defende a análise individual da conduta dos condenados e aponta circunstâncias em que as penas pelos crimes da trama golpista poderão continuar sendo somadas Fernanda Fonseca, da CNN Brasil, Brasília O ministro Alexandre de Moraes durante sessão plenária do STF O ministro Alexandre de Moraes , do STF (Supremo Tribunal Federal), votou pela validade integral da Lei da Dosimetria , mas indicou critérios que podem limitar seu alcance. Eles podem influenciar o recálculo das penas do ex-presidente Jair Bolsonaro (PL) e dos demais condenados pela trama golpista. O entendimento abre margem para reduções diferentes entre os condenados pelos ataques de 8 de Janeiro e os integrantes do núcleo de liderança da trama. Bolsonaro, que faz parte desse segundo grupo, foi condenado a 27 anos e três meses de prisão em setembro do ano passado e cumpre prisão domiciliar humanitária por determinação do Supremo. No voto de 155 páginas, Moraes reconheceu a autonomia do Legislativo para mudar as regras de aplicação e cumprimento das penas. Ressaltou, porém, que é preciso preservar a individualização das punições, considerando as circunstâncias e a gravidade da conduta de cada condenado. De fato, a individualização da pena ocorre no momento da dosimetria e durante a execução penal, mediante decisões do juízo competente. Essa dimensão judicial, entretanto, não exclui a competência do legislador para fixar, em caráter geral e no exercício de sua discricionariedade política, os requisitos objetivos e subjetivos aplicáveis à progressão de regime. O julgamento começou na sexta-feira (4), no plenário virtual do Supremo. A tendência é a de que o plenário chancele a norma aprovada no Congresso Nacional . Moraes já foi seguido pelos ministros Dias Toffoli , Gilmar Mendes , Cristiano Zanin e Kassio Nunes Marques . Soma das penas pode ser mantida Uma das principais mudanças da lei está no cálculo das penas por golpe de Estado e abolição violenta do Estado Democrático de Direito. Quando os dois crimes ocorrerem no mesmo contexto, aplica-se a pena do mais grave, aumentada de um sexto até a metade, em vez da soma das duas. Moraes afirma, contudo, que a soma deve continuar como regra quando os crimes resultarem de mais de uma ação ou omissão . Como mostrou a CNN , segundo interlocutores do Supremo, esse entendimento abre margem para manter as penas de Bolsonaro por esses dois crimes. Isso porque os chamados \" atos executórios \" do golpe começaram a ser articulados em julho de 2021, se estendendo até o início de 2023, com os ataques antidemocráticos de 8 de janeiro. Como a condenação de Bolsonaro levou em conta um \" pacote \" de iniciativas de cunho golpista realizadas pelo ex-presidente em diversos momentos do seu mandato, haveria brecha para que ele não fosse beneficiado. Por outro lado, a interpretação tende a favorecer os condenados cuja atuação se concentrou nos ataques às sedes dos Três Poderes, em 8 de janeiro de 2023. O ministro também ressalta que a lei não extingue nenhum dos dois crimes nem permite que um absorva o outro. Para ele, ambas as hipóteses seriam uma forma inconstitucional de anistia. Benefício exclui líderes e financiadores A lei prevê ainda reduzir de um terço a dois terços as penas por crimes contra as instituições democráticas cometidos em \"contexto de multidão\". O benefício não vale para quem financiou os atos ou exerceu papel de liderança. Ao defender a constitucionalidade do trecho, Moraes diferenciou a atuação sob influência de uma multidão da participação em organização criminosa. “Observe-se, ainda, que ‘contexto de multidão’, não se confunde com ‘organização criminosa’, devendo o magistrado analisar detalhadamente a existência ou não desse novo requisito legal” , escreveu. Segundo levantamento da ASFAV (Associação dos Familiares e Vítimas do 8 de Janeiro) , até 549 réus dos processos relacionados aos atos golpistas poderão ser alcançados pela Lei da Dosimetria. Entre eles, 426 identificados como executores dos atos poderão se beneficiar desse dispositivo. A concessão do benefício dependerá, contudo, da análise individual da conduta de cada condenado . Progressão de regime e prisão domiciliar Moraes também considerou constitucional a flexibilização dos critérios para a progressão de regime dos condenados por crimes contra o Estado Democrático de Direito. Pela nova regra, eles poderão passar a um regime menos rigoroso após cumprir um sexto da pena, desde que atendam aos demais requisitos legais. “A progressão de regime permanece condicionada ao cumprimento do requisito objetivo, à avaliação do mérito do condenado e à decisão do juízo da execução” , afirmou o ministro. Moraes também validou o dispositivo que permite o abatimento de dias da pena por trabalho e estudo durante a prisão domiciliar. A regra geral prevê a redução de um dia de pena a cada 12 horas de frequência escolar ou três dias",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "STF chega a 5 votos pela Lei da Dosimetria; veja quem ainda falta votar",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPTkM3SVBiYVJjOTVyc0ZYaWNZZm9WNG8wdDlFeHVieUd3RGxITjZrSXFscXg4QU12MFViQXpSSF9ZRDR2YTI3M0x0MC0zOXdxWUd2Ym44OEprTGlhRFdPZUU5a3EzWWViQ2VCSmJ4aTYtSk1Uc3dFYjE1MFIwcmYxdGRn0gGHAUFVX3lxTE5adkRQbmNqMWVmWFhlanpHX1VTWmNXWVVocnhxLXRWeGtWU1pDbVh6MjV4ZmtNcU9RTlBCdkszeUhOam9SdFdlVy01VmxJeHJoUlRuZFJiaUY5UDVJZDQ3NmNwUGltY29INHdQRXlONURoTGdnWTQtajAtOHA3M0lKNUplSmlCVQ?oc=5",
+          "dominio": "infomoney.com.br",
+          "data": "2026-12-05",
+          "trecho": "STF chega a 5 votos pela Lei da Dosimetria; veja quem ainda falta votar",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 3,
+          "titulo": "STF tem cinco votos para manter lei da dosimetria, que pode reduzir pena de Bolsonaro; acompanhe o julgamento",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1HdmU3cWJiXzM1cTBkY2FLS0N6dnRUaXZabHdkZU9GLXNHUlNrc2FsSmo2dU5raHlvTXJxQ0pmeWs0RnBDeUxzYjZYRkhwNG9mZV84SUt2OXlFaTcxVTlORUFIa9IBaEFVX3lxTE1PdnNmYjFFbDM4ZHBhRUtGb1pJdWFLQmJoaFppaFRiTi1XZjRXSGNsaDdVRE85UEZKVko3R0Z3akthWGl0VjA1U0lOUV9Sa0ppQWNtQ2VfVW1fQjF6NTlGanlENHlORGlB?oc=5",
+          "dominio": "bbc.com",
+          "data": "2026-12-05",
+          "trecho": "STF tem cinco votos para manter lei da dosimetria, que pode reduzir pena de Bolsonaro; acompanhe o julgamento",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "STF tem cinco votos para validar dosimetria e abrir caminho para pena menor a Bolsonaro",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcVE3VmNaRktkX3hqN3VZRkFsLXhUbWd3MUJod2llU1ptU0l4QUEwY2UtRDlMMzE4QjYtX2h0STBJRi1WQThjMGZsVjRhOTIta2tRYmJ0dlowNUw1QU9JcEozRHdOYmZvNnZXd3FJa2RDMUNYNTFfYW5wbHJYZkltNmd2VUxVc0szOVFQOFpmTEg0aEM5bm8tbW5yVW1YMHdOakpCZkw5X2ZLbjFWT3o4b1I2OGRjN3dhMkhMc1paZjVfeGY4ZTJxLTB2aG1fQXl5RUduQg?oc=5",
+          "dominio": "folha.uol.com.br",
+          "data": "2026-12-04",
+          "trecho": "STF tem cinco votos para validar dosimetria e abrir caminho para pena menor a Bolsonaro",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Moraes vota para manter Lei da Dosimetria, que pode reduzir pena de Bolsonaro; Toffoli, Gilmar, Zanin e Nunes Marques acompanham relator",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZWxOa1JKR3d2R0pEbW5KWG5wdDZYX003YnRVWHRQenlocThVNXY0RE1pOE84SnJ0d21xX0xiOGg1QUZRcjJYUGNBLWhIaW9lWUNjTWNOdVcyYUhCU2xHSVlrelZHWERSYjJQbHJMTXRuMm1hVEREdk1qbzhmSnFXQmdiNDlydnVDVG55bDF4bVk4bjRUQ2FwcVp4LVI2Tzg1OXpOd3MzcWlyQlhmV05UYVJzaUd2a3M2VmZQZ3BicWhRRDDSAdIBQVVfeXFMTm9vNlVQNlYxd3J4V0k2ZmJsRVZBRG5QSEVPQkRTOGNnSGM1QjFQb1BQcjVQSGNFdEh4VWRKMDdCbjR3anMwaC04eFR6cVRJeUNFN1VPNFV4RFpCT1pERDdJbjJNYzU4SDd0R3J5NEpxTlJkZzV0d0dSeHQ5UTlwaHRKZ0ptcVhuNE9lVnVuTjRnZkNVeWdFWFVLY0VZTnMyUHFYRVBtZXE4bHdROUlyU2E3bmowZEhYek1UbERCblBqbDdFbEpPMnRHS1kwMXJlZWhn?oc=5",
+          "dominio": "g1.globo.com",
+          "data": "2026-12-04",
+          "trecho": "Moraes vota para manter Lei da Dosimetria, que pode reduzir pena de Bolsonaro; Toffoli, Gilmar, Zanin e Nunes Marques acompanham relator",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 2
+    }
+  ],
+  "noticias_fora": [
+    {
+      "manchete": "Moraes pede vista e interrompe julgamento sobre escolas cívico-militares em SP",
+      "veiculo": "Folha de S.Paulo",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNS3lndURIQURtZUVJcVZSc3FkTFBidllmWFFHRllCVzFvcnk4LURzcHNEN3ZIWnlxM09YRmlPM1hPV1lXb0hBQWt1VGVRSGtmelFOQkd2NzZ4X01NVHZUVDJfUmZmZnMwQWFXNEZ6d0JKc2xyZFRWRk8weFQ1cmdvdmYyT05BMjJrTEVlWkxjT2IzbEZ5ekZGYWs4YnZMc3FRQ0RFemVFUmRJVm9reHNkWEZsSUxsakYwWTA1emtvQm9tb1ZXeWpkZXVkdw?oc=5",
+      "assunto": "STF suspende julgamento sobre escolas cívico-militares em SP",
+      "editoria": "educação",
+      "nota": 8,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O ministro Alexandre de Moraes, do STF, pediu vista e interrompeu o julgamento sobre as escolas cívico-militares em São Paulo.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "independentes": 5,
+            "oficial": false,
+            "veiculos": [
+              "tvsimbrasil.com.br",
+              "diario360.com.br",
+              "Folha",
+              "gustavonegreiros.com.br",
+              "diariodocentrodomundo.com.br",
+              "agendadopoder.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "O pedido de vista suspende o julgamento por até 90 dias.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "tvsimbrasil.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "A análise no STF estava empatada em 1 a 1 sobre a constitucionalidade do programa implantado pelo governo Tarcísio de Freitas.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              2
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "diario360.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "O ministro Alexandre de Moraes, do STF, pediu vista e interrompeu o julgamento sobre as escolas cívico-militares em São Paulo, segundo as matérias.",
+        "ressalvas": "Detalhes como o prazo de 90 dias e o placar de 1 a 1 foram citados por apenas uma das fontes completas.",
+        "lados": "As matérias não registram um debate de lados opositores, limitando-se a relatar o andamento processual do julgamento no STF.",
+        "data_do_fato": "05/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central é recente, amplamente confirmado por várias fontes e títulos e está devidamente respaldado pelas matérias.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Moraes suspende julgamento de escolas cívico-militares em SP",
+          "url": "https://tvsimbrasil.com.br/sp/sao-paulo/politica/noticia/2026/12/05/moraes-suspende-julgamento-escolas-civico-militares-sp",
+          "dominio": "tvsimbrasil.com.br",
+          "data": "Sat, 05 Dec 2026 17:00:00 GMT",
+          "trecho": "O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), pediu vista no sábado (5 de dezembro). O pedido suspende por até 90 dias o julgamento",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "MORAES PEDE VISTA E SUSPENDE JULGAMENTO DAS ESCOLAS CÍVICO-MILITARES EM SÃO PAULO",
+          "url": "https://diario360.com.br/2026/12/05/moraes-pede-vista-e-suspende-julgamento-das-escolas-civico-militares-em-sao-paulo",
+          "dominio": "diario360.com.br",
+          "data": "Sat, 05 Dec 2026 14:00:00 GMT",
+          "trecho": "Pedido de vista interrompe análise no STF, que estava empatada em 1 a 1 sobre a constitucionalidade do programa implantado pelo governo Tarcísio de Freitas.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Moraes pede vista e interrompe julgamento sobre escolas cívico-militares em SP",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNS3lndURIQURtZUVJcVZSc3FkTFBidllmWFFHRllCVzFvcnk4LURzcHNEN3ZIWnlxM09YRmlPM1hPV1lXb0hBQWt1VGVRSGtmelFOQkd2NzZ4X01NVHZUVDJfUmZmZnMwQWFXNEZ6d0JKc2xyZFRWRk8weFQ1cmdvdmYyT05BMjJrTEVlWkxjT2IzbEZ5ekZGYWs4YnZMc3FRQ0RFemVFUmRJVm9reHNkWEZsSUxsakYwWTA1emtvQm9tb1ZXeWpkZXVkdw?oc=5",
+          "dominio": "folha.uol.com.br",
+          "data": "2026-12-05",
+          "trecho": "Moraes pede vista e interrompe julgamento sobre escolas cívico-militares em SP",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Moraes pede vista e suspende julgamento sobre escolas cívico-militares",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVzlid1pLZFhfYlpmR1V3ZzlCQnV0cFlkV2h5aGRERjM3S1NlT1dKTXJVTTYyazJmMWUxSUFSeC1TQV9LcGF6YnJiZDVlNnF0MkJzWTZSUld5QTA3TGp0Yld4X0cxckx6UV9UajN1VVNWdkZnd0xGbnZJbWVFUEZQNlJVUmJmb2JfcUVncU5DSDhXVzQtSVZCVWNNc1NEbUxIX3ZnYVB3MHhRQmRTVlozSHhLODBEaWZqc3FJ?oc=5",
+          "dominio": "gustavonegreiros.com.br",
+          "data": "2026-12-05",
+          "trecho": "Moraes pede vista e suspende julgamento sobre escolas cívico-militares",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Moraes pede vista e interrompe julgamento do STF sobre escolas cívico-militares em SP",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQcnpsVHcwSlVkaVN2a1YwZzYzOFZGWVpjMXdRQThaYmRzZ2RWY25mZzVvd1diYUE2VjhRU0VnSm9GRkRFSmVoWTY1S1RreEE4UkFpeUJzN1RhUU5iXzBhN0ZBRG1OdDNTWnhDc21VZVJIT2R6TmJZYTJJX0FBcmNmTU5vS0dtVnJ5cURFc3JXdVY1bVBJeTNLaG1sUnk?oc=5",
+          "dominio": "diariodocentrodomundo.com.br",
+          "data": "2026-12-05",
+          "trecho": "Moraes pede vista e interrompe julgamento do STF sobre escolas cívico-militares em SP",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 6,
+          "titulo": "Moraes pede vista e suspende julgamento sobre escolas cívico-militares em São Paulo no STF",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRzhfRzF6ejhrRzJrNmp4Q1JrZGkzX2NvSlg3SnJUQmROak5MVXU5VDlMNnZmbFpwbTRPcUlKM1hSaC15czdmb19xVFN1MmhsYlVRMlltWFNtTlhUcUxaeVRLbmR2dDBGMVVyMV80cGlkaS1pT0VYTGo2N21uaEVQVjNnMGZGWEJKQ0RjUDhmcm5YQzRYUjY5cG9xbUZkYzR2NTFmaGNaLTJNbGRMdzdWX3hDZ09CanRZZWVRRQ?oc=5",
+          "dominio": "agendadopoder.com.br",
+          "data": "2026-12-05",
+          "trecho": "Moraes pede vista e suspende julgamento sobre escolas cívico-militares em São Paulo no STF",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "roteiro": {
+    "gancho_fala": "Cinco votos no Supremo mantêm a Lei da Dosimetria.",
+    "gancho_tela": "5 votos no STF",
+    "cenas": [
+      {
+        "noticia": 2,
+        "fala": "O Supremo Tribunal Federal registrou cinco votos a favor da validade integral da Lei da Dosimetria no plenário virtual. O entendimento foi liderado pelo relator Alexandre de Moraes.",
+        "tela": "Plenário Virtual",
+        "editoria": "politica",
+        "destaque": "5 votos",
+        "imagens": [
+          "supreme court building",
+          "brazilian flag and gavel"
+        ],
+        "imagem_ia": "a modern wooden judge podium inside a bright courtroom with an empty leather chair",
+        "imagem_prompt": "supreme court building"
+      },
+      {
+        "noticia": 2,
+        "fala": "Ministros como Dias Toffoli, Gilmar Mendes, Cristiano Zanin e Kassio Nunes Marques acompanharam o relator. O grupo aponta a autonomia do Poder Legislativo e a constitucionalidade das regras.",
+        "tela": "Quem defende a validade",
+        "editoria": "politica",
+        "destaque": "Constitucionalidade",
+        "imagens": [
+          "law books and scales",
+          "courthouse columns"
+        ],
+        "imagem_ia": "a stack of heavy law books on a dark wooden table with soft window light",
+        "imagem_prompt": "law books and scales"
+      },
+      {
+        "noticia": 2,
+        "fala": "A decisão abre discussão sobre limites e impactos no recálculo de penas de condenados. Especialistas e defensores analisam critérios sobre cumulação de punições e o contexto de crimes.",
+        "tela": "Impacto nas penas",
+        "editoria": "politica",
+        "destaque": "Recálculo",
+        "imagens": [
+          "calculator and papers",
+          "justice scale"
+        ],
+        "imagem_ia": "a metallic scale of justice standing on a clean office desk with blurred background",
+        "imagem_prompt": "calculator and papers"
+      },
+      {
+        "noticia": 2,
+        "fala": "O julgamento segue em andamento no plenário virtual da Corte. E você? As regras da dosimetria devem ser aplicadas sem alterações?",
+        "tela": "Julgamento em andamento",
+        "editoria": "politica",
+        "destaque": "Em análise",
+        "imagens": [
+          "computer screen digital code",
+          "legal documents"
+        ],
+        "imagem_ia": "a laptop displaying legal documents on a wooden desk with a coffee cup",
+        "imagem_prompt": "computer screen digital code"
+      }
+    ],
+    "titulo": "Lei da Dosimetria no STF: validade mantida? | E Você?",
+    "descricao": "O Supremo Tribunal Federal registra cinco votos pela validade da Lei da Dosimetria, gerando debates sobre o recálculo de penas.",
+    "pergunta": "Lei da Dosimetria: as regras devem ser mantidas como estão? 👇",
+    "hashtags": [
+      "stf",
+      "dosimetria",
+      "politica",
+      "justica"
+    ],
+    "fechamento_fala": "Discorda? Comenta aqui. E segue o E Você? para o próximo debate.",
+    "fechamento_tela": "Discorde à *vontade*",
+    "serie": "Debate do dia"
+  },
+  "duracao_estimada": 52,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-05T19:37:15.474Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-05T19:39:02.872Z",
+      "acao": "revisor: aprovar"
+    },
+    {
+      "ts": "2026-12-05T19:39:04.992Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-05T19:39:04.993Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 0,
+    "passos": [
+      "aprovar"
+    ],
+    "em": "2026-12-05T19:39:02.872Z"
+  },
+  "telegram_msg": 44,
+  "mensagens": [
+    43,
+    44
+  ],
+  "aprovada_em": "2026-12-05T19:39:04.992Z",
+  "producao_pedida": "2026-12-05T19:39:04.992Z"
+}
