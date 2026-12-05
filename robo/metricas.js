@@ -4,7 +4,8 @@
 //                                      acrescenta uma linha por giro e rede em dados/metricas.jsonl
 //   node robo/metricas.js relatorio  → manda no Telegram o resumo (por giro, rede, edição e editoria)
 //   node robo/metricas.js tudo       → os dois
-// Instagram e Facebook: API da Meta (base no coletor do Robô Jararaca). TikTok e YouTube: API do Buffer.
+// Instagram e Facebook: API da Meta (base no coletor do Robô Jararaca). TikTok e YouTube: API do Buffer;
+// YouTube com reserva direto na YouTube Data API (05/12, robo/youtube.js).
 const fs = require('fs');
 const path = require('path');
 const c = require('./comum');
@@ -50,6 +51,27 @@ function normalizar(bruto) {
   const seg = bruto && bruto['Avg. Watch Time (sec)'];
   if (n.tempo_medio_s == null && seg != null && Number(seg) > 0) n.tempo_medio_s = Math.round(Number(seg) * 10) / 10;
   return n;
+}
+
+// Facebook (05/12, [motor]): as métricas "de objeto" que a Meta devolve viram números simples.
+// post_video_likes_by_reaction_type = { REACTION_LIKE: 3, REACTION_LOVE: 1 } → likes = 4
+// post_video_social_actions = { SHARE: 2, COMMENT: 5 } → shares = 2, comments = 5 ({} = ninguém comentou nem compartilhou)
+// Só precisam de read_insights, que o token já tem.
+const FB_SOCIAIS = ['post_video_likes_by_reaction_type', 'post_video_social_actions'];
+function facebookSociais(resposta) {
+  const v = {};
+  for (const m of (resposta && resposta.data) || []) {
+    const x = m.total_value && m.total_value.value != null ? m.total_value.value : (m.values && m.values[0] ? m.values[0].value : null);
+    if (x && typeof x === 'object') v[m.name] = x;
+  }
+  const out = {};
+  const soma = (o, filtro) => Object.entries(o).filter(([k]) => filtro(k)).reduce((t, [, n]) => t + (Number(n) || 0), 0);
+  if (v.post_video_likes_by_reaction_type) out.likes = soma(v.post_video_likes_by_reaction_type, () => true);
+  if (v.post_video_social_actions) {
+    out.comments = soma(v.post_video_social_actions, k => /comment/i.test(k));
+    out.shares = soma(v.post_video_social_actions, k => /share/i.test(k));
+  }
+  return out;
 }
 
 // Giros publicados, com o id do post em cada rede
@@ -215,11 +237,26 @@ async function coletar() {
       } else if (p.rede === 'facebook') {
         if (!meta) throw new Error('sem META_TOKEN');
         bruto = await insightsMeta(meta.api, '/' + p.post + '/video_insights', null);
+        // curtidas, comentários e compartilhamentos (05/12): pedidos à parte; se a Meta recusar, fica o que já veio
+        for (const m of FB_SOCIAIS) {
+          try { Object.assign(bruto, facebookSociais(await meta.api('/' + p.post + '/video_insights', { metric: m }))); }
+          catch (e) { c.log(p.id + ' facebook: sem ' + m + ' (' + String(e.message).slice(0, 120) + ')'); }
+        }
       } else {
         if (!b) throw new Error('sem BUFFER_API_KEY');
-        bruto = await metricasBuffer(b, p.post);
+        try { bruto = await metricasBuffer(b, p.post); }
+        catch (e) {
+          // YouTube (05/12): o Buffer falhou ("post não encontrado", ainda sem números…) → pergunta direto ao YouTube
+          if (p.rede !== 'youtube' || !process.env.YOUTUBE_API_KEY) throw e;
+          let y;
+          try { y = await require('./youtube').numerosDoVideo(c.lerConfig(), p.quando); }
+          catch (e2) { throw new Error('Buffer: ' + e.message + ' | direto no YouTube: ' + e2.message); }
+          bruto = Object.assign({}, y.bruto);
+          linha.fonte = 'youtube';
+          linha.youtube_video = y.video;
+        }
       }
-      linha.numeros = normalizar(bruto);
+      linha.numeros = linha.fonte === 'youtube' ? require('./youtube').numerosYoutube(bruto) : normalizar(bruto);
       linha.bruto = bruto;
       c.log(p.id + ' ' + p.rede + ': ' + JSON.stringify(linha.numeros));
     } catch (e) {
@@ -249,4 +286,4 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { lerInsights, normalizar, postsPublicados, ultimas, relatorio, lerMetricasBuffer, DIAS_COLETA };
+module.exports = { lerInsights, facebookSociais, normalizar, postsPublicados, ultimas, relatorio, lerMetricasBuffer, DIAS_COLETA };

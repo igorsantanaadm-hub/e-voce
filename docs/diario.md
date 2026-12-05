@@ -46,3 +46,9 @@
 - 04/12/2026: métricas completas (pedido do Igor, para a aba Métricas da Central). Novo robo/seguidores.js: 1 vez por dia grava em dados/seguidores.jsonl os seguidores do Instagram e do Facebook (Meta) e os inscritos do YouTube (YouTube Data API, chave grátis YOUTUBE_API_KEY; sem ela só pula — passo a passo em docs/youtube.md). Roda no fim do coletor das 22h17.
 - O Buffer não informa seguidores (nenhum campo na API) e não há fonte grátis simples para o TikTok: TikTok fica sem seguidores por enquanto.
 - Buffer: post sem "metricsUpdatedAt" agora vira "o Buffer ainda não recebeu os números" em vez de 0 em tudo (os zeros do TikTok eram isso: as contas do TikTok ainda não têm posts).
+
+## 05/12/2026 — [motor] métricas completas, parte 2 (pedido da Central)
+- Facebook: além dos plays, pede `post_video_likes_by_reaction_type` e `post_video_social_actions` (só `read_insights`, que o token já tem) e grava curtidas, comentários e compartilhamentos com os nomes que a Central entende.
+- YouTube: novo `robo/youtube.js`. Quando o Buffer falha (ex.: VARzeiro "Post not found"), pergunta direto à YouTube Data API (mesma chave grátis dos inscritos, 3 unidades por rodada) e acha o vídeo pelo horário de publicação (até 3 h). Linha marcada com `fonte: "youtube"`.
+- `seguidores.js` passou a exportar `idCanalYoutube` (mesma lógica de antes). Testes novos sem internet.
+- Ficam de fora: seguidores do TikTok (API oficial exige aprovação do app) e do X (API agora é paga por uso).
