@@ -285,11 +285,10 @@
         "editoria": "politica",
         "destaque": "5 votos",
         "imagens": [
-          "supreme court building",
-          "brazilian flag and gavel"
+          "supreme court building brasilia"
         ],
-        "imagem_ia": "a modern wooden judge podium inside a bright courtroom with an empty leather chair",
-        "imagem_prompt": "supreme court building"
+        "imagem_ia": "supreme court building brasilia",
+        "imagem_prompt": "supreme court building brasilia"
       },
       {
         "noticia": 2,
@@ -362,6 +361,10 @@
     {
       "ts": "2026-12-05T19:39:04.993Z",
       "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-05T19:41:48.028Z",
+      "acao": "revisor: refazer vídeo (no vídeo: Abertura em 0s exibe imagem da notícia 2 em vez da notícia 1.)"
     }
   ],
   "descartes_edicao": 0,
@@ -383,5 +386,18 @@
     44
   ],
   "aprovada_em": "2026-12-05T19:39:04.992Z",
-  "producao_pedida": "2026-12-05T19:39:04.992Z"
+  "producao_pedida": "2026-12-05T19:41:48.028Z",
+  "revisor_video": {
+    "refeitos": 1,
+    "motivos": [
+      "no vídeo: Abertura em 0s exibe imagem da notícia 2 em vez da notícia 1."
+    ],
+    "trocas": [
+      {
+        "cena": 1,
+        "termos": "supreme court building brasilia"
+      }
+    ],
+    "sem_imagem": []
+  }
 }
