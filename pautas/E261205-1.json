@@ -1,0 +1,123 @@
+{
+  "id": "E261205-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Mãe quer jogar fora brinquedo velho, mas filho não deixa",
+  "template": "quem_esta_errado",
+  "criada_em": "2026-12-05T13:03:45.535Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-05T13:03:45.535Z",
+  "producao_pedida": "2026-12-05T13:03:45.535Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-05T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-05T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Mãe quer jogar fora brinquedo velho, mas filho não deixa",
+    "capa": "BRINQUEDO VELHO",
+    "elenco": [
+      {
+        "personagem": "lu",
+        "nome": "Lu"
+      },
+      {
+        "personagem": "rafa",
+        "nome": "Rafa"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "fala",
+        "texto": "Você tem dezesseis anos e ainda guarda esse urso rasgado na estante, Rafa? Vai para o lixo!",
+        "quem": "lu",
+        "cenario": "cozinha",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Não vai, mãe! Foi meu pai que me deu antes de viajar, tem um valor enorme para mim.",
+        "quem": "rafa",
+        "cenario": "cozinha",
+        "presentes": [
+          "rafa"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "A casa está cheia de poeira e não cabe mais nada neste quarto. Precisa desocupar espaço já!",
+        "quem": "lu",
+        "cenario": "cozinha",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Espaço tem na sala. Você só quer jogar fora porque acha bobagem.",
+        "quem": "rafa",
+        "cenario": "cozinha",
+        "presentes": [
+          "rafa"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Só que tinha um detalhe...",
+        "cenario": "cozinha",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "O urso guarda a chave reserva da casa que o Rafa vive perdendo na rua.",
+        "quem": "lu",
+        "cenario": "cozinha",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "Quem está errado?",
+      "opcoes": [
+        "Lu",
+        "Rafa"
+      ]
+    },
+    "descricao": "Guardar lembrança ou jogar fora o que acumula poeira? Comenta aí.",
+    "hashtags": [
+      "evoce",
+      "familia",
+      "debate",
+      "casa",
+      "cotidiano"
+    ],
+    "capa_caixa": "JOGA OU GUARDA?",
+    "template": "quem_esta_errado",
+    "gancho_fala": "Você tem dezesseis anos e ainda guarda esse urso rasgado na estante, Rafa? Vai para o lixo!",
+    "duracao_estimada": 35
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-05T13:03:45.535Z",
+      "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    }
+  ]
+}
