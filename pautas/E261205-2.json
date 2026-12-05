@@ -1,0 +1,197 @@
+{
+  "id": "E261205-2",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "O envelope esquecido no ônibus",
+  "template": "e_se_fosse_voce",
+  "criada_em": "2026-12-05T14:15:38.201Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-05T14:15:38.201Z",
+  "producao_pedida": "2026-12-05T14:15:38.201Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-06T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-06T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "O envelope esquecido no ônibus",
+    "capa": "ENVELOPE NO ÔNIBUS",
+    "elenco": [
+      {
+        "personagem": "cida",
+        "nome": "Dona Cida"
+      },
+      {
+        "personagem": "rafa",
+        "nome": "Rafa"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Sete horas da noite, ônibus lotado voltando do trabalho. Você tá em pé, morrendo de cansaço e segurando na barra.",
+        "cenario": "onibus",
+        "presentes": [
+          "cida",
+          "rafa"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O passageiro do banco da frente levanta rápido e desce no ponto. Mas ele esquece um envelope bem grosso no assento vago.",
+        "cenario": "onibus",
+        "presentes": [
+          "cida",
+          "rafa"
+        ],
+        "expressoes": [
+          {
+            "personagem": "cida",
+            "expressao": "surpreso"
+          },
+          {
+            "personagem": "rafa",
+            "expressao": "surpreso"
+          }
+        ],
+        "plano": "dupla",
+        "destaque": "ENVELOPE ESQUECIDO"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O ônibus arranca. Você pega o envelope e espia por dentro. Tem várias notas de cem reais, mas nenhum documento ou nome.",
+        "cenario": "onibus",
+        "presentes": [
+          "cida",
+          "rafa"
+        ],
+        "expressoes": [
+          {
+            "personagem": "cida",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "rafa",
+            "expressao": "surpreso"
+          }
+        ],
+        "plano": "close",
+        "destaque": "NOTAS DE CEM"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Moço, entrega logo pro motorista! É o certo a fazer.",
+        "quem": "cida",
+        "cenario": "onibus",
+        "presentes": [
+          "cida",
+          "rafa"
+        ],
+        "expressoes": [
+          {
+            "personagem": "cida",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "rafa",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "close",
+        "destaque": "ENTREGA LOGO"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Nada disso! Se entregar pro motorista, ele fica pra ele. Leva pra casa e posta no grupo!",
+        "quem": "rafa",
+        "cenario": "onibus",
+        "presentes": [
+          "cida",
+          "rafa"
+        ],
+        "expressoes": [
+          {
+            "personagem": "cida",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "rafa",
+            "expressao": "desconfiado"
+          }
+        ],
+        "plano": "close",
+        "destaque": "POSTA NO GRUPO"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O motorista avisa a próxima parada no alto-falante. É exatamente o seu ponto. A porta do ônibus já vai abrir.",
+        "cenario": "onibus",
+        "presentes": [
+          "cida",
+          "rafa"
+        ],
+        "expressoes": [
+          {
+            "personagem": "cida",
+            "expressao": "neutro"
+          },
+          {
+            "personagem": "rafa",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Se você entregar pro motorista, resolve na hora, mas não garante o destino. Se levar, você assume a missão de achar o dono.",
+        "cenario": "onibus",
+        "presentes": [
+          "cida",
+          "rafa"
+        ],
+        "expressoes": [
+          {
+            "personagem": "cida",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "rafa",
+            "expressao": "desconfiado"
+          }
+        ],
+        "plano": "dupla",
+        "destaque": "QUAL O DESTINO?"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, você entrega pro motorista ou leva pra postar na internet? Comenta.",
+      "opcoes": [
+        "Entregar pro mot",
+        "Postar na intern"
+      ]
+    },
+    "descricao": "Você acha um envelope cheio de dinheiro no ônibus, sem nenhum documento. Qual é a melhor atitude a tomar?",
+    "hashtags": [
+      "dilema",
+      "cotidiano",
+      "historias",
+      "onibus"
+    ],
+    "capa_caixa": "ENTREGA OU LEVA?",
+    "template": "e_se_fosse_voce",
+    "gancho_fala": "Sete horas da noite, ônibus lotado voltando do trabalho. Você tá em pé, morrendo de cansaço e segurando na barra.",
+    "duracao_estimada": 52
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-05T14:15:38.201Z",
+      "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    }
+  ]
+}
