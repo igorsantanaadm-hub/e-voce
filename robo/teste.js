@@ -611,6 +611,28 @@ t('métricas: relatório soma as redes por giro, compara edições e mostra rete
 
 // ================================================================== seguidores (04/12)
 const sg = require('./seguidores');
+t('métricas: Facebook ganha curtidas, comentários e compartilhamentos (05/12)', () => {
+  const r = mt.facebookSociais({ data: [{ name: 'post_video_likes_by_reaction_type', values: [{ value: { REACTION_LIKE: 3, REACTION_LOVE: 1 } }] },
+    { name: 'post_video_social_actions', values: [{ value: { SHARE: 2, COMMENT: 5 } }] }] });
+  assert.deepStrictEqual(r, { likes: 4, comments: 5, shares: 2 });
+  assert.deepStrictEqual(mt.normalizar(r), { curtidas: 4, comentarios: 5, compartilhamentos: 2 }, 'a central entende os nomes');
+  assert.deepStrictEqual(mt.facebookSociais({ data: [{ name: 'post_video_social_actions', values: [{ value: {} }] }] }), { comments: 0, shares: 0 });
+  assert.deepStrictEqual(mt.facebookSociais({ data: [] }), {}, 'sem as métricas, não inventa zero');
+});
+
+t('YouTube direto (05/12): acha o vídeo pelo horário e traduz os números', () => {
+  const y = require('./youtube');
+  const videos = [{ id: 'v1', publicado: '2026-12-04T15:31:10Z' }, { id: 'v2', publicado: '2026-12-04T22:00:05Z' }];
+  assert.strictEqual(y.escolherVideo(videos, '2026-12-04T15:30:00.000Z').id, 'v1');
+  assert.strictEqual(y.escolherVideo(videos, '2026-12-04T21:00:00.000Z').id, 'v2');
+  assert.strictEqual(y.escolherVideo(videos, '2026-12-05T09:00:00.000Z'), null, 'longe demais: não chuta');
+  assert.strictEqual(y.escolherVideo(videos, null), null);
+  assert.deepStrictEqual(y.numerosYoutube({ viewCount: '73', likeCount: '2', commentCount: '0', favoriteCount: '0' }),
+    { visualizacoes: 73, curtidas: 2, comentarios: 0 });
+  assert.deepStrictEqual(y.numerosYoutube({ viewCount: '5' }), { visualizacoes: 5 }, 'curtidas escondidas: não inventa zero');
+  assert.strictEqual(typeof sg.idCanalYoutube, 'function');
+});
+
 t('seguidores: dia de Brasília, não grava duas vezes no mesmo dia, só aceita número de verdade', () => {
   assert.strictEqual(sg.diaBR(new Date('2026-12-05T01:17:00Z')), '2026-12-04', '22h17 de Brasília ainda é o dia 04');
   const linhas = [{ dia: '2026-12-04', rede: 'instagram', n: 10 }, { dia: '2026-12-03', rede: 'facebook', n: 5 }, { dia: '2026-12-04', rede: 'youtube', erro: 'x' }];
