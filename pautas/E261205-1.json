@@ -5,7 +5,7 @@
   "tema": "Mãe quer jogar fora brinquedo velho, mas filho não deixa",
   "template": "quem_esta_errado",
   "criada_em": "2026-12-05T13:03:45.535Z",
-  "status": "aprovada",
+  "status": "com_video",
   "aprovada_em": "2026-12-05T13:03:45.535Z",
   "producao_pedida": "2026-12-05T13:03:45.535Z",
   "edicao": {
@@ -118,6 +118,28 @@
     {
       "ts": "2026-12-05T13:03:45.535Z",
       "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-05T13:05:38.616Z",
+      "acao": "vídeo produzido"
     }
+  ],
+  "video": {
+    "produzido_em": "2026-12-05T13:05:38.616Z",
+    "duracao": 32.966667,
+    "tamanho_mb": 2.8,
+    "file_id": "BAACAgEAAxkDAAMiaxQMIrfVzrIbN4aBBDxojjFetfkAAu0JAAIrBaFEAzfA_Sbcb8c9BA",
+    "telegram_msg": 34,
+    "prompts": [],
+    "minutos_producao": 1.1,
+    "voz": "Edge (grátis)",
+    "trilha": null,
+    "problemas": [
+      "curto demais: 33.0 s"
+    ],
+    "versao": 1
+  },
+  "mensagens": [
+    34
   ]
 }
