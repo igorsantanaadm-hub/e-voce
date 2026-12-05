@@ -35,8 +35,9 @@ historias:
   publica: "12:00"                # horário de publicação nas 4 redes
   validade_horas: 6               # se a produção atrasar, publica até 6 h depois; depois disso, não sai
   templates: [quem_esta_errado, e_se_fosse_voce, na_minha_cidade]   # tire um da lista para ele parar de sair
-  duracao_min_seg: 35
+  duracao_min_seg: 45              # 05/12/2026: o 1º teste saiu com 33 s, curto demais para a história respirar
   duracao_max_seg: 95
+  modelo: gemini-3.6-flash        # modelo mais forte só para ESCREVER a história (2 a 3 pedidos/dia; o resto usa o "modelo" de cima)
   youtube_categoria: "24"         # 24 = Entretenimento (o debate usa 25 = Notícias)
   memoria: 30                     # a IA vê os títulos das últimas 30 histórias para não repetir assunto
 

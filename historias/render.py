@@ -79,6 +79,10 @@ def cena_pessoas(c, falante, voce=False):
         elif plano == "dupla" and rostos:
             ys = [r[1] for r in rostos.values()]; xs2 = [r[0] for r in rostos.values()]
             fr = camera(w, 1.22 + 0.04 * t / T, sum(xs2) / len(xs2), sum(ys) / len(ys) + 200)
+        elif rostos:
+            # aberto: todos na tela, mas com zoom suficiente para o rosto ficar acima da legenda
+            ys = [r[1] for r in rostos.values()]
+            fr = camera(w, 1.12 + 0.04 * t / T, WW / 2, sum(ys) / len(ys) + 330)
         else:
             fr = camera(w, 1.0 + 0.04 * t / T)
         img.paste(fr)
@@ -144,7 +148,7 @@ def cena_voto(k, cenario):
 NOMES = {}
 def cap_novela(d, words, gt):
     q = CUR["quem"]
-    if q and q in NOMES: box_text(d, (W / 2, 1450), NOMES[q].upper(), F("black", 40), INK, (255, 255, 255), pad=(18, 8), r=10)
+    if q and q in NOMES: box_text(d, (W / 2, 1490), NOMES[q].upper(), F("black", 40), INK, (255, 255, 255), pad=(18, 8), r=10)
     cap_words(d, 1580, words, size=92, hi=set(), fill=WHITE)
 
 def cap_voce(destaques):
@@ -181,7 +185,33 @@ def voz_de(quem, k):
     else: v = CAT["narrador"]
     return dict(voice=v["voz"], rate=v["rate"], pitch=v["pitch"])
 
+def dirigir(k):
+    """Direção de cena pelo CÓDIGO (05/12/2026: no 1º teste real a IA pôs tudo em plano aberto, uma pessoa por cena e
+    sem expressão: personagem minúsculo, sem reação). Aqui: todo o elenco em cena na briga, close em quem fala,
+    plano de dois a cada 3 falas, e expressões pelo tom da fala quando a IA não disse."""
+    tpl = k["template"]; elenco = [e["personagem"] for e in k.get("elenco", [])][:3]
+    falas = 0; depois_da_virada = False
+    for i, c in enumerate(k["cenas"]):
+        if c["tipo"] == "cartela":
+            if "detalhe" in c["texto"].lower() or "só que" in c["texto"].lower(): depois_da_virada = True
+            continue
+        if tpl == "quem_esta_errado" and c["tipo"] == "fala":
+            c["presentes"] = elenco
+            falas += 1
+            c["plano"] = "aberto" if falas == 1 else ("dupla" if falas % 3 == 0 else "close")
+        elif c.get("plano") not in ("close", "dupla", "aberto"):
+            c["plano"] = "close" if c.get("presentes") else "aberto"
+        dadas = {e["personagem"] for e in (c.get("expressoes") or [])}
+        quem = c.get("quem"); texto = c.get("texto", "")
+        for p in c.get("presentes") or []:
+            if p in dadas: continue
+            if p == quem: ex = "bravo" if "!" in texto else ("desconfiado" if "?" in texto else ("triste" if depois_da_virada else "neutro"))
+            else: ex = "surpreso" if (depois_da_virada or "!" in texto) else "desconfiado"
+            c.setdefault("expressoes", []).append({"personagem": p, "expressao": ex})
+    return k
+
 def segmentos(k):
+    dirigir(k)
     tpl = k["template"]; segs = []; ultimo_cenario = None
     narrador = k["elenco"][0]["personagem"] if tpl == "na_minha_cidade" and k.get("elenco") else None
     for i, c in enumerate(k["cenas"]):

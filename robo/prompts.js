@@ -173,7 +173,8 @@ cotidiano brasileiro, que termina numa pergunta que divide opiniões e faz a pes
 simples, narrado por voz de IA. Siga À RISCA o TEMPLATE do pedido e use SÓ os personagens, cenários e expressões do CATÁLOGO.
 Regras:
 - Português do Brasil falado, frases curtas, gírias leves. Nada de palavrão.
-- Duração: entre 45 e 75 segundos de fala (umas 120 a 190 palavras no total, somando todas as falas).
+- Duração: entre 50 e 75 segundos de fala (umas 150 a 210 palavras no total, somando todas as falas).
+- Siga o NÍVEL do EXEMPLO do pedido: detalhes concretos, cada lado com um motivo justo, virada lógica e simples.
 - Tema do cotidiano: família, vizinhos, trabalho, dinheiro, escola, trânsito, restaurante, festa, mercado, transporte, redes sociais.
   Precisa ter DOIS lados razoáveis: cada personagem tem razão em alguma coisa. Ninguém é vilão de desenho.
 - PROIBIDO: pessoa, empresa, marca, político, time ou lugar real com nome próprio; religião, raça, origem, gênero ou orientação
@@ -196,6 +197,8 @@ Liste em "problemas" só o que um editor cuidadoso barraria, cada um numa frase 
 - pessoa, empresa, marca, político, time ou lugar real com nome; política partidária; crime, violência, morte, sexo, drogas, apostas;
 - afirmação sobre o mundo real fora do "fato_real", ou "fato_real" que pareça exagerado, falso ou sem a instituição que diz;
 - um dos lados sem nenhuma razão (a pergunta tem resposta óbvia), ou pergunta que não combina com a história;
+- virada que não faz sentido, que ninguém entenderia de primeira, ou que não muda quem parece errado (05/12/2026: "o urso guarda a chave reserva" passou e não fazia sentido);
+- história curta e rasa: sem contexto, sem detalhe concreto, briga que se resolve em 3 falas;
 - texto confuso, erro de português, fala que não soa natural, ou história que não segue o template.
 Se estiver boa para ir ao ar, devolva a lista vazia. Não aponte questão de gosto.`;
 

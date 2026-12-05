@@ -20,12 +20,12 @@ const PERSONAGENS = Object.keys(CAT.personagens);
 const CENARIOS = Object.keys(CAT.cenarios);
 const TIPOS = ['fala', 'narracao', 'cartela'];
 const PLANOS = ['aberto', 'dupla', 'close'];
-const PALAVRAS_POR_SEG = 2.6;   // voz do Edge um pouco acelerada
+const PALAVRAS_POR_SEG = 2.9;   // voz do Edge um pouco acelerada (medido no 1º teste real: 35 s estimados viraram 33 s)
 
 // ------------------------------------------------------------------ config (com padrões)
 function cfgHist(cfg) {
-  const h = Object.assign({ ativo: false, publica: '12:00', validade_horas: 6, templates: TEMPLATES, duracao_min_seg: 35,
-    duracao_max_seg: 95, youtube_categoria: '24', memoria: 30 }, (cfg && cfg.historias) || {});
+  const h = Object.assign({ ativo: false, publica: '12:00', validade_horas: 6, templates: TEMPLATES, duracao_min_seg: 45,
+    duracao_max_seg: 95, youtube_categoria: '24', memoria: 30, modelo: '' }, (cfg && cfg.historias) || {});
   h.templates = (h.templates || []).filter(t => TEMPLATES.includes(t));
   if (!h.templates.length) h.templates = TEMPLATES;
   return h;
@@ -62,14 +62,58 @@ const SCHEMA = { type: 'OBJECT', properties: {
   hashtags: { type: 'ARRAY', items: { type: 'STRING' } },
 }, required: ['titulo', 'capa', 'elenco', 'cenas', 'pergunta', 'descricao', 'hashtags'] };
 
+// Um exemplo BOM de cada template (os testes aprovados pelo Igor em 04/12/2026). 05/12/2026: sem exemplo, o 1º teste real
+// saiu com 33 s, virada sem lógica ("o urso guarda a chave") e pergunta sem "comenta". O exemplo mostra o nível esperado.
+const EXEMPLOS = {
+  quem_esta_errado: `EXEMPLO (só o nível; NÃO copie o tema): "SOGRA x NORA" (cida = Dona Cida, julia = Júlia, marcos = Marcos), cenário cozinha.
+cida: Você comeu o bolo que eu fiz pro aniversário do Marcos?
+julia: Comi um pedaço, Dona Cida. Tava na geladeira da MINHA casa.
+cida: Da sua casa? Quem paga esse aluguel é o meu filho.
+julia: A gente divide. Metade é meu.
+[cartela] Dona Cida tem a chave do apartamento... e entra sem avisar.
+cida: Eu deixei aquele bolo pra fazer surpresa. De laranja, que ele ama desde criança.
+julia: E como eu ia adivinhar? A senhora entrou aqui sem avisar de novo.
+marcos: Que gritaria é essa?
+cida: Sua mulher comeu o seu bolo de aniversário.
+julia: Fala pra ela, Marcos. Fala que ela não pode entrar aqui quando quer.
+marcos: Mãe, Ju... era só um bolo. Vamos comer o que sobrou e pronto.
+[cartela] Só que tinha um detalhe...
+julia: Não sobrou nada, Marcos. Eu comi um pedaço. Quem comeu o resto foi você, ontem à noite.
+pergunta: Quem está errado? Comenta, e não vale mentir.
+POR QUE É BOM: abre na acusação; cada um tem um motivo justo (surpresa x privacidade); a cartela do meio dá um contexto que
+muda o peso da briga; a virada é um fato SIMPLES e lógico que ninguém tinha dito e que põe culpa em quem parecia neutro.`,
+  e_se_fosse_voce: `EXEMPLO (só o nível; NÃO copie o tema): "A MARGINAL" / "SAI OU FICA?", cenário rua_chuva, clima chuva.
+Seis e meia da tarde, Marginal Tietê, e a chuva não para há duas horas. Você tá no carro, voltando do trabalho, e o trânsito não anda nem um metro.
+O rádio corta a música: alerta da Defesa Civil, risco de transbordamento do rio. [destaque: ALERTA]
+Você olha pra frente. Os faróis dos carros lá na frente estão mais baixos. Não. É a água. Ela tá subindo pela pista e vem na sua direção. [destaque: A ÁGUA SOBE]
+O motorista do lado abre a porta e sai correndo pra passarela. O cara de trás buzina e grita pra você ficar.
+O celular vibra. É a sua mãe. [destaque: MÃE]
+A passarela fica a uns cinquenta metros, do outro lado da água.
+pergunta: E aí, você sai do carro ou fica? Comenta.
+POR QUE É BOM: situação concreta (hora, lugar, detalhe), tensão que sobe a cada cena, duas pessoas puxando para lados
+opostos, e as duas escolhas têm um risco real. (No seu roteiro, sem nome de lugar real.)`,
+  na_minha_cidade: `EXEMPLO (só o nível; NÃO copie o tema): criança biel narra, pai e garcom aparecem, cenário restaurante.
+Na minha cidade, quem não paga os dez por cento do garçom tem que lavar a louça.
+É lei. Todo restaurante tem uma pia do lado do caixa, com avental pendurado e tudo.
+Meu pai é o maior defensor dessa lei. Ele diz que garçom trabalha em pé o dia inteiro, e que dez por cento é o mínimo.
+Só que ontem, a comida do meu pai chegou fria. E o suco veio quente. E o garçom esqueceu a gente por quarenta minutos.
+Na hora da conta, meu pai olhou pros dez por cento, olhou pra pia, e olhou pra mim.
+Ele dobrou a manga da camisa e foi lavar a louça. Quarenta e três pratos.
+Ele disse que preferia lavar prato do que pagar por um serviço que não existiu.
+fato_real: Aqui no mundo de verdade é diferente: segundo o Procon, os dez por cento não são obrigatórios.
+pergunta: E aí, isso é justo? Se o atendimento foi ruim, você paga os dez por cento, ou não paga? Comenta aí.
+POR QUE É BOM: regra absurda dita na 1ª frase; o defensor da regra é quem é testado por ela; detalhes engraçados e
+concretos (43 pratos); o fato real é sobre o MESMO tema e tem a instituição que diz.`,
+};
+
 // O que a IA recebe: o template da vez, o catálogo e os assuntos que já saíram
 function pedidoDaHistoria(template, usados = []) {
   const t = CAT.templates[template];
-  return ['TEMPLATE: ' + t.nome + ' (id ' + template + ')', 'COMO É: ' + t.como, '',
+  return ['TEMPLATE: ' + t.nome + ' (id ' + template + ')', 'COMO É: ' + t.como, '', EXEMPLOS[template], '',
     'CATÁLOGO', 'Personagens (id: como é):', ...PERSONAGENS.map(p => '- ' + p + ': ' + CAT.personagens[p].descricao),
     'Cenários (id: o que é):', ...CENARIOS.map(x => '- ' + x + ': ' + CAT.cenarios[x]),
     'Expressões: ' + CAT.expressoes.join(', '), '',
-    template === 'quem_esta_errado' ? 'Elenco: 2 ou 3 personagens. Pelo menos 5 falas, 1 ou 2 cartelas (uma delas a virada). Sem narração no meio.'
+    template === 'quem_esta_errado' ? 'Elenco: 2 ou 3 personagens. De 8 a 12 falas (cada uma com até 20 palavras), 2 cartelas: uma de contexto no meio e a da virada ("Só que tinha um detalhe..."), seguida da revelação. Sem narração no meio. Em cada fala, preencha "expressoes" de TODOS os presentes.'
       : template === 'e_se_fosse_voce' ? 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tudo "narracao" em 2ª pessoa; personagens podem ter 1 fala curta cada. Use "destaque" em 3 ou mais cenas.'
         : 'Elenco: o 1º é a CRIANÇA que narra (biel ou rafa) e mais 1 ou 2 da família/cidade. Tudo é "narracao" da criança (pode ter 1 ou 2 "fala" de outro personagem). Obrigatório o "fato_real" com "texto" (a frase falada, começando por "Aqui no mundo de verdade..."), "tela" (até 9 palavras) e "busca" (o que pesquisar na web para confirmar).',
     '', 'ASSUNTOS JÁ USADOS (não repita):', ...(usados.length ? usados.map(u => '- ' + u) : ['- (nenhum)'])].join('\n');
@@ -127,6 +171,9 @@ function validarHistoria(k, template, cfg) {
     k.pergunta = { fala: limpa((k.pergunta || {}).fala), opcoes: op.map(o => o.slice(0, 16)) };
   }
   if (!/\?/.test(k.pergunta.fala)) problemas.push('a pergunta final não tem pergunta');
+  if (!/coment/i.test(k.pergunta.fala)) k.pergunta.fala = k.pergunta.fala.replace(/\s*$/, '') + ' Comenta aí.';   // sempre chama para comentar
+  if (template === 'quem_esta_errado' && !k.cenas.some(x => x.tipo === 'cartela' && /detalhe|só que|mas/i.test(x.texto)))
+    problemas.push('falta a cartela da virada ("Só que tinha um detalhe...")');
   if (k.fato_real && limpa(k.fato_real.texto)) k.fato_real = { texto: limpa(k.fato_real.texto), tela: limpa(k.fato_real.tela).slice(0, 70), busca: limpa(k.fato_real.busca) || limpa(k.fato_real.texto) };
   else delete k.fato_real;
   if (template === 'na_minha_cidade' && !k.fato_real) problemas.push('o "Na minha cidade" precisa do fato_real');
@@ -147,7 +194,8 @@ function validarHistoria(k, template, cfg) {
 async function escreverHistoria(cfg, template, usados, correcao) {
   const s = require('./servicos');
   const pedido = pedidoDaHistoria(template, usados) + (correcao ? '\n\nA VERSÃO ANTERIOR FOI BARRADA. Corrija isto:\n' + correcao.map(x => '- ' + x).join('\n') : '');
-  return s.gemini(cfg, P.HISTORIA, pedido, SCHEMA, 1, 'História (' + template + ')');
+  const modelo = cfgHist(cfg).modelo;
+  return s.gemini(modelo ? Object.assign({}, cfg, { modelo }) : cfg, P.HISTORIA, pedido, SCHEMA, 1, 'História (' + template + ')');
 }
 async function revisarHistoria(cfg, k) {
   const s = require('./servicos');

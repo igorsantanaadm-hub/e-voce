@@ -58,3 +58,8 @@
 - Novo robo/historias.js + historias.yml (9h37): template em rodízio → Gemini escreve com o catálogo (historias/catalogo.json: 11 personagens, 9 cenários) → código confere (catálogo, tamanho, voto, palavras proibidas) → editor lê → fato real só com fonte oficial/reconhecida (Tavily, na dúvida sai) → pauta aprovada → produção.
 - Produção: pauta tipo "historia" desenha com historias/render.py (Python: Pillow + voz do Edge, boca mexendo com a voz, câmera, selo "HISTÓRIA FICTÍCIA"). Editor assiste; com problema não refaz (sairia igual): vai para o Telegram com botões. Legenda das redes própria (aviso de ficção), YouTube na categoria 24.
 - Serviço novo: voz do Edge (edge-tts), grátis e sem chave (docs/custos.md). Para desligar: config.yml → historias: ativo: false.
+
+## 05/12/2026 — histórias: 1º teste real saiu ruim (E261205-1) e correções
+- O que deu errado: a IA pôs todas as cenas em plano aberto, 1 pessoa por cena e sem expressão (personagem pequeno, legenda e nome em cima do rosto, ninguém reage); história de 33 s, virada sem lógica ("o urso guarda a chave reserva") e pergunta sem "comenta".
+- Correção no desenho: a DIREÇÃO agora é do código (render.py → dirigir): na briga todo o elenco fica em cena, close em quem fala, plano de dois a cada 3 falas, "aberto" com zoom; expressões pelo tom da fala quando a IA não diz.
+- Correção no texto: o pedido leva um exemplo bom de cada template (os testes aprovados em 04/12); a escrita usa o gemini-3.6-flash (historias.modelo, 2 a 3 pedidos/dia); 8 a 12 falas, cartela de contexto e de virada obrigatórias; mínimo de 45 s (estimativa recalibrada para 2,9 palavras/s); a pergunta sempre chama para comentar; o editor barra virada sem lógica e história rasa.
