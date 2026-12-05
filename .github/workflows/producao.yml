@@ -61,13 +61,13 @@ jobs:
           path: .kokoro
           key: kokoro-v1.0-fp32
 
-      - name: Instalar o FFmpeg (montagem do vídeo)
+      - name: Instalar o FFmpeg (montagem do vídeo) e as fontes das histórias desenhadas
         if: steps.fila.outputs.tem == 'sim'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
 
-      - name: Instalar a voz (Kokoro)
+      - name: Instalar a voz (Kokoro) e o desenho das histórias (Pillow + voz do Edge, grátis e sem chave)
         if: steps.fila.outputs.tem == 'sim'
-        run: pip install --quiet kokoro-onnx soundfile
+        run: pip install --quiet kokoro-onnx soundfile pillow edge-tts
 
       - name: Produzir o vídeo
         if: steps.fila.outputs.tem == 'sim'

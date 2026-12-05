@@ -19,6 +19,8 @@ com o Jararaca e o Sabia Não? tudo o que usa a mesma conta ou a mesma chave. Es
 | Cloudflare Workers (recepção) | grátis, mesma conta | 100 mil chamadas/dia | algumas dezenas | 24/11/2026 |
 | Buffer (YouTube e TikTok) | Free | 3 canais por organização; 10 posts na fila por canal | 2 posts por dia por rede | 24/11/2026 |
 | YouTube Data API v3 (inscritos do canal) | grátis, sem cartão (chave YOUTUBE_API_KEY) | 10.000 unidades/dia | 1 consulta por dia | 04/12/2026 |
+| **Voz do Edge** (edge-tts, histórias desenhadas) | grátis, sem conta e sem chave | não publicado (é a leitura em voz alta do navegador Edge; se cair, a história do dia não sai e avisa no Telegram) | 1 vídeo/dia, ~15 a 25 falas | 05/12/2026 |
+| Histórias desenhadas (Pillow, fontes Noto) | grátis, roda no servidor | — | Gemini: 2 a 6 chamadas/dia (escrever, revisar, assistir; até 3 tentativas); Tavily: 1 crédito no dia do "na minha cidade"; Actions: ~3 min (escrever) + ~8 min (desenhar) por dia | 05/12/2026 |
 
 ## Os dois limites que apertam
 

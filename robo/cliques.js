@@ -392,8 +392,10 @@ async function bufferAutomatico(pauta, quandoIso, auto) {
     for (const a of pendentes) {
       const ch = lista.find(x => x.service === a.servico && x.name === a.nome);
       if (!ch) throw new Error('não achei no Buffer a conta ' + a.servico + ' "' + a.nome + '" (confira buffer_auto no config.yml e o Teste do Buffer)');
-      const post = await b.criarPost({ canalId: ch.id, servico: a.servico, texto: r.legendaRede(pauta, a.servico),
-        titulo: pauta.roteiro.titulo, videoUrl: url, quando: quandoIso });
+      const post = await b.criarPost(Object.assign({ canalId: ch.id, servico: a.servico, texto: r.legendaRede(pauta, a.servico),
+        titulo: pauta.roteiro.titulo, videoUrl: url, quando: quandoIso },
+        // 05/12/2026: história no YouTube vai como Entretenimento (24), não Notícias (25)
+        pauta.tipo === 'historia' ? { categoria: require('./historias').cfgHist(c.lerConfig()).youtube_categoria } : {}));
       pauta.buffer_auto[a.servico] = { id: post.id, quando: quandoIso, conta: a.nome, criado_em: new Date().toISOString() };
       (pauta.historico = pauta.historico || []).push({ ts: new Date().toISOString(), acao: a.servico + ' agendado pelo Buffer' });
       c.acrescentarJsonl(c.ARQ.videos, { video_id: pauta.id, data: new Date().toISOString(), status: quandoIso ? 'agendado' : 'publicando',

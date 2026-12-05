@@ -23,7 +23,7 @@ function resumo(pautas, cfg, agora = new Date()) {
   for (const p of doDia) {
     const estado = publicado(p) ? '🚀 no ar' : p.agendado ? '🕗 agendado para ' + ag.diaHoraBR(p.agendado) : p.status === 'descartada' ? '🗑 descartado'
       : (p.vence_em && Date.parse(p.vence_em) < agora.getTime()) ? '⌛ venceu sem publicar' : '… ' + p.status;
-    l.push('• ' + p.id + ' (' + ((p.edicao && p.edicao.nome) || '?') + '): ' + estado);
+    l.push('• ' + p.id + ' (' + (p.tipo === 'historia' ? '📖 história' : (p.edicao && p.edicao.nome) || '?') + '): ' + estado);
   }
   // ainda valendo e parados em algum passo
   const abertos = pautas.filter(p => !publicado(p) && p.status !== 'descartada' && !(p.vence_em && Date.parse(p.vence_em) < agora.getTime()));

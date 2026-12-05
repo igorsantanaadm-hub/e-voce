@@ -1,0 +1,73 @@
+name: História do dia
+
+# 05/12/2026: 2º vídeo do dia, uma história INVENTADA e desenhada pelo robô (config.yml → historias), publicada às 12h.
+# A IA escreve no template da vez (rodízio), o código e o editor conferem, e a produção desenha o vídeo.
+# O debate de notícia das 19h (pautas.yml) não muda.
+on:
+  schedule:
+    - cron: '37 12 * * *'   # 9h37 de Brasília (publica 12h)
+    - cron: '17 13 * * *'   # 10h17: repescagem (só trabalha se a das 9h37 falhou; se já tem história, termina na hora)
+  workflow_dispatch:        # botão "Run workflow": faz a história agora (vale para a próxima edição das 12h)
+    inputs:
+      template:
+        description: 'Forçar um template (vazio = rodízio): quem_esta_errado, e_se_fosse_voce ou na_minha_cidade'
+        type: string
+        default: ''
+
+permissions:
+  contents: write         # para salvar a pauta e o registro das histórias
+  actions: write          # para chamar a produção do vídeo
+
+concurrency:
+  group: giro-dados
+  cancel-in-progress: false
+
+jobs:
+  historia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}              # reserva da IA (grátis): entra se o Gemini falhar
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}          # checar o fato real (só no template na_minha_cidade)
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      FORCAR: ${{ github.event_name == 'workflow_dispatch' }}
+      TEMPLATE: ${{ inputs.template }}
+    steps:
+      - name: Baixar o código (sempre a versão mais nova)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: Testar as regras (se falhar, o robô não roda)
+        run: npm test
+
+      - name: Escrever a história (IA + conferência do código + editor)
+        run: node robo/historias.js
+
+      - name: Salvar a história
+        id: salvar
+        if: always()
+        run: |
+          git config user.name "robo-evoce"
+          git config user.email "robo-evoce@users.noreply.github.com"
+          git add pautas dados 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "história: $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)" && git pull --rebase --autostash && git push)
+
+      - name: Chamar a produção do vídeo
+        run: node robo/historias.js --produzir
+
+      - name: Avisar no Telegram se não conseguiu salvar
+        if: failure() && steps.salvar.outcome == 'failure'
+        run: node robo/aviso.js "salvar no repositório (história)" "O robô escreveu a história, mas não conseguiu gravar no GitHub (git push). Abra a aba Actions e veja o passo 'Salvar'."

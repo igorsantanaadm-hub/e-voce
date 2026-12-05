@@ -1,0 +1,312 @@
+"""Desenho 2D com contorno grosso (estilo 'cartoon plano'), personagens com expressões e câmera virtual.
+
+Tudo é desenhado em 2x e reduzido (antisserrilhado). O 'mundo' tem 1620x2880 e a câmera recorta e
+reduz para 1080x1920, permitindo zoom de até 1.5x sem perder nitidez.
+"""
+import math
+from functools import lru_cache
+from PIL import Image, ImageDraw, ImageFilter
+from motor import W, H, F, clamp, ease, lerp
+
+WW, WH = 1620, 2880
+INK = (38, 30, 44)
+SS = 2  # supersampling
+
+def _down(img, size): return img.resize(size, Image.LANCZOS)
+
+# ---------------- personagens ----------------
+PESSOAS = {
+    "cida":   dict(pele=(238, 196, 164), cabelo=(205, 205, 212), estilo="coque", roupa=(150, 80, 175), oculos=True, idade=1),
+    "julia":  dict(pele=(222, 170, 130), cabelo=(70, 40, 25), estilo="longo", roupa=(40, 170, 120), oculos=False, idade=0),
+    "marcos": dict(pele=(200, 145, 105), cabelo=(30, 22, 20), estilo="curto", roupa=(50, 100, 210), oculos=False, idade=0, barba=True),
+    "biel":   dict(pele=(150, 98, 66), cabelo=(25, 18, 15), estilo="black", roupa=(245, 200, 40), oculos=False, idade=-1),
+    "pai":    dict(pele=(150, 98, 66), cabelo=(25, 18, 15), estilo="careca", roupa=(70, 140, 200), oculos=False, idade=1, barba=True),
+    "garcom": dict(pele=(236, 190, 150), cabelo=(110, 70, 40), estilo="curto", roupa=(250, 250, 250), oculos=False, idade=0, gravata=True),
+    "ze":     dict(pele=(228, 180, 140), cabelo=(215, 215, 220), estilo="curto", roupa=(120, 95, 70), oculos=True, idade=1),
+    "bia":    dict(pele=(120, 78, 52), cabelo=(30, 20, 18), estilo="black", roupa=(235, 90, 120), oculos=False, idade=0),
+    "rafa":   dict(pele=(232, 186, 150), cabelo=(90, 60, 35), estilo="curto", roupa=(220, 60, 60), oculos=False, idade=-1),
+    "lu":     dict(pele=(205, 150, 112), cabelo=(60, 35, 25), estilo="longo", roupa=(250, 160, 50), oculos=True, idade=1),
+    "chefe":  dict(pele=(230, 185, 150), cabelo=(60, 55, 55), estilo="curto", roupa=(60, 60, 75), oculos=True, idade=0, gravata=True),
+}
+
+def _cabelo_tras(d, s, c):
+    if s == "longo": d.rounded_rectangle((210, 380, 990, 1350), 260, fill=c, outline=INK, width=18)
+    if s == "coque": d.ellipse((440, 90, 760, 380), fill=c, outline=INK, width=18)
+    if s == "black": d.ellipse((150, 120, 1050, 1000), fill=c, outline=INK, width=18)
+
+def _cabelo_frente(d, s, c):
+    if s in ("longo", "coque", "curto"):
+        d.chord((235, 225, 965, 900), 180, 360, fill=c, outline=INK, width=18)
+        if s == "curto": d.polygon([(300, 560), (420, 420), (560, 470), (700, 400), (900, 560), (900, 470), (300, 470)], fill=c)
+        if s == "longo": d.polygon([(250, 560), (600, 380), (950, 560), (950, 470), (250, 470)], fill=c)
+    if s == "black": d.chord((200, 170, 1000, 760), 180, 360, fill=c)
+
+def _corpo(d, p):
+    roupa = p["roupa"]
+    d.rounded_rectangle((250, 1260, 950, 2100), 180, fill=roupa, outline=INK, width=18)
+    d.rounded_rectangle((520, 1180, 680, 1320), 40, fill=p["pele"], outline=INK, width=16)
+    if p.get("gravata"):
+        d.polygon([(600, 1300), (560, 1360), (600, 1600), (640, 1360)], fill=(40, 40, 50), outline=INK)
+    else:
+        d.arc((480, 1220, 720, 1380), 0, 180, fill=INK, width=14)
+
+@lru_cache(maxsize=4096)
+def sprite(nome, expr="neutro", boca=0, piscando=False, olhar=0):
+    """boca: 0 fechada, 1 meio aberta, 2 aberta. olhar: -1 esquerda, 0 frente, 1 direita."""
+    p = PESSOAS[nome]
+    img = Image.new("RGBA", (1200, 2100), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    _cabelo_tras(d, p["estilo"], p["cabelo"])
+    _corpo(d, p)
+    pele = p["pele"]
+    d.ellipse((150, 560, 290, 780), fill=pele, outline=INK, width=16); d.ellipse((910, 560, 1050, 780), fill=pele, outline=INK, width=16)
+    d.ellipse((230, 230, 970, 1240), fill=pele, outline=INK, width=18)
+    _cabelo_frente(d, p["estilo"], p["cabelo"])
+    if p.get("barba"): d.chord((300, 700, 900, 1235), 0, 180, fill=tuple(max(0, c - 40) for c in pele))
+    # olhos
+    ey = 760 if p["idade"] >= 0 else 790
+    for ex in (440, 760):
+        if piscando:
+            d.arc((ex - 80, ey - 30, ex + 80, ey + 60), 200, 340, fill=INK, width=16)
+            continue
+        d.ellipse((ex - 85, ey - 100, ex + 85, ey + 100), fill=(255, 255, 255), outline=INK, width=14)
+        px = ex + olhar * 30; r = 46 if expr != "surpreso" else 34
+        d.ellipse((px - r, ey - r + 10, px + r, ey + r + 10), fill=(30, 25, 35))
+        d.ellipse((px - r + 14, ey - r + 20, px - r + 40, ey - r + 46), fill=(255, 255, 255))
+    if p.get("oculos"):
+        for ex in (440, 760): d.ellipse((ex - 115, ey - 115, ex + 115, ey + 115), outline=INK, width=14)
+        d.line((555, ey, 645, ey), fill=INK, width=12)
+    # sobrancelhas
+    by = ey - 140
+    ang = {"neutro": 0, "bravo": 22, "triste": -22, "surpreso": -6, "feliz": -4, "desconfiado": 12}.get(expr, 0)
+    for ex, sgn in ((440, 1), (760, -1)):
+        dy = math.tan(math.radians(ang)) * 70
+        y0 = by - (25 if expr == "surpreso" else 0)
+        d.line((ex - 75, y0 - dy * sgn, ex + 75, y0 + dy * sgn), fill=p["cabelo"] if p["estilo"] != "careca" else INK, width=26)
+        d.line((ex - 75, y0 - dy * sgn, ex + 75, y0 + dy * sgn), fill=INK, width=8) if p["estilo"] == "careca" else None
+    # bochechas e nariz
+    for cx in (330, 870): d.ellipse((cx - 55, 900, cx + 55, 950), fill=(240, 130, 130, 120))
+    d.arc((560, 850, 640, 930), 20, 160, fill=INK, width=12)
+    # boca
+    my = 1040
+    if boca == 0:
+        if expr in ("feliz",): d.arc((500, my - 70, 700, my + 40), 20, 160, fill=INK, width=16)
+        elif expr in ("triste", "bravo"): d.arc((510, my, 690, my + 90), 200, 340, fill=INK, width=16)
+        else: d.line((530, my, 670, my), fill=INK, width=16)
+    else:
+        h = 55 if boca == 1 else 110; w = 85 if boca == 1 else 100
+        if expr == "surpreso": w = 60
+        d.ellipse((600 - w, my - h / 2, 600 + w, my + h / 2 + 10), fill=(120, 30, 40), outline=INK, width=14)
+        d.chord((600 - w + 20, my, 600 + w - 20, my + h / 2 + 10), 0, 180, fill=(225, 95, 105))
+    return _down(img, (560, 980))
+
+def boneco(cor=(245, 245, 248), escala=1.0):
+    """Boneco liso, sem rosto, para 'você' (estilo do @eoquevocefaria, em 2D)."""
+    img = Image.new("RGBA", (800, 1800), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((220, 520, 580, 1250), 160, fill=cor, outline=INK, width=16)
+    d.ellipse((230, 120, 570, 470), fill=cor, outline=INK, width=16)
+    d.rounded_rectangle((250, 1180, 380, 1760), 60, fill=cor, outline=INK, width=16)
+    d.rounded_rectangle((420, 1180, 550, 1760), 60, fill=cor, outline=INK, width=16)
+    d.rounded_rectangle((120, 560, 240, 1150), 60, fill=cor, outline=INK, width=16)
+    d.rounded_rectangle((560, 560, 680, 1150), 60, fill=cor, outline=INK, width=16)
+    return _down(img, (int(400 * escala), int(900 * escala)))
+
+def piscar(gt, semente=0):
+    """Piscada natural: fecha ~0.12 s a cada ~3.5 s."""
+    ph = (gt + semente * 1.37) % 3.6
+    return ph < 0.12
+
+def boca_de(env):
+    return 0 if env < 0.18 else (1 if env < 0.55 else 2)
+
+def poe(world, spr, x, y, escala=1.0, espelhar=False):
+    """Cola o sprite com a base (pés/peito) em (x, y) do mundo."""
+    s = spr
+    if espelhar: s = s.transpose(Image.FLIP_LEFT_RIGHT)
+    if escala != 1.0: s = s.resize((int(s.width * escala), int(s.height * escala)), Image.LANCZOS)
+    world.paste(s, (int(x - s.width / 2), int(y - s.height)), s)
+
+# ---------------- câmera ----------------
+def camera(world, z=1.0, cx=WW / 2, cy=WH / 2):
+    """Recorta o mundo com zoom z (1 = mundo inteiro) centrado em (cx, cy) e devolve 1080x1920."""
+    w, h = WW / z, WH / z
+    x0 = clamp(cx - w / 2, 0, WW - w); y0 = clamp(cy - h / 2, 0, WH - h)
+    return world.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + h))
+
+# ---------------- cenários (pré-renderizados) ----------------
+def _bg(fn):
+    cache = {}
+    def wrap(*a):
+        if a not in cache:
+            big = Image.new("RGB", (WW, WH)); d = ImageDraw.Draw(big)
+            fn(d, *a); cache[a] = big
+        return cache[a].copy()
+    return wrap
+
+@_bg
+def cozinha(d):
+    d.rectangle((0, 0, WW, WH), fill=(255, 226, 186))
+    d.rectangle((0, 1700, WW, 2150), fill=(250, 250, 252))
+    for x in range(0, WW, 120):
+        for y in range(1700, 2150, 120): d.rectangle((x + 4, y + 4, x + 116, y + 116), outline=(225, 225, 232), width=4)
+    d.rectangle((0, 2150, WW, WH), fill=(196, 140, 92)); d.line((0, 2150, WW, 2150), fill=INK, width=10)
+    # armários
+    for x in (60, 420, 780):
+        d.rounded_rectangle((x, 260, x + 330, 760), 30, fill=(120, 190, 200), outline=INK, width=10)
+        d.ellipse((x + 270, 490, x + 300, 520), fill=INK)
+    # janela
+    d.rounded_rectangle((1180, 280, 1560, 820), 30, fill=(170, 220, 255), outline=INK, width=12)
+    d.line((1370, 280, 1370, 820), fill=INK, width=10); d.line((1180, 550, 1560, 550), fill=INK, width=10)
+    # geladeira
+    d.rounded_rectangle((1220, 1000, 1560, 2160), 40, fill=(235, 240, 245), outline=INK, width=12)
+    d.line((1220, 1420, 1560, 1420), fill=INK, width=10); d.rounded_rectangle((1250, 1100, 1275, 1330), 10, fill=INK)
+    # bancada
+    d.rounded_rectangle((-20, 1640, 1100, 1720), 14, fill=(160, 110, 70), outline=INK, width=10)
+    d.ellipse((150, 1450, 330, 1650), fill=(70, 160, 80), outline=INK, width=10); d.rectangle((210, 1560, 270, 1650), fill=(200, 110, 60), outline=INK, width=8)
+
+@_bg
+def marginal(d, nivel=0):
+    for y in range(0, WH, 20):
+        k = y / WH; d.rectangle((0, y, WW, y + 20), fill=(int(25 + 30 * k), int(30 + 25 * k), int(55 + 30 * k)))
+    # prédios ao fundo
+    import random as _r
+    rr = _r.Random(4)
+    for i in range(14):
+        x = i * 120; h = rr.randint(300, 800)
+        d.rectangle((x, 1250 - h, x + 110, 1250), fill=(35, 40, 70), outline=(20, 20, 40), width=4)
+        for wy in range(1250 - h + 30, 1220, 70):
+            for wx in (x + 15, x + 60):
+                if rr.random() < 0.45: d.rectangle((wx, wy, wx + 30, wy + 35), fill=(255, 210, 120))
+    d.polygon([(0, 1250), (WW, 1250), (WW, WH), (0, WH)], fill=(45, 45, 55))
+    for i in range(8):  # faixas
+        y = 1300 + i * 200; d.polygon([(780, y), (840, y), (880 + i * 30, y + 120), (740 - i * 30, y + 120)], fill=(220, 220, 220))
+
+@_bg
+def restaurante(d):
+    d.rectangle((0, 0, WW, WH), fill=(255, 240, 215))
+    for x in range(0, WW, 90): d.rectangle((x, 0, x + 45, 1700), fill=(250, 228, 200))
+    d.rectangle((0, 1700, WW, WH), fill=(150, 95, 60)); d.line((0, 1700, WW, 1700), fill=INK, width=10)
+    # quadro de menu
+    d.rounded_rectangle((120, 260, 700, 820), 30, fill=(40, 70, 60), outline=INK, width=12)
+    d.text((410, 340), "CARDÁPIO", font=F("black", 60), fill=(255, 255, 255), anchor="mm")
+    for i, t in enumerate(["PF ........ R$ 25", "SUCO ...... R$ 9", "SERVIÇO 10%"]):
+        d.text((180, 450 + i * 110), t, font=F("bold", 46), fill=(240, 240, 200), anchor="lm")
+    # pia com avental (a lei da cidade)
+    d.rounded_rectangle((1000, 1150, 1560, 1700), 30, fill=(200, 215, 225), outline=INK, width=12)
+    d.rounded_rectangle((1060, 1180, 1500, 1330), 30, fill=(150, 175, 190), outline=INK, width=10)
+    d.line((1280, 1000, 1280, 1180), fill=INK, width=14); d.arc((1230, 960, 1330, 1060), 180, 360, fill=INK, width=14)
+    d.polygon([(1080, 520), (1220, 520), (1260, 980), (1040, 980)], fill=(240, 90, 90), outline=INK)
+    d.text((1150, 760), "PIA DOS\n10%", font=F("black", 40), fill=(255, 255, 255), anchor="mm", align="center")
+    # lâmpadas
+    for x in (420, 1200):
+        d.line((x, 0, x, 120), fill=INK, width=8); d.chord((x - 90, 100, x + 90, 260), 180, 360, fill=(255, 200, 60), outline=INK, width=8)
+
+def mesa(d, x, y, w=700):
+    d.rounded_rectangle((x - w / 2, y, x + w / 2, y + 60), 20, fill=(200, 130, 80), outline=INK, width=10)
+    d.rectangle((x - w / 2 + 40, y + 60, x - w / 2 + 80, y + 400), fill=(160, 100, 60), outline=INK, width=8)
+    d.rectangle((x + w / 2 - 80, y + 60, x + w / 2 - 40, y + 400), fill=(160, 100, 60), outline=INK, width=8)
+
+def prato(d, x, y, r=110, comida=True):
+    d.ellipse((x - r, y - r * 0.35, x + r, y + r * 0.35), fill=(255, 255, 255), outline=INK, width=8)
+    if comida: d.ellipse((x - r * 0.55, y - r * 0.25, x + r * 0.55, y + r * 0.12), fill=(230, 150, 60), outline=INK, width=6)
+
+def bolo(d, x, y, fatia=0.0, escala=1.0):
+    s = escala
+    d.ellipse((x - 260 * s, y + 60 * s, x + 260 * s, y + 160 * s), fill=(250, 250, 250), outline=INK, width=10)
+    d.rounded_rectangle((x - 200 * s, y - 160 * s, x + 200 * s, y + 110 * s), 30, fill=(255, 170, 60), outline=INK, width=12)
+    d.chord((x - 200 * s, y - 230 * s, x + 200 * s, y - 90 * s), 180, 360, fill=(255, 240, 200), outline=INK, width=10)
+    if fatia > 0:
+        x0 = x + 200 * s - 400 * s * fatia  # o bolo some da direita para a esquerda
+        d.rectangle((x0, y - 240 * s, x + 215 * s, y + 112 * s), fill=(255, 226, 186))
+        if fatia < 0.98: d.line((x0, y - 160 * s, x0, y + 110 * s), fill=INK, width=12)
+        else: d.ellipse((x - 60 * s, y + 70 * s, x + 60 * s, y + 110 * s), fill=(255, 170, 60))  # só farelo
+
+def chuva(d, t, dens=140, w=WW, h=WH):
+    import random as _r
+    rr = _r.Random(int(t * 24))
+    for _ in range(dens):
+        x, y = rr.randrange(w), rr.randrange(h); d.line((x, y, x - 14, y + 60), fill=(170, 190, 230), width=4)
+
+def legenda_tito(d, words, destaque_ate=1, y=1630, tam=96):
+    """Legenda no pé da tela, branca com as primeiras palavras em amarelo (estilo Histórias do Tito)."""
+    texto = " ".join(words)
+    f = F("black", tam)
+    while f.getlength(texto) > 980 and tam > 50: tam -= 6; f = F("black", tam)
+    x = W / 2 - f.getlength(texto) / 2
+    for i, w in enumerate(words):
+        cor = (255, 214, 0) if i < destaque_ate else (255, 255, 255)
+        d.text((x, y), w, font=f, fill=cor, anchor="lm", stroke_width=10, stroke_fill=INK)
+        x += f.getlength(w + " ")
+
+# ---------------- cenários a mais (05/12/2026: variedade para as histórias da IA) ----------------
+def _chao(d, y, cor): d.rectangle((0, y, WW, WH), fill=cor); d.line((0, y, WW, y), fill=INK, width=10)
+
+@_bg
+def sala(d):
+    d.rectangle((0, 0, WW, WH), fill=(200, 225, 215)); _chao(d, 1750, (170, 120, 80))
+    d.rounded_rectangle((120, 300, 620, 760), 20, fill=(250, 240, 210), outline=INK, width=12)   # quadro
+    d.polygon([(200, 700), (330, 470), (430, 620), (500, 540), (560, 700)], fill=(90, 160, 110))
+    d.rounded_rectangle((900, 380, 1500, 760), 24, fill=(30, 30, 40), outline=INK, width=14)     # TV
+    d.rectangle((1150, 760, 1250, 840), fill=INK)
+    d.rounded_rectangle((80, 1350, 1540, 1760), 80, fill=(90, 110, 190), outline=INK, width=14)  # sofá
+    d.rounded_rectangle((140, 1250, 1480, 1500), 70, fill=(110, 130, 210), outline=INK, width=12)
+
+@_bg
+def escritorio(d):
+    d.rectangle((0, 0, WW, WH), fill=(225, 230, 240)); _chao(d, 1800, (120, 125, 140))
+    for x in (80, 860):
+        d.rounded_rectangle((x, 260, x + 680, 820), 16, fill=(170, 210, 245), outline=INK, width=12)
+        d.line((x + 340, 260, x + 340, 820), fill=INK, width=10)
+    d.rounded_rectangle((100, 1500, 1520, 1580), 14, fill=(230, 230, 235), outline=INK, width=10)
+    d.rounded_rectangle((260, 1180, 700, 1480), 20, fill=(40, 45, 60), outline=INK, width=12)
+    d.rounded_rectangle((920, 1180, 1360, 1480), 20, fill=(40, 45, 60), outline=INK, width=12)
+    d.ellipse((1380, 900, 1560, 1100), fill=(70, 160, 80), outline=INK, width=10)
+
+@_bg
+def onibus(d):
+    d.rectangle((0, 0, WW, WH), fill=(240, 220, 150))
+    for x in (60, 600, 1140):
+        d.rounded_rectangle((x, 300, x + 420, 900), 40, fill=(160, 205, 240), outline=INK, width=14)
+    d.line((0, 1000, WW, 1000), fill=(200, 200, 205), width=26)
+    for x in range(120, WW, 260): d.line((x, 1000, x, 1120), fill=(200, 200, 205), width=12); d.ellipse((x - 30, 1110, x + 30, 1170), outline=INK, width=8)
+    _chao(d, 1900, (90, 90, 100))
+    for x in (100, 900): d.rounded_rectangle((x, 1550, x + 620, 1950), 50, fill=(40, 110, 170), outline=INK, width=14)
+
+@_bg
+def rua(d):
+    d.rectangle((0, 0, WW, 1300), fill=(150, 210, 250))
+    d.ellipse((1250, 150, 1450, 350), fill=(255, 220, 80))
+    cores = [(240, 170, 120), (180, 220, 160), (250, 230, 150), (200, 170, 220)]
+    for i, x in enumerate(range(-40, WW, 420)):
+        h = 700 + (i % 2) * 150
+        d.rectangle((x, 1300 - h, x + 400, 1300), fill=cores[i % 4], outline=INK, width=12)
+        d.rounded_rectangle((x + 140, 1050, x + 260, 1300), 14, fill=(130, 85, 55), outline=INK, width=10)
+        for wx in (x + 50, x + 270): d.rectangle((wx, 1300 - h + 120, wx + 80, 1300 - h + 230), fill=(170, 220, 250), outline=INK, width=8)
+    d.rectangle((0, 1300, WW, 1500), fill=(200, 200, 200)); d.line((0, 1300, WW, 1300), fill=INK, width=10)
+    _chao(d, 1500, (80, 80, 90))
+    for x in range(0, WW, 300): d.rectangle((x + 40, 2150, x + 200, 2190), fill=(240, 240, 240))
+
+@_bg
+def escola(d):
+    d.rectangle((0, 0, WW, WH), fill=(250, 235, 200)); _chao(d, 1800, (190, 140, 90))
+    d.rounded_rectangle((120, 260, 1500, 900), 20, fill=(40, 90, 70), outline=(150, 100, 60), width=26)
+    d.text((810, 560), "a + b = ?", font=F("bold", 120), fill=(240, 240, 230), anchor="mm")
+    for x in (180, 980):
+        d.rounded_rectangle((x, 1550, x + 460, 1610), 12, fill=(210, 160, 100), outline=INK, width=10)
+        d.rectangle((x + 30, 1610, x + 60, 1800), fill=(120, 120, 130)); d.rectangle((x + 400, 1610, x + 430, 1800), fill=(120, 120, 130))
+
+@_bg
+def mercado(d):
+    d.rectangle((0, 0, WW, WH), fill=(245, 245, 240)); _chao(d, 1800, (215, 215, 220))
+    cores = [(230, 70, 60), (250, 200, 50), (80, 170, 90), (70, 130, 220)]
+    for prat in range(3):
+        y = 300 + prat * 320
+        d.rectangle((60, y + 240, 1560, y + 270), fill=(150, 150, 160), outline=INK, width=6)
+        for i, x in enumerate(range(90, 1540, 110)):
+            d.rounded_rectangle((x, y + 80, x + 90, y + 240), 12, fill=cores[(i + prat) % 4], outline=INK, width=6)
+    d.rounded_rectangle((200, 1450, 1420, 1600), 20, fill=(60, 60, 70), outline=INK, width=12)   # caixa
+    d.text((810, 1525), "CAIXA 3", font=F("black", 70), fill=(255, 255, 255), anchor="mm")
+
+# nome do cenário (o que a IA escolhe) → função que desenha
+CENARIOS = {"cozinha": cozinha, "sala": sala, "restaurante": restaurante, "escritorio": escritorio,
+            "onibus": onibus, "rua": rua, "rua_chuva": marginal, "escola": escola, "mercado": mercado}
+

@@ -5,3 +5,8 @@ saida/
 .kokoro/
 saida/
 .confirmar.json
+historias/.teste/
+historias/.cache/
+historias/.videos/
+__pycache__/
+testes/

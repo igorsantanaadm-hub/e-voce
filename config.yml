@@ -23,6 +23,23 @@ edicoes:
 largadas: ["16:37"]
 validade_horas: 24                # tema de debate dura mais que notícia, mas não publica depois de 1 dia
 
+# ---------------------------------------------------------------- histórias desenhadas (05/12/2026)
+# 2º vídeo do dia: uma história INVENTADA do cotidiano, desenhada pelo próprio robô (sem imagem de IA), em rodízio entre 3 templates:
+#   quem_esta_errado = briga de família/vizinho com virada no fim e voto (ex.: sogra x nora e o bolo)
+#   e_se_fosse_voce  = dilema contado em "você", com um boneco sem rosto (ex.: a água subindo na Marginal)
+#   na_minha_cidade  = uma criança conta uma regra absurda da cidade dela + 1 fato real checado + "isso é justo?"
+# O debate de notícia das 19h continua igual. Quem aprova é o mesmo editor automático (revisor: sozinho).
+# Se mudar "publica", mude também o cron do .github/workflows/historias.yml (o robô começa umas 2 h e meia antes).
+historias:
+  ativo: true                     # false = para de fazer histórias (o debate das 19h continua)
+  publica: "12:00"                # horário de publicação nas 4 redes
+  validade_horas: 6               # se a produção atrasar, publica até 6 h depois; depois disso, não sai
+  templates: [quem_esta_errado, e_se_fosse_voce, na_minha_cidade]   # tire um da lista para ele parar de sair
+  duracao_min_seg: 35
+  duracao_max_seg: 95
+  youtube_categoria: "24"         # 24 = Entretenimento (o debate usa 25 = Notícias)
+  memoria: 30                     # a IA vê os títulos das últimas 30 histórias para não repetir assunto
+
 # ---------------------------------------------------------------- agente revisor (30/11/2026)
 # Faz a revisão no seu lugar: aprova a pauta, confere e aprova o vídeo e agenda no horário da edição (as 4 redes).
 # Achou problema: corrige o roteiro sozinho. Não consertou? NA DÚVIDA, FICA DE FORA (01/12/2026): corta a notícia

@@ -184,9 +184,11 @@ async function pesquisar(consulta, cfg = {}, dominios) {
   USO.tavily += 1;
   const resp = await c.buscar('https://api.tavily.com/search', {
     method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + c.segredo('TAVILY_API_KEY') },
-    body: JSON.stringify({ query: q, topic: 'news',
+    // cfg.topico_busca = 'general' (05/12/2026, fato real das histórias): busca na web toda, sem janela de datas
+    body: JSON.stringify({ query: q, topic: cfg.topico_busca || 'news',
       // 02/12/2026: janela por start_date (AAAA-MM-DD), como no Jararaca v12.4: o 'days' saiu da documentação da Tavily
-      start_date: new Date(Date.now() - (cfg.dias_busca || 2) * 86400000).toISOString().slice(0, 10), search_depth: 'basic', max_results: 8,
+      ...(cfg.topico_busca === 'general' ? {} : { start_date: new Date(Date.now() - (cfg.dias_busca || 2) * 86400000).toISOString().slice(0, 10) }),
+      search_depth: 'basic', max_results: 8,
       include_answer: false, include_raw_content: true, ...(dominios && dominios.length ? { include_domains: dominios } : {}) }),
   }, 90000);
   if (!resp.ok) {

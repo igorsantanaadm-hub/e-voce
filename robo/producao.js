@@ -113,6 +113,8 @@ async function imagemDaCena(cena, n, termo, destino, usadas) {
 
 // ------------------------------------------------------------------ principal
 async function produzir(pauta, pasta, opcoes = {}) {
+  // história desenhada (05/12/2026): o vídeo sai do historias/render.py (desenho próprio + voz do Edge)
+  if (pauta.tipo === 'historia') return require('./historias').produzirHistoria(pauta, pasta);
   const k = pauta.roteiro;
   const blocos = montarBlocos(k);
 
@@ -267,7 +269,7 @@ async function principal() {
     const res = await produzir(pauta, pasta);
     const minutos = ((Date.now() - inicio) / 60000).toFixed(1);
 
-    const legenda = ['🎬 ' + pauta.id + ' · giro da ' + ((pauta.edicao && pauta.edicao.nome) || '?'),
+    const legenda = ['🎬 ' + pauta.id + (pauta.tipo === 'historia' ? ' · história desenhada' : ' · giro da ' + ((pauta.edicao && pauta.edicao.nome) || '?')),
       '📌 ' + pauta.roteiro.titulo,
       '⏱️ ' + res.checagem.duracao.toFixed(1) + ' s · ' + res.checagem.tamanho_mb + ' MB · feito em ' + minutos + ' min',
       '🎙️ Voz: ' + res.voz + (res.trilha ? ' · 🎵 ' + res.trilha.titulo : ' · sem trilha'),
@@ -276,7 +278,7 @@ async function principal() {
       res.checagem.problemas.length ? '⚠️ ' + res.checagem.problemas.join(' · ') : '✅ Checagem técnica: tudo certo',
       (pauta.alertas || []).length ? '⚠️ Da pauta: ' + pauta.alertas.join(' · ') : '',
       pauta.vence_em ? '⏳ Publique até ' + ag.diaHoraBR(pauta.vence_em) : '',
-      '', 'Para trocar uma foto, responda esta mensagem com termos em inglês: "cena 2: hospital corridor"'].filter(Boolean).join('\n');
+      pauta.tipo === 'historia' ? '' : '\nPara trocar uma foto, responda esta mensagem com termos em inglês: "cena 2: hospital corridor"'].filter(Boolean).join('\n');
     if (process.env.SO_TESTE === 'true') {
       // modo teste (workflow "Produzir vídeo" com "teste" marcado): manda o vídeo e NÃO muda a pauta nem os registros
       await c.telegramArquivo('sendVideo', { caption: ('🧪 TESTE — não muda a pauta, sem botões\n' + legenda).slice(0, 1000), supports_streaming: true,
@@ -288,12 +290,15 @@ async function principal() {
     const cfg = c.lerConfig();
     const rv = require('./revisor');
     const modoRev = rv.modo(cfg);
-    let decisao = modoRev === 'desligado' ? null : rv.decidirVideo(pauta, res, cfg);   // 1º a checagem técnica (código)
+    // história desenhada: decisão e "assistir" próprios (não tem notícia nem foto para trocar)
+    const hi = pauta.tipo === 'historia' ? require('./historias') : null;
+    const decidir = hi ? hi.decidirVideoHistoria : rv.decidirVideo;
+    let decisao = modoRev === 'desligado' ? null : decidir(pauta, res, cfg);   // 1º a checagem técnica (código)
     if (decisao && decisao.acao === 'aprovar') {
       // tecnicamente limpo: o revisor ASSISTE o vídeo (imagem e som) antes de decidir
       c.log('revisor: assistindo o vídeo');
-      const visao = await rv.assistirVideo(cfg, pauta, res.mp4, res.segs);
-      decisao = rv.decidirVideo(pauta, res, cfg, new Date(), visao);
+      const visao = hi ? await hi.assistirHistoria(cfg, pauta, res.mp4) : await rv.assistirVideo(cfg, pauta, res.mp4, res.segs);
+      decisao = decidir(pauta, res, cfg, new Date(), visao);
       c.log('revisor do vídeo: ' + decisao.acao + (decisao.motivos.length ? ' — ' + decisao.motivos.join(' | ').slice(0, 300) : ''));
     }
     if (decisao && decisao.acao === 'refazer') {

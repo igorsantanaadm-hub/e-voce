@@ -1,0 +1,47 @@
+{
+  "_leia": "Catálogo das histórias desenhadas (05/12/2026). O Node (robo/historias.js) mostra isto para a IA e confere o roteiro; o Python (historias/render.py) desenha e dá a voz. Para mudar um nome de exibição ou a voz, mude aqui.",
+  "personagens": {
+    "cida":   { "descricao": "mulher idosa, coque grisalho, óculos, roupa roxa", "genero": "f", "faixa": "idosa",   "voz": "pt-BR-ThalitaMultilingualNeural", "rate": "-2%",  "pitch": "-6Hz" },
+    "lu":     { "descricao": "mulher de meia-idade, cabelo longo castanho, óculos, roupa laranja", "genero": "f", "faixa": "adulta", "voz": "pt-BR-ThalitaMultilingualNeural", "rate": "+4%", "pitch": "+0Hz" },
+    "julia":  { "descricao": "mulher jovem, cabelo longo castanho, roupa verde", "genero": "f", "faixa": "jovem",   "voz": "pt-BR-FranciscaNeural", "rate": "+8%",  "pitch": "+0Hz" },
+    "bia":    { "descricao": "mulher jovem negra, cabelo black power, roupa rosa", "genero": "f", "faixa": "jovem",     "voz": "pt-BR-FranciscaNeural", "rate": "+10%", "pitch": "+8Hz" },
+    "marcos": { "descricao": "homem jovem, cabelo curto preto, barba, roupa azul", "genero": "m", "faixa": "jovem",     "voz": "pt-BR-AntonioNeural", "rate": "+6%",  "pitch": "+0Hz" },
+    "chefe":  { "descricao": "homem adulto, cabelo curto grisalho, óculos, terno escuro e gravata", "genero": "m", "faixa": "adulto", "voz": "pt-BR-AntonioNeural", "rate": "-2%", "pitch": "-10Hz" },
+    "pai":    { "descricao": "homem adulto negro, careca, barba, camisa azul", "genero": "m", "faixa": "adulto",       "voz": "pt-BR-AntonioNeural", "rate": "+0%",  "pitch": "-6Hz" },
+    "ze":     { "descricao": "homem idoso, cabelo branco, óculos, roupa marrom", "genero": "m", "faixa": "idoso",        "voz": "pt-BR-AntonioNeural", "rate": "-6%",  "pitch": "-14Hz" },
+    "garcom": { "descricao": "homem jovem de camisa branca e gravata (garçom, atendente, vendedor)", "genero": "m", "faixa": "jovem", "voz": "pt-BR-AntonioNeural", "rate": "+8%", "pitch": "+6Hz" },
+    "biel":   { "descricao": "menino negro de uns 9 anos, cabelo black, camiseta amarela", "genero": "m", "faixa": "crianca", "voz": "pt-BR-FranciscaNeural", "rate": "+24%", "pitch": "+30Hz" },
+    "rafa":   { "descricao": "adolescente de uns 14 anos, cabelo curto castanho, camiseta vermelha", "genero": "m", "faixa": "crianca", "voz": "pt-BR-AntonioNeural", "rate": "+18%", "pitch": "+22Hz" }
+  },
+  "cenarios": {
+    "cozinha": "cozinha de casa (armários, geladeira, janela)",
+    "sala": "sala de estar (sofá, TV, quadro)",
+    "restaurante": "restaurante simples (cardápio na parede, pia)",
+    "escritorio": "escritório (janelas, mesa com computadores)",
+    "onibus": "dentro de um ônibus (bancos, janelas, barra de segurar)",
+    "rua": "rua de bairro de dia (casas coloridas, calçada)",
+    "rua_chuva": "avenida à noite com chuva e carros parados",
+    "escola": "sala de aula (lousa, carteiras)",
+    "mercado": "supermercado (prateleiras, caixa)"
+  },
+  "expressoes": ["neutro", "bravo", "triste", "surpreso", "feliz", "desconfiado"],
+  "narrador": { "voz": "pt-BR-AntonioNeural", "rate": "+0%", "pitch": "-8Hz" },
+  "narrador_voce": { "voz": "pt-BR-AntonioNeural", "rate": "+20%", "pitch": "+0Hz" },
+  "templates": {
+    "quem_esta_errado": {
+      "nome": "Quem está errado?",
+      "referencia": "@e.se.fosse.voc4 (briga já começada, virada no fim) + voto em 3 opções",
+      "como": "Conflito do dia a dia entre 2 ou 3 personagens, contado em DIÁLOGO. Abre no meio da briga (a 1ª fala já é a acusação). Cada um tem razão em alguma coisa. Uma cartela de contexto no meio. No fim, uma VIRADA (cartela 'Só que tinha um detalhe...' e a revelação) que muda quem parece errado. Termina com o narrador: 'Quem está errado? Comenta, e não vale mentir.' As opções do voto são os personagens."
+    },
+    "e_se_fosse_voce": {
+      "nome": "E se fosse você?",
+      "referencia": "@eoquevocefaria (boneco sem rosto = você, narração rápida em 2ª pessoa)",
+      "como": "Situação de dilema contada em 2ª PESSOA ('Você tá no ônibus...'), frases curtas, tensão crescendo a cada cena, pessoas ao redor puxando para lados opostos. O 'você' é um boneco branco sem rosto. Termina com 2 escolhas claras e a pergunta 'E aí, você X ou Y? Comenta.' Sem risco de morte, sem violência."
+    },
+    "na_minha_cidade": {
+      "nome": "Isso é justo? (Na minha cidade)",
+      "referencia": "@stickerando (criança narra uma regra absurda da cidade dela, desenho plano)",
+      "como": "Uma CRIANÇA narra em 1ª pessoa: 'Na minha cidade, [regra absurda e engraçada do cotidiano]'. Mostra como a regra funciona, um caso na família dela que testa a regra, e um desfecho curioso. Depois volta ao mundo real com UM fato verdadeiro e checável sobre o tema (fato_real) e termina com 'Isso é justo? ... Comenta aí.' com 2 opções."
+    }
+  }
+}

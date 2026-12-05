@@ -927,6 +927,86 @@ t('largada: cada horário do config.yml tem o cron de reserva no pautas.yml (Bra
   assert.ok(/repository_dispatch:[\s\S]*largada/.test(yml), 'pautas.yml não atende a largada');
 });
 
+// ------------------------------------------------------------------ histórias desenhadas (05/12/2026)
+const hs = require('./historias');
+function historiaTeste() {
+  return { titulo: 'O vizinho pegou a vaga dela?', capa: 'VIZINHO x VIZINHA', descricao: 'A vaga é da rua ou de quem chegou primeiro?',
+    elenco: [{ personagem: 'lu', nome: 'Dona Lu' }, { personagem: 'marcos', nome: 'Marcos' }, { personagem: 'inventado', nome: 'X' }],
+    cenas: [
+      { tipo: 'fala', quem: 'lu', texto: 'Você estacionou na minha vaga de novo, Marcos? É a terceira vez nesta semana, eu já cansei de pedir com educação.', cenario: 'rua', presentes: ['lu', 'marcos'], expressoes: [{ personagem: 'lu', expressao: 'bravo' }], plano: 'close' },
+      { tipo: 'fala', quem: 'marcos', texto: 'Foi só meia hora, Dona Lu. Eu tava descarregando a mudança e não tinha outro lugar na rua inteira.', presentes: ['lu', 'marcos'], plano: 'close' },
+      { tipo: 'cartela', texto: 'A vaga é dela há vinte anos...' },
+      { tipo: 'fala', quem: 'lu', texto: 'Meia hora que virou a tarde inteira. Eu fiquei rodando o bairro com as compras no carro, e o sorvete derreteu todinho.', presentes: ['lu', 'marcos'], expressoes: [{ personagem: 'lu', expressao: 'zangadíssima' }], plano: 'dupla' },
+      { tipo: 'fala', quem: 'marcos', texto: 'Mas a vaga é da rua, Dona Lu. Não tem placa com o nome da senhora em lugar nenhum, eu procurei.', presentes: ['lu', 'marcos'], plano: 'aberto' },
+      { tipo: 'cartela', texto: 'Só que tinha um detalhe...' },
+      { tipo: 'fala', quem: 'marcos', texto: 'E o carro que fica na garagem da senhora, hein? É do seu filho, que nem mora mais aqui faz dois anos.', presentes: ['lu', 'marcos'], plano: 'close' },
+      { tipo: 'fala', quem: 'lu', texto: 'Isso não é da sua conta, menino. A garagem é minha e eu guardo o que eu quiser lá dentro.', presentes: ['lu', 'marcos'], plano: 'close' },
+    ],
+    pergunta: { fala: 'Quem está errado? Comenta, e não vale mentir.', opcoes: [] }, hashtags: ['#vizinhos', 'debate'] };
+}
+t('histórias: rodízio dos templates (nunca usado primeiro; depois o que está há mais tempo sem sair)', () => {
+  const cfgH = { historias: { templates: ['quem_esta_errado', 'e_se_fosse_voce', 'na_minha_cidade'] } };
+  assert.strictEqual(hs.escolherTemplate(cfgH, []), 'quem_esta_errado');
+  assert.strictEqual(hs.escolherTemplate(cfgH, [{ template: 'quem_esta_errado' }]), 'e_se_fosse_voce');
+  assert.strictEqual(hs.escolherTemplate(cfgH, [{ template: 'quem_esta_errado' }, { template: 'e_se_fosse_voce' }, { template: 'na_minha_cidade' },
+    { template: 'quem_esta_errado' }]), 'e_se_fosse_voce');
+  assert.strictEqual(hs.escolherTemplate({ historias: { templates: ['na_minha_cidade', 'nao_existe'] } }, []), 'na_minha_cidade');
+});
+t('histórias: o código conserta o que dá e barra o que não dá (catálogo, voto, tamanho)', () => {
+  const { k, problemas } = hs.validarHistoria(historiaTeste(), 'quem_esta_errado', cfgReal);
+  assert.deepStrictEqual(k.elenco.map(e => e.personagem), ['lu', 'marcos'], 'personagem fora do catálogo sai do elenco');
+  assert.deepStrictEqual(k.pergunta.opcoes, ['Dona Lu', 'Marcos'], 'no "Quem está errado?" as opções são o elenco');
+  assert.strictEqual(k.cenas[1].cenario, 'rua', 'cena sem cenário herda o anterior');
+  assert.strictEqual(k.cenas[3].expressoes[0].expressao, 'neutro', 'expressão fora do catálogo vira neutro');
+  assert.deepStrictEqual(k.hashtags, ['vizinhos', 'debate']);
+  assert.deepStrictEqual(problemas, [], problemas.join(' | '));
+  assert.ok(k.duracao_estimada >= 35 && k.duracao_estimada <= 90, 'duração estimada: ' + k.duracao_estimada);
+  const ruim = historiaTeste(); ruim.cenas = ruim.cenas.slice(0, 3); ruim.cenas[0].texto += ' Que absurdo!';
+  const p2 = hs.validarHistoria(ruim, 'quem_esta_errado', cfgReal).problemas.join(' | ');
+  assert.ok(/5 a 14 cenas/.test(p2) && /curta demais/.test(p2) && /palavra proibida: absurdo/.test(p2), p2);
+  const crianca = hs.validarHistoria(historiaTeste(), 'na_minha_cidade', cfgReal).problemas.join(' | ');
+  assert.ok(/criança/.test(crianca) && /fato_real/.test(crianca) && /2 opções/.test(crianca), crianca);
+});
+t('histórias: o catálogo do Node e do Python é o mesmo arquivo, e cada template tem o seu jeito', () => {
+  for (const p of Object.values(hs.CAT.personagens)) assert.ok(/^pt-BR-/.test(p.voz) && p.descricao && ['f', 'm'].includes(p.genero));
+  assert.ok(['biel', 'rafa'].every(x => hs.CAT.personagens[x].faixa === 'crianca'));
+  const desenho = fs.readFileSync(path.join(__dirname, '..', 'historias', 'desenho.py'), 'utf8');
+  for (const x of Object.keys(hs.CAT.personagens)) assert.ok(desenho.includes('"' + x + '":'), 'personagem sem desenho: ' + x);
+  for (const x of Object.keys(hs.CAT.cenarios)) assert.ok(desenho.includes('"' + x + '":'), 'cenário sem desenho: ' + x);
+  for (const tpl of hs.TEMPLATES) assert.ok(hs.pedidoDaHistoria(tpl, ['Sogra x nora']).includes('Sogra x nora'));
+});
+t('histórias: horário (12h de hoje; perto demais, amanhã) e pauta aprovada pelo editor', () => {
+  const cfgH = Object.assign({}, cfgReal, { revisor: 'sozinho', historias: { publica: '12:00', validade_horas: 6 } });
+  assert.strictEqual(hs.edicaoDaHistoria(cfgH, new Date('2026-12-05T12:37:00Z')).publicar_em, '2026-12-05T15:00:00.000Z', '9h37: hoje 12h');
+  assert.strictEqual(hs.edicaoDaHistoria(cfgH, new Date('2026-12-05T14:30:00Z')).publicar_em, '2026-12-06T15:00:00.000Z', '11h30: amanhã');
+  const { k } = hs.validarHistoria(historiaTeste(), 'quem_esta_errado', cfgReal);
+  const p = hs.montarPauta(k, 'E261205-1', hs.edicaoDaHistoria(cfgH, new Date('2026-12-05T12:37:00Z')), cfgH, new Date('2026-12-05T12:40:00Z'));
+  assert.deepStrictEqual([p.tipo, p.status, p.vence_em], ['historia', 'aprovada', '2026-12-05T21:00:00.000Z']);
+  assert.ok(pr.precisaVideo(p, Date.parse('2026-12-05T13:00:00Z')), 'história aprovada entra na fila de produção');
+  assert.strictEqual(hs.montarPauta(k, 'E261205-1', p.edicao, Object.assign({}, cfgH, { revisor: 'desligado' })).status, 'aguardando');
+  assert.ok(require('./cliques').lerCallback('va|E261205-1'), 'os botões do Telegram aceitam o id');
+});
+t('histórias: legenda diz que é ficção e não fala em "checado em 2 veículos"; vídeo com problema não sai sozinho', () => {
+  const { k } = hs.validarHistoria(historiaTeste(), 'quem_esta_errado', cfgReal);
+  const p = { tipo: 'historia', roteiro: k, vence_em: '2026-12-05T21:00:00Z' };
+  const ig = r.legendaRede(p, 'instagram'), yt = r.legendaRede(p, 'youtube');
+  assert.ok(ig.includes('História fictícia') && ig.includes(k.titulo) && ig.includes('Quem está errado?') && !ig.includes('2 veículos'));
+  assert.ok(!yt.startsWith(k.titulo) && yt.includes('#vizinhos'));
+  const limpo = { checagem: { problemas: [] } };
+  const quando = new Date('2026-12-05T14:00:00Z');
+  assert.strictEqual(hs.decidirVideoHistoria(p, limpo, { revisor: 'sozinho' }, quando, { problemas: [] }).acao, 'aprovar');
+  assert.strictEqual(hs.decidirVideoHistoria(p, limpo, { revisor: 'sozinho' }, quando, { problemas: ['legenda cortada'] }).acao, 'descartar');
+  assert.strictEqual(hs.decidirVideoHistoria(p, { checagem: { problemas: ['vídeo sem áudio'] } }, { revisor: 'sombra' }, quando).acao, 'chamar');
+  assert.strictEqual(hs.decidirVideoHistoria(p, limpo, { revisor: 'sozinho' }, new Date('2026-12-05T22:00:00Z')).acao, 'descartar');
+});
+t('histórias: o workflow começa no horário do config e a produção instala o desenho', () => {
+  const yml = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'historias.yml'), 'utf8');
+  const prod = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'producao.yml'), 'utf8');
+  assert.ok(/cron: '37 12 \* \* \*'/.test(yml) && /npm test/.test(yml) && /historias\.js --produzir/.test(yml));
+  assert.ok(/fonts-noto-core/.test(prod) && /edge-tts/.test(prod) && /pillow/.test(prod));
+  assert.strictEqual(hs.cfgHist(cfgReal).publica, '12:00', 'mudou o horário? mude o cron do historias.yml (9h37 = 12h37 UTC)');
+});
+
 // largada.mjs é do Worker (módulo ES): carrega à parte e só então fecha a contagem
 import('../cloudflare/largada.mjs').then(L => {
   t('largada: próxima no minuto certo, de hoje ou de amanhã, e nunca a mesma duas vezes', () => {

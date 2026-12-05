@@ -52,3 +52,9 @@
 - YouTube: novo `robo/youtube.js`. Quando o Buffer falha (ex.: VARzeiro "Post not found"), pergunta direto à YouTube Data API (mesma chave grátis dos inscritos, 3 unidades por rodada) e acha o vídeo pelo horário de publicação (até 3 h). Linha marcada com `fonte: "youtube"`.
 - `seguidores.js` passou a exportar `idCanalYoutube` (mesma lógica de antes). Testes novos sem internet.
 - Ficam de fora: seguidores do TikTok (API oficial exige aprovação do app) e do X (API agora é paga por uso).
+
+## 05/12/2026 — histórias desenhadas (2º vídeo do dia, 12h)
+- Pedido do Igor: pôr no fluxo os 3 templates testados à parte (quem está errado?, e se fosse você?, na minha cidade), variando. Decisões dele: 2º vídeo por dia (o debate das 19h continua) e a IA escreve sozinha, com o mesmo editor automático.
+- Novo robo/historias.js + historias.yml (9h37): template em rodízio → Gemini escreve com o catálogo (historias/catalogo.json: 11 personagens, 9 cenários) → código confere (catálogo, tamanho, voto, palavras proibidas) → editor lê → fato real só com fonte oficial/reconhecida (Tavily, na dúvida sai) → pauta aprovada → produção.
+- Produção: pauta tipo "historia" desenha com historias/render.py (Python: Pillow + voz do Edge, boca mexendo com a voz, câmera, selo "HISTÓRIA FICTÍCIA"). Editor assiste; com problema não refaz (sairia igual): vai para o Telegram com botões. Legenda das redes própria (aviso de ficção), YouTube na categoria 24.
+- Serviço novo: voz do Edge (edge-tts), grátis e sem chave (docs/custos.md). Para desligar: config.yml → historias: ativo: false.
