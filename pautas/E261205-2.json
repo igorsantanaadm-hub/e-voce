@@ -204,6 +204,14 @@
     {
       "ts": "2026-12-05T14:20:14.717Z",
       "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-05T14:20:30.261Z",
+      "acao": "agendado para 2026-12-06T15:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-05T14:20:32.516Z",
+      "acao": "youtube agendado pelo Buffer"
     }
   ],
   "video": {
@@ -223,5 +231,13 @@
   "mensagens": [
     40
   ],
-  "revisor_agendar": "2026-12-05T14:20:14.717Z"
+  "agendado": "2026-12-06T15:00:00.000Z",
+  "buffer_auto": {
+    "youtube": {
+      "id": "6b141db0d6128a66acaf743b",
+      "quando": "2026-12-06T15:00:00.000Z",
+      "conta": "E Você?",
+      "criado_em": "2026-12-05T14:20:32.516Z"
+    }
+  }
 }

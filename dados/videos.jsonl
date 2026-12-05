@@ -12,3 +12,4 @@
 {"video_id":"E261205-1","data":"2026-12-05T13:42:24.502Z","status":"descartado"}
 {"video_id":"E261205-2","data":"2026-12-05T14:20:14.713Z","status":"aguardando_aprovacao","categoria":"historia","duracao":55.633333,"gancho":"Sete horas da noite, ônibus lotado voltando do trabalho. Você tá em pé, morrendo de cansaço e segurando na barra.","titulo":"O envelope esquecido no ônibus","cenas":7,"imagens":0,"minutos_producao":3,"trilha":null}
 {"video_id":"E261205-2","data":"2026-12-05T14:20:14.716Z","status":"aprovado","titulo":"O envelope esquecido no ônibus","duracao":55.633333,"edicao":"história"}
+{"video_id":"E261205-2","data":"2026-12-05T14:20:32.516Z","status":"agendado","via":"buffer_api","rede":"youtube","publica_em":"2026-12-06T15:00:00.000Z","titulo":"O envelope esquecido no ônibus"}
