@@ -1,7 +1,7 @@
 {
   "id": "E261206-1",
   "criada_em": "2026-12-06T19:37:17.633Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "categoria": "giro",
   "edicao": {
     "nome": "dia",
@@ -209,6 +209,18 @@
     {
       "ts": "2026-12-06T19:42:10.133Z",
       "acao": "revisor: refazer vídeo (no vídeo: Falta de imagens de fundo em todo o vídeo, restando apenas um fundo roxo estático sem nenhum elemento visual ilustrativo.)"
+    },
+    {
+      "ts": "2026-12-06T19:44:56.886Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-06T19:44:56.888Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-06T19:44:56.890Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "descartes_edicao": 0,
@@ -233,7 +245,8 @@
   "versao": 3,
   "telegram_msg": 55,
   "mensagens": [
-    55
+    55,
+    59
   ],
   "aprovada_em": "2026-12-06T19:39:16.328Z",
   "producao_pedida": "2026-12-06T19:42:10.133Z",
@@ -249,5 +262,39 @@
       }
     ],
     "sem_imagem": []
-  }
+  },
+  "video": {
+    "produzido_em": "2026-12-06T19:44:56.886Z",
+    "duracao": 64,
+    "tamanho_mb": 3,
+    "file_id": "BAACAgEAAxkDAAM7axW7OJZV7yz3NOrglYGuy5c_ZAwAAoEHAAJ557FEFK9-Y2jPDjk9BA",
+    "telegram_msg": 59,
+    "prompts": [
+      "brazilian congress building online gambling mobile phone",
+      "brazilian congress building online gambling mobile phone",
+      "brazilian congress building online gambling mobile phone",
+      "worried person looking at phone bills",
+      "financial stress documents",
+      "worried person looking at phone bills",
+      "empty parliament chamber",
+      "calendar vacation days",
+      "question mark sign on desk",
+      "debate microphone concept"
+    ],
+    "minutos_producao": 1.9,
+    "voz": "Gemini (Kore)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "id": "propria-pulso",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-06T19:44:56.888Z"
+  },
+  "revisor_agendar": "2026-12-06T19:44:56.890Z"
 }
