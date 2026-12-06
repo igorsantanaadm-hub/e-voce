@@ -1,0 +1,237 @@
+{
+  "id": "E261206-1",
+  "criada_em": "2026-12-06T19:37:17.633Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-06T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-07T19:37:17.633Z",
+  "tema": "Pressão política no Congresso pela proibição de apostas online",
+  "noticias": [
+    {
+      "manchete": "Gleisi pressiona Congresso a votar MP que proíbe as bets",
+      "veiculo": "SpaceMoney",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdmxnR1ppT2Z6cmItVVFMNXNzV0p2Z1M4ay1pRktWVDBRMElrQ3ZoNDlnc0Q2TnpCRl9uMkdoQ2tLcUh3cDAwdXAta3hRWk04czR5UmhkT08xNGpRWGhxSEdFRFdOWV9iMExHZWV4Q0RTR0ZISktiZjZjM0pUdE9UYzEzdFktbTZCb1E?oc=5",
+      "assunto": "Pressão política no Congresso pela proibição de apostas online",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "A deputada Gleisi Hoffmann pressionou o Congresso Nacional para que vote a Medida Provisória que proíbe as apostas online, conhecidas como bets.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "plantaobrasil.net",
+              "spacemoney.com.br",
+              "UOL"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "O prazo de vigência da MP 1.394/2026 vai até março de 2027.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              2
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "spacemoney.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "Gleisi Hoffmann classificou as apostas online como uma desgraça que abateu o povo e mencionou salto no consumo.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              3
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "plantaobrasil.net",
+              "UOL"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "A deputada federal Gleisi Hoffmann cobrou do Congresso Nacional a votação de Medida Provisória que proíbe as apostas online (bets).",
+        "ressalvas": "A matéria do UOL cita postagem em rede social, mas as demais trazem o contexto de cobrança ao Congresso. Detalhes específicos da tramitação variam entre as fontes.",
+        "lados": "Segundo a deputada Gleisi Hoffmann, o Congresso deve votar logo a proibição devido ao impacto negativo e ao aumento do consumo das apostas pelo povo. As matérias não registram um contraponto formal de parlamentares contrários à medida.",
+        "data_do_fato": "06/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado por múltiplas fontes e é recente.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Gleisi pressiona Congresso por proibição definitiva das bets após salto no consumo",
+          "url": "https://www.plantaobrasil.net/noticias/167462-gleisi-pressiona-congresso-por-proibicao-definitiva-das-bets-apos-salto-no-consumo",
+          "dominio": "plantaobrasil.net",
+          "data": "Sun, 06 Dec 2026 14:00:00 GMT",
+          "trecho": "A deputada federal Gleisi Hoffmann (PT) intensificou a pressão sobre o Congresso Nacional para que a proibição das apostas online, as chamadas bets,",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Gleisi pressiona Congresso a votar MP que proíbe as bets",
+          "url": "https://www.spacemoney.com.br/politica/mp-das-bets-gleisi-cobra-votacao-congresso",
+          "dominio": "spacemoney.com.br",
+          "data": "Sun, 06 Dec 2026 17:00:00 GMT",
+          "trecho": "Gleisi Hoffmann cobra do Congresso a votação da MP 1.394/2026, que proíbe as bets; prazo vai até março de 2027. Veja os detalhes.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Gleisi Hoffmann: 'Congresso deve votar logo proibição de Bets, desgraça que abateu o povo'",
+          "url": "https://noticias.uol.com.br/ultimas-noticias/agencia-estado/2026/12/06/gleisi-hoffmann-congresso-deve-votar-logo-proibicao-de-bets-desgraca-que-abateu-o-povo.htm",
+          "dominio": "noticias.uol.com.br",
+          "data": "Sun, 06 Dec 2026 15:00:00 GMT",
+          "trecho": "A ex-ministra das Relações Institucionais e ex-presidente do PT, Gleisi Hoffmann, usou suas redes sociais neste domingo para pedir que o Congresso Nacional",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "gancho_fala": "Apostas online: deputada cobra proibição no Congresso.",
+    "gancho_tela": "Proibir as bets?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "fala": "A deputada federal Gleisi Hoffmann cobrou do Congresso Nacional a votação de Medida Provisória que proíbe as apostas online, conhecidas como bets. Ela classificou o setor como um problema que afeta o povo e mencionou salto no consumo.",
+        "tela": "A cobrança no Congresso",
+        "editoria": "economia",
+        "destaque": "Apostas online",
+        "imagens": [
+          "smartphone screen with online betting",
+          "digital casino icons on phone"
+        ],
+        "imagem_ia": "A modern smartphone displaying a glowing online betting application on a dark wooden table, soft ambient lighting.",
+        "imagem_prompt": "smartphone screen with online betting"
+      },
+      {
+        "noticia": 1,
+        "fala": "Segundo a deputada Gleisi Hoffmann, o Congresso deve votar logo a proibição devido ao impacto negativo e ao aumento do consumo das apostas pelo povo. As matérias não registram um contraponto formal de parlamentares contrários à medida.",
+        "tela": "Defesa da proibição",
+        "editoria": "economia",
+        "destaque": "Impacto social",
+        "imagens": [
+          "worried person looking at phone bills",
+          "financial stress documents"
+        ],
+        "imagem_ia": "A person sitting at a desk with financial papers and a calculator, cinematic lighting, neutral background.",
+        "imagem_prompt": "worried person looking at phone bills"
+      },
+      {
+        "noticia": 1,
+        "fala": "E quem é contra, o que diria? As fontes disponíveis trazem apenas a cobrança pela proibição, sem registrar o argumento do outro lado sobre o tema.",
+        "tela": "E o outro lado?",
+        "editoria": "economia",
+        "destaque": "Sem registro",
+        "imagens": [
+          "empty parliament chamber",
+          "calendar vacation days"
+        ],
+        "imagem_ia": "An empty parliament plenary with rows of blue seats, soft morning light.",
+        "imagem_prompt": "empty parliament chamber"
+      },
+      {
+        "noticia": 1,
+        "fala": "E você? Apostas online devem ser proibidas por medida provisória? Discorda? Comenta aqui. E segue o E Você? para o próximo debate.",
+        "tela": "Proibir as bets?",
+        "editoria": "economia",
+        "destaque": "E você?",
+        "imagens": [
+          "question mark sign on desk",
+          "debate microphone concept"
+        ],
+        "imagem_ia": "A metal question mark symbol standing upright on a minimalist grey surface with soft shadows.",
+        "imagem_prompt": "question mark sign on desk"
+      }
+    ],
+    "titulo": "Apostas online: deputada cobra proibição | E Você?",
+    "descricao": "Deputada cobra no Congresso a votação de medida provisória que proíbe as apostas online. Acompanhe os detalhes e participe do debate.",
+    "pergunta": "Apostas online devem ser proibidas pelo Congresso? 📱",
+    "hashtags": [
+      "apostas",
+      "economia",
+      "congresso"
+    ],
+    "fechamento_fala": "Discorda? Comenta aqui. E segue o E Você? para o próximo debate.",
+    "fechamento_tela": "Discorde à *vontade*",
+    "serie": "Debate do dia"
+  },
+  "duracao_estimada": 58,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-06T19:37:17.633Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-06T19:38:55.531Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- revisor:"
+    },
+    {
+      "ts": "2026-12-06T19:39:10.921Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-06T19:39:15.636Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-06T19:39:16.328Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-06T19:39:16.329Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: CENA 2 (notícia 1): a cena repete informações da cena anterior sobre a cobrança de Gleisi Hoffmann e a falta de contraponto, redundando no argumento."
+    ],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): revisor: CENA 2 (notícia 1): a cena repete informações da cena anterior sobre a cobrança de Gleisi Hoffmann e a falta de contraponto, redundando no argumento."
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (1 problema)",
+      "ajustar (6 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-06T19:39:15.636Z"
+  },
+  "versao": 3,
+  "telegram_msg": 55,
+  "mensagens": [
+    55
+  ],
+  "aprovada_em": "2026-12-06T19:39:16.328Z",
+  "producao_pedida": "2026-12-06T19:39:16.328Z"
+}
