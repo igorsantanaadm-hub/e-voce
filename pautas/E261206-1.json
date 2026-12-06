@@ -122,11 +122,10 @@
         "editoria": "economia",
         "destaque": "Apostas online",
         "imagens": [
-          "smartphone screen with online betting",
-          "digital casino icons on phone"
+          "brazilian congress building online gambling mobile phone"
         ],
-        "imagem_ia": "A modern smartphone displaying a glowing online betting application on a dark wooden table, soft ambient lighting.",
-        "imagem_prompt": "smartphone screen with online betting"
+        "imagem_ia": "brazilian congress building online gambling mobile phone",
+        "imagem_prompt": "brazilian congress building online gambling mobile phone"
       },
       {
         "noticia": 1,
@@ -206,6 +205,10 @@
     {
       "ts": "2026-12-06T19:39:16.329Z",
       "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-06T19:42:10.133Z",
+      "acao": "revisor: refazer vídeo (no vídeo: Falta de imagens de fundo em todo o vídeo, restando apenas um fundo roxo estático sem nenhum elemento visual ilustrativo.)"
     }
   ],
   "descartes_edicao": 0,
@@ -233,5 +236,18 @@
     55
   ],
   "aprovada_em": "2026-12-06T19:39:16.328Z",
-  "producao_pedida": "2026-12-06T19:39:16.328Z"
+  "producao_pedida": "2026-12-06T19:42:10.133Z",
+  "revisor_video": {
+    "refeitos": 1,
+    "motivos": [
+      "no vídeo: Falta de imagens de fundo em todo o vídeo, restando apenas um fundo roxo estático sem nenhum elemento visual ilustrativo."
+    ],
+    "trocas": [
+      {
+        "cena": 1,
+        "termos": "brazilian congress building online gambling mobile phone"
+      }
+    ],
+    "sem_imagem": []
+  }
 }
