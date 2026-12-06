@@ -229,6 +229,14 @@
     {
       "ts": "2026-12-06T19:45:18.961Z",
       "acao": "youtube agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-06T22:00:46.342Z",
+      "acao": "publicado no instagram"
+    },
+    {
+      "ts": "2026-12-06T22:00:56.730Z",
+      "acao": "publicado no facebook"
     }
   ],
   "descartes_edicao": 0,
@@ -304,13 +312,24 @@
     "versao": 1,
     "aprovado_em": "2026-12-06T19:44:56.888Z"
   },
-  "agendado": "2026-12-06T22:00:00.000Z",
   "buffer_auto": {
     "youtube": {
       "id": "6b15bb4e584d9bf481f2e6f1",
       "quando": "2026-12-06T22:00:00.000Z",
       "conta": "E Você?",
       "criado_em": "2026-12-06T19:45:18.961Z"
+    }
+  },
+  "redes": {
+    "instagram": {
+      "id": "18062044919803797",
+      "permalink": "https://www.instagram.com/reel/Dgn4I-jNcwc/",
+      "quando": "2026-12-06T22:00:39+0000"
+    },
+    "facebook": {
+      "id": "1117556687950491",
+      "permalink": "https://www.facebook.com/reel/1117556687950491/",
+      "quando": "2026-12-06T22:00:56.730Z"
     }
   }
 }
