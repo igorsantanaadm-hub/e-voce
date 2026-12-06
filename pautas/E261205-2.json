@@ -212,6 +212,14 @@
     {
       "ts": "2026-12-05T14:20:32.516Z",
       "acao": "youtube agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-06T15:01:49.328Z",
+      "acao": "publicado no instagram"
+    },
+    {
+      "ts": "2026-12-06T15:01:59.458Z",
+      "acao": "publicado no facebook"
     }
   ],
   "video": {
@@ -231,13 +239,24 @@
   "mensagens": [
     40
   ],
-  "agendado": "2026-12-06T15:00:00.000Z",
   "buffer_auto": {
     "youtube": {
       "id": "6b141db0d6128a66acaf743b",
       "quando": "2026-12-06T15:00:00.000Z",
       "conta": "E Você?",
       "criado_em": "2026-12-05T14:20:32.516Z"
+    }
+  },
+  "redes": {
+    "instagram": {
+      "id": "18122847071009094",
+      "permalink": "https://www.instagram.com/reel/DgnIJ4MxXY0/",
+      "quando": "2026-12-06T15:01:42+0000"
+    },
+    "facebook": {
+      "id": "1159709546956367",
+      "permalink": "https://www.facebook.com/reel/1159709546956367/",
+      "quando": "2026-12-06T15:01:59.458Z"
     }
   }
 }
