@@ -1,7 +1,7 @@
 {
   "id": "E261207-1",
   "criada_em": "2026-12-07T19:48:09.880Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "categoria": "giro",
   "edicao": {
     "nome": "dia",
@@ -226,6 +226,18 @@
     {
       "ts": "2026-12-07T19:53:48.304Z",
       "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-07T20:04:52.664Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-07T20:04:52.666Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-07T20:04:52.668Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "descartes_edicao": 0,
@@ -248,8 +260,44 @@
   "versao": 3,
   "telegram_msg": 65,
   "mensagens": [
-    65
+    65,
+    68
   ],
   "aprovada_em": "2026-12-07T19:53:48.304Z",
-  "producao_pedida": "2026-12-07T19:53:48.304Z"
+  "producao_pedida": "2026-12-07T19:53:48.304Z",
+  "video": {
+    "produzido_em": "2026-12-07T20:04:52.664Z",
+    "duracao": 65.25,
+    "tamanho_mb": 2.9,
+    "file_id": "BAACAgEAAxkDAANEaxcRZDuaR6RqOxCh1PIcU6pqi5sAAtUIAAJ557lEF_XtJTx8C_I9BA",
+    "telegram_msg": 68,
+    "prompts": [
+      "financial graph screen",
+      "modern ministry building",
+      "financial graph screen",
+      "businessman speaking at podium",
+      "corporate meeting room",
+      "businessman speaking at podium",
+      "congressional building facade",
+      "lawmakers desks hall",
+      "question mark neon sign",
+      "person holding smartphone",
+      "question mark neon sign"
+    ],
+    "minutos_producao": 1.9,
+    "voz": "Gemini (Kore)",
+    "trilha": {
+      "arquivo": "propria-documentario.mp3",
+      "id": "propria-documentario",
+      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-07T20:04:52.666Z"
+  },
+  "revisor_agendar": "2026-12-07T20:04:52.668Z"
 }
