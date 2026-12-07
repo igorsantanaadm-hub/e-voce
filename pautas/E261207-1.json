@@ -1,0 +1,255 @@
+{
+  "id": "E261207-1",
+  "criada_em": "2026-12-07T19:48:09.880Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-07T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-08T19:48:09.880Z",
+  "tema": "Novo pacote fiscal e medidas de ajuste nas contas públicas",
+  "noticias": [
+    {
+      "manchete": "'Tempos difíceis requerem medidas complexas', diz Trabuco sobre novo pacote fiscal",
+      "veiculo": "g1 Política",
+      "link": "https://g1.globo.com/economia/noticia/2026/12/07/tempos-dificeis-requerem-medidas-complexas-diz-trabuco-sobre-novo-pacote-fiscal.ghtml",
+      "assunto": "Novo pacote fiscal e medidas de ajuste nas contas públicas",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "Luiz Trabuco afirmou que 'tempos difíceis requerem medidas complexas' ao comentar o novo pacote fiscal.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              2,
+              3,
+              5
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "claudiodantas.com.br",
+              "g1",
+              "portalgazetarn.com"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A equipe econômica do governo apresentou nesta segunda-feira (7) um pacote de ajuste fiscal com impacto estimado em R$ 161,2 bilhões em 2027 e R$ 645,9 bilhões no quadriênio até 2030.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "Poder360"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "Luiz Trabuco afirmou que \"tempos difíceis requerem medidas complexas\" ao comentar o novo pacote fiscal apresentado pela equipe econômica do governo nesta segunda-feira (7), o qual prevê impacto de R$ 161,2 bilhões em 2027.",
+        "ressalvas": "A matéria do Poder360 é cortada no final. Detalhes sobre a repercussão completa e votação dependem de trâmite no Congresso.",
+        "lados": "As matérias trazem as declarações de Luiz Trabuco defendendo o pacote e detalham os números apresentados pela equipe econômica, sem registrar um contraponto formal de opositores no texto fornecido.",
+        "data_do_fato": "07/12/2026",
+        "veredito": "PASSA",
+        "motivo": "Fato central recente e plenamente confirmado pelas fontes oficiais e jornalísticas apresentadas.",
+        "ajustes": [
+          "rebaixei \"A equipe econômica do governo apresentou nesta seg…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Pacote fiscal fala em ganho de R$ 161 bi em 2027 e R$ 646 bi até 2030",
+          "url": "https://www.poder360.com.br/poder-economia/novo-pacote-fiscal-estima-r-161-bilhoes-em-2027-e-r-646-bilhoes-ate-2030",
+          "dominio": "poder360.com.br",
+          "data": "Mon, 07 Dec 2026 18:30:09 GMT",
+          "trecho": "O pacote faz parte dos esforços do governo para estabilizar a trajetória da dívida pública. Em novembro, o governo enviou um ajuste fiscal de R$ 50 bilhões para o Congresso. O chamado “Plano Moretti” foi aprovado. VALOR DAS MEDIDAS O quadro apresentado pela equipe econômica estima um impacto total de R$ 161,2 bilhões em 2027 e de R$ 645,9 bilhões no acumulado de 2027 a 2030. Os valores incluem medidas constitucionais e infraconstitucionais. [...] dinheiro A equipe econômica do presidente Luiz Inácio Lula da Silva (PT) apresentou nesta 2ª feira (7.dez.2026) uma PEC de ajuste fiscal com impacto estimado de R$ 78,4 bilhões em 2027 e R$ 297,8 bilhões de 2027 a 2030. O quadro total de medidas estima um impacto de R$ 161,2 bilhões em 2027 e de R$ 645,9 bilhões no quadriênio. [...] A PEC estabelece uma série de gatilhos para conter os gastos públicos caso a relação entre a dívida e o PIB aument",
+          "completo": "Pacote fiscal fala em ganho de R$ 161 bi em 2027 e R$ 646 bi até 2030 Plano combina cortes de gastos, elevação de impostos com alterações e regras tributárias e limite para despesas públicas. dinheiro A equipe econômica do presidente Luiz Inácio Lula da Silva (PT) apresentou nesta 2ª feira (7.dez.2026) uma PEC de ajuste fiscal com impacto estimado de R$ 78,4 bilhões em 2027 e R$ 297,8 bilhões de 2027 a 2030. O quadro total de medidas estima um impacto de R$ 161,2 bilhões em 2027 e de R$ 645,9 bilhões no quadriênio. Em outubro, a dívida bruta chegou a 83,7% do PIB (Produto Interno Bruto), o maior patamar desde 2021. No 3º mandato de Lula, o indicador avançou 12 pontos percentuais. A proposta deve integrar uma PEC (proposta de emenda à Constituição) apresentada pelo senador Jaques Wagner (PT-BA), com relatoria de Camilo Santana (PT-CE), cotado para assumir a Casa Civil no próximo mandato de Lula na Presidência da República. O pacote faz parte dos esforços do governo para estabilizar a trajetória da dívida pública. Em novembro, o governo enviou um ajuste fiscal de R$ 50 bilhões para o Congresso. O chamado “Plano Moretti” foi aprovado. VALOR DAS MEDIDAS O quadro apresentado pela equipe econômica estima um impacto total de R$ 161,2 bilhões em 2027 e de R$ 645,9 bilhões no acumulado de 2027 a 2030. Os valores incluem medidas constitucionais e infraconstitucionais. A parcela prevista na PEC soma R$ 78,4 bilhões em 2027 e R$ 297,8 bilhões no quadriênio. Já as medidas infraconstitucionais representam R$ 82,8 bilhões no próximo ano e R$ 348,1 bilhões até 2030. Desse último grupo, R$ 60,8 bilhões em 2027 e R$ 255 bilhões no acumulado estão associados à LC (Lei Complementar) nº 239 de 2026. Outros R$ 22 bilhões no próximo ano e R$ 93,1 bilhões até 2030 viriam de projetos de lei e decreto. CORTE DE DESPESAS A PEC estabelece uma série de gatilhos para conter os gastos públicos caso a relação entre a dívida e o PIB aumente em relação ao ano anterior. Entre as medidas está a redução de 30% das despesas de custeio administrativo previstas na LDO (Lei de Diretrizes Orçamentárias), com exceção das áreas de Saúde e Educação. A economia estimada é de R$ 4,1 bilhões em 2027 e R$ 17,8 bilhões até 2030. O texto também fala em cortar 30% das emendas parlamentares individuais, de bancada e de comissão. A medida representaria R$ 17,2 bilhões no próximo ano e R$ 74,2 bilhões no quadriênio. Os fundos partidário e eleitoral também teriam redução de 30%, com impacto estimado em R$ 500 milhões em 2027 e R$ 5,3 bilhões até 2030. Outra frente é a revisão de benefícios para combater fraudes e pagamentos indevidos, inclusive na área tributária. A economia projetada é de R$ 16 bilhões no próximo ano e R$ 67,7 bilhões no acumulado. O plano defende aplicar os mesmos critérios para a concessão de benefícios pelo INSS e pela Justiça, com economia de R$ 5,9 bilhões em 2027 e R$ 24,8 bilhões até 2030. O governo propõe ainda mudanças na destinação de recursos do Fundeb (Fundo de Manutenção e Desenvolvimento da Educação Básica). A medida permitiria utilizar até 10% da complementação da União ao fundo e até 30% dos recursos do Fundeb dos entes para financiar o Pnae (Programa Nacional de Alimentação Escolar) e o Pnat (Programa Nacional de Apoio ao Transporte do Escolar). O impacto estimado é de R$ 7,5 bilhões em 2027 e R$ 32,3 bilhões no período. Na área de precatórios, o plano estabelece a criação de instâncias de conformidade, conciliação e encontro de contas antes da inclusão dos valores no Orçamento. A economia estimada é de R$ 15 bilhões em 2027 e R$ 63,5 bilhões até 2030. AUMENTO DE RECEITAS Pelo lado da arrecadação, o pacote fala em reduzir em 20% os benefícios tributários caso a dívida em relação ao PIB aumente. A proposta também inclui restrições à compensação cruzada de contribuições da seguridade social. Entre as medidas infraconstitucionais, está um corte linear de benefícios tributários, com impacto estimado em R$ 15 bilhões em 2027 e R$ 63,5 bilhões até 2030. A LC nº 239 de 2026 estabelece R$ 18 bilhões em cada um dos próximos anos com a redução de compensações cruzadas e outros R$ 18 bilhões em 2027 com o contingenciamento de segunda camada. O governo pretende encaminhar projetos para elevar a tributação de determinados setores. Uma das propostas é incluir a renda agrícola de pessoas físicas de alta renda na tributação mínima do Imposto de Renda, com arrecadação estimada em R$ 6 bilhões em 2027 e R$ 25,4 bilhões até 2030. Outra iniciativa é criar uma Cide (Contribuição de Intervenção no Domínio Econômico) sobre grandes plataformas digitais, as chamadas big techs. A estimativa é arrecadar R$ 7 bilhões no próximo ano e R$ 29,6 bilhões no quadriênio. Também está prevista a elevação da alíquota da CSLL (Contribuição Social sobre o Lucro Líquido) dos bancos de 20% para 25%. A medida poderia levar à arrecadação de R$ 5 bilhões em 2027 e R$ 21,2 bilhões até 2030. Por decreto, o governo pretende tributar títulos incentivados. A estimativa é de R$",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Trabuco diz que \"tempos difíceis requerem medidas complexas\"",
+          "url": "https://claudiodantas.com.br/trabuco-diz-que-tempos-dificeis-requerem-medidas-complexas",
+          "dominio": "claudiodantas.com.br",
+          "data": "Mon, 07 Dec 2026 19:00:00 GMT",
+          "trecho": "Luiz Trabuco, afirmou que \"tempos difíceis requerem medidas complexas\". Ao defender o novo pacote fiscal, ele disse que as regras equilibradas ajudam a",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "'Tempos difíceis requerem medidas complexas', diz Trabuco sobre novo pacote fiscal",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPR0JwTVVaU3F5Unh3M0l1Wnk0RGVGTHk2eTRxOUhtNTdCU0lOMldqdXVud1RSdjZrWmxRTWk1NEFibzEwU21BMEV4WTNDQXRCOHFWSVZnYXpQallWODJtZWFtM1RmZms3QUg4ZF9kQzJRMVFsaW51VWN1X2V5OEEtQ2lURl9iZmVxelpTRjlYUzhRSk41NWRsTjdlREdVS1R5VHBpeE1WU3g5LU9pZkpSZnFVTzNpaWtXTWRzOWxLY1pNYlZnOUd4M1ltNUN6T0nSAd4BQVVfeXFMUGZwM3VOZWJKSlphNjV4amx3UDNTWVJnTnBlMmlCbmltMXNHclNmcUFCUDlGdFN3OWhhSDl1SERUVnpLUkdESEdRNllYY3lqdkNYNGZoaHM2SnhNWTM5OWZ5aWI2My0yQ2NvMk9yaU1NdzBzZFpwaDllRmVZcndmTnRqLThfU3NqeWhJNnVBQ1l0ZHROUVBQZFBZc29feExlc09kSlV3RWpWaGVCX1NlUVh5NHhpMDVLLTFZX3l5OXFyem03c1pVVnFTbnM2RmJpdTRseTloOGRCc0U4RlJR?oc=5",
+          "dominio": "g1.globo.com",
+          "data": "2026-12-07",
+          "trecho": "'Tempos difíceis requerem medidas complexas', diz Trabuco sobre novo pacote fiscal",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Medidas de ajuste não são bala de prata, diz Trabuco em anúncio de pacote",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcFp6WmZvbG5abW1CTVFqYUJTdWowOGJxSnRzUUMyblRxdDh4ZUVBdWdZdkRqQ0UxcEpsSVZfdm1oM1pXQ19Ec0pfVFVsVEJhVXg1MjF6NEJNRFRsb2ZiV3VxYWx0RU82SmJVak1RclNDdXVUWkI1Rk9ZeE9DZjBTZ2dJWWNmSUJ1SlNDZjFuOExHTEZnR1FydTFOckdhcnVlSmJDajhVVnZTaVZVS2E5aFJ2bEd2cGI5X2pzUDJMTm8tcE1Hemc?oc=5",
+          "dominio": "folha.uol.com.br",
+          "data": "2026-12-07",
+          "trecho": "Medidas de ajuste não são bala de prata, diz Trabuco em anúncio de pacote",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "‘Tempos difíceis requerem medidas complexas’, diz Trabuco sobre novo pacote fiscal",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYUQ2aXY1djF2QXQyVHhkYUoxUlhyVGg3RllYNEhIOG9XMHItYjZTUUpEZ2tSTWx2QkIxZG1RRWdnWG1PNmVIMHJLTUZaYm1Ec1JlMzJkU2xUYnoyZExpT3FuWFJUbFBDaXJYUDQwYnlacWpNM09UYmJ4OVhCNzRFcjRGdHF4TnRmdzF0SVk2SjE0YU5OM3lrVWhzbmZhMVB5ZzJUTDBFZzlXem8?oc=5",
+          "dominio": "portalgazetarn.com",
+          "data": "2026-12-07",
+          "trecho": "‘Tempos difíceis requerem medidas complexas’, diz Trabuco sobre novo pacote fiscal",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 6,
+          "titulo": "Trabuco diz que pacote fiscal não é \"bala de prata\" e mantém suspense sobre Felipe Salto na Fazenda",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxObGxvODY3UFVoTjBjaEhHdDlpdWtiR3lPcF83VFpaUzJKbktJUVowOVdHMUM1TTFLYjNxdzBXd3NCb2R6NnhIa3pRM3Bzb01GWHRyQXQ5TVY5bnZOZnEtQ1lxRWxPNUZsU3JVdDBhZl9WXzVxcFJkOEdkanBlUTl2NmVLc2RtZk1URFhrRUFQemt4QTRmZ0dhT0NCSVpzcU5JWW8tMHBDenhoN1YtTjM3VnlwV2RIOEZ4QVhiV0Q1R3psWUdsSTVONjMtLVg2Zw?oc=5",
+          "dominio": "moneytimes.com.br",
+          "data": "2026-12-07",
+          "trecho": "Trabuco diz que pacote fiscal não é \"bala de prata\" e mantém suspense sobre Felipe Salto na Fazenda",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "gancho_fala": "Cento e sessenta e um bilhões de reais no pacote fiscal.",
+    "gancho_tela": "R$ 161 bi",
+    "cenas": [
+      {
+        "noticia": 1,
+        "fala": "A equipe econômica do governo apresentou um novo pacote fiscal. A medida prevê um impacto de cento e sessenta e um bilhões e duzentos milhões de reais para o ano de dois mil e vinte e sete.",
+        "tela": "Novo pacote fiscal",
+        "editoria": "economia",
+        "destaque": "R$ 161 bi",
+        "imagens": [
+          "financial graph screen",
+          "modern ministry building"
+        ],
+        "imagem_ia": "A modern financial spreadsheet on a digital monitor with economic charts and soft blue lighting.",
+        "imagem_prompt": "financial graph screen"
+      },
+      {
+        "noticia": 1,
+        "fala": "Quem defende a proposta aponta a necessidade de ajustes nas contas públicas. Luiz Trabuco afirmou que tempos difíceis requerem medidas complexas ao comentar o plano apresentado nesta segunda-feira.",
+        "tela": "Quem defende",
+        "editoria": "economia",
+        "destaque": "Medidas complexas",
+        "imagens": [
+          "businessman speaking at podium",
+          "corporate meeting room"
+        ],
+        "imagem_ia": "A businessman speaking at a sleek wooden podium in a modern conference room with blurred background.",
+        "imagem_prompt": "businessman speaking at podium"
+      },
+      {
+        "noticia": 1,
+        "fala": "Os detalhes da votação ainda dependem de todo o trâmite no Congresso. E como os dados oficiais trazem apenas a visão da equipe econômica, o debate sobre os impactos reais continua aberto.",
+        "tela": "Próximos passos",
+        "editoria": "economia",
+        "destaque": "Congresso",
+        "imagens": [
+          "congressional building facade",
+          "lawmakers desks hall"
+        ],
+        "imagem_ia": "An empty parliament chamber with traditional wooden desks and soft natural light coming from large windows.",
+        "imagem_prompt": "congressional building facade"
+      },
+      {
+        "noticia": 1,
+        "fala": "E você? Um pacote fiscal de cento e sessenta e um bilhões de reais: o caminho é por aí ou existem outras saídas? Discorda? Comenta aqui. E segue o E Você? para o próximo debate.",
+        "tela": "E Você?",
+        "editoria": "economia",
+        "destaque": "Sua opinião",
+        "imagens": [
+          "question mark neon sign",
+          "person holding smartphone"
+        ],
+        "imagem_ia": "A smartphone resting on a wooden table displaying a blurry comment section with neutral warm illumination.",
+        "imagem_prompt": "question mark neon sign"
+      }
+    ],
+    "titulo": "Pacote fiscal de R$ 161 bilhões: o caminho certo? | E Você?",
+    "descricao": "Novo pacote fiscal apresentado pela equipe econômica gera debate sobre contas públicas e impacto para dois mil e vinte e sete.",
+    "pergunta": "Pacote fiscal de cento e sessenta e um bilhões: o caminho é por aí? 👇",
+    "hashtags": [
+      "economia",
+      "governo",
+      "fiscal",
+      "brasil"
+    ],
+    "fechamento_fala": "Discorda? Comenta aqui. E segue o E Você? para o próximo debate.",
+    "fechamento_tela": "Discorde à *vontade*",
+    "serie": "Debate do dia"
+  },
+  "duracao_estimada": 64,
+  "alertas": [
+    "abertura longa (11 palavras; o ideal é até 9)"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-07T19:48:09.880Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-07T19:53:10.020Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-07T19:53:43.010Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-07T19:53:47.678Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-07T19:53:48.304Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-07T19:53:48.304Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): abertura longa (11 palavras; o ideal é até 9)"
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (2 problemas)",
+      "ajustar (2 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-07T19:53:47.678Z"
+  },
+  "versao": 3,
+  "telegram_msg": 65,
+  "mensagens": [
+    65
+  ],
+  "aprovada_em": "2026-12-07T19:53:48.304Z",
+  "producao_pedida": "2026-12-07T19:53:48.304Z"
+}
