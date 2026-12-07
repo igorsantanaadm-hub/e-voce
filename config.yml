@@ -141,11 +141,12 @@ velocidade_voz: 1.08              # velocidade do Kokoro (1.0 = normal)
 # ⚠️ Preencha só depois de rodar o "Teste do Buffer" e conferir o nome (proteção contra postar na conta errada).
 # Conta do Buffer do E Você?: evocecanal@gmail.com. A chave (BUFFER_API_KEY) foi criada em 03/12/2026 e VENCE EM 03/12/2027:
 # antes disso, gere outra em Buffer → Settings → API e troque o segredo no GitHub.
-buffer_auto:                      # TikTok entra aqui quando for conectado no Buffer (tiktok: "nome exato")
+buffer_auto:
   youtube: "E Você?"
+  tiktok: "canalevoce"             # @canalevoce, conectado no Buffer pelo Igor em 07/12/2026
 # redes que vão no pacote manual (você sobe no Buffer e toca em "✅ Agendado no Buffer")
 youtube_categoria: "25"           # categoria do vídeo no YouTube (obrigatória no Buffer): 25 = Notícias e política
-buffer_manual: []                 # rede que não está em buffer_auto nem aqui NÃO é publicada (hoje: o TikTok)
+buffer_manual: []                 # vazio: YouTube e TikTok vão no automático, no mesmo horário do Instagram
 
 # ---------------------------------------------------------------- travas
 # Palavras que geram ALERTA (o E Você? não toma lado: nada de adjetivo de opinião, rótulo político ofensivo nem imputação de crime)

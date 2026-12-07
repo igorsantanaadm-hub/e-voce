@@ -63,3 +63,8 @@
 - O que deu errado: a IA pôs todas as cenas em plano aberto, 1 pessoa por cena e sem expressão (personagem pequeno, legenda e nome em cima do rosto, ninguém reage); história de 33 s, virada sem lógica ("o urso guarda a chave reserva") e pergunta sem "comenta".
 - Correção no desenho: a DIREÇÃO agora é do código (render.py → dirigir): na briga todo o elenco fica em cena, close em quem fala, plano de dois a cada 3 falas, "aberto" com zoom; expressões pelo tom da fala quando a IA não diz.
 - Correção no texto: o pedido leva um exemplo bom de cada template (os testes aprovados em 04/12); a escrita usa o gemini-3.6-flash (historias.modelo, 2 a 3 pedidos/dia); 8 a 12 falas, cartela de contexto e de virada obrigatórias; mínimo de 45 s (estimativa recalibrada para 2,9 palavras/s); a pergunta sempre chama para comentar; o editor barra virada sem lógica e história rasa.
+
+## 07/12/2026 — TikTok ligado pelo Buffer
+- O Igor conectou o TikTok @canalevoce no Buffer: `buffer_auto` ganhou `tiktok: "canalevoce"` (YouTube e TikTok no automático, no mesmo horário do Instagram).
+- [motor] `buffer.mesmaConta`: o nome do config.yml vale com ou sem @, sem diferença de maiúsculas, no name ou no displayName do Buffer.
+- [motor] Proteção contra post duplicado: as contas são conferidas antes de criar qualquer post; a que não estiver no Buffer fica de fora com aviso no Telegram, e as outras seguem. Se uma rede der erro no meio, o que já foi criado fica salvo na pauta.

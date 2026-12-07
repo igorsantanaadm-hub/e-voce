@@ -471,6 +471,14 @@ t('Buffer: pacote com horário, título e legenda de cada rede; "Agendado no Buf
   assert.ok(k.aplicarAcao(p, 'bf', '06h51').aviso.includes('já estava'));
 });
 
+t('Buffer: a conta do config.yml vale com ou sem @ e sem diferença de maiúsculas, só na rede certa', () => {
+  const b = require('./buffer');
+  assert.strictEqual(b.mesmaConta({ service: 'tiktok', name: 'canalevoce' }, 'tiktok', '@CanalEVoce'), true);
+  assert.strictEqual(b.mesmaConta({ service: 'tiktok', name: 'x', displayName: '@canalevoce' }, 'tiktok', 'canalevoce'), true);
+  assert.strictEqual(b.mesmaConta({ service: 'youtube', name: 'canalevoce' }, 'tiktok', 'canalevoce'), false);
+  assert.strictEqual(b.mesmaConta({ service: 'tiktok', name: '' }, 'tiktok', ''), false);
+});
+
 t('Buffer automático: post agendado com marcação de IA; só rede com conta configurada', () => {
   const b = require('./buffer');
   const e = b.montarEntrada({ canalId: 'c1', servico: 'tiktok', texto: 'oi', titulo: 'T', videoUrl: 'https://w/midia/x.mp4', quando: '2026-11-24T10:30:00.000Z' });

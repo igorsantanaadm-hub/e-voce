@@ -389,9 +389,14 @@ async function bufferAutomatico(pauta, quandoIso, auto) {
     const url = await b.linkPublico(arq, pauta.id + '-v' + ((pauta.video && pauta.video.versao) || 1) + '.mp4');
     const lista = await b.canais();
     const feitos = [];
-    for (const a of pendentes) {
-      const ch = lista.find(x => x.service === a.servico && x.name === a.nome);
-      if (!ch) throw new Error('não achei no Buffer a conta ' + a.servico + ' "' + a.nome + '" (confira buffer_auto no config.yml e o Teste do Buffer)');
+    // confere as contas ANTES de criar qualquer post (07/12): antes, um nome errado no config.yml parava no meio,
+    // com o YouTube já criado e a pauta sem salvar, e a tentativa seguinte duplicava o post.
+    // Agora a conta que não está no Buffer fica de fora (com aviso no fim) e as outras seguem.
+    const faltam = pendentes.filter(a => !lista.some(x => b.mesmaConta(x, a.servico, a.nome)));
+    // try/finally: se uma rede der erro no meio, o que já foi criado fica salvo na pauta (sem duplicar depois)
+    try {
+    for (const a of pendentes.filter(a => !faltam.includes(a))) {
+      const ch = lista.find(x => b.mesmaConta(x, a.servico, a.nome));
       const post = await b.criarPost(Object.assign({ canalId: ch.id, servico: a.servico, texto: r.legendaRede(pauta, a.servico),
         titulo: pauta.roteiro.titulo, videoUrl: url, quando: quandoIso },
         // 05/12/2026: história no YouTube vai como Entretenimento (24), não Notícias (25)
@@ -402,10 +407,12 @@ async function bufferAutomatico(pauta, quandoIso, auto) {
         via: 'buffer_api', rede: a.servico, publica_em: quandoIso, titulo: pauta.roteiro.titulo });
       feitos.push(a.servico);
     }
-    salvarPauta(pauta);
+    } finally { salvarPauta(pauta); }
     const redes = feitos.map(r => r === 'tiktok' ? 'TikTok' : r === 'youtube' ? 'YouTube' : r).join(' e ');
-    await c.telegram('📲 ' + pauta.id + ': ' + redes + (quandoIso ? ' agendado pelo Buffer para ' + ag.diaHoraBR(quandoIso) : ' publicando agora pelo Buffer') +
+    if (feitos.length) await c.telegram('📲 ' + pauta.id + ': ' + redes + (quandoIso ? ' agendado pelo Buffer para ' + ag.diaHoraBR(quandoIso) : ' publicando agora pelo Buffer') +
       ', com a marcação de conteúdo feito com IA.');
+    if (faltam.length) await c.telegram('⚠️ ' + pauta.id + ': não achei no Buffer ' + faltam.map(a => a.servico + ' "' + a.nome + '"').join(', ') +
+      '. Essa rede ficou de fora. Confira buffer_auto no config.yml e rode o Teste do Buffer.');
   } finally { fs.rmSync(pasta, { recursive: true, force: true }); }
 }
 
