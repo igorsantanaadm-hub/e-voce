@@ -1,0 +1,178 @@
+{
+  "id": "E261207-2",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "O que fazer quando compra produto vencido no mercado?",
+  "template": "na_minha_cidade",
+  "criada_em": "2026-12-08T02:31:08.446Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-08T02:31:08.446Z",
+  "producao_pedida": "2026-12-08T02:31:08.446Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-08T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-08T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "O que fazer quando compra produto vencido no mercado?",
+    "capa": "PRODUTO VENCIDO",
+    "elenco": [
+      {
+        "personagem": "biel",
+        "nome": "Biel"
+      },
+      {
+        "personagem": "pai",
+        "nome": "Pai"
+      },
+      {
+        "personagem": "ze",
+        "nome": "Seu Zé"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Na minha cidade, se você encontra um produto vencido na prateleira do mercado, o dono tem que ir na sua casa cozinhar o jantar.",
+        "cenario": "mercado",
+        "presentes": [
+          "biel",
+          "ze"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Todo mundo anda no mercado olhando as caixas de leite e os iogurtes com atenção total.",
+        "cenario": "mercado",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Meu pai é o maior defensor dessa regra. Ele diz que mercado desatento tem que pagar na cozinha.",
+        "cenario": "mercado",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Só que no domingo, meu pai foi fazer um jantar especial de aniversário pra minha mãe.",
+        "cenario": "cozinha",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Ele abriu o creme de leite e viu que tinha vencido três dias atrás.",
+        "cenario": "cozinha",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Chama o seu Zé do mercado! A regra vale pra todo mundo!",
+        "quem": "pai",
+        "cenario": "cozinha",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O seu Zé veio, assumiu o fogão e queimou todo o jantar do meu pai.",
+        "cenario": "cozinha",
+        "presentes": [
+          "pai",
+          "ze"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Meu pai teve que comer a comida queimada e ainda agradecer pra não ser indelicado.",
+        "cenario": "cozinha",
+        "presentes": [
+          "biel",
+          "pai",
+          "ze"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Aqui no mundo de verdade é diferente: segundo o Procon, se você comprar um produto vencido, o mercado é obrigado a trocar o item ou devolver seu dinheiro.",
+        "cenario": "mercado",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "E aí, isso é justo? Se você comprou produto vencido, prefere a troca do produto ou o dinheiro de volta? Comenta aí.",
+        "cenario": "mercado",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, isso é justo? Se você comprou produto vencido, prefere a troca do produto ou o dinheiro de volta? Comenta aí.",
+      "opcoes": [
+        "Troca do produto",
+        "Dinheiro de volt"
+      ]
+    },
+    "descricao": "Na cidade do Biel, produto vencido faz o dono do mercado ir cozinhar na sua casa.",
+    "hashtags": [
+      "consumidor",
+      "procon",
+      "mercado",
+      "direitos"
+    ],
+    "capa_caixa": "TROCA OU DINHEIRO?",
+    "fato_real": {
+      "texto": "segundo o Procon, se você encontrar um produto vencido no ponto de venda, ele poderá ser trocado por outro dentro da validade.",
+      "tela": "Procon: produto vencido gera troca ou reembolso",
+      "fonte": "sp.gov.br",
+      "url": "https://www.procon.sp.gov.br/produto-vencido-pode-ser-trocado-por-outro-dentro-da-validade"
+    },
+    "template": "na_minha_cidade",
+    "gancho_fala": "Na minha cidade, se você encontra um produto vencido na prateleira do mercado, o dono tem que ir na sua casa cozinhar o jantar.",
+    "duracao_estimada": 81
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-08T02:31:08.446Z",
+      "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    }
+  ]
+}
