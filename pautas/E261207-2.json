@@ -5,7 +5,7 @@
   "tema": "O que fazer quando compra produto vencido no mercado?",
   "template": "na_minha_cidade",
   "criada_em": "2026-12-08T02:31:08.446Z",
-  "status": "com_video",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-08T02:31:08.446Z",
   "producao_pedida": "2026-12-08T02:31:08.446Z",
   "edicao": {
@@ -177,6 +177,10 @@
     {
       "ts": "2026-12-08T02:35:55.250Z",
       "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-08T11:07:39.820Z",
+      "acao": "vídeo aprovado"
     }
   ],
   "video": {
@@ -190,7 +194,8 @@
     "voz": "Edge (grátis)",
     "trilha": null,
     "problemas": [],
-    "versao": 1
+    "versao": 1,
+    "aprovado_em": "2026-12-08T11:07:39.820Z"
   },
   "mensagens": [
     73
