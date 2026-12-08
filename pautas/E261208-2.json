@@ -5,7 +5,7 @@
   "tema": "O mistério do pó de café gourmet que sumiu da cozinha",
   "template": "quem_esta_errado",
   "criada_em": "2026-12-08T23:44:19.695Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-08T23:44:19.695Z",
   "producao_pedida": "2026-12-08T23:44:19.695Z",
   "edicao": {
@@ -284,6 +284,36 @@
     {
       "ts": "2026-12-08T23:44:19.695Z",
       "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-08T23:48:26.388Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-08T23:48:26.391Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-08T23:48:26.394Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-08T23:48:26.388Z",
+    "duracao": 51.933333,
+    "tamanho_mb": 5.2,
+    "file_id": "BAACAgEAAxkDAANUaxiXSU1oIbm3wxaF1_62_q_xnw0AAusJAAICfsBEqVOTAAFw78LXPQQ",
+    "telegram_msg": 84,
+    "prompts": [],
+    "minutos_producao": 1.8,
+    "voz": "Edge (grátis)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-08T23:48:26.391Z"
+  },
+  "mensagens": [
+    84
+  ],
+  "revisor_agendar": "2026-12-08T23:48:26.394Z"
 }
