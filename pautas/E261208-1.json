@@ -1,7 +1,7 @@
 {
   "id": "E261208-1",
   "criada_em": "2026-12-08T06:32:42.094Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "categoria": "giro",
   "edicao": {
     "nome": "dia",
@@ -205,6 +205,18 @@
     {
       "ts": "2026-12-08T06:38:00.667Z",
       "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-08T06:41:12.038Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-08T06:41:12.041Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-08T06:41:12.042Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "descartes_edicao": 0,
@@ -246,8 +258,39 @@
   "cortes": 1,
   "telegram_msg": 74,
   "mensagens": [
-    74
+    74,
+    77
   ],
   "aprovada_em": "2026-12-08T06:38:00.666Z",
-  "producao_pedida": "2026-12-08T06:38:00.666Z"
+  "producao_pedida": "2026-12-08T06:38:00.666Z",
+  "video": {
+    "produzido_em": "2026-12-08T06:41:12.038Z",
+    "duracao": 40.958333,
+    "tamanho_mb": 2,
+    "file_id": "BAACAgEAAxkDAANNaxemhwyzcfCIUtvBqeEalA92ukYAAkUIAAICfrhEfJSy7jilmuo9BA",
+    "telegram_msg": 77,
+    "prompts": [
+      "modern office building with servers",
+      "banking financial district buildings",
+      "document with financial graphs",
+      "empty parliament chamber",
+      "digital technology network background",
+      "empty parliament chamber"
+    ],
+    "minutos_producao": 1.1,
+    "voz": "Gemini (Kore)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "id": "propria-pulso",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-08T06:41:12.041Z"
+  },
+  "revisor_agendar": "2026-12-08T06:41:12.042Z"
 }
