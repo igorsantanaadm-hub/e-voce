@@ -1,0 +1,253 @@
+{
+  "id": "E261208-1",
+  "criada_em": "2026-12-08T06:32:42.094Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-08T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-09T06:32:42.094Z",
+  "tema": "Proposta de imposto de 5 por cento sobre a receita de big techs",
+  "noticias": [
+    {
+      "manchete": "Governo envia projeto que cria imposto para big techs e aumenta CSLL de bancos",
+      "veiculo": "Jornal Metropolitan",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPVHhraDNFUXlfV1VSVDk0cEs4VU9tME5WUUxrYlFrQVNPM3dnX19oZWhOYzVnOTJwNWFEeXF4WVZDazk1NGZreWtSR1JDTzlUeFJEMDR4VXJJc29XcHBEWnFOaTNNRG1kbHI0MHV2UzZsSFV0aDZHUlp5UGE2Q3VpbjRzUXZ0STQ2Mmc?oc=5",
+      "assunto": "Governo cria imposto para big techs e aumenta CSLL de bancos",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O governo apresentou um projeto de lei que cria imposto/contribuição para big techs e aumenta a tributação (CSLL) de bancos.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "independentes": 4,
+            "oficial": false,
+            "veiculos": [
+              "Poder360",
+              "Folha",
+              "jornalmetropolitan.com.br",
+              "convergenciadigital.com.br"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "A receita com o projeto de taxar big techs pode chegar a R$ 29,6 bilhões até 2030, segundo o portal Convergência Digital.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              4
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "convergenciadigital.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "O governo apresentou um projeto de lei que cria imposto ou contribuição para big techs e aumenta a tributação sobre os bancos, segundo as matérias.",
+        "ressalvas": "As matérias fornecidas são apenas manchetes e não trazem os detalhes completos sobre os percentuais exatos ou o trâmite legislativo.",
+        "lados": "As matérias registradas apresentam apenas o anúncio da medida pelo governo, sem detalhar contrapontos de parlamentares ou dos setores afetados.",
+        "data_do_fato": "08/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está confirmado por múltiplas fontes e é recente (data de hoje).",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Governo apresenta PL que taxa big techs e eleva tributo dos bancos",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaE9nT1RNYUZqOUstOVZKVVFqanUwem54MHVtY21ZS1gwTW03d2pMY1pRM0FJcWhsNUloTUxZVTAzSHRHZGJMNjQ0cVZlbjhTMThJRkpJLTRXNGJJWHlTVV9QbndTbUtBZmNJTW5Db0lIdFN5d2NJNXV1MDh5OWs4SDg0YndTSEF4aVFGR3FPMWxmLXJKazlZdTVTQnpEckI5endPTnVQcHctTXVWdDB2Yg?oc=5",
+          "dominio": "poder360.com.br",
+          "data": "2026-12-08",
+          "trecho": "Governo apresenta PL que taxa big techs e eleva tributo dos bancos",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 2,
+          "titulo": "Novo pacote fiscal prevê aumento de tributação de bancos e criação de contribuição para big techs",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPVjVPNC1hRU9HQ2hxRlhRSlp6WnFVcEM1TjBlaVFFV2JiU1dPbWRDS09iRU9vSURNT2c3d1hZNG5vQ1pENzVCZE1EVzRsVHQxZmNxWkJVWENXU0NraGRwNllFRWNSMXFJcWdyb1ZHR1V3YWdORlRBX0w1YXFfLWRhZU81Z2hIRjc5TVJKOHUwVnFPSVJTRHNmZE0zaXgwNlQ1RG1VbEx4RmdMWm8ya29UMmtSakxGenJ4TUZjVUpfU0J1X1hRRWh5Vjc2MjN5Z25wLVJjaGlONzJIVURUZko4WUhB?oc=5",
+          "dominio": "folha.uol.com.br",
+          "data": "2026-12-07",
+          "trecho": "Novo pacote fiscal prevê aumento de tributação de bancos e criação de contribuição para big techs",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 3,
+          "titulo": "Governo envia projeto que cria imposto para big techs e aumenta CSLL de bancos",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPVHhraDNFUXlfV1VSVDk0cEs4VU9tME5WUUxrYlFrQVNPM3dnX19oZWhOYzVnOTJwNWFEeXF4WVZDazk1NGZreWtSR1JDTzlUeFJEMDR4VXJJc29XcHBEWnFOaTNNRG1kbHI0MHV2UzZsSFV0aDZHUlp5UGE2Q3VpbjRzUXZ0STQ2Mmc?oc=5",
+          "dominio": "jornalmetropolitan.com.br",
+          "data": "2026-12-08",
+          "trecho": "Governo envia projeto que cria imposto para big techs e aumenta CSLL de bancos",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Governo retoma projeto de taxar big techs. Receita pode chegar a R$ 29,6 bilhões até 2030",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSW9rbnBfYzVKang2M3Jyb3BrM2dybGxxMnVOdGxDcFNjSGpmWmZpd0w3UF9vZmJiemV0LWhhWWhQREttWFByQ081dzVoVFFZc1ZIMDVJMWdhdGpsdFhIYjZOa3hkMmpmV08xWGJWZTZhd29Ja3VUY2xZLUhWYnlYMk1kekUwSE1XNmJvWWhBeTBURW9Yb0RBdmY2UUhMdURzcWlxV0d5TW1vdVpUQkVBNDVGTHV5NE5wY0l6QS01VVB6XzhOUkdrZnBn?oc=5",
+          "dominio": "convergenciadigital.com.br",
+          "data": "2026-12-07",
+          "trecho": "Governo retoma projeto de taxar big techs. Receita pode chegar a R$ 29,6 bilhões até 2030",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 2
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "gancho_fala": "Governo propõe imposto para big techs e bancos.",
+    "gancho_tela": "Imposto big techs",
+    "cenas": [
+      {
+        "noticia": 2,
+        "fala": "O governo apresentou um projeto de lei que cria uma contribuição para big techs e aumenta a tributação sobre os bancos.",
+        "tela": "Nova tributação",
+        "editoria": "economia",
+        "destaque": "novos tributos",
+        "imagens": [
+          "modern office building with servers",
+          "banking financial district buildings"
+        ],
+        "imagem_ia": "A modern glass office building reflecting the sky during daytime with no people visible.",
+        "imagem_prompt": "modern office building with servers"
+      },
+      {
+        "noticia": 2,
+        "fala": "Segundo divulgado, a proposta busca taxar esses setores no mercado nacional.",
+        "tela": "Quem defende",
+        "editoria": "economia",
+        "destaque": "contas públicas",
+        "imagens": [
+          "document with financial graphs",
+          "calculator on top of business report"
+        ],
+        "imagem_ia": "A wooden office desk with a calculator and financial charts printed on paper.",
+        "imagem_prompt": "document with financial graphs"
+      },
+      {
+        "noticia": 2,
+        "fala": "Como as notícias registram apenas o anúncio oficial e não trazem os detalhes completos dos setores afetados, o debate sobre os impactos ainda está em aberto. E você? Imposto para big techs e bancos: o caminho é por aí?",
+        "tela": "O debate",
+        "editoria": "economia",
+        "destaque": "bancos e techs",
+        "imagens": [
+          "empty parliament chamber",
+          "digital technology network background"
+        ],
+        "imagem_ia": "An empty conference hall with rows of wooden seats and soft natural lighting.",
+        "imagem_prompt": "empty parliament chamber"
+      }
+    ],
+    "titulo": "Imposto para big techs e bancos: projeto apresentado | E Você?",
+    "descricao": "O governo apresentou um projeto para tributar big techs e aumentar impostos sobre bancos. Veja o debate e participe.",
+    "pergunta": "Imposto para big techs e bancos: o caminho é por aí? 👇",
+    "hashtags": [
+      "economia",
+      "impostos",
+      "bancos",
+      "tecnologia"
+    ],
+    "fechamento_fala": "Discorda? Comenta aqui. E segue o E Você? para o próximo debate.",
+    "fechamento_tela": "Discorde à *vontade*",
+    "serie": "Debate do dia"
+  },
+  "duracao_estimada": 38,
+  "alertas": [
+    "duração estimada de 38 s, fora da faixa de 40 a 70 s"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-08T06:32:42.094Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-08T06:36:42.395Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- detalhe "
+    },
+    {
+      "ts": "2026-12-08T06:37:13.379Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- detalhe "
+    },
+    {
+      "ts": "2026-12-08T06:37:18.134Z",
+      "acao": "revisor: cortou Proposta de imposto de 5 por cento sobre a receita de big techs"
+    },
+    {
+      "ts": "2026-12-08T06:37:29.314Z",
+      "acao": "ajuste: Algumas notícias foram CORTADAS pelo editor e não existem mais. Monte o giro só com as notícias da lista, com abertura n"
+    },
+    {
+      "ts": "2026-12-08T06:37:46.361Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- detalhe "
+    },
+    {
+      "ts": "2026-12-08T06:38:00.054Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-08T06:38:00.666Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-08T06:38:00.667Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: CENA 3: Como as notícias registram apenas o anúncio oficial e não trazem os detalhes completos dos setores afetados, o debate sobre os impactos ainda está em aberto. E você? Imposto para big techs e b"
+    ],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): duração estimada de 38 s, fora da faixa de 40 a 70 s",
+      "ficou assim (forma, não conteúdo): revisor: CENA 3: Como as notícias registram apenas o anúncio oficial e não trazem os detalhes completos dos setores afetados, o debate sobre os impactos ainda está em aberto. E você? Imposto para big techs e b"
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (2 problemas)",
+      "ajustar (3 problemas)",
+      "cortar (1 problema)",
+      "ajustar (4 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-08T06:38:00.054Z"
+  },
+  "versao": 5,
+  "cortadas": [
+    {
+      "n": 1,
+      "assunto": "Proposta de imposto de 5 por cento sobre a receita de big techs",
+      "manchete": "Governo Lula propõe imposto de 5% sobre a receita de big techs que atuam no Brasil",
+      "link": "https://g1.globo.com/politica/noticia/2026/12/08/governo-lula-propoe-imposto-de-5percent-sobre-a-receita-de-big-techs-que-atuam-no-brasil.ghtml",
+      "veiculo": "g1 Política",
+      "editoria": "economia",
+      "motivos": [
+        "detalhe sem fonte: CENA 2 (notícia 1): na data de hoje."
+      ]
+    }
+  ],
+  "cortes": 1,
+  "telegram_msg": 74,
+  "mensagens": [
+    74
+  ],
+  "aprovada_em": "2026-12-08T06:38:00.666Z",
+  "producao_pedida": "2026-12-08T06:38:00.666Z"
+}
