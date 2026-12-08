@@ -68,3 +68,7 @@
 - O Igor conectou o TikTok @canalevoce no Buffer: `buffer_auto` ganhou `tiktok: "canalevoce"` (YouTube e TikTok no automático, no mesmo horário do Instagram).
 - [motor] `buffer.mesmaConta`: o nome do config.yml vale com ou sem @, sem diferença de maiúsculas, no name ou no displayName do Buffer.
 - [motor] Proteção contra post duplicado: as contas são conferidas antes de criar qualquer post; a que não estiver no Buffer fica de fora com aviso no Telegram, e as outras seguem. Se uma rede der erro no meio, o que já foi criado fica salvo na pauta.
+
+## 08/12/2026 — história do dia que falhava por tamanho
+- 06/12: a IA errou 3 vezes (1 cena, 1 cena, 92 s) e o dia ficou sem história. Agora são 4 tentativas, e na última vale o máximo de verdade (`duracao_max_seg`, 95 s) sem a folga de 5 s. 84 testes.
+- Os "cancelados" do Actions são repescagens na fila do grupo giro-dados que o GitHub descarta quando chega outra; a rodada principal tinha dado certo. Não mexi.

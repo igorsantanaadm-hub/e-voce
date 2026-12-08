@@ -129,7 +129,8 @@ function estimarDuracao(k) {
   const cartelas = (k.cenas || []).filter(x => x.tipo === 'cartela').reduce((s, x) => s + Math.max(2, 0.42 * String(x.texto).split(/\s+/).length + 0.8), 0);
   return palavrasDe(k) / PALAVRAS_POR_SEG + cartelas + (k.cenas || []).length * 0.15;
 }
-function validarHistoria(k, template, cfg) {
+// ultima = última tentativa: aceita até o máximo de verdade (duracao_max_seg), sem a folga de 5 s (06/12: barrou uma de 92 s)
+function validarHistoria(k, template, cfg, { ultima = false } = {}) {
   const problemas = [];
   const h = cfgHist(cfg);
   k.template = template;
@@ -179,7 +180,8 @@ function validarHistoria(k, template, cfg) {
   if (template === 'na_minha_cidade' && !k.fato_real) problemas.push('o "Na minha cidade" precisa do fato_real');
   const dur = estimarDuracao(k);
   if (dur < h.duracao_min_seg) problemas.push('curta demais: uns ' + Math.round(dur) + ' s (mínimo ' + h.duracao_min_seg + ')');
-  if (dur > h.duracao_max_seg - 5) problemas.push('longa demais: uns ' + Math.round(dur) + ' s (máximo ' + (h.duracao_max_seg - 5) + ')');
+  const maximo = ultima ? h.duracao_max_seg : h.duracao_max_seg - 5;
+  if (dur > maximo) problemas.push('longa demais: uns ' + Math.round(dur) + ' s (máximo ' + maximo + ')');
   const tudo = r.norm([k.titulo, k.capa, k.capa_caixa, k.descricao, ...k.cenas.map(x => x.texto + ' ' + (x.destaque || '')), (k.fato_real || {}).texto, k.pergunta.fala].join(' '));
   for (const p of (cfg && cfg.palavras_proibidas) || []) if (new RegExp('\\b' + r.norm(p) + '\\b').test(tudo)) problemas.push('palavra proibida: ' + p);
   k.hashtags = (k.hashtags || []).map(x => String(x).replace(/[#\s]/g, '')).filter(Boolean).slice(0, 5);
@@ -217,12 +219,13 @@ async function checarFato(cfg, fato) {
   return { texto: String(v.frase_corrigida || fato.texto).trim(), tela: fato.tela, fonte: r.nomeVeiculo(f.dominio), url: f.url };
 }
 
-// Escreve, confere e revisa (até 3 tentativas). Devolve { k, avisos } ou lança erro com os motivos.
+// Escreve, confere e revisa (até TENTATIVAS vezes; eram 3, viraram 4 em 08/12). Devolve { k, avisos } ou lança erro com os motivos.
+const TENTATIVAS = 4;
 async function criarHistoria(cfg, template, usados) {
   let correcao = null, ultimo = [];
-  for (let tentativa = 1; tentativa <= 3; tentativa++) {
+  for (let tentativa = 1; tentativa <= TENTATIVAS; tentativa++) {
     const bruta = await escreverHistoria(cfg, template, usados, correcao);
-    const { k, problemas } = validarHistoria(bruta, template, cfg);
+    const { k, problemas } = validarHistoria(bruta, template, cfg, { ultima: tentativa === TENTATIVAS });
     let todos = problemas;
     if (!todos.length) todos = (await revisarHistoria(cfg, k)).map(p => 'editor: ' + p);
     if (!todos.length) {
@@ -237,7 +240,7 @@ async function criarHistoria(cfg, template, usados) {
     c.log('história barrada (tentativa ' + tentativa + '): ' + todos.join(' | ').slice(0, 300));
     correcao = todos; ultimo = todos;
   }
-  throw new Error('a IA não acertou a história em 3 tentativas: ' + ultimo.join(' · ').slice(0, 400));
+  throw new Error('a IA não acertou a história em ' + TENTATIVAS + ' tentativas: ' + ultimo.join(' · ').slice(0, 400));
 }
 
 // ------------------------------------------------------------------ pauta (pura, testável)

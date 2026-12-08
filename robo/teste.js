@@ -974,6 +974,11 @@ t('histórias: o código conserta o que dá e barra o que não dá (catálogo, v
   assert.ok(/5 a 14 cenas/.test(p2) && /curta demais/.test(p2) && /palavra proibida: absurdo/.test(p2), p2);
   const crianca = hs.validarHistoria(historiaTeste(), 'na_minha_cidade', cfgReal).problemas.join(' | ');
   assert.ok(/criança/.test(crianca) && /fato_real/.test(crianca) && /2 opções/.test(crianca), crianca);
+  // 08/12: na última tentativa a folga de 5 s some (uma história de 92 s com máximo 95 não derruba o dia)
+  const dur = hs.estimarDuracao(k);
+  const apertado = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { duracao_max_seg: Math.ceil(dur) + 3, duracao_min_seg: 10 }) });
+  assert.ok(/longa demais/.test(hs.validarHistoria(historiaTeste(), 'quem_esta_errado', apertado).problemas.join(' | ')));
+  assert.deepStrictEqual(hs.validarHistoria(historiaTeste(), 'quem_esta_errado', apertado, { ultima: true }).problemas, []);
 });
 t('histórias: o catálogo do Node e do Python é o mesmo arquivo, e cada template tem o seu jeito', () => {
   for (const p of Object.values(hs.CAT.personagens)) assert.ok(/^pt-BR-/.test(p.voz) && p.descricao && ['f', 'm'].includes(p.genero));
