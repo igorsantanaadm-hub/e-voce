@@ -116,6 +116,31 @@ def tts(text, voice, rate="+0%", pitch="+0Hz"):
     with wave.open(wav) as w: pcm = array.array("h", w.readframes(w.getnframes()))
     return pcm, len(pcm) / SR, words
 
+def audio_pronto(wav_in):
+    """Áudio já gravado (Gemini ou Kokoro, 09/12/2026): converte para o formato do motor e inventa os tempos de cada
+    palavra, repartindo a fala pelo tamanho das palavras (esses motores não dizem quando cada palavra começa)."""
+    key = hashlib.md5(os.path.abspath(wav_in).encode()).hexdigest()[:14]
+    wav = os.path.join(CACHE, "pronto_" + key + ".wav")
+    subprocess.run([FF, "-y", "-loglevel", "error", "-i", wav_in, "-ar", str(SR), "-ac", "1", "-sample_fmt", "s16", wav], check=True)
+    with wave.open(wav) as w: pcm = array.array("h", w.readframes(w.getnframes()))
+    return pcm, len(pcm) / SR
+
+def tempos_das_palavras(texto, inicio, fim):
+    """[[ini, fim, palavra]] repartindo [inicio, fim] pelo tamanho de cada palavra (+1 pelo espaço)."""
+    palavras = texto.split()
+    if not palavras: return []
+    pesos = [len(p) + 1 for p in palavras]; tot = sum(pesos); t = inicio; out = []
+    for p, w in zip(palavras, pesos):
+        d = (fim - inicio) * w / tot; out.append([t, t + d, p]); t += d
+    return out
+
+def fala_util(pcm, limiar=600):
+    """Onde a voz começa e termina de verdade (sem o silêncio das pontas), em segundos."""
+    passo = SR // 50; blocos = [max(abs(v) for v in pcm[i:i + passo:4]) if pcm[i:i + passo] else 0 for i in range(0, len(pcm), passo)]
+    altos = [i for i, b in enumerate(blocos) if b > limiar]
+    if not altos: return 0.0, len(pcm) / SR
+    return altos[0] * passo / SR, min(len(pcm), (altos[-1] + 1) * passo) / SR
+
 # ---------- sons sintetizados ----------
 def tone(freq, dur, vol=0.5, decay=8.0, noise=0.0):
     n = int(dur * SR); out = array.array("h")
@@ -176,7 +201,14 @@ def build(name, segs, caption=None, overlay=None, bed=None, tail=0.6):
     pcm = array.array("h"); timeline = []; allwords = []; t = 0.0
     for s in segs:
         pad = s.get("pad", 0.18)
-        if s.get("say"):
+        if s.get("say") and s.get("wav"):          # voz já gravada fora daqui (Gemini ou Kokoro)
+            a, dur = audio_pronto(s["wav"])
+            ini, fim = fala_util(a)
+            words = tempos_das_palavras(s["say"], ini, fim)
+            pcm.extend(a); pcm.extend(array.array("h", bytes(2 * int(pad * SR))))
+            for w in words: allwords.append([w[0] + t, w[1] + t, w[2], s])
+            dur += pad
+        elif s.get("say"):
             a, dur, words = tts(s["say"], s.get("voice", ANTONIO), s.get("rate", "+0%"), s.get("pitch", "+0Hz"))
             pcm.extend(a); pcm.extend(array.array("h", bytes(2 * int(pad * SR))))
             for w in words: allwords.append([w[0] + t, w[1] + t, w[2], s])

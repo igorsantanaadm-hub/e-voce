@@ -1005,6 +1005,18 @@ t('histórias: opção do voto cabe inteira no botão e o objeto em close vem do
   const desenho = fs.readFileSync(path.join(__dirname, '..', 'historias', 'desenho.py'), 'utf8');
   for (const x of hs.OBJETOS) assert.ok(desenho.includes('"' + x + '":'), 'objeto sem desenho: ' + x);
 });
+t('histórias: toda voz do catálogo tem Gemini e Kokoro (com tom de criança mais agudo)', () => {
+  const kokoro = ['pf_dora', 'pm_alex', 'pm_santa'];
+  for (const ch of Object.keys(hs.CAT.personagens).concat(['narrador', 'narrador_voce'])) {
+    const v = hs.vozDaChave(ch);
+    assert.ok(/^[A-Z][a-z]+$/.test(v.gemini) && v.gemini_jeito, 'sem voz do Gemini: ' + ch);
+    assert.ok(kokoro.includes(v.kokoro) && v.kokoro_tom > 0.7 && v.kokoro_tom < 1.4, 'voz do Kokoro estranha: ' + ch);
+  }
+  assert.ok(['biel', 'rafa'].every(x => hs.vozDaChave(x).kokoro_tom > 1.1), 'criança precisa de tom mais agudo');
+  assert.ok(hs.estiloGemini('biel').includes('menino'));
+  assert.deepStrictEqual(hs.agruparFalas([{ texto: 'a', chave: 'narrador' }, { texto: 'b', chave: 'cida' }, { texto: 'c', chave: 'narrador' }]),
+    [{ chave: 'narrador', itens: [{ i: 0, texto: 'a' }, { i: 2, texto: 'c' }] }, { chave: 'cida', itens: [{ i: 1, texto: 'b' }] }]);
+});
 t('histórias: horário (12h de hoje; perto demais, amanhã) e pauta aprovada pelo editor', () => {
   const cfgH = Object.assign({}, cfgReal, { revisor: 'sozinho', historias: { publica: '12:00', validade_horas: 6 } });
   assert.strictEqual(hs.edicaoDaHistoria(cfgH, new Date('2026-12-05T12:37:00Z')).publicar_em, '2026-12-05T15:00:00.000Z', '9h37: hoje 12h');
@@ -1056,6 +1068,8 @@ import('../cloudflare/largada.mjs').then(L => {
   return filmagemComDefeito();
 }).then(() => {
   return testesConferencia();
+}).then(() => {
+  return testesVozHistoria();
 }).then(() => {
   console.log('\n' + n + ' testes passaram.');
 }).catch(e => { console.error(e); process.exit(1); });
@@ -1119,4 +1133,35 @@ async function testesConferencia() {
     const res = await im.gerarConferida('a goat', 'x.jpg', { cfg: cfgImg({ conferir_imagens: false }), gerar: f2.gerar, conferir: f2.conferir });
     assert.deepStrictEqual([res.aprovada, res.tentativas, f2.pedidos.length], [true, 1, 1]);
   });
+}
+
+// 09/12/2026: vozes da história
+async function testesVozHistoria() {   // é assíncrono: roda no fim, na fila
+  const os_ = require('os');
+  const pasta = fs.mkdtempSync(path.join(os_.tmpdir(), 'voz-'));
+  const falas = [{ texto: 'Era uma vez.', chave: 'narrador' }, { texto: 'Oi!', chave: 'cida' }, { texto: 'Fim.', chave: 'narrador' }];
+  const chamadas = [];
+  const falso = (qual, falhaEm) => async (blocos, cfg, sub, voz) => {
+    chamadas.push(qual + ':' + (voz || cfg.voz) + ':' + (cfg.voz_gemini_modelo || ''));
+    if (falhaEm && sub.endsWith(falhaEm)) throw new Error('HTTP 429');
+    return blocos.map((b, j) => ({ destino: path.join(sub, j + '.wav'), duracao: 1 }));
+  };
+  const tons = [];
+  const m = { gemini: falso('g'), kokoro: falso('k'), tom: (w, t) => tons.push(t) };
+  let r = await hs.gravarVozes(falas, cfgReal, pasta, m);
+  assert.ok(/^Gemini \(gemini-3\.8-flash-tts, 2 vozes\)/.test(r.motor), r.motor);
+  assert.deepStrictEqual(chamadas, ['g:Charon:gemini-3.8-flash-tts', 'g:Gacrux:gemini-3.8-flash-tts'], 'um pedido por voz, no modelo das histórias');
+  assert.ok(r.vozes[2].destino.endsWith(path.join('voz-gemini-narrador', '1.wav')), 'cada fala volta para o seu lugar');
+  chamadas.length = 0;
+  r = await hs.gravarVozes(falas, cfgReal, pasta, Object.assign({}, m, { gemini: falso('g', 'voz-gemini-cida') }));
+  assert.ok(/^Kokoro \(reserva: HTTP 429/.test(r.motor), r.motor);
+  assert.ok(r.vozes.every(v => v.destino.includes('voz-kokoro-')), 'falhou uma voz do Gemini: TODAS vão para o Kokoro');
+  assert.deepStrictEqual(tons, [1, 1, 0.92], 'tom do catálogo aplicado no Kokoro');
+  chamadas.length = 0;
+  const pouco = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { voz_gemini_max_pedidos: 1 }) });
+  r = await hs.gravarVozes(falas, pouco, pasta, m);
+  assert.ok(r.motor === 'Kokoro' && chamadas.every(x => x.startsWith('k:')), 'acima do teto nem pede ao Gemini');
+  const edge = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { voz_motor: 'edge' }) });
+  assert.deepStrictEqual(await hs.gravarVozes(falas, edge, pasta, m), { vozes: null, motor: 'Edge (grátis)' });
+  n++; console.log('✅ histórias: voz do Gemini com Kokoro de reserva (nunca mistura as duas; muitas vozes vão direto para o Kokoro)');
 }

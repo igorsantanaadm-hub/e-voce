@@ -4,7 +4,7 @@
 //   na_minha_cidade (criança narra uma regra absurda + 1 fato real checado + "isso é justo?")
 // Caminho: a IA escreve (Gemini; reserva Groq) → o CÓDIGO confere (catálogo, tamanho, palavras proibidas) → o editor (IA) lê →
 // fato real checado na web (na dúvida, sai) → pauta "aprovada" → producao.yml desenha (historias/render.py) → editor assiste → agenda 12h.
-// O debate de notícia das 19h não muda. Custo zero: Gemini/Groq/Tavily nas cotas grátis; voz do Edge e desenho próprio (sem chave).
+// O debate de notícia das 19h não muda. Custo zero: Gemini/Groq/Tavily nas cotas grátis; voz do Gemini TTS (reserva Kokoro, no servidor) e desenho próprio.
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -27,7 +27,9 @@ const PALAVRAS_POR_SEG = 2.9;   // voz do Edge um pouco acelerada (medido no 1º
 // ------------------------------------------------------------------ config (com padrões)
 function cfgHist(cfg) {
   const h = Object.assign({ ativo: false, publica: '12:00', validade_horas: 6, templates: TEMPLATES, duracao_min_seg: 45,
-    duracao_max_seg: 95, youtube_categoria: '24', memoria: 30, modelo: '' }, (cfg && cfg.historias) || {});
+    duracao_max_seg: 95, youtube_categoria: '24', memoria: 30, modelo: '',
+    // vozes (09/12/2026): gemini (com Kokoro de reserva), kokoro ou edge (a antiga)
+    voz_motor: 'gemini', voz_gemini_modelo: 'gemini-3.8-flash-tts', voz_gemini_max_pedidos: 4 }, (cfg && cfg.historias) || {});
   h.templates = (h.templates || []).filter(t => TEMPLATES.includes(t));
   if (!h.templates.length) h.templates = TEMPLATES;
   return h;
@@ -292,17 +294,89 @@ function legendaHistoria(pauta, rede) {
 }
 
 // ------------------------------------------------------------------ produção (chamada pelo producao.js)
+// ------------------------------------------------------------------ vozes (09/12/2026)
+// Antes era tudo na voz do Edge, cujos termos não deixam claro o uso comercial. Agora:
+//   1. Gemini TTS, num modelo SÓ das histórias (historias.voz_gemini_modelo), para não gastar a cota de voz do debate.
+//      Um pedido por voz (narrador + cada personagem). Se a história precisar de mais pedidos que voz_gemini_max_pedidos,
+//      nem tenta: vai direto para a reserva.
+//   2. Kokoro (reserva, roda no servidor, sem cota). Se QUALQUER voz do Gemini falhar, a história inteira vai para o
+//      Kokoro (não mistura as duas no mesmo vídeo). As vozes do catálogo têm tom (criança mais aguda) e velocidade.
+//   historias.voz_motor = edge volta a voz antiga (gravada pelo próprio render.py).
+const RENDER = path.join(__dirname, '..', 'historias', 'render.py');
+function vozDaChave(chave) { return CAT.personagens[chave] || CAT[chave] || CAT.narrador; }
+// falas = [{ texto, chave }] → [{ chave, itens: [{ i, texto }] }] (um grupo por voz, na ordem em que aparecem)
+function agruparFalas(falas) {
+  const grupos = [];
+  falas.forEach((f, i) => {
+    let g = grupos.find(x => x.chave === f.chave);
+    if (!g) grupos.push(g = { chave: f.chave, itens: [] });
+    g.itens.push({ i, texto: f.texto });
+  });
+  return grupos;
+}
+function estiloGemini(chave) {
+  return 'Leia em português do Brasil, com sotaque brasileiro, como ' + (vozDaChave(chave).gemini_jeito || 'um narrador') +
+    ', numa história do dia a dia: natural, expressivo, sem exagero. Faça uma pausa clara entre cada parágrafo.';
+}
+// Muda o tom sem mudar a duração (criança mais aguda, idoso mais grave)
+function ajustarTom(wav, tom) {
+  if (!tom || Math.abs(tom - 1) < 0.01) return;
+  const tmp = wav.replace(/\.wav$/, '_tom.wav');
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', wav, '-af', 'asetrate=24000*' + tom + ',aresample=24000,atempo=' + (1 / tom).toFixed(4), tmp]);
+  fs.renameSync(tmp, wav);
+}
+// Grava todas as falas. motores = { gemini, kokoro, tom } (trocáveis nos testes). → { vozes: [{ destino }] | null, motor }
+async function gravarVozes(falas, cfg, pasta, motores) {
+  const h = cfgHist(cfg);
+  const m = Object.assign({ gemini: (...a) => require('./voz').gerarGemini(...a), kokoro: (...a) => require('./voz').gerarKokoro(...a), tom: ajustarTom }, motores || {});
+  if (h.voz_motor === 'edge') return { vozes: null, motor: 'Edge (grátis)' };
+  const grupos = agruparFalas(falas);
+  const montar = async (qual) => {
+    const vozes = new Array(falas.length);
+    for (const g of grupos) {
+      const v = vozDaChave(g.chave);
+      const sub = path.join(pasta, 'voz-' + qual + '-' + g.chave); fs.mkdirSync(sub, { recursive: true });
+      const blocos = g.itens.map(x => ({ texto: x.texto }));
+      const audios = qual === 'gemini'
+        ? await m.gemini(blocos, Object.assign({}, cfg, { voz_gemini_modelo: h.voz_gemini_modelo, voz_gemini_estilo: estiloGemini(g.chave) }), sub, v.gemini)
+        : await m.kokoro(blocos, Object.assign({}, cfg, { voz: v.kokoro, velocidade_voz: v.kokoro_velocidade || 1.08 }), sub);
+      if (!audios || audios.length !== g.itens.length) throw new Error('voz de ' + g.chave + ': ' + (audios || []).length + ' áudios para ' + g.itens.length + ' falas');
+      audios.forEach((a, j) => { if (qual === 'kokoro') m.tom(a.destino, v.kokoro_tom); vozes[g.itens[j].i] = { destino: a.destino }; });
+    }
+    return vozes;
+  };
+  if (h.voz_motor === 'gemini') {
+    if (grupos.length > h.voz_gemini_max_pedidos) {
+      c.log('história com ' + grupos.length + ' vozes (máximo ' + h.voz_gemini_max_pedidos + ' pedidos ao Gemini): vai no Kokoro');
+    } else {
+      try { return { vozes: await montar('gemini'), motor: 'Gemini (' + h.voz_gemini_modelo + ', ' + grupos.length + ' vozes)' }; }
+      catch (e) {
+        c.log('voz do Gemini falhou na história, usando o Kokoro: ' + e.message);
+        return { vozes: await montar('kokoro'), motor: 'Kokoro (reserva: ' + e.message.slice(0, 120) + ')' };
+      }
+    }
+  }
+  return { vozes: await montar('kokoro'), motor: 'Kokoro' };
+}
+
 async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   const roteiro = path.join(pasta, 'roteiro.json');
   fs.writeFileSync(roteiro, JSON.stringify(pauta.roteiro));
   const destino = path.join(pasta, pauta.id + '.mp4');
+  const py = process.env.PYTHON || 'python3';
+  const arqFalas = path.join(pasta, 'falas.json'), arqVozes = path.join(pasta, 'vozes.json');
+  execFileSync(py, [RENDER, '--falas', roteiro, arqFalas], { encoding: 'utf8' });
+  const { vozes, motor } = await gravarVozes(JSON.parse(fs.readFileSync(arqFalas, 'utf8')), cfg, pasta);
+  c.log('vozes da história: ' + motor);
+  const args = [RENDER, roteiro, destino];
+  if (vozes) { fs.writeFileSync(arqVozes, JSON.stringify(vozes)); args.push(arqVozes); }
   c.log('desenhando a história (historias/render.py)');
-  const saida = execFileSync(process.env.PYTHON || 'python3', [path.join(__dirname, '..', 'historias', 'render.py'), roteiro, destino],
+  const saida = execFileSync(py, args,
     { encoding: 'utf8', env: Object.assign({}, process.env, { HISTORIAS_CACHE: path.join(pasta, 'cache') }), maxBuffer: 20 * 1024 * 1024, timeout: 30 * 60000 });
   c.log(saida.trim().split('\n').slice(-2).join(' | '));
   const h = cfgHist(cfg);
   const checagem = require('./video').conferir(destino, Object.assign({}, cfg, { duracao_min_seg: h.duracao_min_seg, duracao_max_seg: h.duracao_max_seg }));
-  return { mp4: destino, segs: [], frases: [], prompts: [], imagens: [], semFoto: 0, voz: 'Edge (grátis)', trilha: null,
+  return { mp4: destino, segs: [], frases: [], prompts: [], imagens: [], semFoto: 0, voz: motor, trilha: null,
     animado: true, falhaAnimacao: '', checagem };
 }
 
@@ -381,4 +455,4 @@ async function principal() {
 if (require.main === module) principal();
 module.exports = { CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA,
-  cortarNaPalavra, OBJETOS, MAX_OPCAO };
+  cortarNaPalavra, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini };

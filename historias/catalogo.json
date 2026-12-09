@@ -1,17 +1,149 @@
 {
   "_leia": "Catálogo das histórias desenhadas (05/12/2026). O Node (robo/historias.js) mostra isto para a IA e confere o roteiro; o Python (historias/render.py) desenha e dá a voz. Para mudar um nome de exibição ou a voz, mude aqui.",
   "personagens": {
-    "cida":   { "descricao": "mulher idosa, coque grisalho, óculos, roupa roxa", "genero": "f", "faixa": "idosa",   "voz": "pt-BR-ThalitaMultilingualNeural", "rate": "-2%",  "pitch": "-6Hz" },
-    "lu":     { "descricao": "mulher de meia-idade, cabelo longo castanho, óculos, roupa laranja", "genero": "f", "faixa": "adulta", "voz": "pt-BR-ThalitaMultilingualNeural", "rate": "+4%", "pitch": "+0Hz" },
-    "julia":  { "descricao": "mulher jovem, cabelo longo castanho, roupa verde", "genero": "f", "faixa": "jovem",   "voz": "pt-BR-FranciscaNeural", "rate": "+8%",  "pitch": "+0Hz" },
-    "bia":    { "descricao": "mulher jovem negra, cabelo black power, roupa rosa", "genero": "f", "faixa": "jovem",     "voz": "pt-BR-FranciscaNeural", "rate": "+10%", "pitch": "+8Hz" },
-    "marcos": { "descricao": "homem jovem, cabelo curto preto, barba, roupa azul", "genero": "m", "faixa": "jovem",     "voz": "pt-BR-AntonioNeural", "rate": "+6%",  "pitch": "+0Hz" },
-    "chefe":  { "descricao": "homem adulto, cabelo curto grisalho, óculos, terno escuro e gravata", "genero": "m", "faixa": "adulto", "voz": "pt-BR-AntonioNeural", "rate": "-2%", "pitch": "-10Hz" },
-    "pai":    { "descricao": "homem adulto negro, careca, barba, camisa azul", "genero": "m", "faixa": "adulto",       "voz": "pt-BR-AntonioNeural", "rate": "+0%",  "pitch": "-6Hz" },
-    "ze":     { "descricao": "homem idoso, cabelo branco, óculos, roupa marrom", "genero": "m", "faixa": "idoso",        "voz": "pt-BR-AntonioNeural", "rate": "-6%",  "pitch": "-14Hz" },
-    "garcom": { "descricao": "homem jovem de camisa branca e gravata (garçom, atendente, vendedor)", "genero": "m", "faixa": "jovem", "voz": "pt-BR-AntonioNeural", "rate": "+8%", "pitch": "+6Hz" },
-    "biel":   { "descricao": "menino negro de uns 9 anos, cabelo black, camiseta amarela", "genero": "m", "faixa": "crianca", "voz": "pt-BR-FranciscaNeural", "rate": "+24%", "pitch": "+30Hz" },
-    "rafa":   { "descricao": "adolescente de uns 14 anos, cabelo curto castanho, camiseta vermelha", "genero": "m", "faixa": "crianca", "voz": "pt-BR-AntonioNeural", "rate": "+18%", "pitch": "+22Hz" }
+    "cida": {
+      "descricao": "mulher idosa, coque grisalho, óculos, roupa roxa",
+      "genero": "f",
+      "faixa": "idosa",
+      "voz": "pt-BR-ThalitaMultilingualNeural",
+      "rate": "-2%",
+      "pitch": "-6Hz",
+      "gemini": "Gacrux",
+      "gemini_jeito": "senhora de uns 70 anos, voz madura e firme",
+      "kokoro": "pf_dora",
+      "kokoro_tom": 0.92,
+      "kokoro_velocidade": 0.98
+    },
+    "lu": {
+      "descricao": "mulher de meia-idade, cabelo longo castanho, óculos, roupa laranja",
+      "genero": "f",
+      "faixa": "adulta",
+      "voz": "pt-BR-ThalitaMultilingualNeural",
+      "rate": "+4%",
+      "pitch": "+0Hz",
+      "gemini": "Aoede",
+      "gemini_jeito": "mulher de uns 50 anos, voz calorosa",
+      "kokoro": "pf_dora",
+      "kokoro_tom": 0.97,
+      "kokoro_velocidade": 1.05
+    },
+    "julia": {
+      "descricao": "mulher jovem, cabelo longo castanho, roupa verde",
+      "genero": "f",
+      "faixa": "jovem",
+      "voz": "pt-BR-FranciscaNeural",
+      "rate": "+8%",
+      "pitch": "+0Hz",
+      "gemini": "Leda",
+      "gemini_jeito": "mulher jovem, voz leve",
+      "kokoro": "pf_dora",
+      "kokoro_tom": 1.04,
+      "kokoro_velocidade": 1.1
+    },
+    "bia": {
+      "descricao": "mulher jovem negra, cabelo black power, roupa rosa",
+      "genero": "f",
+      "faixa": "jovem",
+      "voz": "pt-BR-FranciscaNeural",
+      "rate": "+10%",
+      "pitch": "+8Hz",
+      "gemini": "Zephyr",
+      "gemini_jeito": "mulher jovem, voz animada",
+      "kokoro": "pf_dora",
+      "kokoro_tom": 1.08,
+      "kokoro_velocidade": 1.12
+    },
+    "marcos": {
+      "descricao": "homem jovem, cabelo curto preto, barba, roupa azul",
+      "genero": "m",
+      "faixa": "jovem",
+      "voz": "pt-BR-AntonioNeural",
+      "rate": "+6%",
+      "pitch": "+0Hz",
+      "gemini": "Puck",
+      "gemini_jeito": "homem jovem, voz descontraída",
+      "kokoro": "pm_alex",
+      "kokoro_tom": 1.0,
+      "kokoro_velocidade": 1.1
+    },
+    "chefe": {
+      "descricao": "homem adulto, cabelo curto grisalho, óculos, terno escuro e gravata",
+      "genero": "m",
+      "faixa": "adulto",
+      "voz": "pt-BR-AntonioNeural",
+      "rate": "-2%",
+      "pitch": "-10Hz",
+      "gemini": "Charon",
+      "gemini_jeito": "homem de uns 50 anos, voz séria",
+      "kokoro": "pm_santa",
+      "kokoro_tom": 0.95,
+      "kokoro_velocidade": 1.0
+    },
+    "pai": {
+      "descricao": "homem adulto negro, careca, barba, camisa azul",
+      "genero": "m",
+      "faixa": "adulto",
+      "voz": "pt-BR-AntonioNeural",
+      "rate": "+0%",
+      "pitch": "-6Hz",
+      "gemini": "Orus",
+      "gemini_jeito": "homem adulto, voz grave e firme",
+      "kokoro": "pm_santa",
+      "kokoro_tom": 0.92,
+      "kokoro_velocidade": 1.05
+    },
+    "ze": {
+      "descricao": "homem idoso, cabelo branco, óculos, roupa marrom",
+      "genero": "m",
+      "faixa": "idoso",
+      "voz": "pt-BR-AntonioNeural",
+      "rate": "-6%",
+      "pitch": "-14Hz",
+      "gemini": "Algenib",
+      "gemini_jeito": "senhor de uns 75 anos, voz rouca e calma",
+      "kokoro": "pm_santa",
+      "kokoro_tom": 0.86,
+      "kokoro_velocidade": 0.95
+    },
+    "garcom": {
+      "descricao": "homem jovem de camisa branca e gravata (garçom, atendente, vendedor)",
+      "genero": "m",
+      "faixa": "jovem",
+      "voz": "pt-BR-AntonioNeural",
+      "rate": "+8%",
+      "pitch": "+6Hz",
+      "gemini": "Achird",
+      "gemini_jeito": "rapaz simpático",
+      "kokoro": "pm_alex",
+      "kokoro_tom": 1.05,
+      "kokoro_velocidade": 1.12
+    },
+    "biel": {
+      "descricao": "menino negro de uns 9 anos, cabelo black, camiseta amarela",
+      "genero": "m",
+      "faixa": "crianca",
+      "voz": "pt-BR-FranciscaNeural",
+      "rate": "+24%",
+      "pitch": "+30Hz",
+      "gemini": "Leda",
+      "gemini_jeito": "menino de 9 anos, voz de criança, aguda e animada",
+      "kokoro": "pf_dora",
+      "kokoro_tom": 1.25,
+      "kokoro_velocidade": 1.12
+    },
+    "rafa": {
+      "descricao": "adolescente de uns 14 anos, cabelo curto castanho, camiseta vermelha",
+      "genero": "m",
+      "faixa": "crianca",
+      "voz": "pt-BR-AntonioNeural",
+      "rate": "+18%",
+      "pitch": "+22Hz",
+      "gemini": "Puck",
+      "gemini_jeito": "adolescente de 14 anos, voz de menino",
+      "kokoro": "pm_alex",
+      "kokoro_tom": 1.15,
+      "kokoro_velocidade": 1.12
+    }
   },
   "cenarios": {
     "cozinha": "cozinha de casa (armários, geladeira, janela)",
@@ -25,18 +157,94 @@
     "mercado": "supermercado (prateleiras, caixa)"
   },
   "objetos": {
-    "envelope_dinheiro": { "descricao": "envelope pardo com notas de dinheiro saindo", "palavras": ["envelope", "notas de cem", "notas de cinquenta", "notas de duzentos", "bolo de notas"] },
-    "celular": { "descricao": "celular com mensagens na tela", "palavras": ["celular", "telefone", "mensagem", "whatsapp", "grupo", "print"] },
-    "carteira": { "descricao": "carteira de couro com cartão e dinheiro", "palavras": ["carteira"] },
-    "chave": { "descricao": "chaveiro com duas chaves", "palavras": ["chave", "chaves"] },
-    "bolo": { "descricao": "bolo de aniversário", "palavras": ["bolo"] },
-    "conta": { "descricao": "a conta do restaurante, com o total", "palavras": ["a conta", "comanda", "nota fiscal", "dez por cento"] },
-    "presente": { "descricao": "caixa de presente com laço", "palavras": ["presente", "embrulho"] }
+    "envelope_dinheiro": {
+      "descricao": "envelope pardo com notas de dinheiro saindo",
+      "palavras": [
+        "envelope",
+        "notas de cem",
+        "notas de cinquenta",
+        "notas de duzentos",
+        "bolo de notas"
+      ]
+    },
+    "celular": {
+      "descricao": "celular com mensagens na tela",
+      "palavras": [
+        "celular",
+        "telefone",
+        "mensagem",
+        "whatsapp",
+        "grupo",
+        "print"
+      ]
+    },
+    "carteira": {
+      "descricao": "carteira de couro com cartão e dinheiro",
+      "palavras": [
+        "carteira"
+      ]
+    },
+    "chave": {
+      "descricao": "chaveiro com duas chaves",
+      "palavras": [
+        "chave",
+        "chaves"
+      ]
+    },
+    "bolo": {
+      "descricao": "bolo de aniversário",
+      "palavras": [
+        "bolo"
+      ]
+    },
+    "conta": {
+      "descricao": "a conta do restaurante, com o total",
+      "palavras": [
+        "a conta",
+        "comanda",
+        "nota fiscal",
+        "dez por cento"
+      ]
+    },
+    "presente": {
+      "descricao": "caixa de presente com laço",
+      "palavras": [
+        "presente",
+        "embrulho"
+      ]
+    }
   },
-  "limites": { "opcao_voto": 24 },
-  "expressoes": ["neutro", "bravo", "triste", "surpreso", "feliz", "desconfiado"],
-  "narrador": { "voz": "pt-BR-AntonioNeural", "rate": "+0%", "pitch": "-8Hz" },
-  "narrador_voce": { "voz": "pt-BR-AntonioNeural", "rate": "+20%", "pitch": "+0Hz" },
+  "limites": {
+    "opcao_voto": 24
+  },
+  "expressoes": [
+    "neutro",
+    "bravo",
+    "triste",
+    "surpreso",
+    "feliz",
+    "desconfiado"
+  ],
+  "narrador": {
+    "voz": "pt-BR-AntonioNeural",
+    "rate": "+0%",
+    "pitch": "-8Hz",
+    "gemini": "Charon",
+    "gemini_jeito": "narrador de história, voz grave e envolvente",
+    "kokoro": "pm_santa",
+    "kokoro_tom": 1.0,
+    "kokoro_velocidade": 1.05
+  },
+  "narrador_voce": {
+    "voz": "pt-BR-AntonioNeural",
+    "rate": "+20%",
+    "pitch": "+0Hz",
+    "gemini": "Fenrir",
+    "gemini_jeito": "narrador falando direto com quem assiste, ritmo rápido e tenso",
+    "kokoro": "pm_alex",
+    "kokoro_tom": 1.0,
+    "kokoro_velocidade": 1.15
+  },
   "templates": {
     "quem_esta_errado": {
       "nome": "Quem está errado?",
@@ -53,5 +261,6 @@
       "referencia": "@stickerando (criança narra uma regra absurda da cidade dela, desenho plano)",
       "como": "Uma CRIANÇA narra em 1ª pessoa: 'Na minha cidade, [regra absurda e engraçada do cotidiano]'. Mostra como a regra funciona, um caso na família dela que testa a regra, e um desfecho curioso. Depois volta ao mundo real com UM fato verdadeiro e checável sobre o tema (fato_real) e termina com 'Isso é justo? ... Comenta aí.' com 2 opções."
     }
-  }
+  },
+  "_vozes": "09/12/2026: cada voz tem 3 jeitos. 'voz/rate/pitch' = Edge (só se historias.voz_motor = edge). 'gemini' + 'gemini_jeito' = voz principal (Gemini TTS, modelo próprio das histórias). 'kokoro' + 'kokoro_tom' (1 = normal, maior = mais aguda) + 'kokoro_velocidade' = reserva, roda no servidor."
 }

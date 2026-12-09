@@ -10,7 +10,7 @@ com o Jararaca e o Sabia Não? tudo o que usa a mesma conta ou a mesma chave. Es
 | Gemini TTS (voz principal) | grátis, mesma chave | cota não publicada (relatos de ~10 pedidos/dia) | 2 por dia (1 por vídeo); se acabar, o Kokoro grava | 24/11/2026 |
 | Gemini (arquivos: vídeo para o revisor) | grátis, mesma chave | até 20 GB guardados por projeto, cada arquivo some em 48 h (o robô apaga na hora) | 2 a 4 vídeos/dia de ~1 min (vídeo conta ~300 tokens por segundo na cota de texto) | 30/11/2026 |
 | **Groq** (reserva da IA) | grátis, sem cartão (console.groq.com) | por modelo: ~30 pedidos/min, 1.000/dia, 8.000 tokens/min, 200 mil tokens/dia (gpt-oss-120b; dez/2026) | só quando o Gemini falha: até ~40 chamadas no dia ruim; quadros do vídeo: 1 chamada por notícia (qwen3.8-27b, 3 imagens) | 01/12/2026 |
-| Kokoro (voz reserva) | grátis | roda no servidor do Actions (modelo em cache) | — | 24/11/2026 |
+| Kokoro (voz reserva) | grátis (licença Apache) | roda no servidor do Actions (modelo em cache) | reserva do debate e, desde 09/12/2026, das histórias | 24/11/2026 |
 | **Tavily** (busca das matérias) | grátis | **1.000 créditos/mês por conta** | 1 a 2 créditos por notícia checada, até 10 por edição ≈ **300 a 500/mês**; em dia fraco as rodadas extras checam até +16 (01/12/2026) | 24/11/2026 |
 | **GitHub Actions** | grátis (repo **público**: sem limite de minutos) | **2.000 min/mês por conta, somando todos os robôs** | pautas ~4 min × 2, produção ~6 min × 2, cliques ~1 min × ~12, segurança 8/dia ≈ **900 a 1.200 min/mês** | 24/11/2026 |
 | Pexels / Pixabay (fotos) | grátis, mesmas chaves do Jararaca | Pexels: 200 pedidos/hora; Pixabay: 100 por minuto | ~5 a 10 por vídeo | 24/11/2026 |
@@ -19,7 +19,8 @@ com o Jararaca e o Sabia Não? tudo o que usa a mesma conta ou a mesma chave. Es
 | Cloudflare Workers (recepção) | grátis, mesma conta | 100 mil chamadas/dia | algumas dezenas | 24/11/2026 |
 | Buffer (YouTube e TikTok) | Free | 3 canais por organização; 10 posts na fila por canal | 2 posts por dia por rede | 24/11/2026 |
 | YouTube Data API v3 (inscritos do canal) | grátis, sem cartão (chave YOUTUBE_API_KEY) | 10.000 unidades/dia | 1 consulta por dia | 04/12/2026 |
-| **Voz do Edge** (edge-tts, histórias desenhadas) | grátis, sem conta e sem chave | não publicado (é a leitura em voz alta do navegador Edge; se cair, a história do dia não sai e avisa no Telegram) | 1 vídeo/dia, ~15 a 25 falas | 05/12/2026 |
+| **Gemini TTS das histórias** (`gemini-3.8-flash-tts`, modelo só delas) | grátis, mesma chave; no plano grátis o Google usa o texto para melhorar os produtos | não publicado; o Google diz que os limites "variam por modelo" (não deixa claro se a cota é separada da do debate; o número aparece no AI Studio) | 1 pedido por voz: 3 a 4 por história (teto `historias.voz_gemini_max_pedidos: 4`); se falhar ou acabar, a história inteira vai no Kokoro | 09/12/2026 |
+| Voz do Edge (edge-tts) | grátis, sem conta e sem chave; termos não deixam claro o uso comercial | não publicado | **fora da produção desde 09/12/2026**; volta só com `historias.voz_motor: edge` | 05/12/2026 |
 | Histórias desenhadas (Pillow, fontes Noto) | grátis, roda no servidor | — | Gemini: 2 a 6 chamadas/dia (escrever, revisar, assistir; até 3 tentativas); Tavily: 1 crédito no dia do "na minha cidade"; Actions: ~3 min (escrever) + ~8 min (desenhar) por dia | 05/12/2026 |
 
 ## Os dois limites que apertam

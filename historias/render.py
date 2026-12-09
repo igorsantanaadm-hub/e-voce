@@ -4,7 +4,7 @@ Uso:  python historias/render.py roteiro.json saida.mp4
 - roteiro.json: o "roteiro" da pauta (tipo historia), escrito pela IA e conferido pelo robo/historias.js.
 - Imprime no fim uma linha JSON: {"ok": true, "arquivo": "..."}
 
-Tudo de graça e sem chave: voz do Edge (edge-tts), desenho com Pillow, montagem com FFmpeg.
+Tudo de graça: vozes gravadas pelo robo/historias.js (Gemini TTS; reserva Kokoro) ou, sem elas, a voz do Edge; desenho com Pillow, montagem com FFmpeg.
 Os personagens, cenários e objetos estão em desenho.py; nomes, vozes e templates em catalogo.json.
 
 Como a tela é montada (09/12/2026, depois de ver "O envelope esquecido no ônibus"):
@@ -262,11 +262,14 @@ def overlay_de(k):
 
 # ------------------------------------------------------------------ direção (o CÓDIGO decide o plano)
 def voz_de(quem, k):
-    if quem in P: v = P[quem]
-    elif k["template"] == "e_se_fosse_voce": v = CAT["narrador_voce"]
-    elif k["template"] == "na_minha_cidade" and k.get("elenco"): v = P[k["elenco"][0]["personagem"]]   # a criança narra
-    else: v = CAT["narrador"]
-    return dict(voice=v["voz"], rate=v["rate"], pitch=v["pitch"])
+    """Quem fala este trecho. "chave" é o nome da voz no catálogo (personagem, "narrador" ou "narrador_voce"):
+    o robo/historias.js grava as vozes por chave (Gemini ou Kokoro); voice/rate/pitch são da voz do Edge."""
+    if quem in P: chave = quem
+    elif k["template"] == "e_se_fosse_voce": chave = "narrador_voce"
+    elif k["template"] == "na_minha_cidade" and k.get("elenco"): chave = k["elenco"][0]["personagem"]   # a criança narra
+    else: chave = "narrador"
+    v = P.get(chave) or CAT[chave]
+    return dict(voice=v["voz"], rate=v["rate"], pitch=v["pitch"], chave=chave)
 
 def objeto_do_texto(texto):
     """Qual objeto do catálogo o texto cita (o primeiro que aparecer), ou None."""
@@ -347,10 +350,16 @@ def segmentos(k):
         segs.append(dict(say=f["texto"], scene=cena_fato(f), sfx=[("whoosh", 0)], **voz_de(None, k)))
     pf = k["pergunta"]
     segs.append(dict(say=pf["fala"], scene=cena_voto(k), sfx=[("pop", 0.3), ("pop", 0.6), ("pop", 0.9)],
-                     **(voz_de(None, k) if tpl != "quem_esta_errado" else dict(voice=CAT["narrador"]["voz"], rate=CAT["narrador"]["rate"], pitch=CAT["narrador"]["pitch"]))))
+                     **(voz_de(None, k) if tpl != "quem_esta_errado" else dict(voice=CAT["narrador"]["voz"], rate=CAT["narrador"]["rate"], pitch=CAT["narrador"]["pitch"], chave="narrador"))))
     return segs
 
-def renderizar(k, saida):
+def falas(k):
+    """Os trechos falados, na ordem do vídeo: [{"texto", "chave"}]. O robo/historias.js grava um áudio para cada."""
+    return [{"texto": s["say"], "chave": s["chave"]} for s in segmentos(json.loads(json.dumps(k))) if s.get("say")]
+
+def renderizar(k, saida, vozes=None):
+    """vozes (opcional): um áudio já gravado para cada trecho de falas(k), na mesma ordem: [{"destino": wav}].
+    Sem vozes, cada trecho é gravado aqui com a voz do Edge (como era até 09/12/2026)."""
     NOMES.clear(); NOMES.update({e["personagem"]: e["nome"] for e in k.get("elenco", [])})
     tpl = k["template"]
     if tpl == "quem_esta_errado": cap = (cap_novela, 3, 18)
@@ -358,10 +367,21 @@ def renderizar(k, saida):
     else: cap = (cap_voce({w.upper() for c in k["cenas"] for w in str(c.get("destaque") or "").split()}), 3, 16)
     pasta, nome = os.path.split(os.path.abspath(saida))
     motor.OUT = pasta
-    out = build(os.path.splitext(nome)[0], segmentos(k), caption=cap, overlay=overlay_de(k), bed=sons)
+    segs = segmentos(k)
+    if vozes:
+        faladas = [s for s in segs if s.get("say")]
+        if len(vozes) != len(faladas): raise RuntimeError("vozes: %d áudios para %d trechos falados" % (len(vozes), len(faladas)))
+        for s, v in zip(faladas, vozes): s["wav"] = v["destino"]
+    out = build(os.path.splitext(nome)[0], segs, caption=cap, overlay=overlay_de(k), bed=sons)
     return out
 
 if __name__ == "__main__":
+    # python render.py --falas roteiro.json falas.json   → só lista os trechos falados (para gravar as vozes)
+    # python render.py roteiro.json saida.mp4 [vozes.json] → desenha o vídeo (com as vozes já gravadas, se vierem)
+    if sys.argv[1] == "--falas":
+        json.dump(falas(json.load(open(sys.argv[2], encoding="utf-8"))), open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False)
+        print(json.dumps({"ok": True})); sys.exit(0)
     roteiro = json.load(open(sys.argv[1], encoding="utf-8"))
-    out = renderizar(roteiro, sys.argv[2])
+    vozes = json.load(open(sys.argv[3], encoding="utf-8")) if len(sys.argv) > 3 else None
+    out = renderizar(roteiro, sys.argv[2], vozes)
     print(json.dumps({"ok": True, "arquivo": out}))
