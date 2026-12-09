@@ -1,7 +1,7 @@
 {
   "id": "E261209-1",
   "criada_em": "2026-12-09T04:16:58.498Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "categoria": "giro",
   "edicao": {
     "nome": "dia",
@@ -336,6 +336,18 @@
     {
       "ts": "2026-12-09T04:18:38.939Z",
       "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-09T04:20:54.019Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-09T04:20:54.022Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-09T04:20:54.023Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "descartes_edicao": 0,
@@ -355,8 +367,41 @@
   "versao": 2,
   "telegram_msg": 87,
   "mensagens": [
-    87
+    87,
+    90
   ],
   "aprovada_em": "2026-12-09T04:18:38.939Z",
-  "producao_pedida": "2026-12-09T04:18:38.939Z"
+  "producao_pedida": "2026-12-09T04:18:38.939Z",
+  "video": {
+    "produzido_em": "2026-12-09T04:20:54.019Z",
+    "duracao": 52.25,
+    "tamanho_mb": 2.5,
+    "file_id": "BAACAgEAAxkDAANaaxjXJQO7Ua8mfeN4I1O0vdALqVIAAtoIAAICfshECz0euW5ytgI9BA",
+    "telegram_msg": 90,
+    "prompts": [
+      "brazilian chamber of deputies",
+      "federal congress building",
+      "digital technology towers",
+      "modern banking building",
+      "farm tractor in field",
+      "business meeting tables",
+      "economic charts on screen",
+      "question mark sign"
+    ],
+    "minutos_producao": 1.2,
+    "voz": "Gemini (Kore)",
+    "trilha": {
+      "arquivo": "propria-documentario.mp3",
+      "id": "propria-documentario",
+      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-09T04:20:54.022Z"
+  },
+  "revisor_agendar": "2026-12-09T04:20:54.023Z"
 }
