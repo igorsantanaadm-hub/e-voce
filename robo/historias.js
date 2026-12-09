@@ -29,7 +29,11 @@ function cfgHist(cfg) {
   const h = Object.assign({ ativo: false, publica: '12:00', validade_horas: 6, templates: TEMPLATES, duracao_min_seg: 45,
     duracao_max_seg: 95, youtube_categoria: '24', memoria: 30, modelo: '',
     // vozes (09/12/2026): gemini (com Kokoro de reserva), kokoro ou edge (a antiga)
-    voz_motor: 'gemini', voz_gemini_modelos: ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'], voz_gemini_max_pedidos: 4 }, (cfg && cfg.historias) || {});
+    voz_motor: 'gemini', voz_gemini_max_pedidos: 4,
+    voz_gemini_modelos: ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts'],
+    voz_gemini_espera_min: 10,                         // tudo falhou? espera e tenta de novo os 2 primeiros
+    voz_gemini_ultimo: 'gemini-3.1-flash-tts-preview',   // o modelo do DEBATE: só no dia em que todo o resto falhar
+  }, (cfg && cfg.historias) || {});
   h.templates = (h.templates || []).filter(t => TEMPLATES.includes(t));
   if (!h.templates.length) h.templates = TEMPLATES;
   return h;
@@ -299,8 +303,11 @@ function legendaHistoria(pauta, rede) {
 //   1. Gemini TTS, em modelos SÓ das histórias (historias.voz_gemini_modelos, um depois do outro: Flash e, se falhar,
 //      Flash-Lite), para não gastar a cota de voz do debate. Um pedido por voz (narrador + cada personagem). Se a
 //      história precisar de mais pedidos que voz_gemini_max_pedidos, nem tenta: vai direto para o Kokoro.
-//   2. Kokoro (última reserva, roda no servidor, sem cota). 09/12: o Igor achou "muito travado", por isso só entra se
-//      os modelos do Gemini falharem. Se QUALQUER voz falhar num modelo, a história inteira passa para o próximo
+//      09/12 (o Igor: "não deixar de publicar"): se todos falharem, espera voz_gemini_espera_min minutos (limite por
+//      minuto e servidor ocupado passam sozinhos) e tenta de novo os 2 primeiros; depois, o modelo do debate
+//      (voz_gemini_ultimo), que gasta a cota dele, só nesse dia. Modelo que não existe mais é pulado.
+//   2. Kokoro (último recurso, roda no servidor, sem cota). 09/12: o Igor achou "muito travado", por isso só entra se
+//      todo o Gemini falhar. Se QUALQUER voz falhar num modelo, a história inteira passa para o próximo
 //      (não mistura vozes no mesmo vídeo). As vozes do catálogo têm tom (criança mais aguda) e velocidade.
 //   historias.voz_motor = edge volta a voz antiga (gravada pelo próprio render.py).
 const RENDER = path.join(__dirname, '..', 'historias', 'render.py');
@@ -335,7 +342,8 @@ function ajustarTom(wav, tom) {
 // Grava todas as falas. motores = { gemini, kokoro, tom } (trocáveis nos testes). → { vozes: [{ destino }] | null, motor }
 async function gravarVozes(falas, cfg, pasta, motores) {
   const h = cfgHist(cfg);
-  const m = Object.assign({ gemini: (...a) => require('./voz').gerarGemini(...a), kokoro: (...a) => require('./voz').gerarKokoro(...a), tom: ajustarTom }, motores || {});
+  const m = Object.assign({ gemini: (...a) => require('./voz').gerarGemini(...a), kokoro: (...a) => require('./voz').gerarKokoro(...a), tom: ajustarTom,
+    espera: c.dormir }, motores || {});
   if (h.voz_motor === 'edge') return { vozes: null, motor: 'Edge (grátis)' };
   const grupos = agruparFalas(falas);
   const montar = async (qual, modelo) => {
@@ -361,15 +369,29 @@ async function gravarVozes(falas, cfg, pasta, motores) {
     if (grupos.length > h.voz_gemini_max_pedidos) {
       falhas.push(grupos.length + ' vozes, acima do teto de ' + h.voz_gemini_max_pedidos + ' pedidos');
     } else {
-      for (const modelo of modelos) {
+      const inexistentes = new Set();
+      const tentar = async (modelo) => {
+        if (inexistentes.has(modelo)) return null;
         try {
           const vozes = await montar('gemini', modelo);
           return { vozes, motor: 'Gemini (' + modelo + ', ' + grupos.length + ' vozes)' + (falhas.length ? ' — reserva: ' + falhas.join('; ').slice(0, 160) : '') };
         } catch (e) {
           c.log('voz do Gemini (' + modelo + ') falhou na história: ' + e.message);
+          if (/não existe mais|HTTP 404/.test(e.message)) inexistentes.add(modelo);
           falhas.push(modelo + ': ' + e.message.slice(0, 80));
+          return null;
         }
+      };
+      // 1ª volta: os modelos das histórias, um depois do outro
+      for (const modelo of modelos) { const r = await tentar(modelo); if (r) return r; }
+      // 2ª volta: espera e tenta de novo os 2 primeiros
+      if (h.voz_gemini_espera_min > 0) {
+        c.log('nenhum modelo do Gemini gravou; esperando ' + h.voz_gemini_espera_min + ' min para tentar de novo');
+        await m.espera(h.voz_gemini_espera_min * 60000);
+        for (const modelo of modelos.slice(0, 2)) { const r = await tentar(modelo); if (r) return r; }
       }
+      // último Gemini: o modelo do debate
+      if (h.voz_gemini_ultimo && !modelos.includes(h.voz_gemini_ultimo)) { const r = await tentar(h.voz_gemini_ultimo); if (r) return r; }
     }
     c.log('história vai com a voz do Kokoro (' + falhas.join('; ') + ')');
   }

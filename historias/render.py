@@ -364,7 +364,8 @@ def renderizar(k, saida, vozes=None):
     tpl = k["template"]
     if tpl == "quem_esta_errado": cap = (cap_novela, 3, 18)
     elif tpl == "na_minha_cidade": cap = (cap_tito, 3, 18)
-    else: cap = (cap_voce({w.upper() for c in k["cenas"] for w in str(c.get("destaque") or "").split()}), 3, 16)
+    else:   # palavras do "destaque" ficam amarelas na legenda (só as de 3 letras ou mais: antes todo "O" e "DE" saía amarelo)
+        cap = (cap_voce({w.upper().strip(".,!?:;") for c in k["cenas"] for w in str(c.get("destaque") or "").split() if len(w.strip(".,!?:;")) > 2}), 3, 16)
     pasta, nome = os.path.split(os.path.abspath(saida))
     motor.OUT = pasta
     segs = segmentos(k)

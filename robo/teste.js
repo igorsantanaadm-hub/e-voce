@@ -1158,7 +1158,8 @@ async function testesVozHistoria() {   // é assíncrono: roda no fim, na fila
     return blocos.map((b, j) => ({ destino: path.join(sub, j + '.wav'), duracao: 1 }));
   };
   const tons = [];
-  const m = { gemini: falso('g'), kokoro: falso('k'), tom: (w, t) => tons.push(t) };
+  const esperas = [];
+  const m = { gemini: falso('g'), kokoro: falso('k'), tom: (w, t) => tons.push(t), espera: async ms => esperas.push(ms) };
   let r = await hs.gravarVozes(falas, cfgReal, pasta, m);
   assert.ok(/^Gemini \(gemini-3\.8-flash-tts, 2 vozes\)$/.test(r.motor), r.motor);
   assert.deepStrictEqual(chamadas, ['g:Charon:gemini-3.8-flash-tts', 'g:Gacrux:gemini-3.8-flash-tts'], 'um pedido por voz, no modelo das histórias');
@@ -1169,12 +1170,23 @@ async function testesVozHistoria() {   // é assíncrono: roda no fim, na fila
   assert.ok(/^Gemini \(gemini-3\.8-flash-lite-tts, 2 vozes\) — reserva: gemini-3\.8-flash-tts: HTTP 429/.test(r.motor), r.motor);
   assert.ok(r.vozes.every(v => v.destino.includes('voz-gemini-3.8-flash-lite-tts-')), 'todas as vozes no mesmo modelo');
   assert.ok(!chamadas.some(x => x.startsWith('k:')), 'o Kokoro nem é chamado');
-  // falharam os dois modelos do Gemini: só então o Kokoro
-  chamadas.length = 0;
-  r = await hs.gravarVozes(falas, cfgReal, pasta, Object.assign({}, m, { gemini: async () => { throw new Error('HTTP 429'); } }));
-  assert.ok(/^Kokoro \(reserva: gemini-3\.8-flash-tts: HTTP 429; gemini-3\.8-flash-lite-tts: HTTP 429/.test(r.motor), r.motor);
+  // 09/12 ("não deixar de publicar"): 3 modelos; o que não existe é pulado; espera 10 min e tenta os 2 primeiros de novo;
+  // depois o modelo do debate; só então o Kokoro
+  const pedidos = [];
+  const sempreFalha = async (b, cfg) => { pedidos.push(cfg.voz_gemini_modelo); throw new Error(/2\.5/.test(cfg.voz_gemini_modelo) ? 'o modelo de voz "x" do config.yml não existe mais (HTTP 404)' : 'HTTP 429'); };
+  r = await hs.gravarVozes(falas, cfgReal, pasta, Object.assign({}, m, { gemini: sempreFalha }));
+  assert.deepStrictEqual([...new Set(pedidos)], ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-2.5-flash-preview-tts', 'gemini-3.1-flash-tts-preview']);
+  assert.strictEqual(pedidos.filter(x => x === 'gemini-3.8-flash-tts').length, 2, 'o 1º modelo é tentado de novo depois da espera');
+  assert.strictEqual(pedidos.filter(x => /2\.5/.test(x)).length, 1, 'modelo que não existe não é tentado de novo');
+  assert.deepStrictEqual(esperas, [600000], 'espera 10 min antes da 2ª volta');
+  assert.ok(/^Kokoro \(reserva: gemini-3\.8-flash-tts: HTTP 429/.test(r.motor), r.motor);
   assert.ok(r.vozes.every(v => v.destino.includes('voz-kokoro-')), 'falhou o Gemini: TODAS vão para o Kokoro');
   assert.deepStrictEqual(tons, [1, 1, 0.96], 'tom do catálogo aplicado no Kokoro');
+  // a 2ª volta salva o dia: falha na 1ª, grava depois da espera
+  let volta = 0;
+  const voltaDois = async (b, cfg, sub, voz) => { if (esperas.length < 2) throw new Error('HTTP 503'); volta++; return falso('g')(b, cfg, sub, voz); };
+  r = await hs.gravarVozes(falas, cfgReal, pasta, Object.assign({}, m, { gemini: voltaDois }));
+  assert.ok(/^Gemini \(gemini-3\.8-flash-tts, 2 vozes\) — reserva:/.test(r.motor) && volta > 0, r.motor);
   chamadas.length = 0;
   const pouco = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { voz_gemini_max_pedidos: 1 }) });
   r = await hs.gravarVozes(falas, pouco, pasta, m);

@@ -230,11 +230,13 @@ def legenda_tito(d, words, destaque_ate=1, y=1630, tam=96):
     """Legenda no pé da tela, branca com as primeiras palavras em amarelo (estilo Histórias do Tito)."""
     texto = " ".join(words)
     f = F("black", tam)
-    while f.getlength(texto) > 980 and tam > 50: tam -= 6; f = F("black", tam)
+    while f.getlength(texto) > 940 and tam > 50: tam -= 6; f = F("black", tam)
+    import motor as _m                      # 09/12/2026: a palavra falada ganha a caixinha amarela (motor.marca)
     x = W / 2 - f.getlength(texto) / 2
     for i, w in enumerate(words):
         cor = (255, 214, 0) if i < destaque_ate else (255, 255, 255)
-        d.text((x, y), w, font=f, fill=cor, anchor="lm", stroke_width=10, stroke_fill=INK)
+        if i == _m.ATUAL["i"]: _m.marca(d, x, y, w, f)
+        else: d.text((x, y), w, font=f, fill=cor, anchor="lm", stroke_width=10, stroke_fill=INK)
         x += f.getlength(w + " ")
 
 # ---------------- cenários a mais (05/12/2026: variedade para as histórias da IA) ----------------

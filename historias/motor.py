@@ -134,6 +134,47 @@ def tempos_das_palavras(texto, inicio, fim):
         d = (fim - inicio) * w / tot; out.append([t, t + d, p]); t += d
     return out
 
+def silencios(pcm, ini, fim, limiar=600, minimo=0.12):
+    """Pausas dentro da fala: [(começo, fim)] em segundos, de pelo menos `minimo` s, entre ini e fim."""
+    passo = SR // 50; out = []; comeco = None
+    for i in range(int(ini * SR), int(fim * SR), passo):
+        bloco = pcm[i:i + passo:4]
+        quieto = (max(abs(v) for v in bloco) if bloco else 0) <= limiar
+        t = i / SR
+        if quieto and comeco is None: comeco = t
+        elif not quieto and comeco is not None:
+            if t - comeco >= minimo: out.append((comeco, t))
+            comeco = None
+    return out
+
+def tempos_alinhados(pcm, texto, ini, fim):
+    """Tempos de cada palavra num áudio sem marcação (Gemini/Kokoro). 09/12/2026, para a legenda que marca a palavra
+    falada: corta a fala nas vírgulas e pontos, encaixa cada corte na PAUSA de verdade mais perto do esperado e só
+    reparte pelo tamanho das palavras dentro de cada pedaço (assim o erro não se acumula ao longo da frase)."""
+    palavras = texto.split()
+    grupos, cur = [], []
+    for w in palavras:
+        cur.append(w)
+        if w[-1] in ",.!?;:…": grupos.append(cur); cur = []
+    if cur: grupos.append(cur)
+    if len(grupos) < 2: return tempos_das_palavras(texto, ini, fim)
+    pausas = silencios(pcm, ini, fim)
+    pesos = [sum(len(w) + 1 for w in g) for g in grupos]; tot = sum(pesos)
+    folga = max(0.6, (fim - ini) * 0.15)
+    cortes, acumulado, anterior = [], 0, ini
+    for k in range(len(grupos) - 1):
+        acumulado += pesos[k]
+        esperado = ini + (fim - ini) * acumulado / tot
+        cands = [p for p in pausas if (p[0] + p[1]) / 2 > anterior + 0.15 and abs((p[0] + p[1]) / 2 - esperado) <= folga]
+        melhor = min(cands, key=lambda p: abs((p[0] + p[1]) / 2 - esperado)) if cands else (max(esperado, anterior + 0.15),) * 2
+        cortes.append(melhor); anterior = melhor[1]
+    out, comeco = [], ini
+    for k, g in enumerate(grupos):
+        final = cortes[k][0] if k < len(cortes) else fim
+        out += tempos_das_palavras(" ".join(g), comeco, max(final, comeco + 0.05 * len(g)))
+        comeco = cortes[k][1] if k < len(cortes) else fim
+    return out
+
 def fala_util(pcm, limiar=600):
     """Onde a voz começa e termina de verdade (sem o silêncio das pontas), em segundos."""
     passo = SR // 50; blocos = [max(abs(v) for v in pcm[i:i + passo:4]) if pcm[i:i + passo] else 0 for i in range(0, len(pcm), passo)]
@@ -176,18 +217,29 @@ def chunks(words, n=3, maxchars=18):
     res = []
     for i, c in enumerate(out):
         end = out[i + 1][0][0] if i + 1 < len(out) else c[-1][1] + 0.4
-        res.append((c[0][0], end, [x[2] for x in c]))
+        res.append((c[0][0], end, [x[2] for x in c], [x[0] for x in c]))
     return res
 
+ATUAL = {"i": None}   # qual palavra do pedaço de legenda está sendo falada agora (build preenche; None = nenhuma)
+MARCA, MARCA_TXT = (255, 209, 102), (30, 16, 53)   # caixinha da palavra falada (amarelo e roxo do debate)
+
+def marca(d, x, y, palavra, f):
+    # 09/12/2026: a palavra que está sendo falada ganha uma caixinha amarela, com a letra roxa
+    l = f.getlength(palavra); a = f.size
+    d.rounded_rectangle((x - 14, y - a * 0.62, x + l + 14, y + a * 0.62), int(a * 0.22), fill=MARCA, outline=BLACK, width=5)
+    d.text((x, y), palavra, font=f, fill=MARCA_TXT, anchor="lm")
+
 def cap_words(d, y, words, size=92, hi=(), kind="black", fill=WHITE, hicol=YEL, stroke=9, maxw=980):
+    atual = ATUAL["i"]
     line = " ".join(words)
-    f = fit(line.upper(), kind, size, maxw)
+    f = fit(line.upper(), kind, size, maxw - 40)       # 40 de folga para a caixinha da palavra falada
     sp = f.getlength(" "); tot = sum(f.getlength(w.upper()) for w in words) + sp * (len(words) - 1)
     x = W / 2 - tot / 2
-    for w in words:
+    for i, w in enumerate(words):
         clean = w.upper().strip(".,!?:;")
         col = hicol if clean in hi else fill
-        d.text((x, y), w.upper(), font=f, fill=col, anchor="lm", stroke_width=stroke, stroke_fill=BLACK)
+        if i == atual: marca(d, x, y, w.upper(), f)
+        else: d.text((x, y), w.upper(), font=f, fill=col, anchor="lm", stroke_width=stroke, stroke_fill=BLACK)
         x += f.getlength(w.upper()) + sp
 
 def cap_box(d, y, words, size=110, bg=YEL, fg=BLACK):
@@ -204,7 +256,7 @@ def build(name, segs, caption=None, overlay=None, bed=None, tail=0.6):
         if s.get("say") and s.get("wav"):          # voz já gravada fora daqui (Gemini ou Kokoro)
             a, dur = audio_pronto(s["wav"])
             ini, fim = fala_util(a)
-            words = tempos_das_palavras(s["say"], ini, fim)
+            words = tempos_alinhados(a, s["say"], ini, fim)
             pcm.extend(a); pcm.extend(array.array("h", bytes(2 * int(pad * SR))))
             for w in words: allwords.append([w[0] + t, w[1] + t, w[2], s])
             dur += pad
@@ -258,7 +310,9 @@ def build(name, segs, caption=None, overlay=None, bed=None, tail=0.6):
         if overlay: overlay(img, d, gt, total)
         if caption:
             for c in capt:
-                if c[0] <= gt < c[1]: caption[0](d, c[2], gt); break
+                if c[0] <= gt < c[1]:
+                    ATUAL["i"] = max([k for k, ini in enumerate(c[3]) if ini <= gt], default=None) if len(c) > 3 else None
+                    caption[0](d, c[2], gt); break
         p.stdin.write(img.tobytes())
         if i == int(min(1.2, total / 2) * FPS): thumb = img.copy()
     p.stdin.close(); p.wait()
