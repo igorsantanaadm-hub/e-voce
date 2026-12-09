@@ -844,6 +844,20 @@ t('agente revisor: agenda no horário da edição; edição passada e ainda vál
   assert.strictEqual(k.planoDoRevisor(Object.assign(pronta(), { revisor_agendar: undefined }), cfg, [], new Date('2026-11-24T09:00:00Z')), null, 'aprovado pelo Igor: ele agenda');
 });
 
+t('aprovação manual do vídeo com o editor automático ligado: agenda sozinho na edição (E261207-2, 08/12)', () => {
+  const p = Object.assign(pautaTeste(), { status: 'com_video', video: { duracao: 50 } });
+  const res = k.aplicarAcao(p, 'va', '08:07', '2026-11-24T09:00:00Z', { cfg: Object.assign({}, cfg, { revisor: 'sozinho' }), ocupados: [] });
+  assert.ok(res.salvar && p.revisor_agendar, 'marcado para o agendamento automático');
+  assert.ok(res.mensagem.includes('sozinho no horário da edição'));
+  assert.deepStrictEqual(k.planoDoRevisor(p, cfg, [], new Date('2026-11-24T09:00:00Z')), { agendar: '2026-11-24T10:30:00.000Z' });
+  const q = Object.assign(pautaTeste(), { status: 'com_video', video: { duracao: 50 } });
+  k.aplicarAcao(q, 'va', '08:07', '2026-11-24T09:00:00Z', { cfg: Object.assign({}, cfg, { revisor: 'desligado' }) });
+  assert.ok(!q.revisor_agendar, 'editor desligado: continua pedindo o 2º clique');
+  const r = Object.assign(pautaTeste(), { status: 'com_video', video: { duracao: 50 }, agendado: '2026-11-24T21:30:00Z' });
+  k.aplicarAcao(r, 'va', '08:07', '2026-11-24T09:00:00Z', { cfg: Object.assign({}, cfg, { revisor: 'sozinho' }) });
+  assert.ok(!r.revisor_agendar, 'já agendado à mão: não mexe');
+});
+
 t('reserva Groq: formato do Gemini vira JSON Schema; sem a chave, não entra', () => {
   const sv = require('./servicos');
   const js = sv.paraJsonSchema({ type: 'OBJECT', properties: { itens: { type: 'ARRAY', items: { type: 'OBJECT', properties: {

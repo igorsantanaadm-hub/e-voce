@@ -189,9 +189,15 @@ function aplicarAcao(pauta, acao, hora, agora = new Date().toISOString(), ctx = 
     if (!pauta.video) return { aviso: 'esta pauta ainda não tem vídeo' };
     if (acao === 'va') {
       pauta.status = 'video_aprovado'; pauta.video.aprovado_em = agora; marca('vídeo aprovado');
+      // 09/12: com o editor automático ligado, o vídeo que ele mandou para você e você aprovou também se agenda sozinho
+      // no horário da edição (antes ficava esperando um 2º clique em "agendar" e a história de 08/12 nunca saiu).
+      // ctx.cfg só vem dos cliques; a produção marca revisor_agendar por conta própria.
+      const sozinho = !!(ctx.cfg && (ctx.cfg.revisor || 'sozinho') === 'sozinho' && !pauta.agendado);
+      if (sozinho) pauta.revisor_agendar = agora;
       return { salvar: true, botoes: 'nenhum', botoesMensagem: 'pronta',
         mensagem: '✅ Vídeo de ' + pauta.id + ' aprovado às ' + hora + '.\n\n' +
-          '📲 Publicar agora ou agendar? (Instagram e Facebook direto; YouTube e TikTok pelo Buffer, no mesmo horário)\n\n' +
+          (sozinho ? '🕗 Vai sair sozinho no horário da edição (aviso a seguir). Os botões abaixo mudam isso, se quiser.\n\n'
+            : '📲 Publicar agora ou agendar? (Instagram e Facebook direto; YouTube e TikTok pelo Buffer, no mesmo horário)\n\n') +
           '✍️ LEGENDA DO INSTAGRAM E DO FACEBOOK (vai assim; YouTube e TikTok têm a versão de cada rede):\n' + require('./meta').legendaDaPauta(pauta),
         registros: [{ arquivo: 'videos', dados: { video_id: pauta.id, data: agora, status: 'aprovado', titulo: pauta.roteiro.titulo,
           duracao: pauta.video.duracao, edicao: pauta.edicao && pauta.edicao.nome } }] };
