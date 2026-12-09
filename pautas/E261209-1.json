@@ -1,0 +1,362 @@
+{
+  "id": "E261209-1",
+  "criada_em": "2026-12-09T04:16:58.498Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-09T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-10T04:16:58.498Z",
+  "tema": "Câmara aprova urgência para projeto que taxa big techs no pacote fiscal",
+  "noticias": [
+    {
+      "manchete": "Pacote fiscal: Câmara aprova urgência para PL que taxa big techs",
+      "veiculo": "Agência Brasil",
+      "link": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/pacote-fiscal-camara-aprova-urgencia-para-pl-que-taxa-big-techs",
+      "assunto": "Câmara aprova urgência para projeto que taxa big techs no pacote fiscal",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "A Câmara dos Deputados aprovou, na noite de terça-feira (8), a urgência do projeto de lei (PL) 6155/2026, integrante de medidas do novo pacote fiscal do governo.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Gazeta do Povo",
+              "Agência Brasil"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O pedido de urgência foi apresentado pelo líder do governo na Casa, deputado Paulo Pimenta (PT-RS), e o relator do projeto é o deputado Cláudio Cajado (PP-BA).",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Gazeta do Povo",
+              "Agência Brasil"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "A votação do regime de urgência teve 318 votos favoráveis e 153 contrários (além de 4 abstenções registradas em uma das fontes).",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Gazeta do Povo",
+              "Agência Brasil"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O projeto prevê a criação da Cide-Digital com alíquota de 5% sobre a receita bruta de big techs, o aumento da CSLL dos bancos de 20% para 25% e mudanças na tributação da atividade rural para rendas acima de R$ 600 mil.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Gazeta do Povo",
+              "Agência Brasil"
+            ],
+            "reconhecidos": 2
+          }
+        ],
+        "fato_central": "A Câmara dos Deputados aprovou, nesta terça-feira (8), o regime de urgência do projeto de lei 6155/2026, que faz parte do novo pacote fiscal e prevê a taxação de big techs, aumento de tributos sobre bancos e mudanças na tributação de altas rendas do setor rural, segundo as matérias.",
+        "ressalvas": "O texto teve a urgência aprovada, indo direto para votação em plenário, mas ainda precisa ser aprovado pelos parlamentares.",
+        "lados": "Segundo a base governista (representada por nomes como Paulo Pimenta e Jandira Feghali), o projeto taxa o 'andar de cima' que hoje não paga e busca alinhar o Brasil a debates globais sobre a taxação de grandes plataformas. Por outro lado, a oposição criticou a medida pela voz do deputado Pedro Lupion, que a classificou como um 'tarifaço' contra quem produz, gera emprego e renda, criticando a tributação de investimentos.",
+        "data_do_fato": "08/12/2026",
+        "veredito": "PASSA",
+        "motivo": "A notícia é recente, o fato central está amplamente confirmado pelas matérias e os dados essenciais conferem.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Câmara aprova urgência de projeto de ajuste fiscal que taxa big techs e bancos",
+          "url": "https://www.gazetadopovo.com.br/economia/camara-aprova-urgencia-de-projeto-de-ajuste-fiscal-que-taxa-big-techs-e-bancos",
+          "dominio": "gazetadopovo.com.br",
+          "data": "Tue, 08 Dec 2026 23:38:16 GMT",
+          "trecho": "Câmara aprova urgência de projeto de ajuste fiscal que taxa big techs e bancos Ouça este conteúdo A Câmara dos Deputados aprovou, na noite desta terça-feira (8), a tramitação em urgência do projeto de lei do novo ajuste fiscal do governo Lula (PT), que prevê a taxação das big techs e aumenta a tributação sobre bancos. Com isso, o texto está pronto para ser votado pelo plenário, sem a necessidade de passar por comissões. Foram 318 votos favoráveis, 153 contrários e 4 abstenções. [...] A proposta, apresentada pelo líder do governo na Câmara, Paulo Pimenta (PT-RS), é relatada pelo deputado Cláudio Cajado (PP-BA). O PL 6155/2026 eleva de 20% para 25% a alíquota da Contribuição Social sobre o Lucro Líquido (CSLL) cobrada dos bancos. O governo justifica o aumento com base na alta e contínua rentabilidade do setor financeiro, utilizando a permissão da Constituição para aplicar tributações difer",
+          "completo": "Câmara aprova urgência de projeto de ajuste fiscal que taxa big techs e bancos Ouça este conteúdo A Câmara dos Deputados aprovou, na noite desta terça-feira (8), a tramitação em urgência do projeto de lei do novo ajuste fiscal do governo Lula (PT), que prevê a taxação das big techs e aumenta a tributação sobre bancos. Com isso, o texto está pronto para ser votado pelo plenário, sem a necessidade de passar por comissões. Foram 318 votos favoráveis, 153 contrários e 4 abstenções . A proposta, apresentada pelo líder do governo na Câmara, Paulo Pimenta (PT-RS), é relatada pelo deputado Cláudio Cajado (PP-BA). O PL 6155/2026 eleva de 20% para 25% a alíquota da Contribuição Social sobre o Lucro Líquido (CSLL) cobrada dos bancos. O governo justifica o aumento com base na alta e contínua rentabilidade do setor financeiro, utilizando a permissão da Constituição para aplicar tributações diferenciadas conforme o setor econômico. O projeto permite que os bancos façam uma escolha irreversível (até 31 de dezembro de 2026) para transformar prejuízos com calotes em um crédito compensável, que poderá ser usado para abater outros tributos federais a partir de 2027. O abate é limitado a no máximo 5% ao ano entre 2027 e 2030, e a no máximo 8% ao ano entre 2031 e 2040. O valor desse crédito não sofre correção por inflação ou juros ao longo dos anos. O banco não pode transferir nem vender esses créditos para outras empresas, salvo em casos de fusão ou incorporação. Se após 2040 ainda restar saldo não utilizado, o banco poderá pedir o ressarcimento em dinheiro ao governo, mas com um desconto obrigatório de 50% no valor. Altas rendas A proposta revoga o dispositivo que permitia deduzir a parcela isenta dos rendimentos da atividade rural da base de cálculo do imposto mínimo devido por contribuintes que ganham mais de R$ 600 mil por ano. Segundo a justificativa, a medida busca alinhar a cobrança à finalidade original do imposto mínimo, fortalecendo a progressividade do sistema tributário e garantindo maior equidade fiscal. Big techs A proposta institui a Contribuição de Intervenção no Domínio Econômico sobre serviços digitais (Cide-Digital), com alíquota de 5% sobre a receita bruta mensal obtida no Brasil por grandes empresas de tecnologia. O imposto não alcançará pequenas empresas ou startups. Segundo o governo, a cobrança é voltada exclusivamente a agentes econômicos de grande porte que cumpram cumulativamente dois critérios no ano-calendário anterior: - Receita bruta global igual ou superior a € 750 milhões (aproximadamente R$ 3 bilhões); - Receita bruta no Brasil igual ou superior a R$ 100 milhões, decorrente da prestação de serviços digitais ou da exploração de dados de usuários no país. - O imposto incidirá sobre três modalidades de serviços digitais: - Comercialização de espaço publicitário, direcionamento, segmentação, impulsionamento e mensuração de audiência; - Disponibilização de interfaces multilaterais como marketplaces, lojas de aplicativos, redes sociais e plataformas de compartilhamento de conteúdo; - Transmissão, licenciamento ou venda de informações coletadas de usuários localizados no Brasil. Por outro lado, o texto isenta diversos segmentos para evitar sobreposição de impostos e preservar veículos de mídia locais. Ficam excluídos da contribuição os serviços financeiros e de pagamento regulados pelo Banco Central ou pela Comissão de Valores Mobiliários (CVM), serviços de telecomunicações, venda direta de bens ou conteúdos pelo próprio fornecedor, além de publicidade veiculada em interfaces de conteúdo jornalístico sob responsabilidade editorial própria. Toda a arrecadação da Cide-Digital será recolhida à Conta Única do Tesouro Nacional com destinação vinculada por cinco anos a proteção de crianças e adolescentes no ambiente digital; proteção de dados pessoais e fiscalização do mercado de dados; prevenção e combate a fraudes, golpes e crimes digitais; promoção de saúde mental e digitalização dos serviços do SUS; e fortalecimento do pluralismo e sustentabilidade econômica do jornalismo. Segundo a justificativa do projeto, os modelos de negócios das grandes plataformas geram impactos sociais negativos, como uso compulsivo por jovens, disseminação de golpes online e fragilização financeira da imprensa tradicional devido ao monopólio publicitário. A administração da Cide-Digital caberá à Secretaria Especial da Receita Federal. Empresas com sede no exterior deverão se registrar no país, nomear representante legal e prestar declarações periódicas. O descumprimento das obrigações acarretará multa de R$ 100 mil por mês de atraso na entrega de declarações, além de multa de 3% sobre valores omitidos ou inexatos. A soma das penalidades mensais é limitada a 5% da receita bruta mensal do contribuinte.",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Pacote fiscal: Câmara aprova urgência para PL que taxa big techs | Agência Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/pacote-fiscal-camara-aprova-urgencia-para-pl-que-taxa-big-techs",
+          "dominio": "agenciabrasil.ebc.com.br",
+          "data": "Wed, 09 Dec 2026 01:00:00 GMT",
+          "trecho": "Pacote fiscal: Câmara aprova urgência para PL que taxa big techs O plenário da Câmara dos Deputados aprovou, nesta terça-feira (8), o regime de urgência do projeto de lei (PL) 6155/2026, que traz medidas de parte do novo pacote fiscal do governo federal, apresentado um dia antes. Foram 318 votos favoráveis e 153 contrários. [...] O pedido de urgência foi apresentado pelo líder do governo na Casa, deputado Paulo Pimenta (PT-RS). O regime de urgência dispensa prazos de análise e a necessidade de a medida tramitar em comissões da Câmara e, com isso, ela já pode ser votada em plenário, o que deve ocorrer nesta quarta-feira (9). [...] \"Esse projeto não pode ter polêmica na sociedade, porque ele, de fato, taxa o andar de cima, que hoje não paga. Vai tributar banco, vai tributar pessoa física do agro que ganha mais de R$ 600 mil por ano e vai tributar quem ganha e não paga, que são as big techs",
+          "completo": "Política Pacote fiscal: Câmara aprova urgência para PL que taxa big techs Brasília – 03/12/2026 – Sessão da Câmara dos Deputados que aprovou o texto-base da proposta para regular mecanismos de garantia de concorrência no mercado digital. Foto: Lula Marques/ Agência Brasil O plenário da Câmara dos Deputados aprovou, nesta terça-feira (8), o regime de urgência do projeto de lei (PL) 6155/2026, que traz medidas de parte do novo pacote fiscal do governo federal, apresentado um dia antes. Foram 318 votos favoráveis e 153 contrários. O pedido de urgência foi apresentado pelo líder do governo na Casa, deputado Paulo Pimenta (PT-RS). O regime de urgência dispensa prazos de análise e a necessidade de a medida tramitar em comissões da Câmara e, com isso, ela já pode ser votada em plenário, o que deve ocorrer nesta quarta-feira (9). O pacote fiscal prevê a tributação das grandes plataformas digitais, as chamadas big techs, aumento da contribuição sobre o lucro dos bancos e mudanças na tributação de pessoas físicas com rendimentos acima de R$ 600 mil por ano provenientes da atividade rural. No caso das empresas de tecnologia, a proposta do governo cria a Contribuição de Intervenção no Domínio Econômico sobre Serviços Digitais (Cide-Digital), com alíquota de 5% sobre a receita bruta obtida no Brasil em determinadas atividades digitais. Se aprovada, a contribuição alcançaria receitas provenientes de publicidade digital, exploração econômica de dados de usuários e intermediação digital de bens, serviços e conteúdos. A taxação incidiria sobre aquelas empresas com faturamento global acima de R$ bilhões por ano. \"Estamos falando de empresas que faturam mais de R$ 3 bilhões. Estamos falando das grandes plataformas, que detêm um percentual enorme do comércio e dos serviços no Brasil, e que não pagam. E que tem esse debate no mundo inteiro\", argumentou Pimenta. No caso dos bancos, o texto prevê aumento da alíquota da Contribuição Social sobre o Lucro Líquido (CSLL) de 20% para 25%. No agronegócio, o texto institui uma cobrança de Imposto de Renda mínimo de 10% para produtores rurais com renda anual superior a R$ 600 mil. Ao todo, de acordo com projeções do governo, as medidas devem ter impacto fiscal de R$ 18 bilhões com novas receitas em 2027. \"Esse projeto não pode ter polêmica na sociedade, porque ele, de fato, taxa o andar de cima, que hoje não paga. Vai tributar banco, vai tributar pessoa física do agro que ganha mais de R$ 600 mil por ano e vai tributar quem ganha e não paga, que são as big techs\", defendeu Jandira Feghali (PCdoB-RJ). Do lado da oposição, a proposta foi bastante criticada por Pedro Lupion (Republicanos-PR), que não concorda com as novas tributações. \"Não estamos falando aqui de ajuste fiscal, porque não há nenhum tipo de ajuste. Isso é mais um tarifaço no bolso daquele que produz, daquele que gera emprego e renda\", reclamou. \"O mesmo governo que diz que precisa incentivar investimento quer tributar investimento\", acrescentou, ao comentar. De acordo com o presidente da Câmara, Hugo Motta (Republicanos-PB), o objetivo de aprovar as medidas de ajuste ainda este ano é garantir o início de 2027 com perspectiva de queda dos juros, controle da cotação do dólar e aumento dos investimentos . \"Entendemos que as medidas, em que parte inicia a tramitação pelo Senado e outra parte pela Câmara, terão total prioridade na pauta, para que o trabalho do Congresso possa se dar de maneira responsável, comprometida e compromissada com o futuro do Brasil, e para que a sinalização a ser dada neste momento seja a melhor possível, para termos um ambiente de tranquilidade do ponto de vista econômico\", afirmou. O relator do PL 6155/2026 na Casa é o deputado Claudio Cajado (PP-BA) Diferentes medidas A nova etapa do pacote de ajuste fiscal anunciada pelo governo federal também envolve medidas para conter despesas e ampliar os investimentos públicos. O plano foi anunciado pelo ministro do Planejamento e Orçamento, Bruno Moretti, o ministro da Fazenda, Dario Durigan. O futuro ministro da Fazenda, Luiz Carlos Trabuco, acompanhou o anúncio. Com economia estimada em R$ 78,4 bilhões em 2027 e R$ 297,8 bilhões até 2030, o plano inclui o corte de 30% nas emendas parlamentares e nos fundos Partidário e Eleitoral, a criação de um limite para o crescimento dos gastos públicos quando a dívida estiver em alta. Além do projeto de lei que tramita na Câmara, uma Proposta de Emenda Constitucional (PEC) também começou a tramitar no Senado nesta terça, onde deverá ser votada rapidamente. Uma terceira medida consistirá na edição de um decreto presidencial para instituir a cobrança de Imposto sobre Operações Financeiras (IOF) sobre aplicações em Letras do Crédito Imobiliário (LCI) e Letras de Crédito do Agronegócio (LCA) e outros títulos de crédito incentivados. Dólar sobe a R$ 5,72 com reação ao pacote fiscal Funcionário de casa de câmbio verifica notas de dólar em Manila 7 de agosto de 2009 REUTERS/Cheryl Ravelo Pacote fiscal prevê fundo para investime",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [
+    {
+      "manchete": "Entenda o que muda com a PEC que reduz a maioridade penal",
+      "veiculo": "Agência Brasil",
+      "link": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/entenda-o-que-muda-com-pec-que-reduz-maioridade-penal",
+      "assunto": "Mudancas propostas pela PEC que reduz a maioridade penal",
+      "editoria": "segurança",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "Uma comissão especial da Câmara dos Deputados aprovou, nesta terça-feira (8), uma Proposta de Emenda Constitucional (PEC) que reduz a maioridade penal para 16 anos, ficando pronta para ser votada em plenário.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "independentes": 5,
+            "oficial": false,
+            "veiculos": [
+              "Agência Brasil",
+              "Folha",
+              "otempo.com.br",
+              "panoramagocomunicacao.com.br",
+              "bomdiaguarulhos.com.br"
+            ],
+            "reconhecidos": 3
+          },
+          {
+            "texto": "O relator da PEC, deputado Mendonça Filho, afirmou que a votação em plenário pode ocorrer nesta quarta-feira (9), dependendo da inclusão na pauta pelo presidente da Casa, Hugo Motta.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              3
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Agência Brasil",
+              "otempo.com.br"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "A PEC propõe alterar o Artigo 228 da Constituição Federal para todos os tipos de crimes, determinando que jovens de 16 e 17 anos cumpram pena em estabelecimentos prisionais separados e com tratamento menos gravoso.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "Agência Brasil"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "Uma comissão especial da Câmara dos Deputados aprovou, em 8 de dezembro de 2026, a PEC que reduz a maioridade penal para 16 anos, deixando o texto pronto para votação em plenário.",
+        "ressalvas": "O texto ainda precisa ser aprovado em dois turnos no plenário da Câmara por pelo menos 308 votos e, posteriormente, passar pelo Senado Federal. Parâmetros específicos de cumprimento de pena ainda dependerão de lei complementar a ser votada.",
+        "lados": "Segundo os defensores da proposta, como o relator Mendonça Filho, a medida sintoniza o Brasil com as melhores práticas internacionais, visto que a maioria dos países desenvolvidos adota idade penal abaixo de 18 anos. Por outro lado, parlamentares de partidos de esquerda e entidades contrárias criticam a medida; a deputada Talíria Petrone afirmou que a PEC representa um retrocesso em relação ao Estatuto da Criança e do Adolescente, enquanto o deputado Alencar Santana criticou o foco no encarceramento de jovens em detrimento de outras políticas de segurança.",
+        "data_do_fato": "08/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado pelas matérias encontradas e é recente, com data de 8 de dezembro de 2026.",
+        "ajustes": [
+          "rebaixei \"A PEC propõe alterar o Artigo 228 da Constituição …\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Entenda o que muda com a PEC que reduz a maioridade penal | Agência Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/entenda-o-que-muda-com-pec-que-reduz-maioridade-penal",
+          "dominio": "agenciabrasil.ebc.com.br",
+          "data": "Wed, 09 Dec 2026 00:00:00 GMT",
+          "trecho": "Entenda o que muda com a PEC que reduz a maioridade penal A PEC da maioridade penal aprovada na comissão é um projeto substitutivo (alternativo) de Mendonça Filho, que consolida ao menos três propostas similares que já tramitavam há anos na Câmara dos Deputados. O texto propõe alterar o Artigo 228 da Constituição Federal, reduzindo a idade penal para todos os tipos de crimes, mas em condições diferenciadas para jovens de 16 e 17 anos. [...] Pela proposta, esse grupo etário deverá cumprir pena em estabelecimentos prisionais separados daqueles destinados aos adultos, com tratamento menos gravoso na aplicação e execução da pena. Caso a PEC seja aprovada, esses parâmetros deverão ser definidos em uma lei própria a ser votada pelo Congresso Nacional em até 180 dias (seis meses). [...] Enquanto a lei não for aprovada, continuam valendo as regras atuais da maioridade penal a partir dos 18 anos,",
+          "completo": "Política Entenda o que muda com a PEC que reduz a maioridade penal Estádio Goodison Park, do Everton, segue fechado com cadeado durante paralisação do Campeonato Inglês Aprovada por ampla maioria em uma comissão especial da Câmara dos Deputados, nesta terça-feira (8), a Proposta de Emenda Constitucional (PEC) que reduz a maioridade penal no país para 16 anos está pronta para ser votada em plenário, o que pode ocorre ainda essa semana. Após quase quatro horas de debates, ao final da sessão o deputado Mendonça Filho (União-PE), relator do texto, disse que a votação já pode ocorrer nesta quarta-feira (9). A inclusão na pauta do plenário, no entanto, depende do presidente da Casa, Hugo Motta (Republicanos-PB). A PEC da maioridade penal aprovada na comissão é um projeto substitutivo (alternativo) de Mendonça Filho, que consolida ao menos três propostas similares que já tramitavam há anos na Câmara dos Deputados. O texto propõe alterar o Artigo 228 da Constituição Federal, reduzindo a idade penal para todos os tipos de crimes, mas em condições diferenciadas para jovens de 16 e 17 anos. Pela proposta, esse grupo etário deverá cumprir pena em estabelecimentos prisionais separados daqueles destinados aos adultos, com tratamento menos gravoso na aplicação e execução da pena. Caso a PEC seja aprovada, esses parâmetros deverão ser definidos em uma lei própria a ser votada pelo Congresso Nacional em até 180 dias (seis meses). Enquanto a lei não for aprovada, continuam valendo as regras atuais da maioridade penal a partir dos 18 anos, e as medidas socioeducativas previstas no Estatuto da Criança e do Adolescente (ECA) para jovens de 16 e 17 anos. Apesar da pena poder ser inferior para adolescentes com menos de 18 anos, os critérios de reincidência e de prescrição penal serão os mesmos aplicados para os adultos. Segundo Mendonça, esses parâmetros de tratamento menos gravoso, inscritos na emenda constitucional, poderão ser um redutor de pena para adolescentes entre 16 e 17 anos ou mesmo um teto no tempo de condenação para essa faixa etária, com um máximo de 15 anos em regime fechado, em alusão a experiência de outros países. \"O relatório é consistente e vai na direção correta. Sintoniza com as melhores práticas do mundo\", defendeu o relator. Segundo ele, das 20 nações mais desenvolvidas do mundo, 19 praticam direito penal juvenil abaixo dos 18 anos, como Japão, França, Alemanha e Estados Unidos (EUA). Os estabelecimentos prisionais especiais para adolescentes de 16 e 17 anos poderão ser disponibilizados a partir de adaptações de unidades já existentes do sistema socioeducativo, de acordo com o relator. A União, os estados e o Distrito Federal também poderão aproveitar órgãos, pessoal e infraestrutura hoje destinados ao atendimento socioeducativo, mediante alteração de competências, reafetação de bens e cessão de servidores. Tramitação Por ser uma mudança constitucional, o quórum de aprovação exigido é de três quintos dos membros de cada Casa, em dois turnos de votação, o que equivale a pelo menos 308 votos favoráveis na Câmara dos Deputados (do total de 513 deputados). Se passar na Câmara, o texto será analisado pelos senadores. Um acordo com o presidente do Senado, Davi Alcolumbre (União-AP), retirou de pauta \\[https://agenciabrasil.ebc.com.br/politica/noticia/2026-11/alcolumbre-retira-maioridade-penal-da-pauta-e-vai-aguardar-camara] uma outra PEC que tramitava na Casa, sobre o mesmo assunto, para aguardar a decisão da Câmara. Bandeira histórica de partidos de oposição e setores conservadores, a redução da maioridade penal enfrenta resistência em partidos de esquerda e em entidades de defesa de direitos de crianças e adolescentes. Debate Durante a sessão desta terça, parlamentares da federação PT-PCdoB-PV e da federação PSOL-Rede tentaram obstruir os trabalhos, com requerimentos pelo adiamento da votação. Todos foram negados pelos integrantes do colegiado, formado, em sua maioria, por parlamentares de centro e de direita, incluindo os mais conservadores. \"O Estatuto da Criança e do Adolescente foi uma conquista civilizacional brasileira. Dar um passo atrás nesse estatuto é muito grave. Eu sei que nós vivemos um drama no que se refere à segurança pública. A gente deveria controlar armas e munições, perseguir o dinheiro que sustenta o crime organizado, avançar em perícia independente para a elucidação de homicídios\", afirmou a deputada Talíria Petrone (PSOL-RJ). Já o deputado Alencar Santana (PT-SP) criticou o que chamou de \"debate hipócrita\" em torno do tema. \"Os mesmos que querem o rigor contra os adolescentes e as crianças são os que querem passar a mão na cabeça dos golpistas de 8 de janeiro. Para eles, querem anistia; para o adolescente, querem encarceramento\", disse. Santana também rebateu o fato de os defensores da redução usarem a aprovação popular ao tema como pretexto para aprovar a medida. \"Vamos então acabar com as emendas parlamentares, a sociedade também é favorável\", ironizou. O deputado Da Vitória argumentou",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Entenda as mudanças propostas em PEC que quer reduzir a maioridade penal",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaXpnQ2lhdTF2UlRMdjdaUUNpOFNldTFtRlBRSlhpQzJUaVZwMFdFU2laRG1WSXA5ekt5YlVyOUVZNnJGTFQ4TjNLMFcxTGVvaUhkZzJjTTdxQzZ5clZUMkFhZ09aVVNKbDRJTzZwdDdWZldidy0tZzBaUWY0RlN4dzRKTkYtZzdKVm5hR2kyWERkN1RUaDB5WmlwZTVyb013ek9JNjdKSGlwWm5OMG9lb0twb0lEMEhGNmozZWpLbUU?oc=5",
+          "dominio": "folha.uol.com.br",
+          "data": "2026-12-08",
+          "trecho": "Entenda as mudanças propostas em PEC que quer reduzir a maioridade penal",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 3,
+          "titulo": "PEC da redução da maioridade penal vai ao plenário da Câmara e pode ser votada nesta quarta (9/12)",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPN0dlY0tCS3Y4eEZTZ2lCQTEwRkt3RFdsMG5kU0Q2Ylk5YzJHUFJqa0l0dmRWVGw1b1N0NXA1LUlpTW5hNGlsb3ZyZXBMODZpVUlLZHJBa2hqTi1ldUQ5NTRPMzNZMXlwbThlN0N6ODJTaWZjZ21NQWdHQU5iTHlralJOclVJd3ljdzZ3SmJQOWpOaWJPSU1MVGNYalgxUlZNQ1lGODd0eWQ0eW1qT1hBM3BaMXFxUzJpS0oxQ1lFMzFCYVdEeU9tYjk0UnVERXAwdlNUNnZucnRraGdoNjE4U1RPTHFodw?oc=5",
+          "dominio": "otempo.com.br",
+          "data": "2026-12-08",
+          "trecho": "PEC da redução da maioridade penal vai ao plenário da Câmara e pode ser votada nesta quarta (9/12)",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Comissão aprova redução da maioridade penal para 16 anos",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZE5zRFYtNm00RnhpdjJtdG9OTDlIZTB2R3R1MURYLWxMWnZaVy1yNVQtQVZveXlSQThTdGZTdTlmbWRnU2tYbWFmdUlPcE5YTnBobHNpY2ZPc0tXc1EwbUJ4WmRkLWNDU2dnWVItSjlJOEtCNU1ObXo5Z2FpcXRadDhLR0ZiU2pfa283elFHekRFOEx1WnR4enpn?oc=5",
+          "dominio": "panoramagocomunicacao.com.br",
+          "data": "2026-12-08",
+          "trecho": "Comissão aprova redução da maioridade penal para 16 anos",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Comissão pode votar parecer que reduz maioridade penal nesta terça",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPM3g5enNzUFdkQWpaOHk2XzBsNmNoN3o0M1dHT1VUeVN5YnhxcU1jVlo5eXBsNjVENkdLX2pHV2ltc01abFZOS3FCZHlPNUlDcE1CNGNwTXRNOFJQc3Q2UUtsZm5JZ21aN01HeUJEeUFUUklfam1udVVlcHVEck1WaU04THJlX0gzTHhKdmRNSk1LMW1QSVIyb3c4aWF4UWxHTXE2Vy1qR1B4eGJoMjJQVA?oc=5",
+          "dominio": "bomdiaguarulhos.com.br",
+          "data": "2026-12-08",
+          "trecho": "Comissão pode votar parecer que reduz maioridade penal nesta terça",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 2
+    }
+  ],
+  "roteiro": {
+    "gancho_fala": "Trezentos e dezoito votos aprovaram a urgência fiscal.",
+    "gancho_tela": "318 votos",
+    "cenas": [
+      {
+        "noticia": 1,
+        "fala": "A Câmara dos Deputados aprovou a urgência do projeto de lei seis mil cento e cinquenta e cinco de dois mil e vinte e seis. A medida integra o novo pacote fiscal do governo.",
+        "tela": "Urgência aprovada",
+        "editoria": "economia",
+        "destaque": "PL 6155",
+        "imagens": [
+          "brazilian chamber of deputies",
+          "federal congress building",
+          "parliament vote session"
+        ],
+        "imagem_ia": "An empty parliament plenary with rows of wooden desks and green seats, soft morning light.",
+        "imagem_prompt": "brazilian chamber of deputies"
+      },
+      {
+        "noticia": 1,
+        "fala": "Quem defende afirma que o projeto taxa o andar de cima que hoje não paga. A proposta cria imposto de cinco porcento sobre big techs e altera regras para altas rendas rurais.",
+        "tela": "Quem defende",
+        "editoria": "economia",
+        "destaque": "Taxar grandes rendas",
+        "imagens": [
+          "digital technology towers",
+          "modern banking building",
+          "farm tractor in field"
+        ],
+        "imagem_ia": "A modern glass office building reflecting the sky, clean architectural style.",
+        "imagem_prompt": "digital technology towers"
+      },
+      {
+        "noticia": 1,
+        "fala": "Por outro lado, a oposição criticou duramente a medida. Deputados classificaram o texto como um tarifaço contra quem produz e gera emprego, criticando a cobrança sobre investimentos.",
+        "tela": "Quem critica",
+        "editoria": "economia",
+        "destaque": "Críticas ao tarifaço",
+        "imagens": [
+          "business meeting tables",
+          "economic charts on screen",
+          "industrial production plant"
+        ],
+        "imagem_ia": "A close up of a wooden calculator and financial papers on a dark desk.",
+        "imagem_prompt": "business meeting tables"
+      },
+      {
+        "noticia": 1,
+        "fala": "E você? Taxar big techs e altas rendas: é o caminho certo ou é um peso excessivo?",
+        "tela": "E Você?",
+        "editoria": "economia",
+        "destaque": "Sua opinião",
+        "imagens": [
+          "question mark sign",
+          "balanced scale of justice"
+        ],
+        "imagem_ia": "A brass balance scale resting on a wooden table with a soft blurred background.",
+        "imagem_prompt": "question mark sign"
+      }
+    ],
+    "titulo": "Pacote fiscal com taxação de big techs e bancos | E Você?",
+    "descricao": "Câmara aprova urgência de projeto fiscal que prevê taxas para big techs e bancos. Conheça os lados.",
+    "pergunta": "Taxar big techs e altas rendas: é o caminho certo? 👇",
+    "hashtags": [
+      "economia",
+      "impostos",
+      "camara",
+      "governo"
+    ],
+    "fechamento_fala": "Discorda? Comenta aqui. E segue o E Você? para o próximo debate.",
+    "fechamento_tela": "Discorde à *vontade*",
+    "serie": "Debate do dia"
+  },
+  "duracao_estimada": 54,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-09T04:16:58.498Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-09T04:18:33.758Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- revisor:"
+    },
+    {
+      "ts": "2026-12-09T04:18:38.406Z",
+      "acao": "revisor: aprovar depois de 1 correção(ões)"
+    },
+    {
+      "ts": "2026-12-09T04:18:38.939Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-09T04:18:38.939Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 1,
+    "passos": [
+      "ajustar (1 problema)",
+      "aprovar"
+    ],
+    "em": "2026-12-09T04:18:38.406Z"
+  },
+  "versao": 2,
+  "telegram_msg": 87,
+  "mensagens": [
+    87
+  ],
+  "aprovada_em": "2026-12-09T04:18:38.939Z",
+  "producao_pedida": "2026-12-09T04:18:38.939Z"
+}
