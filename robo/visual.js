@@ -222,6 +222,8 @@ window.addEventListener('load',()=>{
 // cena: { tipo, duracao, legendas: [{ inicio, fim, palavras: [{ p, inicio, fim }] }], fotos: [{ arquivo, credito, inicio, fim }],
 //         dados: { tela, editoria, destaque, fonte, indice, total, rotulo, serie } }
 function htmlAnimado(cena) {
+  // formato balança (08/12/2026): páginas próprias, sem foto (robo/balanca.js)
+  if ((cena.dados || {}).formato === 'balanca') return require('./balanca').htmlBalanca(cena);
   const d = cena.dados || {}, tipo = cena.tipo;
   let h = cabeca().replace('</style>', CSS_ANIM + (cena.tipo === 'fechamento' ? '' : CSS_CHEIA) + '</style>');
   const manchete = palavrasDaManchete(d.tela || (tipo === 'fechamento' ? 'Siga o *E Você?*' : ''))
@@ -285,4 +287,4 @@ async function renderizar(telas) {
   return telas.map(t => t.destino);
 }
 
-module.exports = { LARGURA, ALTURA, COR, htmlTela, htmlAnimado, palavrasDaManchete, renderizar, abrirNavegador, destacar, corEditoria };
+module.exports = { cabeca, esc, LARGURA, ALTURA, COR, htmlTela, htmlAnimado, palavrasDaManchete, renderizar, abrirNavegador, destacar, corEditoria };

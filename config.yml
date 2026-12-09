@@ -113,8 +113,14 @@ fontes_ignoradas:
   - bcharts.com.br
 
 # ---------------------------------------------------------------- vídeo
-duracao_min_seg: 40               # um tema com os dois lados precisa de tempo (02/12/2026)
-duracao_max_seg: 70
+# Formato do debate (08/12/2026, decisão do Igor: o formato novo substitui o antigo):
+#   balanca = a pergunta abre o vídeo (SIM e NÃO na tela) e fica fixa no topo; o fato em marcos com data; cada lado com a
+#             sua cor e a sua voz (argumento + 1 dado com fonte); a balança pende para quem fala; fim pedindo o voto.
+#             Só sai com OS DOIS lados registrados: se faltar um, o robô procura de propósito e, se não achar, troca de tema.
+#   classico = o formato antigo (partes sobre imagens de IA, pergunta no fim). Para voltar, troque aqui.
+formato: balanca
+duracao_min_seg: 30               # balança: 30 a 50 s (o antigo usava 40 a 70; os vídeos de 64 s foram os piores)
+duracao_max_seg: 50
 # Vídeo animado (28/11/2026): legenda palavra por palavra, manchete entrando, número contando, fotos trocando.
 # false = volta às telas paradas com zoom (o robô também volta sozinho se a animação falhar).
 animacao: true
@@ -131,6 +137,14 @@ video_fps: 24                     # quadros por segundo do vídeo animado (24 = 
 voz_motor: gemini
 voz_gemini_modelo: gemini-3.1-flash-tts-preview
 voz_gemini: Kore                  # voz firme e calma; outras: Charon, Puck, Aoede, Orus...
+# Formato balança: uma voz para cada lado (o ouvido entende o debate sem ler). A narradora (fato e pergunta) é a voz_gemini.
+# 3 pedidos de voz por vídeo (narradora, quem defende, quem critica). Reserva Kokoro: pm_santa (defende) e pf_dora (critica).
+vozes_lados:
+  a: Charon                       # quem defende
+  b: Aoede                        # quem critica
+vozes_lados_kokoro:
+  a: pm_santa
+  b: pf_dora
 voz_gemini_estilo: "Narre em português do Brasil como quem puxa uma conversa séria: voz firme, calma e neutra, sem dramatizar e sem ironia. Dê o mesmo tom aos dois lados do debate e faça a pergunta final de verdade, convidando a pessoa a responder."
 voz: pf_dora                      # voz do Kokoro (reserva). Outras em português: pf_dora, pm_santa
 velocidade_voz: 1.08              # velocidade do Kokoro (1.0 = normal)

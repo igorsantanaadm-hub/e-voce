@@ -72,3 +72,9 @@
 ## 08/12/2026 — história do dia que falhava por tamanho
 - 06/12: a IA errou 3 vezes (1 cena, 1 cena, 92 s) e o dia ficou sem história. Agora são 4 tentativas, e na última vale o máximo de verdade (`duracao_max_seg`, 95 s) sem a folga de 5 s. 84 testes.
 - Os "cancelados" do Actions são repescagens na fila do grupo giro-dados que o GitHub descarta quando chega outra; a rodada principal tinha dado certo. Não mexi.
+
+## 08/12/2026 — formato balança substitui o debate (decisão do Igor)
+- Veio do piloto aprovado na fábrica (bets): a pergunta abre o vídeo com SIM/NÃO e fica fixa no topo; o fato em marcos com data; cada lado com cor (azul defende, laranja critica), voz própria (Gemini: Kore narra, Charon defende, Aoede critica) e cartão com argumento + 1 dado com fonte; a balança pende para quem fala e volta ao meio; fim "Comenta sim ou não". Sem foto: `robo/balanca.js`. Liga em `config.yml → formato` (`classico` volta ao antigo); 30 a 50 s.
+- Checagem: `lado_a`/`lado_b` separados. Faltou um lado → 1 busca a mais na Tavily mirando o lado que falta e nova checagem; não achou → tema barrado ("só um lado") e a rodada segue (decisão do Igor: trocar de tema). Em 5 de 6 debates antigos só havia um lado registrado.
+- Travas novas (`travasBalanca`): partes fato/a/b, lados com até 25% de diferença de fala, número do cartão nas matérias, pergunta fixa, fim pedindo o voto. Sem a promessa "amanhã o resultado" até o robô contar os comentários. 91 testes.
+- Custos: voz do Gemini passa de 1 para 3 pedidos por debate; Tavily +1 a 2 créditos quando falta um lado; a imagem de IA (Cloudflare) sai do debate.

@@ -2,8 +2,12 @@
 
 ## O que é este repositório
 Robô que produz **1 vídeo de debate por dia** (publica 19h) para o canal **E Você?** — bio: "Os temas que dividem o Brasil,
-com dados e fontes. Aqui o debate é seu: discorde à vontade." Vídeo vertical de 40 a 70 s sobre UM tema do noticiário, em
-partes (o fato, quem defende, quem critica, a pergunta "E você?"), narrado por IA, com imagens ilustrativas.
+com dados e fontes. Aqui o debate é seu: discorde à vontade." Vídeo vertical de 30 a 50 s sobre UM tema do noticiário.
+**Formato balança (08/12/2026, `config.yml → formato`, `robo/balanca.js`)**: a pergunta abre o vídeo com SIM e NÃO e fica fixa
+no topo; o fato em marcos com data; quem defende (azul, uma voz) e quem critica (laranja, outra voz), cada um com argumento e
+1 dado com fonte; a balança pende para quem fala e volta ao meio; fim pedindo "Comenta sim ou não". Sem foto. Só sai com os
+DOIS lados registrados na checagem (`lado_a`/`lado_b`); faltou um, o robô procura e, se não achar, troca de tema.
+(`formato: classico` volta ao antigo: partes sobre imagens de IA, pergunta no fim.)
 Criado em 02/12/2026 a partir do motor do **Giro 60** (mesmo código; `cenas_por_noticia: 4` faz um tema virar várias partes).
 Publica no Instagram e no Facebook (API da Meta) e no YouTube e no TikTok (Buffer). Quem aprova é o **editor**
 (agente revisor, `robo/revisor.js`); o Igor só recebe os avisos no Telegram.
@@ -49,7 +53,8 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
   aposentadoria, segurança, educação…). **Fora**: tema que ataca grupo por religião, raça, origem, gênero ou orientação
   sexual; crime individual; tragédia; briga pessoal entre políticos.
 - A pergunta é sobre a MEDIDA ou o TEMA, nunca sobre um político ou partido, e não induz a resposta.
-- Abertura: o fato mais forte, até 9 palavras. A última parte termina com a pergunta falada ("E você? …").
+- Abertura (balança): o fato + a pergunta + "escolhe um lado", até 18 palavras. Os dois lados com fala de tamanho parecido
+  (até 25% de diferença, conferido por código). O fim pede "Comenta sim ou não".
 - **Nunca imputar crime sem condenação**: "investigado", "suspeito", "acusado de".
 - O tema: fato central confirmado por **2 veículos independentes** ou **1 fonte oficial** (.gov.br, .leg.br, .jus.br…);
   os lados só com o que as matérias registram (`checagem.lados`). Agência republicada conta como 1 veículo.

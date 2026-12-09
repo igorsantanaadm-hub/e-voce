@@ -23,9 +23,10 @@ const BOTOES_VIDEO = id => ({ inline_keyboard: [
 // Uma frase longa vira 2 ou 3 segmentos, repartindo a duração do áudio dela.
 function montarFrases(roteiro) {
   const lista = [];
-  const add = (tipo, cena, tela, texto) => voz.frases(texto).forEach(f => lista.push({ tipo, cena, tela, texto: f }));
+  // voz: no formato balança, as partes de cada lado ('a' e 'b') saem com outra voz (robo/voz.js → gerarPorVoz)
+  const add = (tipo, cena, tela, texto, vz) => voz.frases(texto).forEach(f => lista.push(Object.assign({ tipo, cena, tela, texto: f }, vz ? { voz: vz } : {})));
   add('gancho', -1, roteiro.gancho_tela, roteiro.gancho_fala);
-  (roteiro.cenas || []).forEach((cena, i) => add('cena', i, cena.tela, cena.fala));
+  (roteiro.cenas || []).forEach((cena, i) => add('cena', i, cena.tela, cena.fala, roteiro.formato === 'balanca' && ['a', 'b'].includes(cena.papel) ? cena.papel : ''));
   add('fechamento', -2, roteiro.fechamento_tela || 'Siga o *E Você?*', roteiro.fechamento_fala);
   return lista;
 }
@@ -37,7 +38,7 @@ function montarBlocos(roteiro) {
   for (const f of montarFrases(roteiro)) {
     const ultimo = blocos[blocos.length - 1];
     if (ultimo && ultimo.tipo === f.tipo && ultimo.cena === f.cena) { ultimo.frases.push(f); ultimo.texto += ' ' + f.texto; }
-    else blocos.push({ tipo: f.tipo, cena: f.cena, texto: f.texto, frases: [f] });
+    else blocos.push(Object.assign({ tipo: f.tipo, cena: f.cena, texto: f.texto, frases: [f] }, f.voz ? { voz: f.voz } : {}));
   }
   return blocos;
 }
@@ -135,7 +136,9 @@ async function produzir(pauta, pasta, opcoes = {}) {
   const prompts = [];
   const fotos = [];   // fotos[cena][n]
   const usadas = new Set();
+  const balanca = k.formato === 'balanca';   // formato balança: sem foto nenhuma (o debate é o visual)
   for (const [i, cena] of (k.cenas || []).entries()) {
+    if (balanca) { fotos[i] = []; continue; }
     const termos = (cena.imagens && cena.imagens.length ? cena.imagens : [cena.imagem_prompt]).filter(Boolean);
     fotos[i] = [];
     // o editor tirou a imagem desta cena (não combinava): foto genérica da editoria, que nunca destoa (02/12/2026: antes
@@ -182,8 +185,16 @@ async function produzir(pauta, pasta, opcoes = {}) {
     const cena = s.tipo === 'cena' ? k.cenas[s.cena] : null;
     return { tela: s.tela, editoria: cena ? cena.editoria : '', indice: s.cena + 1, total,
       rotulo: s.tipo === 'fechamento' ? rotuloFechamento : rotulo, serie: k.serie || '',
-      destaque: cena ? cena.destaque : (s.tipo === 'gancho' ? principal.destaque : ''), fonte: cena ? fonteDaCena(cena) : '' };
+      destaque: cena ? cena.destaque : (s.tipo === 'gancho' ? principal.destaque : ''), fonte: cena ? fonteDaCena(cena) : '',
+      ...(balanca ? dadosBalanca(cena) : {}) };
   };
+  // formato balança: o que cada parte mostra (papel, marcos, cartão de cada lado, a pergunta fixa e o tempo do vídeo inteiro)
+  const duracaoVideo = segs.reduce((s, x) => s + x.duracao, 0);
+  const dadosBalanca = cena => ({ formato: 'balanca', pergunta_curta: k.pergunta_curta || '', duracaoVideo,
+    papel: cena ? cena.papel : '', marcos: cena ? cena.marcos || [] : [], rotulo_valor: cena ? cena.rotulo_valor || '' : '',
+    quando_valor: cena ? cena.quando_valor || '' : '',
+    // o fato mostra os veículos que confirmaram; cada lado mostra quem disse o dado do cartão
+    fonte: !cena ? '' : cena.papel === 'fato' ? fonteDaCena(cena) : (cena.fonte_tela || '') });
   const trilha = opcoes.semTrilha ? null : video.acharTrilha();
   const audios = narr.audios.map(a => a.destino);
   const destino = path.join(pasta, pauta.id + '.mp4');
@@ -211,6 +222,10 @@ async function produzir(pauta, pasta, opcoes = {}) {
     await v.renderizar(segs.map((s, i) => {
       const foto = fotoDoSegmento(s);
       const img = foto && !foto.video ? foto : null;
+      // formato balança: a tela parada é o último quadro da página animada daquela parte
+      if (balanca) return { html: require('./balanca').htmlBalanca({ tipo: s.tipo, duracao: 1, inicioGlobal: 0, dados: dadosDe(s),
+        legendas: [{ inicio: 0, fim: 2, palavras: s.legenda.split(/s+/).map(p => ({ p, inicio: 0, fim: 2 })) }] }, true),
+        destino: (s.tela_png = path.join(pasta, 'tela' + String(i).padStart(2, '0') + '.png')) };
       return { html: v.htmlTela(s.tipo, Object.assign(dadosDe(s), { legenda: s.legenda, imagem: img && img.arquivo, credito: img && img.credito })),
         destino: (s.tela_png = path.join(pasta, 'tela' + String(i).padStart(2, '0') + '.png')) };
     }));
