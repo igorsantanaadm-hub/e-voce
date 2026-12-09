@@ -1,50 +1,77 @@
-"""🎨 Desenha o vídeo de uma HISTÓRIA do E Você? (05/12/2026).
+"""🎨 Desenha o vídeo de uma HISTÓRIA do E Você? (05/12/2026; enquadramento novo em 09/12/2026).
 
 Uso:  python historias/render.py roteiro.json saida.mp4
 - roteiro.json: o "roteiro" da pauta (tipo historia), escrito pela IA e conferido pelo robo/historias.js.
-- Imprime no fim uma linha JSON: {"ok": true, "duracao": 58.4}
+- Imprime no fim uma linha JSON: {"ok": true, "arquivo": "..."}
 
 Tudo de graça e sem chave: voz do Edge (edge-tts), desenho com Pillow, montagem com FFmpeg.
-Os personagens e cenários estão em desenho.py; nomes, vozes e templates em catalogo.json.
+Os personagens, cenários e objetos estão em desenho.py; nomes, vozes e templates em catalogo.json.
+
+Como a tela é montada (09/12/2026, depois de ver "O envelope esquecido no ônibus"):
+- O fundo é o cenário. As pessoas são coladas direto na TELA, em lugares fixos por plano, para nunca sair rosto cortado.
+- O pé da tela (de FG_Y para baixo) é um móvel do cenário na frente das pessoas (encosto do banco, mesa, balcão).
+  A legenda e a etiqueta do nome ficam em cima dele: nunca cobrem um rosto.
+- Planos: aberto (o lugar, todo mundo pequeno), dupla (todos de meio corpo), close (só quem fala),
+  reacao (close em quem ESCUTA, enquanto o outro fala) e objeto (o objeto da história em close).
 """
-import json, math, os, sys, array
+import json, math, os, re, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import motor
 from motor import *            # noqa: F401,F403  (W, H, F, txt, box_text, cap_words, build, tone, place...)
-from desenho import *          # noqa: F401,F403  (sprite, boneco, camera, CENARIOS, chuva, legenda_tito...)
-from PIL import Image, ImageDraw
+from desenho import *          # noqa: F401,F403  (sprite, boneco, camera, CENARIOS, chuva, legenda_tito, FG_Y...)
+from PIL import Image, ImageDraw, ImageFilter
 from functools import lru_cache
 
 CAT = json.load(open(os.path.join(AQUI, "catalogo.json"), encoding="utf-8"))
 P = CAT["personagens"]
-BASE = 2950                     # linha do chão dos personagens no "mundo" (corta na altura da cintura)
-CUR = {"quem": None}            # quem está falando agora (para a etiqueta do nome)
+CUR = {"quem": None}            # quem está falando E aparece na tela agora (para a etiqueta do nome)
+AZUL, LARANJA, AMARELO, FUNDO = (58, 134, 255), (247, 127, 0), (255, 209, 102), (30, 16, 53)   # as cores do debate (balança)
 
 # ------------------------------------------------------------------ peças
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=160)
 def spr(nome, expr, b, pisc, olhar, esc):
     s = sprite(nome, expr, b, pisc, olhar)
     return s.resize((int(s.width * esc), int(s.height * esc)), Image.LANCZOS) if esc != 1 else s
 
-def escala_de(nome):
-    return 1.3 if P[nome]["faixa"] == "crianca" else 1.55
+@lru_cache(maxsize=16)
+def spr_voce(esc):
+    return boneco(escala=esc)
 
-def posicoes(n):
-    return {1: [810], 2: [470, 1150], 3: [400, 810, 1220]}.get(n, [300 + i * (1020 / max(n - 1, 1)) for i in range(n)])
+# Onde fica o centro da cabeça dentro de cada desenho (em pixels do desenho sem escala)
+CABECA_PESSOA = (280, 343)     # sprite 560x980
+CABECA_VOCE = (200, 148)       # boneco 400x900
 
-def ator(world, nome, x, expr, falando, gt, olhar=0, aperto=1.0):
-    esc = round(escala_de(nome) * aperto, 2)
-    b = boca_de(boca(gt)) if falando else 0
-    s = spr(nome, expr, b, piscar(gt, len(nome)), olhar, esc)
-    world.paste(s, (int(x - s.width / 2), int(BASE - s.height)), s)
-    return (x, BASE - s.height * 0.62)
+# Lugares na tela: plano → nº de pessoas → (escala, altura do centro da cabeça, [x de cada um]).
+# Conferido no papel: nenhuma cabeça sai da tela e o corpo de todos termina atrás do móvel da frente (FG_Y).
+LUGARES = {
+    "aberto": {1: (0.70, 1060, [540]), 2: (0.66, 1080, [330, 750]), 3: (0.62, 1080, [210, 540, 870]), 4: (0.54, 1100, [160, 400, 680, 920])},
+    "dupla":  {1: (1.00, 900, [540]), 2: (0.92, 900, [300, 780]), 3: (0.70, 1000, [200, 540, 880]), 4: (0.60, 1060, [150, 410, 670, 930])},
+    "close":  {1: (1.40, 860, [540])},
+}
 
-def mundo(cenario, t, clima):
+def colar(img, nome, x, hy, esc, expr="neutro", falando=False, gt=0.0, olhar=0):
+    """Cola uma pessoa (ou o 'você') com o centro da cabeça em (x, hy) da tela."""
+    esc = round(esc, 2)
+    if nome != "voce" and P[nome]["faixa"] == "crianca":       # criança: menor e com a cabeça mais baixa
+        hy += 70 * esc; esc *= 0.84
+    if nome == "voce":
+        s = spr_voce(round(esc * 1.5, 2)); cx, cy = CABECA_VOCE; k = esc * 1.5
+    else:
+        b = boca_de(boca(gt)) if falando else 0
+        s = spr(nome, expr, b, piscar(gt, len(nome)), olhar, esc); cx, cy = CABECA_PESSOA; k = esc
+    img.paste(s, (int(x - cx * k), int(hy - cy * k)), s)
+
+@lru_cache(maxsize=48)
+def fundo(cenario, plano):
+    """O cenário já enquadrado para o plano (guardado: é o mesmo em todos os quadros da cena)."""
     w = CENARIOS.get(cenario, CENARIOS["sala"])()
-    if clima == "chuva": chuva(ImageDraw.Draw(w), t, 160)
-    return w
+    if plano == "aberto": return camera(w, 1.0)
+    if plano == "dupla": return camera(w, 1.2, WW / 2, 1250)
+    fr = camera(w, 1.5, WW / 2, 1050).filter(ImageFilter.GaussianBlur(6))       # close: fundo desfocado
+    if plano == "objeto": fr = Image.blend(fr, Image.new("RGB", fr.size, (20, 14, 30)), 0.45)
+    return fr
 
 def whoosh(): return tone(300, 0.25, 0.25, 9, noise=0.95)
 def dun():
@@ -56,46 +83,70 @@ def sons(pcm, total, timeline):
             place(pcm, {"whoosh": whoosh, "dun": dun, "pop": pop}[kind](), st + off)
 
 # ------------------------------------------------------------------ cenas
-def cena_pessoas(c, falante, voce=False):
-    """Cenário + personagens presentes; o falante mexe a boca; a câmera segue o 'plano'."""
+def destaque(img, c, tpl, gt):
+    """A etiqueta amarela fica no ALTO da tela (acima das cabeças), não mais em cima do rosto."""
+    if not c.get("destaque"): return
+    if tpl != "quem_esta_errado" and gt < 3.0: return      # nos 3 primeiros segundos o alto é do título
+    t = str(c["destaque"]).upper()
+    box_text(ImageDraw.Draw(img), (W / 2, 300), t, fit(t, "black", 72, 900), BLACK, YEL)
+
+def cena_pessoas(c, falante, tpl, voce=False):
+    """Cenário + personagens presentes no plano pedido; o falante mexe a boca."""
     presentes = [p for p in (c.get("presentes") or []) if p in P][:3]
     if falante in P and falante not in presentes: presentes = (presentes + [falante])[-3:]
     expr = {e["personagem"]: e["expressao"] for e in (c.get("expressoes") or []) if e.get("personagem") in P}
     plano = c.get("plano") or "aberto"
+    ouvintes = [p for p in presentes if p != falante]
+    # quem reage vai se revezando (09/12: era sempre o 1º da lista, e a mesma pessoa aparecia o vídeo todo)
+    ouvinte = ouvintes[len(c.get("texto", "")) % len(ouvintes)] if ouvintes else None
+    if plano == "reacao" and not ouvinte: plano = "close"
+    if plano in ("close", "reacao") and not presentes: plano = "aberto"
     def sc(img, d, t, T, gt):
-        CUR["quem"] = falante if falante in P else None
-        w = mundo(c.get("cenario"), t, c.get("clima"))
-        xs = posicoes(len(presentes) + (1 if voce else 0))
-        rostos = {}
-        if voce:  # o "você" é um boneco sem rosto, sempre à esquerda
-            v = boneco(escala=1.55); w.paste(v, (int(xs[0] - v.width / 2), int(BASE - v.height + 260)), v)
-            rostos["voce"] = (xs[0], BASE - v.height * 0.55); xs = xs[1:]
-        for nome, x in zip(presentes, xs):
-            olhar = 1 if x < 810 else (-1 if x > 810 else 0)
-            rostos[nome] = ator(w, nome, x, expr.get(nome, "neutro"), nome == falante, gt, olhar, 0.85 if len(xs) >= 3 else 1.0)
-        if plano == "close" and (falante in rostos or rostos):
-            cx, cy = rostos.get(falante) or next(iter(rostos.values()))
-            fr = camera(w, 1.5 + 0.06 * t / T, cx, cy + 260)
-        elif plano == "dupla" and rostos:
-            ys = [r[1] for r in rostos.values()]; xs2 = [r[0] for r in rostos.values()]
-            fr = camera(w, 1.22 + 0.04 * t / T, sum(xs2) / len(xs2), sum(ys) / len(ys) + 200)
-        elif rostos:
-            # aberto: todos na tela, mas com zoom suficiente para o rosto ficar acima da legenda
-            ys = [r[1] for r in rostos.values()]
-            fr = camera(w, 1.12 + 0.04 * t / T, WW / 2, sum(ys) / len(ys) + 330)
+        img.paste(fundo(c.get("cenario"), "close" if plano == "reacao" else plano))
+        empurra = 1 + (0.05 if plano in ("close", "reacao") else 0.03) * t / T      # câmera chegando devagar
+        if plano in ("close", "reacao"):
+            alvo = falante if (plano == "close" and falante in presentes) else (ouvinte if plano == "reacao" else presentes[0])
+            esc, hy, xs = LUGARES["close"][1]
+            ex = expr.get(alvo, "neutro")
+            colar(img, alvo, xs[0], hy, esc * empurra, ex, alvo == falante, gt)
+            if plano == "reacao":       # um "?" ou "!" ao lado de quem escuta
+                sinal = "!" if ex in ("surpreso", "bravo") else "?"
+                k = ease(t / 0.3)
+                if k > 0: txt(ImageDraw.Draw(img), (870, 520), sinal, F("black", int(190 * k) + 1), YEL, stroke=12, sf=INK)
+            CUR["quem"] = falante if falante in P else None       # a etiqueta diz de quem é a VOZ
         else:
-            fr = camera(w, 1.0 + 0.04 * t / T)
-        img.paste(fr)
-        if c.get("destaque"):
-            k = ease(t / 0.35)
-            box_text(ImageDraw.Draw(img), (W / 2, 1180), str(c["destaque"]).upper(), fit(str(c["destaque"]).upper(), "black", int(64 * (0.85 + 0.15 * k)), 900), BLACK, YEL)
+            gente = (["voce"] if voce else []) + presentes
+            n = min(len(gente), 4); gente = gente[:n]
+            if n:
+                esc, hy, xs = LUGARES[plano].get(n) or LUGARES["dupla"][n]
+                for nome, x in zip(gente, xs):
+                    olhar = 1 if x < W / 2 - 10 else (-1 if x > W / 2 + 10 else 0)
+                    colar(img, nome, x, hy, esc * empurra, expr.get(nome, "neutro"), nome == falante, gt, olhar)
+            CUR["quem"] = falante if falante in presentes else None
+        if c.get("clima") == "chuva": chuva(ImageDraw.Draw(img), t, 120, W, H)
+        frente = primeiro_plano(c.get("cenario")); img.paste(frente, (0, 0), frente)
+        destaque(img, c, tpl, gt)
+    return sc
+
+def cena_objeto(c, falante, tpl):
+    """O objeto da história em close, em cima do móvel do cenário (09/12/2026: o envelope nunca aparecia)."""
+    nome = c.get("objeto")
+    def sc(img, d, t, T, gt):
+        CUR["quem"] = None
+        img.paste(fundo(c.get("cenario"), "objeto"))
+        frente = primeiro_plano(c.get("cenario")); img.paste(frente, (0, 0), frente)
+        o = objeto(nome)
+        k = 1.2 * (0.88 + 0.12 * ease(t / 0.45)) * (1 + 0.04 * t / T)
+        o = o.resize((int(o.width * k), int(o.height * k)), Image.BILINEAR)
+        base = FG_Y + 30 + int(8 * math.sin(gt * 2.2))           # balança de leve
+        img.paste(o, (int(W / 2 - o.width / 2), int(base - o.height * 0.92)), o)
+        destaque(img, c, tpl, gt)
     return sc
 
 def cena_cartela(c):
     def sc(img, d, t, T, gt):
         CUR["quem"] = None
-        fr = camera(mundo(c.get("cenario"), t, c.get("clima")), 1.0)
-        img.paste(Image.blend(fr, Image.new("RGB", fr.size, (10, 8, 14)), 0.78)); d2 = ImageDraw.Draw(img)
+        img.paste(Image.blend(fundo(c.get("cenario"), "aberto"), Image.new("RGB", (W, H), (10, 8, 14)), 0.78)); d2 = ImageDraw.Draw(img)
         k = ease(t / 0.4)
         txt(d2, (W / 2, 900), c["texto"], F("black", int(84 * (0.85 + 0.15 * k))), YEL, stroke=10, maxw=940)
     return sc
@@ -109,54 +160,86 @@ def cena_fato(f):
         if f.get("fonte"): txt(d, (W / 2, 1150), "Fonte: " + f["fonte"], F("bold", 44), (200, 210, 240), maxw=940)
     return sc
 
-def cena_voto(k, cenario):
+# ------------------------------------------------------------------ tela final do voto (09/12/2026: no estilo do debate)
+def caber(texto, larg, alt, linhas=2, maior=120, menor=54):
+    """Maior fonte em que o texto cabe INTEIRO em até `linhas` linhas (nunca corta palavra)."""
+    for tam in range(maior, menor - 1, -4):
+        f = F("black", tam); q = wrap(texto, f, larg).split("\n")
+        if len(q) <= linhas and all(f.getlength(x) <= larg for x in q) and len(q) * tam * 1.12 <= alt:
+            return f, "\n".join(q)
+    f = F("black", menor); return f, wrap(texto, f, larg)
+
+def cartao(img, d, caixa, cor, letra, texto, rosto=None, escuro=False):
+    x0, y0, x1, y1 = caixa; alt = y1 - y0
+    d.rounded_rectangle((x0 + 10, y0 + 14, x1 + 10, y1 + 14), 50, fill=(12, 6, 22))         # sombra
+    d.rounded_rectangle(caixa, 50, fill=cor, outline=WHITE, width=8)
+    r = min(78, alt // 2 - 26); cx, cy = x0 + 40 + r, (y0 + y1) / 2
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=WHITE)
+    d.text((cx, cy + 4), letra, font=F("black", int(r * 1.35)), fill=cor if not escuro else FUNDO, anchor="mm")
+    x_txt = cx + r + 30
+    if rosto:
+        face = spr(rosto, "desconfiado", 0, False, 0, round(min(0.34, (alt - 30) / 600), 2))
+        face = face.crop((0, 0, face.width, int(face.width * 1.05)))
+        img.paste(face, (int(x_txt - 10), int(cy - face.height / 2)), face); x_txt += face.width + 10
+    larg = x1 - 40 - x_txt
+    f, t = caber(texto.upper(), larg, alt - 40)
+    d.multiline_text((x_txt + larg / 2, cy), t, font=f, fill=FUNDO if escuro else WHITE, anchor="mm", align="center", spacing=6)
+
+def cena_voto(k):
     tpl = k["template"]
-    opcoes = k["pergunta"].get("opcoes") or []
+    if tpl == "quem_esta_errado":
+        itens = [(e["nome"], e["personagem"]) for e in k["elenco"][:3]]
+    else:
+        itens = [(o, None) for o in ((k["pergunta"].get("opcoes") or []) + ["SIM", "NÃO"])[:2]]
+    n = len(itens); letras = "ABC"[:n]
+    cores = [(AZUL, False), (LARANJA, False), (AMARELO, True)]
     def sc(img, d, t, T, gt):
         CUR["quem"] = None
-        w = mundo(cenario, t, None)
+        img.paste(grad((52, 28, 92), FUNDO)); d = ImageDraw.Draw(img)
         if tpl == "quem_esta_errado":
-            ids = [e["personagem"] for e in k["elenco"]][:3]
-            for nome, x in zip(ids, posicoes(len(ids))): ator(w, nome, x, "desconfiado", False, gt)
-        img.paste(camera(w, 1.0)); d = ImageDraw.Draw(img)
-        if tpl == "quem_esta_errado":
-            d.rounded_rectangle((40, 330, W - 40, 900), 40, fill=(20, 16, 26))
-            txt(d, (W / 2, 420), "QUEM ESTÁ ERRADO?", F("black", 72), WHITE)
-            elenco = k["elenco"][:3]; n = len(elenco); larg = 300 if n == 3 else 380
-            for i, e in enumerate(elenco):
-                p = ease((t - i * 0.3) / 0.5)
-                if p <= 0: continue
-                x = W / 2 + (i - (n - 1) / 2) * (larg + 40); y = 520
-                cor = [(150, 80, 175), (40, 170, 120), (50, 100, 210)][i]
-                d.rounded_rectangle((x - larg / 2, y, x + larg / 2, y + 330), 30, fill=cor, outline=WHITE, width=6)
-                face = spr(e["personagem"], "neutro", 0, False, 0, 0.32).crop((0, 0, int(560 * 0.32), int(560 * 0.32)))
-                img.paste(face, (int(x - face.width / 2), y + 10), face)
-                nome = e["nome"].upper(); txt(d, (x, y + 270), nome, fit(nome, "black", 44, larg - 30), WHITE)
+            topo, alt, gap = 300, (300 if n == 2 else 250), 46
         else:
-            a, b = (opcoes + ["SIM", "NÃO"])[:2]
-            p = ease(t / 0.8)
-            d.rounded_rectangle((50, 300, 50 + 470 * p, 560), 30, fill=(40, 170, 90), outline=WHITE, width=6)
-            d.rounded_rectangle((W - 50 - 470 * p, 300, W - 50, 560), 30, fill=RED, outline=WHITE, width=6)
-            if p > 0.7:
-                txt(d, (285, 430), a.upper(), fit(a.upper(), "black", 80, 420), WHITE, maxw=440)
-                txt(d, (W - 285, 430), b.upper(), fit(b.upper(), "black", 80, 420), WHITE, maxw=440)
-            pergunta = "ISSO É JUSTO?" if tpl == "na_minha_cidade" else "E VOCÊ?"
-            txt(d, (W / 2, 660), pergunta, F("black", 90), YEL, stroke=8, sf=INK)
+            titulo = "ISSO É JUSTO?" if tpl == "na_minha_cidade" else "E VOCÊ?"
+            txt(d, (W / 2, 250), titulo, F("black", 120), AMARELO, stroke=10, sf=FUNDO)
+            topo, alt, gap = 380, 330, 90
+        for i, (texto, rosto) in enumerate(itens):
+            p = ease((t - 0.15 - i * 0.3) / 0.45)            # cada opção entra deslizando, uma de cada lado
+            if p <= 0: continue
+            y0 = topo + i * (alt + gap); dx = (1 - p) * (1200 if i % 2 == 0 else -1200)
+            cor, escuro = cores[i]
+            cartao(img, d, (60 - dx, y0, W - 60 - dx, y0 + alt), cor, letras[i], texto, rosto, escuro)
+            if tpl != "quem_esta_errado" and i == 0 and p > 0.9:
+                txt(d, (W / 2, y0 + alt + gap / 2 + 6), "OU", F("black", 64), WHITE)
+        # "Comenta A ou B", pulsando
+        pc = ease((t - 0.15 - n * 0.3) / 0.4)
+        if pc > 0:
+            y = topo + n * (alt + gap) + 40 - (gap if tpl != "quem_esta_errado" else 0) + 40
+            pulso = 1 + 0.05 * math.sin(gt * 6)
+            f = F("black", int(84 * pulso))
+            partes = [("COMENTA ", WHITE)]
+            for i, l in enumerate(letras):
+                partes.append((l, cores[i][0]))
+                if i < n - 2: partes.append((", ", WHITE))
+                elif i == n - 2: partes.append((" OU ", WHITE))
+            x = W / 2 - sum(f.getlength(s) for s, _ in partes) / 2
+            for s, cor in partes:
+                d.text((x, y), s, font=f, fill=cor, anchor="lm", stroke_width=8, stroke_fill=FUNDO); x += f.getlength(s)
     return sc
 
 # ------------------------------------------------------------------ legendas e sobreposições
+# Tudo isto fica no pé da tela, em cima do móvel da frente (de FG_Y = 1430 para baixo).
 NOMES = {}
 def cap_novela(d, words, gt):
     q = CUR["quem"]
-    if q and q in NOMES: box_text(d, (W / 2, 1490), NOMES[q].upper(), F("black", 40), INK, (255, 255, 255), pad=(18, 8), r=10)
-    cap_words(d, 1580, words, size=92, hi=set(), fill=WHITE)
+    if q and q in NOMES: box_text(d, (W / 2, 1505), NOMES[q].upper(), F("black", 40), INK, (255, 255, 255), pad=(18, 8), r=10)
+    cap_words(d, 1615, words, size=92, hi=set(), fill=WHITE)
 
 def cap_voce(destaques):
-    def f(d, words, gt): cap_words(d, 1520, words, size=94, hi=destaques)
+    def f(d, words, gt): cap_words(d, 1580, words, size=94, hi=destaques)
     return f
 
 def cap_tito(d, words, gt):
-    legenda_tito(d, words, destaque_ate=1 if words and words[0].lower() in ("na", "no", "meu", "minha", "ele", "ela", "o", "a", "e", "só", "aqui") else 0)
+    legenda_tito(d, words, destaque_ate=1 if words and words[0].lower() in ("na", "no", "meu", "minha", "ele", "ela", "o", "a", "e", "só", "aqui") else 0, y=1600)
 
 def selo_ficcao(d):
     box_text(d, (W - 190, 1860), "HISTÓRIA FICTÍCIA", F("bold", 30), WHITE, (0, 0, 0), pad=(14, 6), r=8)
@@ -177,7 +260,7 @@ def overlay_de(k):
         selo_ficcao(d)
     return ov
 
-# ------------------------------------------------------------------ montagem
+# ------------------------------------------------------------------ direção (o CÓDIGO decide o plano)
 def voz_de(quem, k):
     if quem in P: v = P[quem]
     elif k["template"] == "e_se_fosse_voce": v = CAT["narrador_voce"]
@@ -185,27 +268,60 @@ def voz_de(quem, k):
     else: v = CAT["narrador"]
     return dict(voice=v["voz"], rate=v["rate"], pitch=v["pitch"])
 
+def objeto_do_texto(texto):
+    """Qual objeto do catálogo o texto cita (o primeiro que aparecer), ou None."""
+    t = " " + re.sub(r"[^\wà-ú ]", " ", texto.lower()) + " "
+    for nome, o in CAT.get("objetos", {}).items():
+        if any(" " + p + " " in t for p in o.get("palavras", [])): return nome
+    return None
+
+TROCA = {"close": "dupla", "dupla": "close", "aberto": "dupla", "reacao": "dupla"}   # plano repetido → o outro
+
 def dirigir(k):
-    """Direção de cena pelo CÓDIGO (05/12/2026: no 1º teste real a IA pôs tudo em plano aberto, uma pessoa por cena e
-    sem expressão: personagem minúsculo, sem reação). Aqui: todo o elenco em cena na briga, close em quem fala,
-    plano de dois a cada 3 falas, e expressões pelo tom da fala quando a IA não disse."""
+    """Direção de cena pelo CÓDIGO. 05/12/2026: a IA punha tudo em plano aberto. 09/12/2026: o plano era quase sempre o
+    mesmo e o objeto da história nunca aparecia. Agora: abre no plano aberto do lugar; o objeto citado ganha um close
+    (se a IA não pediu); close em quem fala, reação de quem escuta e plano de todos se revezam; nunca 3 planos iguais
+    seguidos; e expressões pelo tom da fala quando a IA não disse."""
     tpl = k["template"]; elenco = [e["personagem"] for e in k.get("elenco", [])][:3]
-    falas = 0; depois_da_virada = False
-    for i, c in enumerate(k["cenas"]):
+    narrador = elenco[0] if tpl == "na_minha_cidade" and elenco else None
+    objetos = CAT.get("objetos", {})
+    cenas = k["cenas"]
+    for c in cenas:   # objeto pedido pela IA mas fora do catálogo: vira plano de todos
+        if c.get("plano") == "objeto" and c.get("objeto") not in objetos: c["plano"] = "dupla"; c.pop("objeto", None)
+    if not any(c.get("plano") == "objeto" for c in cenas):
+        for i, c in enumerate(cenas):
+            if i == 0 or c["tipo"] == "cartela": continue
+            ob = objeto_do_texto(c.get("texto", ""))
+            if ob and (c["tipo"] == "narracao" or tpl != "quem_esta_errado"):
+                c["plano"] = "objeto"; c["objeto"] = ob; break
+    falas = 0; depois_da_virada = False; antes = []; lugar = None
+    for i, c in enumerate(cenas):
         if c["tipo"] == "cartela":
             if "detalhe" in c["texto"].lower() or "só que" in c["texto"].lower(): depois_da_virada = True
             continue
-        if tpl == "quem_esta_errado" and c["tipo"] == "fala":
+        falante = c.get("quem") if c["tipo"] == "fala" else narrador
+        if c.get("plano") == "objeto":
+            pass
+        elif tpl == "quem_esta_errado" and c["tipo"] == "fala":
             c["presentes"] = elenco
             falas += 1
-            c["plano"] = "aberto" if falas == 1 else ("dupla" if falas % 3 == 0 else "close")
-        elif c.get("plano") not in ("close", "dupla", "aberto"):
-            c["plano"] = "close" if c.get("presentes") else "aberto"
+            c["plano"] = "aberto" if falas == 1 else ("dupla" if falas % 3 == 0 else ("reacao" if falas % 4 == 2 else "close"))
+        else:
+            if c.get("plano") not in ("close", "dupla", "aberto", "reacao"): c["plano"] = "close" if c.get("presentes") else "aberto"
+            novo_lugar = c.get("cenario") and c.get("cenario") != lugar
+            if not antes or novo_lugar: c["plano"] = "aberto"                # lugar novo: plano aberto mostra onde estamos
+            elif c["plano"] == "aberto": c["plano"] = "dupla"                # no mesmo lugar, o aberto não se repete
+            if c["plano"] == "close" and not falante:                        # narração sem ninguém falando: reação de quem está lá
+                c["plano"] = "reacao" if c.get("presentes") else "aberto"
+            if c["plano"] == "dupla" and c.get("presentes") and antes and antes[-1] == "dupla":
+                c["plano"] = "close" if falante else "reacao"                # dois planos iguais seguidos, não
+            if len(antes) >= 2 and antes[-1] == antes[-2] == c["plano"] and c["plano"] != "aberto": c["plano"] = TROCA[c["plano"]]
+        antes.append(c["plano"]); lugar = c.get("cenario") or lugar
         dadas = {e["personagem"] for e in (c.get("expressoes") or [])}
-        quem = c.get("quem"); texto = c.get("texto", "")
+        texto = c.get("texto", "")
         for p in c.get("presentes") or []:
             if p in dadas: continue
-            if p == quem: ex = "bravo" if "!" in texto else ("desconfiado" if "?" in texto else ("triste" if depois_da_virada else "neutro"))
+            if p == falante: ex = "bravo" if "!" in texto else ("desconfiado" if "?" in texto else ("triste" if depois_da_virada else "neutro"))
             else: ex = "surpreso" if (depois_da_virada or "!" in texto) else "desconfiado"
             c.setdefault("expressoes", []).append({"personagem": p, "expressao": ex})
     return k
@@ -223,13 +339,14 @@ def segmentos(k):
             continue
         quem = c.get("quem") if c["tipo"] == "fala" else None
         falante = quem or narrador   # a criança narradora mexe a boca quando aparece
-        segs.append(dict(say=c["texto"], scene=cena_pessoas(c, falante, voce=(tpl == "e_se_fosse_voce" and c.get("voce", True))),
-                         pad=0.1, sfx=sfx, **voz_de(quem, k)))
+        if c.get("plano") == "objeto": cena = cena_objeto(c, falante, tpl)
+        else: cena = cena_pessoas(c, falante, tpl, voce=(tpl == "e_se_fosse_voce" and c.get("voce", True)))
+        segs.append(dict(say=c["texto"], scene=cena, pad=0.1, sfx=sfx, **voz_de(quem, k)))
     f = k.get("fato_real")
     if f and f.get("texto"):
         segs.append(dict(say=f["texto"], scene=cena_fato(f), sfx=[("whoosh", 0)], **voz_de(None, k)))
     pf = k["pergunta"]
-    segs.append(dict(say=pf["fala"], scene=cena_voto(k, ultimo_cenario), sfx=[("pop", 0.2), ("pop", 0.5), ("pop", 0.8)],
+    segs.append(dict(say=pf["fala"], scene=cena_voto(k), sfx=[("pop", 0.3), ("pop", 0.6), ("pop", 0.9)],
                      **(voz_de(None, k) if tpl != "quem_esta_errado" else dict(voice=CAT["narrador"]["voz"], rate=CAT["narrador"]["rate"], pitch=CAT["narrador"]["pitch"]))))
     return segs
 

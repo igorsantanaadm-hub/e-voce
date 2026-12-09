@@ -72,3 +72,9 @@
 ## 08/12/2026 — história do dia que falhava por tamanho
 - 06/12: a IA errou 3 vezes (1 cena, 1 cena, 92 s) e o dia ficou sem história. Agora são 4 tentativas, e na última vale o máximo de verdade (`duracao_max_seg`, 95 s) sem a folga de 5 s. 84 testes.
 - Os "cancelados" do Actions são repescagens na fila do grupo giro-dados que o GitHub descarta quando chega outra; a rodada principal tinha dado certo. Não mexi.
+
+## 09/12/2026 — visual das histórias desenhadas (branch `historias-visual`, não juntada)
+- Pessoas coladas direto na tela, em lugares fixos por plano (nenhum rosto cortado, "você" inteiro), atrás de um móvel do cenário no pé da tela; legenda, etiqueta do nome e "destaque" (agora no alto) não cobrem mais ninguém.
+- Planos novos: `reacao` (quem escuta) e `objeto` (close desenhado: envelope com dinheiro, celular, carteira, chave, bolo, conta, presente; `catalogo.json → objetos`). O código abre no plano aberto, repete o aberto só quando muda o lugar e não deixa 2 planos de todos seguidos; se a IA não pedir o objeto, ele entra pela palavra do texto.
+- Tela final nova no estilo do debate: cartões A azul `#3A86FF` e B laranja `#F77F00` (C amarelo no "Quem está errado?"), texto inteiro em até 2 linhas e "Comenta A ou B". Opção do voto até 24 letras (`limites.opcao_voto`): mais longa volta para a IA e, na última tentativa, é cortada sem partir palavra (antes saía "ENTREGAR PRO MOT"). 86 testes.
+- Voz continua a do Edge: a troca (Kokoro ou Gemini TTS) ficou para o Igor decidir.

@@ -24,6 +24,16 @@
     "escola": "sala de aula (lousa, carteiras)",
     "mercado": "supermercado (prateleiras, caixa)"
   },
+  "objetos": {
+    "envelope_dinheiro": { "descricao": "envelope pardo com notas de dinheiro saindo", "palavras": ["envelope", "notas de cem", "notas de cinquenta", "notas de duzentos", "bolo de notas"] },
+    "celular": { "descricao": "celular com mensagens na tela", "palavras": ["celular", "telefone", "mensagem", "whatsapp", "grupo", "print"] },
+    "carteira": { "descricao": "carteira de couro com cartão e dinheiro", "palavras": ["carteira"] },
+    "chave": { "descricao": "chaveiro com duas chaves", "palavras": ["chave", "chaves"] },
+    "bolo": { "descricao": "bolo de aniversário", "palavras": ["bolo"] },
+    "conta": { "descricao": "a conta do restaurante, com o total", "palavras": ["a conta", "comanda", "nota fiscal", "dez por cento"] },
+    "presente": { "descricao": "caixa de presente com laço", "palavras": ["presente", "embrulho"] }
+  },
+  "limites": { "opcao_voto": 24 },
   "expressoes": ["neutro", "bravo", "triste", "surpreso", "feliz", "desconfiado"],
   "narrador": { "voz": "pt-BR-AntonioNeural", "rate": "+0%", "pitch": "-8Hz" },
   "narrador_voce": { "voz": "pt-BR-AntonioNeural", "rate": "+20%", "pitch": "+0Hz" },

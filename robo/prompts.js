@@ -184,11 +184,13 @@ Regras:
 - Não repita os temas da lista ASSUNTOS JÁ USADOS.
 - Cada cena: "tipo" (fala = personagem falando; narracao = narrador; cartela = texto na tela, sem voz, até 8 palavras),
   "quem" (só em fala: o id do personagem), "texto", "cenario" (id do catálogo), "presentes" (ids que aparecem, até 3),
-  "expressoes" (a cara de cada presente), "plano" (aberto, dupla ou close), "destaque" (opcional: até 4 palavras em letra grande),
+  "expressoes" (a cara de cada presente), "plano" (aberto = o lugar; dupla = todos; close = quem fala; reacao = a cara de quem
+  escuta; objeto = o objeto da história em close, com "objeto" = id do catálogo), "destaque" (opcional: até 4 palavras em letra grande),
   "clima" ("chuva" ou vazio). Entre 6 e 12 cenas.
 - "capa": título curto da tela (até 24 letras). "capa_caixa": até 18 letras, em forma de escolha (ex.: "DEVOLVE OU FICA?").
 - "titulo": título do post, até 70 letras, com curiosidade e sem mentir. "descricao": 1 ou 2 frases para a legenda.
-- "pergunta": "fala" (a pergunta final falada) e "opcoes" (2 opções curtas; no "Quem está errado?", os nomes do elenco).
+- "pergunta": "fala" (a pergunta final falada) e "opcoes" (2 opções curtas, até 3 palavras e 24 letras cada, ex.: "ENTREGA PRO
+  MOTORISTA", "LEVA PRA CASA"; no "Quem está errado?", os nomes do elenco).
 - "hashtags": 3 a 5, sem #.`;
 
 const REVISOR_HISTORIA = `Você é o editor-chefe do "E Você?" e confere uma HISTÓRIA INVENTADA antes de ela virar vídeo sem revisão humana.

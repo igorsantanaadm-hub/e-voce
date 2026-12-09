@@ -310,3 +310,147 @@ def mercado(d):
 CENARIOS = {"cozinha": cozinha, "sala": sala, "restaurante": restaurante, "escritorio": escritorio,
             "onibus": onibus, "rua": rua, "rua_chuva": marginal, "escola": escola, "mercado": mercado}
 
+
+# ---------------- primeiro plano (09/12/2026) ----------------
+# A legenda e a etiqueta do nome moram numa faixa no pé da tela (de FG_Y para baixo). Para não cobrirem ninguém, o pé
+# da tela é um MÓVEL do cenário (encosto do banco, mesa, balcão) desenhado na frente das pessoas: o corpo some atrás
+# dele e a legenda fica em cima do móvel, nunca em cima de um rosto.
+FG_Y = 1430
+_PP = {  # cenário → (cor do móvel, cor da borda de cima, tipo)
+    "onibus": ((40, 110, 170), (60, 140, 205), "banco"), "cozinha": ((160, 110, 70), (200, 140, 90), "mesa"),
+    "restaurante": ((200, 130, 80), (225, 160, 105), "mesa"), "sala": ((90, 110, 190), (110, 130, 210), "sofa"),
+    "escritorio": ((120, 125, 140), (230, 230, 235), "mesa"), "rua": ((170, 95, 75), (200, 200, 200), "muro"),
+    "rua_chuva": ((45, 45, 55), (90, 90, 105), "carro"), "escola": ((210, 160, 100), (230, 185, 125), "mesa"),
+    "mercado": ((60, 60, 70), (150, 150, 160), "balcao"),
+}
+
+@lru_cache(maxsize=32)
+def primeiro_plano(cenario):
+    """Imagem transparente do tamanho da tela com o móvel da frente (de FG_Y até o pé)."""
+    cor, borda, tipo = _PP.get(cenario, _PP["sala"])
+    img = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    y = FG_Y * SS; k = SS
+    escuro = tuple(max(0, c - 35) for c in cor)
+    if tipo == "banco":      # encosto do banco da frente, com a alça de segurar
+        d.rounded_rectangle((-40 * k, y, (W + 40) * k, (H + 200) * k), 120 * k, fill=cor, outline=INK, width=9 * k)
+        d.rounded_rectangle((60 * k, y + 40 * k, (W - 60) * k, y + 90 * k), 25 * k, fill=borda)
+        d.arc(((W / 2 - 110) * k, y - 70 * k, (W / 2 + 110) * k, y + 70 * k), 180, 360, fill=(200, 200, 205), width=18 * k)
+    elif tipo == "sofa":
+        d.rounded_rectangle((-60 * k, y, (W + 60) * k, (H + 200) * k), 140 * k, fill=cor, outline=INK, width=9 * k)
+        d.line((W / 2 * k, y + 40 * k, W / 2 * k, H * k), fill=escuro, width=8 * k)
+    elif tipo == "muro":     # mureta de tijolo
+        d.rectangle((0, y, W * k, H * k), fill=cor); d.rectangle((0, y, W * k, y + 40 * k), fill=borda, outline=INK, width=8 * k)
+        for i, yy in enumerate(range(y + 40 * k, H * k, 90 * k)):
+            d.line((0, yy, W * k, yy), fill=escuro, width=6 * k)
+            for xx in range((i % 2) * 90 * k, W * k, 180 * k): d.line((xx, yy, xx, yy + 90 * k), fill=escuro, width=6 * k)
+        d.line((0, y, W * k, y), fill=INK, width=9 * k)
+    elif tipo == "carro":    # capô do carro, com o limpador
+        d.polygon([(0, y + 60 * k), (W * k, y + 60 * k), (W * k, H * k), (0, H * k)], fill=cor)
+        d.chord((-200 * k, y - 20 * k, (W + 200) * k, y + 260 * k), 180, 360, fill=borda, outline=INK, width=9 * k)
+        d.line((200 * k, y + 120 * k, 520 * k, y + 50 * k), fill=INK, width=12 * k)
+    elif tipo == "balcao":   # caixa do mercado, com a esteira
+        d.rectangle((0, y, W * k, H * k), fill=cor, outline=INK, width=9 * k)
+        d.rectangle((0, y, W * k, y + 70 * k), fill=(35, 35, 40), outline=INK, width=8 * k)
+        for xx in range(0, W * k, 60 * k): d.line((xx, y + 10 * k, xx, y + 60 * k), fill=(70, 70, 80), width=4 * k)
+    else:                    # mesa (cozinha, restaurante, escritório, escola)
+        d.rectangle((0, y + 60 * k, W * k, H * k), fill=escuro)
+        d.rounded_rectangle((-30 * k, y, (W + 30) * k, y + 90 * k), 20 * k, fill=borda, outline=INK, width=9 * k)
+        d.line((0, y + 90 * k, W * k, y + 90 * k), fill=INK, width=9 * k)
+    return _down(img, (W, H))
+
+# ---------------- objetos em close (09/12/2026) ----------------
+# O objeto central da história (o envelope, o celular, o bolo...) aparece grande, em cima do móvel. O roteiro pede com
+# "plano": "objeto" e "objeto": "<id>" (ids em catalogo.json → objetos). Cada função desenha numa tela 1000x800 (em 2x).
+def _nota(d, x, y, ang, k=1.0):
+    """Uma nota de dinheiro de desenho (genérica, sem imitar cédula de verdade)."""
+    w, h = 420 * k, 210 * k
+    cx, cy = x, y; a = math.radians(ang)
+    pts = [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]
+    rot = lambda px, py: (cx + px * math.cos(a) - py * math.sin(a), cy + px * math.sin(a) + py * math.cos(a))
+    d.polygon([rot(*p) for p in pts], fill=(120, 175, 215), outline=INK, width=int(10 * k))
+    inner = [(-w / 2 + 24 * k, -h / 2 + 24 * k), (w / 2 - 24 * k, -h / 2 + 24 * k), (w / 2 - 24 * k, h / 2 - 24 * k), (-w / 2 + 24 * k, h / 2 - 24 * k)]
+    d.polygon([rot(*p) for p in inner], outline=(70, 120, 170), width=int(6 * k))
+    cx2, cy2 = rot(-80 * k, 0); r = 55 * k
+    d.ellipse((cx2 - r, cy2 - r, cx2 + r, cy2 + r), fill=(150, 200, 230), outline=(70, 120, 170), width=int(6 * k))
+    tx, ty = rot(90 * k, 0)
+    d.text((tx, ty), "100", font=F("black", int(90 * k)), fill=(40, 80, 130), anchor="mm")
+
+def _obj_envelope_dinheiro(d):
+    for i, ang in enumerate((-18, -6, 6)):          # notas saindo do envelope, em leque
+        _nota(d, 1000 + i * 60, 620 - i * 40, ang, 1.7)
+    d.rounded_rectangle((330, 640, 1670, 1440), 40, fill=(222, 182, 118), outline=INK, width=20)       # envelope pardo
+    d.polygon([(330, 660), (1000, 1080), (1670, 660)], fill=(205, 165, 100), outline=INK)
+    d.line((330, 660, 1000, 1080), fill=INK, width=18); d.line((1000, 1080, 1670, 660), fill=INK, width=18)
+    d.polygon([(330, 1440), (900, 1020), (1100, 1020), (1670, 1440)], fill=(212, 172, 108))
+    d.line((330, 1430, 900, 1030), fill=INK, width=14); d.line((1670, 1430, 1100, 1030), fill=INK, width=14)
+
+def _obj_celular(d):
+    d.rounded_rectangle((650, 120, 1350, 1520), 90, fill=(35, 35, 45), outline=INK, width=22)
+    d.rounded_rectangle((700, 220, 1300, 1420), 40, fill=(235, 240, 245))
+    d.rounded_rectangle((900, 160, 1100, 190), 15, fill=(70, 70, 80))
+    for i, (lado, w_) in enumerate([(0, 420), (1, 360), (0, 300), (1, 440), (0, 380)]):
+        y = 290 + i * 210
+        if lado: d.rounded_rectangle((1260 - w_, y, 1260, y + 150), 40, fill=(140, 220, 140), outline=INK, width=8)
+        else: d.rounded_rectangle((740, y, 740 + w_, y + 150), 40, fill=(255, 255, 255), outline=INK, width=8)
+        for j in range(2):
+            x0 = (1260 - w_ + 40) if lado else 780
+            d.rounded_rectangle((x0, y + 35 + j * 50, x0 + w_ - 80 - j * 90, y + 60 + j * 50), 12, fill=(150, 150, 160))
+
+def _obj_carteira(d):
+    d.rounded_rectangle((420, 520, 1580, 1360), 70, fill=(130, 80, 45), outline=INK, width=22)
+    d.rounded_rectangle((470, 380, 1100, 820), 30, fill=(250, 200, 60), outline=INK, width=14)    # cartão
+    d.rectangle((520, 480, 660, 580), fill=(220, 220, 210), outline=INK, width=8)
+    _nota(d, 1200, 560, -10, 1.3)
+    d.rounded_rectangle((420, 760, 1580, 1360), 70, fill=(150, 95, 55), outline=INK, width=22)
+    d.rounded_rectangle((470, 810, 1530, 1310), 50, outline=(110, 65, 35), width=10)
+
+def _obj_chave(d):
+    d.ellipse((380, 300, 860, 780), outline=(190, 190, 200), width=40); d.ellipse((380, 300, 860, 780), outline=INK, width=8)
+    for i, (x, cor) in enumerate(((820, (240, 200, 70)), (900, (200, 200, 210)))):
+        a = 0.35 + i * 0.45
+        d.ellipse((x - 150, 620 - 150 + i * 60, x + 150, 620 + 150 + i * 60), fill=cor, outline=INK, width=16)
+        d.ellipse((x - 50, 620 - 50 + i * 60, x + 50, 620 + 50 + i * 60), fill=(255, 245, 225), outline=INK, width=10)
+        x1 = x + 140; y1 = 620 + i * 60
+        d.rounded_rectangle((x1, y1 - 50, x1 + 640 - i * 120, y1 + 50), 20, fill=cor, outline=INK, width=14)
+        for dx in (420, 500, 580 - i * 120):
+            d.rectangle((x1 + dx - 30, y1 + 40, x1 + dx, y1 + 110), fill=cor, outline=INK, width=8)
+
+def _obj_bolo(d): bolo(d, 1000, 900, escala=2.6)
+
+def _obj_conta(d):
+    d.polygon([(640, 160), (1360, 160), (1360, 1460), (1300, 1420), (1240, 1460), (1180, 1420), (1120, 1460), (1060, 1420),
+               (1000, 1460), (940, 1420), (880, 1460), (820, 1420), (760, 1460), (700, 1420), (640, 1460)],
+              fill=(252, 252, 245), outline=INK)
+    d.line((640, 160, 640, 1460), fill=INK, width=14); d.line((1360, 160, 1360, 1460), fill=INK, width=14); d.line((640, 160, 1360, 160), fill=INK, width=14)
+    d.text((1000, 270), "CONTA", font=F("black", 110), fill=INK, anchor="mm")
+    for i in range(6):
+        y = 430 + i * 110
+        d.rounded_rectangle((720, y, 1050 - (i % 3) * 60, y + 36), 12, fill=(180, 180, 190))
+        d.rounded_rectangle((1150, y, 1280, y + 36), 12, fill=(180, 180, 190))
+    d.line((700, 1130, 1300, 1130), fill=INK, width=10)
+    d.text((720, 1240), "TOTAL", font=F("black", 90), fill=INK, anchor="lm")
+    d.rounded_rectangle((1110, 1205, 1290, 1275), 16, fill=(225, 30, 40))
+
+def _obj_presente(d):
+    d.rounded_rectangle((480, 640, 1520, 1440), 30, fill=(230, 70, 90), outline=INK, width=22)
+    d.rounded_rectangle((420, 500, 1580, 720), 30, fill=(240, 95, 115), outline=INK, width=22)
+    d.rectangle((920, 500, 1080, 1440), fill=(255, 214, 0), outline=INK, width=14)
+    for sx in (-1, 1):
+        d.ellipse((1000 + sx * 40 - (260 if sx < 0 else 0), 280, 1000 + sx * 40 + (260 if sx > 0 else 0), 520), fill=(255, 214, 0), outline=INK, width=16)
+    d.ellipse((930, 430, 1070, 540), fill=(255, 214, 0), outline=INK, width=14)
+
+OBJETOS = {"envelope_dinheiro": _obj_envelope_dinheiro, "celular": _obj_celular, "carteira": _obj_carteira,
+           "chave": _obj_chave, "bolo": _obj_bolo, "conta": _obj_conta, "presente": _obj_presente}
+
+@lru_cache(maxsize=16)
+def objeto(nome):
+    """O objeto desenhado (1000x800, fundo transparente), com sombra no chão."""
+    tela = Image.new("RGBA", (2000, 1600), (0, 0, 0, 0))
+    OBJETOS.get(nome, _obj_envelope_dinheiro)(ImageDraw.Draw(tela))
+    tela = tela.crop(tela.getbbox())               # todos os objetos com o mesmo tamanho na tela
+    k = min(1500 / tela.width, 1200 / tela.height)
+    tela = tela.resize((int(tela.width * k), int(tela.height * k)), Image.LANCZOS)
+    img = Image.new("RGBA", (2000, 1600), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    d.ellipse((1000 - tela.width * 0.45, 1400, 1000 + tela.width * 0.45, 1540), fill=(0, 0, 0, 80))   # sombra
+    img.paste(tela, (int(1000 - tela.width / 2), int(1470 - tela.height)), tela)
+    return _down(img, (1000, 800))

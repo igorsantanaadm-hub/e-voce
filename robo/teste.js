@@ -988,6 +988,23 @@ t('histórias: o catálogo do Node e do Python é o mesmo arquivo, e cada templa
   for (const x of Object.keys(hs.CAT.cenarios)) assert.ok(desenho.includes('"' + x + '":'), 'cenário sem desenho: ' + x);
   for (const tpl of hs.TEMPLATES) assert.ok(hs.pedidoDaHistoria(tpl, ['Sogra x nora']).includes('Sogra x nora'));
 });
+t('histórias: opção do voto cabe inteira no botão e o objeto em close vem do catálogo (09/12/2026)', () => {
+  assert.strictEqual(hs.cortarNaPalavra('Entregar pro motorista agora', 24), 'Entregar pro motorista');
+  assert.strictEqual(hs.cortarNaPalavra('Leva pra casa', 24), 'Leva pra casa');
+  const dilema = () => { const x = historiaTeste(); x.elenco = x.elenco.slice(0, 2); x.cenas.forEach(c => { if (c.tipo === 'fala') c.tipo = 'narracao'; });
+    x.cenas[1].plano = 'objeto'; x.cenas[1].objeto = 'envelope_dinheiro'; x.cenas[3].plano = 'objeto'; x.cenas[3].objeto = 'disco_voador';
+    x.pergunta = { fala: 'E aí, você entrega ou leva? Comenta.', opcoes: ['Entregar pro motorista agora mesmo', 'Leva pra casa'] }; return x; };
+  const a = hs.validarHistoria(dilema(), 'e_se_fosse_voce', cfgReal);
+  assert.ok(a.problemas.some(p => /opção do voto longa demais/.test(p)), a.problemas.join(' | '));
+  assert.deepStrictEqual([a.k.cenas[1].plano, a.k.cenas[1].objeto], ['objeto', 'envelope_dinheiro']);
+  assert.strictEqual(a.k.cenas[3].plano, 'dupla', 'objeto fora do catálogo vira plano de todos');
+  const b = hs.validarHistoria(dilema(), 'e_se_fosse_voce', cfgReal, { ultima: true });
+  assert.ok(!b.problemas.some(p => /opção do voto/.test(p)), 'na última tentativa corta, não barra');
+  assert.ok(b.k.pergunta.opcoes.every(o => o.length <= hs.MAX_OPCAO && !/\s$/.test(o)), b.k.pergunta.opcoes.join(' | '));
+  assert.ok(hs.pedidoDaHistoria('e_se_fosse_voce', []).includes('envelope_dinheiro'), 'a IA vê os objetos');
+  const desenho = fs.readFileSync(path.join(__dirname, '..', 'historias', 'desenho.py'), 'utf8');
+  for (const x of hs.OBJETOS) assert.ok(desenho.includes('"' + x + '":'), 'objeto sem desenho: ' + x);
+});
 t('histórias: horário (12h de hoje; perto demais, amanhã) e pauta aprovada pelo editor', () => {
   const cfgH = Object.assign({}, cfgReal, { revisor: 'sozinho', historias: { publica: '12:00', validade_horas: 6 } });
   assert.strictEqual(hs.edicaoDaHistoria(cfgH, new Date('2026-12-05T12:37:00Z')).publicar_em, '2026-12-05T15:00:00.000Z', '9h37: hoje 12h');

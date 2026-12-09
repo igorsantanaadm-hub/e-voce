@@ -19,7 +19,9 @@ const TEMPLATES = Object.keys(CAT.templates);
 const PERSONAGENS = Object.keys(CAT.personagens);
 const CENARIOS = Object.keys(CAT.cenarios);
 const TIPOS = ['fala', 'narracao', 'cartela'];
-const PLANOS = ['aberto', 'dupla', 'close'];
+const PLANOS = ['aberto', 'dupla', 'close', 'reacao', 'objeto'];   // 09/12/2026: + reação de quem escuta e close no objeto
+const OBJETOS = Object.keys(CAT.objetos || {});
+const MAX_OPCAO = (CAT.limites || {}).opcao_voto || 24;   // letras de cada opção do voto (09/12: "ENTREGAR PRO MOT" saiu cortado)
 const PALAVRAS_POR_SEG = 2.9;   // voz do Edge um pouco acelerada (medido no 1º teste real: 35 s estimados viraram 33 s)
 
 // ------------------------------------------------------------------ config (com padrões)
@@ -56,7 +58,7 @@ const SCHEMA = { type: 'OBJECT', properties: {
     tipo: { type: 'STRING' }, quem: { type: 'STRING' }, texto: { type: 'STRING' }, cenario: { type: 'STRING' },
     presentes: { type: 'ARRAY', items: { type: 'STRING' } },
     expressoes: { type: 'ARRAY', items: { type: 'OBJECT', properties: { personagem: { type: 'STRING' }, expressao: { type: 'STRING' } }, required: ['personagem', 'expressao'] } },
-    plano: { type: 'STRING' }, destaque: { type: 'STRING' }, clima: { type: 'STRING' } }, required: ['tipo', 'texto'] } },
+    plano: { type: 'STRING' }, objeto: { type: 'STRING' }, destaque: { type: 'STRING' }, clima: { type: 'STRING' } }, required: ['tipo', 'texto'] } },
   fato_real: { type: 'OBJECT', properties: { texto: { type: 'STRING' }, tela: { type: 'STRING' }, busca: { type: 'STRING' } } },
   pergunta: { type: 'OBJECT', properties: { fala: { type: 'STRING' }, opcoes: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['fala', 'opcoes'] },
   hashtags: { type: 'ARRAY', items: { type: 'STRING' } },
@@ -112,7 +114,8 @@ function pedidoDaHistoria(template, usados = []) {
   return ['TEMPLATE: ' + t.nome + ' (id ' + template + ')', 'COMO É: ' + t.como, '', EXEMPLOS[template], '',
     'CATÁLOGO', 'Personagens (id: como é):', ...PERSONAGENS.map(p => '- ' + p + ': ' + CAT.personagens[p].descricao),
     'Cenários (id: o que é):', ...CENARIOS.map(x => '- ' + x + ': ' + CAT.cenarios[x]),
-    'Expressões: ' + CAT.expressoes.join(', '), '',
+    'Expressões: ' + CAT.expressoes.join(', '),
+    'Objetos (id: o que é; use em 1 ou 2 cenas com "plano": "objeto" quando a história gira em torno de um deles):', ...OBJETOS.map(x => '- ' + x + ': ' + CAT.objetos[x].descricao), '',
     template === 'quem_esta_errado' ? 'Elenco: 2 ou 3 personagens. De 8 a 12 falas (cada uma com até 20 palavras), 2 cartelas: uma de contexto no meio e a da virada ("Só que tinha um detalhe..."), seguida da revelação. Sem narração no meio. Em cada fala, preencha "expressoes" de TODOS os presentes.'
       : template === 'e_se_fosse_voce' ? 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tudo "narracao" em 2ª pessoa; personagens podem ter 1 fala curta cada. Use "destaque" em 3 ou mais cenas.'
         : 'Elenco: o 1º é a CRIANÇA que narra (biel ou rafa) e mais 1 ou 2 da família/cidade. Tudo é "narracao" da criança (pode ter 1 ou 2 "fala" de outro personagem). Obrigatório o "fato_real" com "texto" (a frase falada, começando por "Aqui no mundo de verdade..."), "tela" (até 9 palavras) e "busca" (o que pesquisar na web para confirmar).',
@@ -128,6 +131,12 @@ function palavrasDe(k) {
 function estimarDuracao(k) {
   const cartelas = (k.cenas || []).filter(x => x.tipo === 'cartela').reduce((s, x) => s + Math.max(2, 0.42 * String(x.texto).split(/\s+/).length + 0.8), 0);
   return palavrasDe(k) / PALAVRAS_POR_SEG + cartelas + (k.cenas || []).length * 0.15;
+}
+// Corta um texto em até `max` letras sem partir palavra ("Entregar pro motorista agora" → "Entregar pro motorista")
+function cortarNaPalavra(t, max) {
+  if (t.length <= max) return t;
+  const parte = t.slice(0, max + 1).replace(/\s+\S*$/, '').trim();
+  return parte || t.slice(0, max);
 }
 // ultima = última tentativa: aceita até o máximo de verdade (duracao_max_seg), sem a folga de 5 s (06/12: barrou uma de 92 s)
 function validarHistoria(k, template, cfg, { ultima = false } = {}) {
@@ -157,6 +166,7 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
     cena.expressoes = (x.expressoes || []).filter(e => cena.presentes.includes(e.personagem)).map(e => ({ personagem: e.personagem,
       expressao: CAT.expressoes.includes(e.expressao) ? e.expressao : 'neutro' }));
     cena.plano = PLANOS.includes(x.plano) ? x.plano : 'aberto';
+    if (cena.plano === 'objeto') { if (OBJETOS.includes(x.objeto)) cena.objeto = x.objeto; else cena.plano = 'dupla'; }
     if (limpa(x.destaque)) cena.destaque = limpa(x.destaque).split(' ').slice(0, 4).join(' ');
     if (x.clima === 'chuva') cena.clima = 'chuva';
     if (cena.tipo === 'cartela' && cena.texto.split(' ').length > 10) problemas.push('cartela longa demais: "' + cena.texto.slice(0, 40) + '"');
@@ -169,7 +179,9 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
   } else {
     const op = ((k.pergunta || {}).opcoes || []).map(limpa).filter(Boolean).slice(0, 2);
     if (op.length < 2) problemas.push('a pergunta final precisa de 2 opções');
-    k.pergunta = { fala: limpa((k.pergunta || {}).fala), opcoes: op.map(o => o.slice(0, 16)) };
+    // a opção aparece INTEIRA no botão do voto: longa demais volta para a IA; na última tentativa, corta numa palavra inteira
+    for (const o of op) if (o.length > MAX_OPCAO && !ultima) problemas.push('opção do voto longa demais (até ' + MAX_OPCAO + ' letras): "' + o + '"');
+    k.pergunta = { fala: limpa((k.pergunta || {}).fala), opcoes: op.map(o => cortarNaPalavra(o, MAX_OPCAO)) };
   }
   if (!/\?/.test(k.pergunta.fala)) problemas.push('a pergunta final não tem pergunta');
   if (!/coment/i.test(k.pergunta.fala)) k.pergunta.fala = k.pergunta.fala.replace(/\s*$/, '') + ' Comenta aí.';   // sempre chama para comentar
@@ -368,4 +380,5 @@ async function principal() {
 
 if (require.main === module) principal();
 module.exports = { CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
-  montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA };
+  montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA,
+  cortarNaPalavra, OBJETOS, MAX_OPCAO };
