@@ -1047,6 +1047,9 @@ t('histórias: o workflow começa no horário do config e a produção instala o
   assert.ok(/cron: '37 12 \* \* \*'/.test(yml) && /npm test/.test(yml) && /historias\.js --produzir/.test(yml));
   assert.ok(/fonts-noto-core/.test(prod) && /edge-tts/.test(prod) && /pillow/.test(prod));
   assert.strictEqual(hs.cfgHist(cfgReal).publica, '12:00', 'mudou o horário? mude o cron do historias.yml (9h37 = 12h37 UTC)');
+  // 09/12/2026: o teste de voz só lê o repositório e manda no Telegram (nunca grava, nunca publica)
+  const tv = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'historia_teste.yml'), 'utf8');
+  assert.ok(/contents: read/.test(tv) && !/contents: write/.test(tv) && !/git push|buffer|meta\.js/i.test(tv), 'teste de voz não pode gravar nem publicar');
 });
 
 // largada.mjs é do Worker (módulo ES): carrega à parte e só então fecha a contagem

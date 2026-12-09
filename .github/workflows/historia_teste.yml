@@ -1,0 +1,63 @@
+name: Teste de voz da história
+
+# 09/12/2026: desenha a história de exemplo com a voz do Gemini e com a do Kokoro e manda os 2 vídeos no Telegram,
+# marcados como TESTE. Só lê o repositório: não mexe em pauta, não grava nada e não publica em rede nenhuma.
+# Roda quando a branch historias-visual recebe mudança nas histórias (ou no botão "Run workflow", depois de juntada).
+on:
+  push:
+    branches: [historias-visual]
+    paths: ['historias/**', 'robo/historias.js', 'robo/voz.js', 'ferramentas/historia_teste.js', '.github/workflows/historia_teste.yml']
+  workflow_dispatch:
+    inputs:
+      motores:
+        description: 'Vozes para testar, separadas por vírgula: gemini, kokoro, edge'
+        default: 'gemini,kokoro'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-voz-historia
+  cancel-in-progress: true
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Preparar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Guardar o modelo de voz entre as execuções
+        uses: actions/cache@v4
+        with:
+          path: .kokoro
+          key: kokoro-v1.0-fp32
+
+      - name: Instalar FFmpeg, fontes, dependências e as vozes
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          pip install --quiet kokoro-onnx soundfile pillow edge-tts
+
+      - name: Testar as regras (se falhar, não roda)
+        run: npm test
+
+      - name: Desenhar a história com cada voz e mandar no Telegram
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MOTORES: ${{ inputs.motores || 'gemini,kokoro' }}
+        run: node ferramentas/historia_teste.js

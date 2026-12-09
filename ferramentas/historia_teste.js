@@ -1,0 +1,28 @@
+// 🧪 Teste das vozes da história (09/12/2026). Roda no GitHub (workflow "Teste de voz da história").
+// Desenha a história de exemplo (historias/exemplos/envelope.json) uma vez com cada voz e manda os vídeos no Telegram
+// marcados como TESTE. Não mexe em pauta, não grava nada no repositório e não publica em rede nenhuma.
+// Gasta da cota de voz do Gemini 1 pedido por voz da história (o envelope tem 3: narrador, Dona Cida e Rafa).
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const c = require('../robo/comum');
+const hs = require('../robo/historias');
+
+async function main() {
+  const roteiro = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'historias', 'exemplos', 'envelope.json'), 'utf8'));
+  const motores = (process.env.MOTORES || 'gemini,kokoro').split(',').map(x => x.trim()).filter(Boolean);
+  for (const motor of motores) {
+    const cfg = c.lerConfig();
+    cfg.historias = Object.assign({}, cfg.historias, { voz_motor: motor });
+    const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'hist-' + motor + '-'));
+    const pauta = { id: 'TESTE-' + motor, tipo: 'historia', roteiro: JSON.parse(JSON.stringify(roteiro)) };
+    c.log('=== teste com a voz: ' + motor);
+    const res = await hs.produzirHistoria(pauta, pasta, cfg);
+    const legenda = '🧪 TESTE de voz da história — não publica\nPedido: ' + motor + '\nSaiu com: ' + res.voz +
+      '\nDuração: ' + res.checagem.duracao.toFixed(1) + ' s' + (res.checagem.problemas.length ? '\nProblemas: ' + res.checagem.problemas.join('; ') : '');
+    c.log(legenda.replace(/\n/g, ' | '));
+    await c.telegramArquivo('sendVideo', { caption: legenda.slice(0, 1000), supports_streaming: true, width: 1080, height: 1920,
+      duration: Math.round(res.checagem.duracao) }, { video: res.mp4 });
+  }
+}
+main().catch(e => { console.error(e); process.exit(1); });
