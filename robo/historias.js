@@ -29,7 +29,7 @@ function cfgHist(cfg) {
   const h = Object.assign({ ativo: false, publica: '12:00', validade_horas: 6, templates: TEMPLATES, duracao_min_seg: 45,
     duracao_max_seg: 95, youtube_categoria: '24', memoria: 30, modelo: '',
     // vozes (09/12/2026): gemini (com Kokoro de reserva), kokoro ou edge (a antiga)
-    voz_motor: 'gemini', voz_gemini_modelo: 'gemini-3.8-flash-tts', voz_gemini_max_pedidos: 4 }, (cfg && cfg.historias) || {});
+    voz_motor: 'gemini', voz_gemini_modelos: ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'], voz_gemini_max_pedidos: 4 }, (cfg && cfg.historias) || {});
   h.templates = (h.templates || []).filter(t => TEMPLATES.includes(t));
   if (!h.templates.length) h.templates = TEMPLATES;
   return h;
@@ -296,11 +296,12 @@ function legendaHistoria(pauta, rede) {
 // ------------------------------------------------------------------ produção (chamada pelo producao.js)
 // ------------------------------------------------------------------ vozes (09/12/2026)
 // Antes era tudo na voz do Edge, cujos termos não deixam claro o uso comercial. Agora:
-//   1. Gemini TTS, num modelo SÓ das histórias (historias.voz_gemini_modelo), para não gastar a cota de voz do debate.
-//      Um pedido por voz (narrador + cada personagem). Se a história precisar de mais pedidos que voz_gemini_max_pedidos,
-//      nem tenta: vai direto para a reserva.
-//   2. Kokoro (reserva, roda no servidor, sem cota). Se QUALQUER voz do Gemini falhar, a história inteira vai para o
-//      Kokoro (não mistura as duas no mesmo vídeo). As vozes do catálogo têm tom (criança mais aguda) e velocidade.
+//   1. Gemini TTS, em modelos SÓ das histórias (historias.voz_gemini_modelos, um depois do outro: Flash e, se falhar,
+//      Flash-Lite), para não gastar a cota de voz do debate. Um pedido por voz (narrador + cada personagem). Se a
+//      história precisar de mais pedidos que voz_gemini_max_pedidos, nem tenta: vai direto para o Kokoro.
+//   2. Kokoro (última reserva, roda no servidor, sem cota). 09/12: o Igor achou "muito travado", por isso só entra se
+//      os modelos do Gemini falharem. Se QUALQUER voz falhar num modelo, a história inteira passa para o próximo
+//      (não mistura vozes no mesmo vídeo). As vozes do catálogo têm tom (criança mais aguda) e velocidade.
 //   historias.voz_motor = edge volta a voz antiga (gravada pelo próprio render.py).
 const RENDER = path.join(__dirname, '..', 'historias', 'render.py');
 function vozDaChave(chave) { return CAT.personagens[chave] || CAT[chave] || CAT.narrador; }
@@ -331,32 +332,39 @@ async function gravarVozes(falas, cfg, pasta, motores) {
   const m = Object.assign({ gemini: (...a) => require('./voz').gerarGemini(...a), kokoro: (...a) => require('./voz').gerarKokoro(...a), tom: ajustarTom }, motores || {});
   if (h.voz_motor === 'edge') return { vozes: null, motor: 'Edge (grátis)' };
   const grupos = agruparFalas(falas);
-  const montar = async (qual) => {
+  const montar = async (qual, modelo) => {
     const vozes = new Array(falas.length);
     for (const g of grupos) {
       const v = vozDaChave(g.chave);
-      const sub = path.join(pasta, 'voz-' + qual + '-' + g.chave); fs.mkdirSync(sub, { recursive: true });
+      const sub = path.join(pasta, 'voz-' + (modelo || qual) + '-' + g.chave); fs.mkdirSync(sub, { recursive: true });
       const blocos = g.itens.map(x => ({ texto: x.texto }));
       const audios = qual === 'gemini'
-        ? await m.gemini(blocos, Object.assign({}, cfg, { voz_gemini_modelo: h.voz_gemini_modelo, voz_gemini_estilo: estiloGemini(g.chave) }), sub, v.gemini)
-        : await m.kokoro(blocos, Object.assign({}, cfg, { voz: v.kokoro, velocidade_voz: v.kokoro_velocidade || 1.08 }), sub);
+        ? await m.gemini(blocos, Object.assign({}, cfg, { voz_gemini_modelo: modelo, voz_gemini_estilo: estiloGemini(g.chave) }), sub, v.gemini)
+        : await m.kokoro(blocos, Object.assign({}, cfg, { voz: v.kokoro, velocidade_voz: v.kokoro_velocidade || 1.0 }), sub);
       if (!audios || audios.length !== g.itens.length) throw new Error('voz de ' + g.chave + ': ' + (audios || []).length + ' áudios para ' + g.itens.length + ' falas');
       audios.forEach((a, j) => { if (qual === 'kokoro') m.tom(a.destino, v.kokoro_tom); vozes[g.itens[j].i] = { destino: a.destino }; });
     }
     return vozes;
   };
+  const falhas = [];
   if (h.voz_motor === 'gemini') {
+    const modelos = [].concat(h.voz_gemini_modelo || [], h.voz_gemini_modelos || []).filter((x, i, l) => x && l.indexOf(x) === i);
     if (grupos.length > h.voz_gemini_max_pedidos) {
-      c.log('história com ' + grupos.length + ' vozes (máximo ' + h.voz_gemini_max_pedidos + ' pedidos ao Gemini): vai no Kokoro');
+      falhas.push(grupos.length + ' vozes, acima do teto de ' + h.voz_gemini_max_pedidos + ' pedidos');
     } else {
-      try { return { vozes: await montar('gemini'), motor: 'Gemini (' + h.voz_gemini_modelo + ', ' + grupos.length + ' vozes)' }; }
-      catch (e) {
-        c.log('voz do Gemini falhou na história, usando o Kokoro: ' + e.message);
-        return { vozes: await montar('kokoro'), motor: 'Kokoro (reserva: ' + e.message.slice(0, 120) + ')' };
+      for (const modelo of modelos) {
+        try {
+          const vozes = await montar('gemini', modelo);
+          return { vozes, motor: 'Gemini (' + modelo + ', ' + grupos.length + ' vozes)' + (falhas.length ? ' — reserva: ' + falhas.join('; ').slice(0, 160) : '') };
+        } catch (e) {
+          c.log('voz do Gemini (' + modelo + ') falhou na história: ' + e.message);
+          falhas.push(modelo + ': ' + e.message.slice(0, 80));
+        }
       }
     }
+    c.log('história vai com a voz do Kokoro (' + falhas.join('; ') + ')');
   }
-  return { vozes: await montar('kokoro'), motor: 'Kokoro' };
+  return { vozes: await montar('kokoro'), motor: 'Kokoro' + (falhas.length ? ' (reserva: ' + falhas.join('; ').slice(0, 160) + ')' : '') };
 }
 
 async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {

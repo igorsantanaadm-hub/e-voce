@@ -1012,7 +1012,7 @@ t('histórias: toda voz do catálogo tem Gemini e Kokoro (com tom de criança ma
     assert.ok(/^[A-Z][a-z]+$/.test(v.gemini) && v.gemini_jeito, 'sem voz do Gemini: ' + ch);
     assert.ok(kokoro.includes(v.kokoro) && v.kokoro_tom > 0.7 && v.kokoro_tom < 1.4, 'voz do Kokoro estranha: ' + ch);
   }
-  assert.ok(['biel', 'rafa'].every(x => hs.vozDaChave(x).kokoro_tom > 1.1), 'criança precisa de tom mais agudo');
+  assert.ok(['biel', 'rafa'].every(x => hs.vozDaChave(x).kokoro_tom > 1.05), 'criança precisa de tom mais agudo');
   assert.ok(hs.estiloGemini('biel').includes('menino'));
   assert.deepStrictEqual(hs.agruparFalas([{ texto: 'a', chave: 'narrador' }, { texto: 'b', chave: 'cida' }, { texto: 'c', chave: 'narrador' }]),
     [{ chave: 'narrador', itens: [{ i: 0, texto: 'a' }, { i: 2, texto: 'c' }] }, { chave: 'cida', itens: [{ i: 1, texto: 'b' }] }]);
@@ -1152,18 +1152,25 @@ async function testesVozHistoria() {   // é assíncrono: roda no fim, na fila
   const tons = [];
   const m = { gemini: falso('g'), kokoro: falso('k'), tom: (w, t) => tons.push(t) };
   let r = await hs.gravarVozes(falas, cfgReal, pasta, m);
-  assert.ok(/^Gemini \(gemini-3\.8-flash-tts, 2 vozes\)/.test(r.motor), r.motor);
+  assert.ok(/^Gemini \(gemini-3\.8-flash-tts, 2 vozes\)$/.test(r.motor), r.motor);
   assert.deepStrictEqual(chamadas, ['g:Charon:gemini-3.8-flash-tts', 'g:Gacrux:gemini-3.8-flash-tts'], 'um pedido por voz, no modelo das histórias');
-  assert.ok(r.vozes[2].destino.endsWith(path.join('voz-gemini-narrador', '1.wav')), 'cada fala volta para o seu lugar');
+  assert.ok(r.vozes[2].destino.endsWith(path.join('voz-gemini-3.8-flash-tts-narrador', '1.wav')), 'cada fala volta para o seu lugar');
   chamadas.length = 0;
-  r = await hs.gravarVozes(falas, cfgReal, pasta, Object.assign({}, m, { gemini: falso('g', 'voz-gemini-cida') }));
-  assert.ok(/^Kokoro \(reserva: HTTP 429/.test(r.motor), r.motor);
-  assert.ok(r.vozes.every(v => v.destino.includes('voz-kokoro-')), 'falhou uma voz do Gemini: TODAS vão para o Kokoro');
-  assert.deepStrictEqual(tons, [1, 1, 0.92], 'tom do catálogo aplicado no Kokoro');
+  // falhou uma voz no Flash: a história inteira vai para o Flash-Lite (não mistura)
+  r = await hs.gravarVozes(falas, cfgReal, pasta, Object.assign({}, m, { gemini: falso('g', 'voz-gemini-3.8-flash-tts-cida') }));
+  assert.ok(/^Gemini \(gemini-3\.8-flash-lite-tts, 2 vozes\) — reserva: gemini-3\.8-flash-tts: HTTP 429/.test(r.motor), r.motor);
+  assert.ok(r.vozes.every(v => v.destino.includes('voz-gemini-3.8-flash-lite-tts-')), 'todas as vozes no mesmo modelo');
+  assert.ok(!chamadas.some(x => x.startsWith('k:')), 'o Kokoro nem é chamado');
+  // falharam os dois modelos do Gemini: só então o Kokoro
+  chamadas.length = 0;
+  r = await hs.gravarVozes(falas, cfgReal, pasta, Object.assign({}, m, { gemini: async () => { throw new Error('HTTP 429'); } }));
+  assert.ok(/^Kokoro \(reserva: gemini-3\.8-flash-tts: HTTP 429; gemini-3\.8-flash-lite-tts: HTTP 429/.test(r.motor), r.motor);
+  assert.ok(r.vozes.every(v => v.destino.includes('voz-kokoro-')), 'falhou o Gemini: TODAS vão para o Kokoro');
+  assert.deepStrictEqual(tons, [1, 1, 0.96], 'tom do catálogo aplicado no Kokoro');
   chamadas.length = 0;
   const pouco = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { voz_gemini_max_pedidos: 1 }) });
   r = await hs.gravarVozes(falas, pouco, pasta, m);
-  assert.ok(r.motor === 'Kokoro' && chamadas.every(x => x.startsWith('k:')), 'acima do teto nem pede ao Gemini');
+  assert.ok(/^Kokoro \(reserva: 2 vozes, acima do teto/.test(r.motor) && chamadas.every(x => x.startsWith('k:')), 'acima do teto nem pede ao Gemini');
   const edge = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { voz_motor: 'edge' }) });
   assert.deepStrictEqual(await hs.gravarVozes(falas, edge, pasta, m), { vozes: null, motor: 'Edge (grátis)' });
   n++; console.log('✅ histórias: voz do Gemini com Kokoro de reserva (nunca mistura as duas; muitas vozes vão direto para o Kokoro)');

@@ -13,7 +13,9 @@ async function main() {
   const motores = (process.env.MOTORES || 'gemini,kokoro').split(',').map(x => x.trim()).filter(Boolean);
   for (const motor of motores) {
     const cfg = c.lerConfig();
-    cfg.historias = Object.assign({}, cfg.historias, { voz_motor: motor });
+    // gemini = a ordem normal (Flash, Flash-Lite, Kokoro); gemini-lite = só o Flash-Lite (e o Kokoro se falhar); kokoro; edge
+    const extra = motor === 'gemini-lite' ? { voz_motor: 'gemini', voz_gemini_modelo: '', voz_gemini_modelos: ['gemini-3.8-flash-lite-tts'] } : { voz_motor: motor };
+    cfg.historias = Object.assign({}, cfg.historias, extra);
     const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'hist-' + motor + '-'));
     const pauta = { id: 'TESTE-' + motor, tipo: 'historia', roteiro: JSON.parse(JSON.stringify(roteiro)) };
     c.log('=== teste com a voz: ' + motor);

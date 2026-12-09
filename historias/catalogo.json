@@ -11,8 +11,8 @@
       "gemini": "Gacrux",
       "gemini_jeito": "senhora de uns 70 anos, voz madura e firme",
       "kokoro": "pf_dora",
-      "kokoro_tom": 0.92,
-      "kokoro_velocidade": 0.98
+      "kokoro_tom": 0.96,
+      "kokoro_velocidade": 1.0
     },
     "lu": {
       "descricao": "mulher de meia-idade, cabelo longo castanho, óculos, roupa laranja",
@@ -24,8 +24,8 @@
       "gemini": "Aoede",
       "gemini_jeito": "mulher de uns 50 anos, voz calorosa",
       "kokoro": "pf_dora",
-      "kokoro_tom": 0.97,
-      "kokoro_velocidade": 1.05
+      "kokoro_tom": 1.0,
+      "kokoro_velocidade": 1.0
     },
     "julia": {
       "descricao": "mulher jovem, cabelo longo castanho, roupa verde",
@@ -37,8 +37,8 @@
       "gemini": "Leda",
       "gemini_jeito": "mulher jovem, voz leve",
       "kokoro": "pf_dora",
-      "kokoro_tom": 1.04,
-      "kokoro_velocidade": 1.1
+      "kokoro_tom": 1.03,
+      "kokoro_velocidade": 1.0
     },
     "bia": {
       "descricao": "mulher jovem negra, cabelo black power, roupa rosa",
@@ -50,8 +50,8 @@
       "gemini": "Zephyr",
       "gemini_jeito": "mulher jovem, voz animada",
       "kokoro": "pf_dora",
-      "kokoro_tom": 1.08,
-      "kokoro_velocidade": 1.12
+      "kokoro_tom": 1.05,
+      "kokoro_velocidade": 1.0
     },
     "marcos": {
       "descricao": "homem jovem, cabelo curto preto, barba, roupa azul",
@@ -64,7 +64,7 @@
       "gemini_jeito": "homem jovem, voz descontraída",
       "kokoro": "pm_alex",
       "kokoro_tom": 1.0,
-      "kokoro_velocidade": 1.1
+      "kokoro_velocidade": 1.0
     },
     "chefe": {
       "descricao": "homem adulto, cabelo curto grisalho, óculos, terno escuro e gravata",
@@ -76,7 +76,7 @@
       "gemini": "Charon",
       "gemini_jeito": "homem de uns 50 anos, voz séria",
       "kokoro": "pm_santa",
-      "kokoro_tom": 0.95,
+      "kokoro_tom": 0.97,
       "kokoro_velocidade": 1.0
     },
     "pai": {
@@ -89,8 +89,8 @@
       "gemini": "Orus",
       "gemini_jeito": "homem adulto, voz grave e firme",
       "kokoro": "pm_santa",
-      "kokoro_tom": 0.92,
-      "kokoro_velocidade": 1.05
+      "kokoro_tom": 0.96,
+      "kokoro_velocidade": 1.0
     },
     "ze": {
       "descricao": "homem idoso, cabelo branco, óculos, roupa marrom",
@@ -102,8 +102,8 @@
       "gemini": "Algenib",
       "gemini_jeito": "senhor de uns 75 anos, voz rouca e calma",
       "kokoro": "pm_santa",
-      "kokoro_tom": 0.86,
-      "kokoro_velocidade": 0.95
+      "kokoro_tom": 0.94,
+      "kokoro_velocidade": 1.0
     },
     "garcom": {
       "descricao": "homem jovem de camisa branca e gravata (garçom, atendente, vendedor)",
@@ -115,8 +115,8 @@
       "gemini": "Achird",
       "gemini_jeito": "rapaz simpático",
       "kokoro": "pm_alex",
-      "kokoro_tom": 1.05,
-      "kokoro_velocidade": 1.12
+      "kokoro_tom": 1.03,
+      "kokoro_velocidade": 1.0
     },
     "biel": {
       "descricao": "menino negro de uns 9 anos, cabelo black, camiseta amarela",
@@ -128,8 +128,8 @@
       "gemini": "Leda",
       "gemini_jeito": "menino de 9 anos, voz de criança, aguda e animada",
       "kokoro": "pf_dora",
-      "kokoro_tom": 1.25,
-      "kokoro_velocidade": 1.12
+      "kokoro_tom": 1.15,
+      "kokoro_velocidade": 1.0
     },
     "rafa": {
       "descricao": "adolescente de uns 14 anos, cabelo curto castanho, camiseta vermelha",
@@ -141,8 +141,8 @@
       "gemini": "Puck",
       "gemini_jeito": "adolescente de 14 anos, voz de menino",
       "kokoro": "pm_alex",
-      "kokoro_tom": 1.15,
-      "kokoro_velocidade": 1.12
+      "kokoro_tom": 1.08,
+      "kokoro_velocidade": 1.0
     }
   },
   "cenarios": {
@@ -233,7 +233,7 @@
     "gemini_jeito": "narrador de história, voz grave e envolvente",
     "kokoro": "pm_santa",
     "kokoro_tom": 1.0,
-    "kokoro_velocidade": 1.05
+    "kokoro_velocidade": 1.0
   },
   "narrador_voce": {
     "voz": "pt-BR-AntonioNeural",
@@ -243,7 +243,7 @@
     "gemini_jeito": "narrador falando direto com quem assiste, ritmo rápido e tenso",
     "kokoro": "pm_alex",
     "kokoro_tom": 1.0,
-    "kokoro_velocidade": 1.15
+    "kokoro_velocidade": 1.05
   },
   "templates": {
     "quem_esta_errado": {
@@ -262,5 +262,5 @@
       "como": "Uma CRIANÇA narra em 1ª pessoa: 'Na minha cidade, [regra absurda e engraçada do cotidiano]'. Mostra como a regra funciona, um caso na família dela que testa a regra, e um desfecho curioso. Depois volta ao mundo real com UM fato verdadeiro e checável sobre o tema (fato_real) e termina com 'Isso é justo? ... Comenta aí.' com 2 opções."
     }
   },
-  "_vozes": "09/12/2026: cada voz tem 3 jeitos. 'voz/rate/pitch' = Edge (só se historias.voz_motor = edge). 'gemini' + 'gemini_jeito' = voz principal (Gemini TTS, modelo próprio das histórias). 'kokoro' + 'kokoro_tom' (1 = normal, maior = mais aguda) + 'kokoro_velocidade' = reserva, roda no servidor."
+  "_vozes": "09/12/2026: cada voz tem 3 jeitos. 'voz/rate/pitch' = Edge (só se historias.voz_motor = edge). 'gemini' + 'gemini_jeito' = voz principal (Gemini TTS, modelos próprios das histórias: Flash e, de reserva, Flash-Lite). 'kokoro' + 'kokoro_tom' (1 = normal, maior = mais aguda) + 'kokoro_velocidade' = reserva, roda no servidor. 09/12: o Kokoro saiu 'muito travado' no teste: velocidade normal (1.0) e tom leve, mais forte só nas crianças."
 }
