@@ -1014,6 +1014,14 @@ t('histórias: toda voz do catálogo tem Gemini e Kokoro (com tom de criança ma
   }
   assert.ok(['biel', 'rafa'].every(x => hs.vozDaChave(x).kokoro_tom > 1.05), 'criança precisa de tom mais agudo');
   assert.ok(hs.estiloGemini('biel').includes('menino'));
+  // 09/12/2026: o Flash-Lite leu a instrução em voz alta. Na história, direção e texto vão separados por títulos...
+  const vz = require('./voz');
+  const ped = vz.pedidoGemini([{ texto: 'Oi, Rafa.' }, { texto: 'Tchau!' }], { voz_gemini_estilo: hs.estiloGemini('cida'), voz_gemini_roteiro: true });
+  assert.ok(/NÃO leia/.test(ped) && /#### TRANSCRIPT\nOi, Rafa\.\n\nTchau!$/.test(ped), ped);
+  assert.ok(/^Narre/.test(vz.pedidoGemini([{ texto: 'x' }], {})), 'o debate continua no formato antigo');
+  // ...e áudio comprido demais para o texto (falou a instrução) é barrado
+  assert.ok(hs.audioDemais(['Moço, entrega logo pro motorista! É o certo a fazer.'], 14));
+  assert.ok(!hs.audioDemais(['Moço, entrega logo pro motorista! É o certo a fazer.'], 5));
   assert.deepStrictEqual(hs.agruparFalas([{ texto: 'a', chave: 'narrador' }, { texto: 'b', chave: 'cida' }, { texto: 'c', chave: 'narrador' }]),
     [{ chave: 'narrador', itens: [{ i: 0, texto: 'a' }, { i: 2, texto: 'c' }] }, { chave: 'cida', itens: [{ i: 1, texto: 'b' }] }]);
 });

@@ -115,10 +115,19 @@ function lerSilencios(texto) {
 // ------------------------------------------------------------------ voz 1: Gemini
 const ESTILO_PADRAO = 'Narre em português do Brasil, como apresentador de telejornal, voz firme e neutra, ritmo ágil de boletim de notícias, ' +
   'sem dramatizar. Faça uma pausa curta entre as notícias.';
+// O texto que vai para o Gemini. 09/12/2026: na história, o Flash-Lite LEU a instrução de estilo em voz alta ("voz calma,
+// confiante..."). Com voz_gemini_roteiro, a direção e o texto vão separados por títulos, no formato do guia de voz do
+// Google: só o que está debaixo de TRANSCRIPT é falado. O debate continua no formato antigo (nunca deu esse problema).
+function pedidoGemini(blocos, cfg) {
+  const estilo = cfg.voz_gemini_estilo || ESTILO_PADRAO;
+  const fala = blocos.map(b => b.texto).join('\n\n');
+  if (!cfg.voz_gemini_roteiro) return estilo + ' Leia exatamente o texto abaixo, sem acrescentar nem tirar palavras:\n\n' + fala;
+  return '### DIRECTOR\'S NOTES (instruções de como falar; NÃO leia esta parte em voz alta)\n' + estilo +
+    '\nLeia SOMENTE o texto da TRANSCRIPT, palavra por palavra, sem acrescentar nada.\n\n#### TRANSCRIPT\n' + fala;
+}
 async function gerarGemini(blocos, cfg, pasta, voz) {
   const modelo = cfg.voz_gemini_modelo || 'gemini-3.1-flash-tts-preview';
-  const texto = (cfg.voz_gemini_estilo || ESTILO_PADRAO) + ' Leia exatamente o texto abaixo, sem acrescentar nem tirar palavras:\n\n' +
-    blocos.map(b => b.texto).join('\n\n');
+  const texto = pedidoGemini(blocos, cfg);
   const corpo = {
     contents: [{ parts: [{ text: texto }] }],
     generationConfig: { responseModalities: ['AUDIO'],
@@ -189,5 +198,5 @@ async function gerar(blocos, cfg, pasta) {
   return { audios: await gerarKokoro(blocos, cfg, pasta), motor: 'Kokoro (' + (cfg.voz || 'pf_dora') + ')' };
 }
 
-module.exports = { gerar, gerarGemini, gerarKokoro, cortarBlocos, escolherCortes, lerSilencios, frases, dividirLegenda,
+module.exports = { gerar, gerarGemini, pedidoGemini, gerarKokoro, cortarBlocos, escolherCortes, lerSilencios, frases, dividirLegenda,
   repartirDuracao, baixarModelo, caminhos, PASTA_MODELO, PALAVRAS_MAX };

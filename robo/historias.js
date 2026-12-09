@@ -316,8 +316,14 @@ function agruparFalas(falas) {
   return grupos;
 }
 function estiloGemini(chave) {
-  return 'Leia em português do Brasil, com sotaque brasileiro, como ' + (vozDaChave(chave).gemini_jeito || 'um narrador') +
-    ', numa história do dia a dia: natural, expressivo, sem exagero. Faça uma pausa clara entre cada parágrafo.';
+  return 'Português do Brasil, sotaque brasileiro. Quem fala: ' + (vozDaChave(chave).gemini_jeito || 'um narrador') +
+    ', numa história do dia a dia. Jeito: natural, expressivo, sem exagero. Pausa clara entre cada parágrafo.';
+}
+// Áudio longo demais para o texto = o Gemini falou mais do que devia (leu a instrução, repetiu). Ninguém fala menos de
+// 1,5 palavra por segundo; 3 s de folga para as pausas. Barrado, a história passa para a próxima voz da fila.
+function audioDemais(textos, duracaoTotal) {
+  const palavras = textos.join(' ').split(/\s+/).filter(Boolean).length;
+  return duracaoTotal > palavras / 1.5 + 3;
 }
 // Muda o tom sem mudar a duração (criança mais aguda, idoso mais grave)
 function ajustarTom(wav, tom) {
@@ -339,9 +345,12 @@ async function gravarVozes(falas, cfg, pasta, motores) {
       const sub = path.join(pasta, 'voz-' + (modelo || qual) + '-' + g.chave); fs.mkdirSync(sub, { recursive: true });
       const blocos = g.itens.map(x => ({ texto: x.texto }));
       const audios = qual === 'gemini'
-        ? await m.gemini(blocos, Object.assign({}, cfg, { voz_gemini_modelo: modelo, voz_gemini_estilo: estiloGemini(g.chave) }), sub, v.gemini)
+        ? await m.gemini(blocos, Object.assign({}, cfg, { voz_gemini_modelo: modelo, voz_gemini_estilo: estiloGemini(g.chave), voz_gemini_roteiro: true }), sub, v.gemini)
         : await m.kokoro(blocos, Object.assign({}, cfg, { voz: v.kokoro, velocidade_voz: v.kokoro_velocidade || 1.0 }), sub);
       if (!audios || audios.length !== g.itens.length) throw new Error('voz de ' + g.chave + ': ' + (audios || []).length + ' áudios para ' + g.itens.length + ' falas');
+      const total = audios.reduce((a, x) => a + (x.duracao || 0), 0);
+      if (qual === 'gemini' && audioDemais(blocos.map(b => b.texto), total))
+        throw new Error('voz de ' + g.chave + ' com ' + Math.round(total) + ' s para o texto: falou além do texto (leu a instrução?)');
       audios.forEach((a, j) => { if (qual === 'kokoro') m.tom(a.destino, v.kokoro_tom); vozes[g.itens[j].i] = { destino: a.destino }; });
     }
     return vozes;
@@ -463,4 +472,4 @@ async function principal() {
 if (require.main === module) principal();
 module.exports = { CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA,
-  cortarNaPalavra, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini };
+  cortarNaPalavra, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, audioDemais };
