@@ -165,6 +165,12 @@ function aplicarRegras(c, fontes, extras = [], minimoReconhecidos = 1) {
     }
     if (a.status === 'FONTE ÚNICA' && grupos.size === 0) a.status = 'NÃO ENCONTRADO';
   }
+  // lados do debate (formato balança): só valem as fontes que existem e que contam como veículo
+  for (const k of ['lado_a', 'lado_b']) {
+    if (!c[k] || typeof c[k] !== 'object') { c[k] = { quem: '', argumento: '', dado: '', fontes: [] }; continue; }
+    c[k].fontes = [...new Set((c[k].fontes || []).filter(n => porN.has(n) && !naoConta(porN.get(n).dominio)))];
+    c[k].argumento = String(c[k].argumento || '').trim();
+  }
   const central = c.afirmacoes[0];
   if (c.veredito === 'PASSA' && (!central || central.status !== 'CONFIRMADO')) {
     c.veredito = 'NÃO PUBLICAR';
@@ -251,7 +257,9 @@ function travas(roteiro, noticias, cfg) {
   const dur = estimarDuracao(roteiro);
   if (dur < cfg.duracao_min_seg || dur > cfg.duracao_max_seg)
     alertas.push('duração estimada de ' + dur + ' s, fora da faixa de ' + cfg.duracao_min_seg + ' a ' + cfg.duracao_max_seg + ' s');
-  if (palavras(roteiro.gancho_fala) > 10) alertas.push('abertura longa (' + palavras(roteiro.gancho_fala) + ' palavras; o ideal é até 9)');
+  const balanca = roteiro.formato === 'balanca';
+  const maxAbertura = balanca ? 18 : 10;
+  if (palavras(roteiro.gancho_fala) > maxAbertura) alertas.push('abertura longa (' + palavras(roteiro.gancho_fala) + ' palavras; o ideal é até ' + (maxAbertura - 1) + ')');
   // abertura em forma de lista ("X, Y e mais") não prende: tem de ser 1 fato só
   if (/\be mais\b/i.test(roteiro.gancho_fala || '') || (String(roteiro.gancho_fala || '').match(/,/g) || []).length >= 2)
     alertas.push('abertura em forma de lista: o ideal é 1 fato só, o mais forte');
@@ -267,15 +275,51 @@ function travas(roteiro, noticias, cfg) {
     if (!n) { alertas.push('a cena ' + (i + 1) + ' não diz de qual notícia é'); continue; }
     const nasFontes = numeros((n.fontes || []).map(f => f.titulo + ' ' + f.trecho + ' ' + (f.completo || '')).join(' '));
     for (const v of numeros(c.tela)) if (!nasFontes.has(v)) alertas.push('cena ' + (i + 1) + ': o número ' + v + ' da tela não aparece nas matérias: confira');
-    if (!String(c.imagem_prompt || '').trim()) alertas.push('cena ' + (i + 1) + ' sem termos de busca da foto');
+    if (!balanca && !String(c.imagem_prompt || '').trim()) alertas.push('cena ' + (i + 1) + ' sem termos de busca da foto');
   }
   if (!cenas.length) alertas.push('roteiro sem cenas');
+  if (balanca) alertas.push(...travasBalanca(roteiro, noticias));
   // palavras proibidas (opinião e imputação de crime)
   const tudo = norm(falas(roteiro).concat(telas(roteiro), [roteiro.descricao, roteiro.pergunta]).join(' '));
   for (const p of cfg.palavras_proibidas || []) {
     if ((' ' + tudo + ' ').includes(' ' + norm(p) + ' ')) alertas.push('palavra proibida: "' + p + '"');
   }
   return [...new Set(alertas)];
+}
+
+// ------------------------------------------------------------------ formato balança (08/12/2026)
+// O debate só sai no formato balança com OS DOIS lados registrados: argumento e pelo menos 1 matéria que o diga.
+// Devolve '' quando está completo, ou qual lado falta ('a' = quem defende, 'b' = quem critica). Puro, testável.
+function ladoQueFalta(checagem) {
+  const ok = l => !!(l && String(l.argumento || '').trim() && (l.fontes || []).length);
+  if (!ok(checagem && checagem.lado_a)) return 'a';
+  if (!ok(checagem && checagem.lado_b)) return 'b';
+  return '';
+}
+
+// Travas próprias do formato balança (somam às de sempre): estrutura, equilíbrio entre os lados e o dado de cada cartão.
+function travasBalanca(roteiro, noticias) {
+  const alertas = [];
+  const cenas = roteiro.cenas || [];
+  const papeis = cenas.map(c => c.papel).join(',');
+  if (papeis !== 'fato,a,b') alertas.push('formato balança: as partes têm de ser fato, quem defende e quem critica (veio: ' + (papeis || 'nada') + ')');
+  const a = cenas.find(c => c.papel === 'a'), b = cenas.find(c => c.papel === 'b');
+  if (a && b) {
+    // o canal não toma lado: tempo parecido para os dois (até 25% de diferença)
+    const pa = palavras(a.fala), pb = palavras(b.fala);
+    if (Math.max(pa, pb) > Math.min(pa, pb) * 1.25 + 2) alertas.push('lados desequilibrados: quem defende tem ' + pa + ' palavras e quem critica ' + pb + ' (o ideal é diferença de até 25%)');
+    for (const [nome, l] of [['quem defende', a], ['quem critica', b]]) {
+      if (!String(l.tela || '').trim()) alertas.push(nome + ': cartão sem argumento');
+      // o número do cartão tem de aparecer nas matérias do tema
+      const n = (noticias || []).find(x => x.n === Number(l.noticia));
+      const nasFontes = numeros(((n && n.fontes) || []).map(f => f.titulo + ' ' + f.trecho + ' ' + (f.completo || '')).join(' '));
+      for (const v of numeros(l.destaque)) if (!nasFontes.has(v)) alertas.push(nome + ': o número ' + v + ' do cartão não aparece nas matérias: confira');
+    }
+  }
+  if (!String(roteiro.pergunta_curta || '').trim()) alertas.push('falta a pergunta fixa do topo');
+  else if (String(roteiro.pergunta_curta).length > 34) alertas.push('pergunta fixa longa (' + String(roteiro.pergunta_curta).length + ' letras; até 30)');
+  if (!/comenta sim ou n[aã]o/i.test(roteiro.fechamento_fala || '')) alertas.push('o fim não pede "Comenta sim ou não"');
+  return alertas;
 }
 
 // ------------------------------------------------------------------ legenda de cada rede
@@ -335,7 +379,8 @@ function legendaRede(pauta, rede) {
   const fontes = fontesDoGiro(pauta);
   if (rede === 'youtube') { linhas.push('Fontes:'); for (const f of fontes) linhas.push('• ' + nomeVeiculo(f.dominio) + ' — ' + f.url); }
   else linhas.push('Fontes: ' + [...new Set(fontes.map(f => nomeVeiculo(f.dominio)))].join(', '));
-  linhas.push('', (REDES_SEM_MARCA_IA.includes(rede) ? AVISO_IA_META + ' ' : '') + AVISO_IA, '', hashtagsFinais(k.hashtags).join(' '));
+  const aviso = k.formato === 'balanca' ? AVISO_IA.replace(' Imagens ilustrativas.', '') : AVISO_IA;
+  linhas.push('', (REDES_SEM_MARCA_IA.includes(rede) ? AVISO_IA_META + ' ' : '') + aviso, '', hashtagsFinais(k.hashtags).join(' '));
   let texto = linhas.join('\n');
   if (rede === 'youtube') texto = texto.replace(/[<>]/g, '');   // o YouTube recusa descrição com < ou >
   return texto.slice(0, LIMITE_LEGENDA[rede] || 2200);
@@ -345,5 +390,6 @@ module.exports = {
   norm, palavras, host, limpa, naoConta, ehOficial, ehReconhecido, RECONHECIDOS, grupoSite, nomeVeiculo, emPortugues, chaves, mesmoAssunto, relevantes,
   dec, lerRss, naoENoticia, intercalar, STATUS, aplicarRegras, fontesUsadas, escolherNoticias,
   PALAVRAS_POR_SEG, FECHAMENTO_FALA, FECHAMENTO_TELA, SERIES, serieDaEdicao, nomeDoCanal, estimarDuracao, numeros, travas,
+  ladoQueFalta, travasBalanca,
   legendaRede, hashtagsFinais, fontesDoGiro, fontesParaMostrar, AVISO_IA, AVISO_IA_META,
 };

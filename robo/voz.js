@@ -185,6 +185,8 @@ async function gerarKokoro(blocos, cfg, pasta, voz) {
 // blocos = [{ texto }] → { audios: [{ destino, duracao }], motor: 'texto para mostrar no Telegram' }
 // Se o Gemini falhar, usa o Kokoro e conta o motivo (o vídeo nunca deixa de sair por causa da voz).
 async function gerar(blocos, cfg, pasta) {
+  // formato balança (08/12/2026): blocos com "voz" ('a' = quem defende, 'b' = quem critica) saem com outra voz
+  if (blocos.some(b => b.voz)) return gerarPorVoz(blocos, cfg, pasta);
   if ((cfg.voz_motor || 'gemini') === 'gemini') {
     try {
       const audios = await gerarGemini(blocos, cfg, pasta);
@@ -198,5 +200,37 @@ async function gerar(blocos, cfg, pasta) {
   return { audios: await gerarKokoro(blocos, cfg, pasta), motor: 'Kokoro (' + (cfg.voz || 'pf_dora') + ')' };
 }
 
-module.exports = { gerar, gerarGemini, pedidoGemini, gerarKokoro, cortarBlocos, escolherCortes, lerSilencios, frases, dividirLegenda,
+// Uma gravação por voz (a narradora junta abertura, fato e fim num pedido só; cada lado é um pedido): 3 pedidos por vídeo.
+// Os áudios voltam na ordem dos blocos. Se o Gemini falhar em qualquer voz, o vídeo inteiro sai com o Kokoro (2 vozes).
+function gruposDeVoz(blocos) {
+  const grupos = new Map();
+  blocos.forEach((b, i) => { const k = b.voz || 'narradora'; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(i); });
+  return grupos;   // Map: voz → índices dos blocos (puro, testável)
+}
+async function gerarPorVoz(blocos, cfg, pasta) {
+  const grupos = gruposDeVoz(blocos);
+  const gravarTudo = async (motor, nomeDe) => {
+    const audios = new Array(blocos.length);
+    for (const [chave, idx] of grupos) {
+      const sub = path.join(pasta, 'voz-' + chave);
+      fs.mkdirSync(sub, { recursive: true });
+      const feitos = await motor(idx.map(i => blocos[i]), cfg, sub, nomeDe(chave));
+      idx.forEach((i, j) => { audios[i] = feitos[j]; });
+    }
+    return audios;
+  };
+  const lados = cfg.vozes_lados || {}, ladosK = cfg.vozes_lados_kokoro || {};
+  const nomes = [cfg.voz_gemini || 'Kore', lados.a || 'Charon', lados.b || 'Aoede'].join(', ');
+  if ((cfg.voz_motor || 'gemini') === 'gemini') {
+    try {
+      return { audios: await gravarTudo(gerarGemini, k => k === 'narradora' ? undefined : lados[k]), motor: 'Gemini (' + nomes + ')' };
+    } catch (e) {
+      c.log('voz do Gemini falhou, usando o Kokoro: ' + e.message);
+      return { audios: await gravarTudo(gerarKokoro, k => k === 'narradora' ? undefined : ladosK[k]), motor: 'Kokoro (reserva: ' + e.message.slice(0, 120) + ')' };
+    }
+  }
+  return { audios: await gravarTudo(gerarKokoro, k => k === 'narradora' ? undefined : ladosK[k]), motor: 'Kokoro (vozes por lado)' };
+}
+
+module.exports = { gerar, gruposDeVoz, gerarGemini, pedidoGemini, gerarKokoro, cortarBlocos, escolherCortes, lerSilencios, frases, dividirLegenda,
   repartirDuracao, baixarModelo, caminhos, PASTA_MODELO, PALAVRAS_MAX };

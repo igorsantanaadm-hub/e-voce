@@ -1,0 +1,364 @@
+{
+  "id": "E261208-2",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "O mistério do pó de café gourmet que sumiu da cozinha",
+  "template": "quem_esta_errado",
+  "criada_em": "2026-12-08T23:44:19.695Z",
+  "status": "video_aprovado",
+  "aprovada_em": "2026-12-08T23:44:19.695Z",
+  "producao_pedida": "2026-12-08T23:44:19.695Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-09T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-09T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "O mistério do pó de café gourmet que sumiu da cozinha",
+    "capa": "O CAFÉ ESPECIAL",
+    "elenco": [
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "julia",
+        "nome": "Júlia"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "fala",
+        "texto": "Júlia, você usou todo o meu pó de café gourmet de novo?",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "dupla"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Usei sim, Marcos! Você não ajuda nas compras do mês faz tempo.",
+        "quem": "julia",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "bravo"
+          }
+        ],
+        "plano": "dupla"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Mas esse café foi presente do meu chefe! Era super especial!",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "surpreso"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "E a conta de luz que eu paguei sozinha também era especial?",
+        "quem": "julia",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "bravo"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Eles dividem o aluguel e as contas.",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "neutro"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "aberto",
+        "destaque": "CONTAS DIVIDIDAS"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Uma coisa não tem nada a ver com a outra! Podia ter pedido!",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "bravo"
+          }
+        ],
+        "plano": "dupla"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Eu te mandei mensagem ontem avisando que o café tinha acabado!",
+        "quem": "julia",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "surpreso"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "bravo"
+          }
+        ],
+        "plano": "dupla"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Só que tinha um detalhe...",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "neutro"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Peraí... o pacote gourmet tá fechado no fundo da gaveta!",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "surpreso"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "surpreso"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Ué... então qual pó de café eu usei hoje cedo?",
+        "quem": "julia",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "surpreso"
+          }
+        ],
+        "plano": "dupla"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Você usou o descafeinado velho da minha mãe que tava vencido!",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos",
+          "julia"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "surpreso"
+          },
+          {
+            "personagem": "julia",
+            "expressao": "triste"
+          }
+        ],
+        "plano": "dupla"
+      }
+    ],
+    "pergunta": {
+      "fala": "Quem está errado? Comenta, e não vale mentir.",
+      "opcoes": [
+        "Marcos",
+        "Júlia"
+      ]
+    },
+    "descricao": "Marcos acusou Júlia de usar seu café gourmet caro sem avisar. Mas a verdade surpreendeu os dois.",
+    "hashtags": [
+      "debates",
+      "cotidiano",
+      "historias",
+      "relacionamento"
+    ],
+    "capa_caixa": "QUEM TÁ ERRADO?",
+    "template": "quem_esta_errado",
+    "gancho_fala": "Júlia, você usou todo o meu pó de café gourmet de novo?",
+    "duracao_estimada": 46
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-08T23:44:19.695Z",
+      "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-08T23:48:26.388Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-08T23:48:26.391Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-08T23:48:26.394Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-08T23:48:40.988Z",
+      "acao": "agendado para 2026-12-09T15:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-08T23:48:44.402Z",
+      "acao": "youtube agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-08T23:48:44.961Z",
+      "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-09T15:01:47.386Z",
+      "acao": "publicado no instagram"
+    },
+    {
+      "ts": "2026-12-09T15:01:58.318Z",
+      "acao": "publicado no facebook"
+    }
+  ],
+  "video": {
+    "produzido_em": "2026-12-08T23:48:26.388Z",
+    "duracao": 51.933333,
+    "tamanho_mb": 5.2,
+    "file_id": "BAACAgEAAxkDAANUaxiXSU1oIbm3wxaF1_62_q_xnw0AAusJAAICfsBEqVOTAAFw78LXPQQ",
+    "telegram_msg": 84,
+    "prompts": [],
+    "minutos_producao": 1.8,
+    "voz": "Edge (grátis)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-08T23:48:26.391Z"
+  },
+  "mensagens": [
+    84
+  ],
+  "buffer_auto": {
+    "youtube": {
+      "id": "6b18975cef56412b62a6803b",
+      "quando": "2026-12-09T15:00:00.000Z",
+      "conta": "E Você?",
+      "criado_em": "2026-12-08T23:48:44.402Z"
+    },
+    "tiktok": {
+      "id": "6b18975cc3b2b8bca2ffbd09",
+      "quando": "2026-12-09T15:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-08T23:48:44.961Z"
+    }
+  },
+  "redes": {
+    "instagram": {
+      "id": "18046798277842062",
+      "permalink": "https://www.instagram.com/reel/Dgu2ipehvP0/",
+      "quando": "2026-12-09T15:01:41+0000"
+    },
+    "facebook": {
+      "id": "1507067124621777",
+      "permalink": "https://www.facebook.com/reel/1507067124621777/",
+      "quando": "2026-12-09T15:01:58.318Z"
+    }
+  }
+}

@@ -150,7 +150,38 @@ async function pesquisarNoticia(cfg, x) {
   return lista.slice(0, 9).map((f, i) => Object.assign(f, { n: i + 1, completo: i < (cfg.materias_texto_completo || 3) ? f.completo : '' }));
 }
 
+// Formato balança (08/12/2026): o debate só sai com OS DOIS lados. Se a checagem achou um lado só, o robô procura o
+// outro de propósito (1 busca a mais na Tavily: 1 a 2 créditos) e checa de novo. Não achou? O tema fica de fora
+// ("só um lado") e a rodada segue para o próximo tema, como sempre (decisão do Igor: trocar de tema).
+// As matérias novas entram na MESMA lista de fontes (quem chamou fica com elas: aparecem nas fontes do vídeo).
 async function checar(cfg, x, fontes) {
+  let k = await checarUmaVez(cfg, x, fontes);
+  if (cfg.formato !== 'balanca' || k.veredito !== 'PASSA') return k;
+  const falta = r.ladoQueFalta(k);
+  if (!falta) return k;
+  c.log('  só um lado registrado (falta quem ' + (falta === 'a' ? 'defende' : 'critica') + '): procurando o outro lado');
+  const novas = await buscarOutroLado(cfg, x, fontes, falta);
+  if (novas) k = await checarUmaVez(cfg, x, fontes);
+  if (k.veredito === 'PASSA' && r.ladoQueFalta(k)) {
+    k.veredito = 'NÃO PUBLICAR';
+    k.motivo = 'só um lado do debate registrado nas matérias (falta quem ' + (r.ladoQueFalta(k) === 'a' ? 'defende' : 'critica') +
+      ', mesmo procurando de propósito); no formato balança o tema troca. ' + (k.motivo || '');
+  }
+  return k;
+}
+
+// Uma busca a mais, mirando o lado que falta. Devolve quantas matérias novas entraram na lista.
+async function buscarOutroLado(cfg, x, fontes, falta) {
+  const termo = (x.assunto || x.titulo) + (falta === 'b' ? ' críticas contra' : ' defensores a favor');
+  const urls = new Set(fontes.map(f => f.url));
+  const novas = r.relevantes(await s.pesquisar(termo, cfg).catch(() => []), x.titulo + ' ' + x.assunto)
+    .filter(f => !urls.has(f.url)).slice(0, 3);
+  for (const [i, f] of novas.entries()) fontes.push(Object.assign(f, { n: fontes.length + 1, completo: i < 2 ? f.completo : '' }));
+  c.log('  busca do outro lado: ' + novas.length + ' matéria(s) nova(s)');
+  return novas.length;
+}
+
+async function checarUmaVez(cfg, x, fontes) {
   const texto = fontes.map(f => '[' + f.n + '] ' + (r.ehOficial(f.dominio) ? 'OFICIAL ' : '') + (f.manchete ? 'SÓ MANCHETE ' : '') + f.dominio +
     (f.data ? ' (' + f.data + ')' : '') + ' — ' + f.titulo + (f.manchete ? '' : '\n' + (f.completo || f.trecho))).join('\n\n');
   const schema = { type: 'OBJECT', properties: {
@@ -158,12 +189,17 @@ async function checar(cfg, x, fontes) {
       texto: { type: 'STRING' }, status: { type: 'STRING', enum: r.STATUS }, fontes: { type: 'ARRAY', items: { type: 'INTEGER' } },
     }, required: ['texto', 'status', 'fontes'] } },
     fato_central: { type: 'STRING' }, ressalvas: { type: 'STRING' }, lados: { type: 'STRING' }, data_do_fato: { type: 'STRING' },
+    lado_a: LADO, lado_b: LADO,
     veredito: { type: 'STRING', enum: ['PASSA', 'NÃO PUBLICAR'] }, motivo: { type: 'STRING' },
-  }, required: ['afirmacoes', 'fato_central', 'ressalvas', 'lados', 'data_do_fato', 'veredito', 'motivo'] };
+  }, required: ['afirmacoes', 'fato_central', 'ressalvas', 'lados', 'lado_a', 'lado_b', 'data_do_fato', 'veredito', 'motivo'] };
   const pedido = 'HOJE: ' + c.dataBR() + '\nMANCHETE: ' + x.titulo + ' (' + x.veiculo + ')\nAssunto: ' + x.assunto + '\n\nMATÉRIAS ENCONTRADAS:\n' + texto;
   return r.aplicarRegras(await s.gemini(cfg, P.CHECAGEM, pedido, schema, 0.1, 'Checagem'), fontes, cfg.veiculos_extras || [],
     cfg.veiculos_reconhecidos_minimo != null ? cfg.veiculos_reconhecidos_minimo : 1);
 }
+
+// cada lado do debate, como a checagem devolve (formato balança)
+const LADO = { type: 'OBJECT', properties: { quem: { type: 'STRING' }, argumento: { type: 'STRING' }, dado: { type: 'STRING' },
+  fontes: { type: 'ARRAY', items: { type: 'INTEGER' } } }, required: ['quem', 'argumento', 'dado', 'fontes'] };
 
 // ------------------------------------------------------------------ 4. roteiro do giro
 function blocoNoticias(noticias) {
@@ -172,11 +208,15 @@ function blocoNoticias(noticias) {
     return 'NOTÍCIA ' + n.n + ' [' + n.editoria + ']: ' + k.fato_central +
       '\nConfirmado:\n' + k.afirmacoes.filter(a => a.status === 'CONFIRMADO').map(a => '- ' + a.texto).join('\n') +
       (k.ressalvas ? '\nRessalvas (não afirme o contrário): ' + k.ressalvas : '') +
-      (k.lados ? '\nLados registrados: ' + k.lados : '') + (k.data_do_fato ? '\nQuando: ' + k.data_do_fato : '');
+      (k.lados ? '\nLados registrados: ' + k.lados : '') +
+      [['A (quem defende)', k.lado_a], ['B (quem critica)', k.lado_b]].filter(([, l]) => l && l.argumento)
+        .map(([nome, l]) => '\nLado ' + nome + ': ' + (l.quem ? l.quem + ': ' : '') + l.argumento + (l.dado ? ' | dado: ' + l.dado : '')).join('') +
+      (k.data_do_fato ? '\nQuando: ' + k.data_do_fato : '');
   }).join('\n\n');
 }
 
 async function escrever(cfg, noticias, edicao, extra) {
+  if (cfg.formato === 'balanca') return escreverBalanca(cfg, noticias, edicao, extra);
   const schema = { type: 'OBJECT', properties: {
     gancho_fala: { type: 'STRING' }, gancho_tela: { type: 'STRING' },
     cenas: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
@@ -192,6 +232,47 @@ async function escrever(cfg, noticias, edicao, extra) {
   const sistema = P.ROTEIRO.replace('{MIN}', cfg.duracao_min_seg || 30).replace('{MAX}', cfg.duracao_max_seg || 75)
     .replace('{NMIN}', Math.min(cfg.noticias_minimo || 3, nmax)).replace('{NMAX}', nmax);
   return arrumarRoteiro(await s.gemini(cfg, sistema, pedido, schema, 0.6, 'Roteiro'), noticias, serie, cfg.cenas_por_noticia || 1);
+}
+
+// Formato balança (08/12/2026): pergunta → fato → quem defende → quem critica → voto. A IA escreve; o código arruma
+// tudo no MESMO formato de roteiro do resto do robô (gancho, cenas, fechamento), para voz, revisor e publicação seguirem iguais.
+async function escreverBalanca(cfg, noticias, edicao, extra) {
+  const S = { type: 'STRING' };
+  const lado = { type: 'OBJECT', properties: { fala: S, argumento: S, valor: S, rotulo_valor: S, quando_valor: S, fonte: S },
+    required: ['fala', 'argumento', 'valor', 'rotulo_valor', 'quando_valor', 'fonte'] };
+  const schema = { type: 'OBJECT', properties: {
+    noticia: { type: 'INTEGER' }, gancho_fala: S, gancho_tela: S, pergunta_curta: S,
+    fato: { type: 'OBJECT', properties: { fala: S, fonte: S, marcos: { type: 'ARRAY', items: { type: 'OBJECT',
+      properties: { data: S, texto: S, quando: S }, required: ['data', 'texto', 'quando'] } } }, required: ['fala', 'fonte', 'marcos'] },
+    lado_a: lado, lado_b: lado, voto_fala: S,
+    titulo: S, descricao: S, pergunta: S, hashtags: { type: 'ARRAY', items: S },
+  }, required: ['noticia', 'gancho_fala', 'gancho_tela', 'pergunta_curta', 'fato', 'lado_a', 'lado_b', 'voto_fala', 'titulo', 'descricao', 'pergunta', 'hashtags'] };
+  const pedido = 'DEBATE DO DIA de ' + c.dataBR(edicao ? new Date(edicao.publicar_em) : new Date()) + '\n\n' + blocoNoticias(noticias) + (extra ? '\n\n' + extra : '');
+  const sistema = P.ROTEIRO_BALANCA.replace('{MIN}', cfg.duracao_min_seg || 30).replace('{MAX}', cfg.duracao_max_seg || 50);
+  return arrumarRoteiroBalanca(await s.gemini(cfg, sistema, pedido, schema, 0.6, 'Roteiro'), noticias);
+}
+
+// Puro, testável: a resposta da IA vira o roteiro de sempre, com o "papel" de cada parte e os dados de cada cartão.
+function arrumarRoteiroBalanca(k, noticias) {
+  const tema = noticias.find(n => n.n === Number(k.noticia)) || noticias[0] || {};
+  const limpa = (x, max) => String(x || '').trim().slice(0, max);
+  const base = { noticia: tema.n, editoria: tema.editoria || '', imagens: [], imagem_prompt: '', imagem_ia: '' };
+  const f = k.fato || {};
+  const cartao = (l, papel) => Object.assign({}, base, { papel, fala: limpa(l && l.fala, 400), tela: limpa(l && l.argumento, 60),
+    destaque: limpa(l && l.valor, 12), rotulo_valor: limpa(l && l.rotulo_valor, 70), quando_valor: limpa(l && l.quando_valor, 20),
+    fonte_tela: limpa(l && l.fonte, 50) });
+  const cenas = [
+    Object.assign({}, base, { papel: 'fato', fala: limpa(f.fala, 400), tela: 'O fato', destaque: '', fonte_tela: limpa(f.fonte, 50),
+      marcos: (f.marcos || []).slice(0, 3).map(m => ({ data: limpa(m.data, 10), texto: limpa(m.texto, 40), quando: limpa(m.quando, 20) })) }),
+    cartao(k.lado_a, 'a'), cartao(k.lado_b, 'b'),
+  ];
+  let voto = limpa(k.voto_fala, 160);
+  if (!/comenta sim ou n[aã]o/i.test(voto)) voto = (voto ? voto + ' ' : '') + 'Comenta sim ou não.';
+  const roteiro = { formato: 'balanca', gancho_fala: limpa(k.gancho_fala, 200), gancho_tela: limpa(k.gancho_tela, 80),
+    pergunta_curta: limpa(k.pergunta_curta, 40), cenas, fechamento_fala: voto, fechamento_tela: limpa(k.pergunta_curta, 40),
+    serie: 'Debate do dia', titulo: limpa(k.titulo, 100), descricao: limpa(k.descricao, 400), pergunta: limpa(k.pergunta, 120),
+    hashtags: (k.hashtags || []).slice(0, 4) };
+  return r.nomeDoCanal(roteiro);
 }
 
 // O código confere o que a IA devolveu (puro, testável): só notícias que existem, sem repetir, na ordem de impacto
@@ -484,6 +565,6 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { arrumarRoteiro, separarNoticias, principal, coletar, formatarPauta, escrever, revisar, refazerRoteiro, assuntosUsados, proximoNumero, ordemDeChecagem, jaTemGiro, blocoNoticias,
+module.exports = { arrumarRoteiro, arrumarRoteiroBalanca, separarNoticias, principal, coletar, formatarPauta, escrever, revisar, refazerRoteiro, assuntosUsados, proximoNumero, ordemDeChecagem, jaTemGiro, blocoNoticias,
   // usados pela pauta sob encomenda (encomenda.js)
   lerPautas, edicaoLivre, triagem, pesquisarNoticia, checar, noticiaAprovada, montarGiro, registrosDoGiro, gravarRegistros, passarNoRevisor, aprovarPeloRevisor, descartarPeloEditor };

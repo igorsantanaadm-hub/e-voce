@@ -7,7 +7,7 @@ com o Jararaca e o Sabia Não? tudo o que usa a mesma conta ou a mesma chave. Es
 |---|---|---|---|---|
 | Telegram (bot próprio) | grátis | sem limite prático | — | 24/11/2026 |
 | Gemini (texto) | grátis, chave compartilhada | cota por minuto e por dia do modelo | ~12 chamadas por edição (triagem, até 8 checagens, roteiro, revisão) + agente revisor 1 a 7 (leitura final; cada correção = roteiro + revisão + leitura) ≈ 27 a 40/dia; e o revisor ASSISTE cada vídeo (1 chamada com o vídeo + 1 a mais se refizer) | 30/11/2026 |
-| Gemini TTS (voz principal) | grátis, mesma chave | cota não publicada (relatos de ~10 pedidos/dia) | 2 por dia (1 por vídeo); se acabar, o Kokoro grava | 24/11/2026 |
+| Gemini TTS (voz principal) | grátis, mesma chave | cota não publicada (relatos de ~10 pedidos/dia) | formato balança (08/12/2026): **3 por debate** (narradora + 1 voz por lado), mais as repetições se o editor refizer; se acabar, o Kokoro grava | 24/11/2026 |
 | Gemini (arquivos: vídeo para o revisor) | grátis, mesma chave | até 20 GB guardados por projeto, cada arquivo some em 48 h (o robô apaga na hora) | 2 a 4 vídeos/dia de ~1 min (vídeo conta ~300 tokens por segundo na cota de texto) | 30/11/2026 |
 | **Groq** (reserva da IA) | grátis, sem cartão (console.groq.com) | por modelo: ~30 pedidos/min, 1.000/dia, 8.000 tokens/min, 200 mil tokens/dia (gpt-oss-120b; dez/2026) | só quando o Gemini falha: até ~40 chamadas no dia ruim; quadros do vídeo: 1 chamada por notícia (qwen3.8-27b, 3 imagens) | 01/12/2026 |
 | Kokoro (voz reserva) | grátis (licença Apache) | roda no servidor do Actions (modelo em cache) | reserva do debate e, desde 09/12/2026, das histórias | 24/11/2026 |

@@ -1076,6 +1076,7 @@ import('../cloudflare/largada.mjs').then(L => {
     assert.strictEqual(L.largadaVencida('05:37', ms('2026-12-02T08:40:00Z'), v), null);
     assert.strictEqual(L.largadaVencida('05:37', ms('2026-12-02T09:17:00Z')), null);
   });
+  testesBalanca();
   return filmagemComDefeito();
 }).then(() => {
   return testesConferencia();
@@ -1084,6 +1085,95 @@ import('../cloudflare/largada.mjs').then(L => {
 }).then(() => {
   console.log('\n' + n + ' testes passaram.');
 }).catch(e => { console.error(e); process.exit(1); });
+
+// ------------------------------------------------------------------ formato balança (08/12/2026)
+function testesBalanca() {
+  // o tema das bets, com os dois lados registrados na checagem
+  const fontesBets = [fonte(1, 'agenciabrasil.ebc.com.br', 'MP proíbe bets', 'Sites saem do ar em 6 de outubro. O Congresso tem 120 dias para votar.'),
+    fonte(2, 'agenciagov.ebc.com.br', 'Lula assina MP', 'Atendimentos por jogo no SUS cresceram cerca de 140% entre 2018 e 2025.'),
+    fonte(3, 'em.com.br', 'Proibição das bets', 'Mercado ilegal já tinha mais de 40% das apostas.')];
+  const tema = noticiaTeste(1, 'economia', 'Proibição das apostas online', fontesBets);
+  const ladoA = { quem: 'o governo', argumento: 'é caso de saúde pública', dado: '140%', fontes: [2] };
+  const ladoB = { quem: 'críticos', argumento: 'a aposta mudou de endereço', dado: '40%', fontes: [3] };
+  const respostaIA = { noticia: 1, gancho_fala: 'As bets foram proibidas no Brasil. Foi a decisão certa? Escolhe um lado e fica até o fim.',
+    gancho_tela: 'Proibir as bets foi a decisão *certa*?', pergunta_curta: 'Proibir as bets foi certo?',
+    fato: { fala: 'Desde seis de outubro, sites de apostas estão fora do ar. O Congresso tem cento e vinte dias para votar.', fonte: 'Agência Brasil',
+      marcos: [{ data: '06/10', texto: 'Sites fora do ar', quando: 'Desde' }, { data: '120 dias', texto: 'Prazo para votar', quando: 'cento' }] },
+    lado_a: { fala: 'Quem defende fala em saúde. Segundo o governo, os atendimentos por jogo no SUS cresceram cento e quarenta por cento.',
+      argumento: 'É caso de saúde pública', valor: '+140%', rotulo_valor: 'atendimentos por jogo no SUS', quando_valor: 'cento', fonte: 'Governo federal' },
+    lado_b: { fala: 'Quem critica diz que a aposta mudou de endereço. Mais de quarenta por cento das apostas já eram em sites ilegais.',
+      argumento: 'A aposta mudou de endereço', valor: '+ de 40%', rotulo_valor: 'das apostas em sites ilegais', quando_valor: 'quarenta', fonte: 'Levantamento BNLData' },
+    voto_fala: 'Agora é com você. Proibir as bets foi certo?', titulo: 'Proibir as bets foi a decisão certa? | E Você?',
+    descricao: 'As bets foram proibidas.', pergunta: 'Proibir as bets foi certo? Comenta SIM ou NÃO 👇', hashtags: ['bets', 'apostas'] };
+
+  t('balança: o config.yml liga o formato novo, com uma voz para cada lado', () => {
+    assert.strictEqual(cfgReal.formato, 'balanca');
+    assert.ok(cfgReal.vozes_lados.a && cfgReal.vozes_lados.b && cfgReal.vozes_lados.a !== cfgReal.vozes_lados.b);
+    assert.ok(cfgReal.duracao_max_seg <= 50);
+  });
+  t('balança: o tema só sai com os dois lados (argumento + matéria que existe)', () => {
+    assert.strictEqual(r.ladoQueFalta({ lado_a: ladoA, lado_b: ladoB }), '');
+    assert.strictEqual(r.ladoQueFalta({ lado_a: ladoA, lado_b: { argumento: '', fontes: [] } }), 'b');
+    assert.strictEqual(r.ladoQueFalta({ lado_a: { argumento: 'x', fontes: [] }, lado_b: ladoB }), 'a');
+    assert.strictEqual(r.ladoQueFalta({}), 'a');
+    // a regra do código apaga fonte inventada (matéria 9 não existe): o lado fica sem fonte e o tema não passa
+    const k = r.aplicarRegras({ afirmacoes: [{ texto: 'MP proíbe bets', status: 'CONFIRMADO', fontes: [1, 2] }], veredito: 'PASSA',
+      lado_a: ladoA, lado_b: { quem: 'x', argumento: 'y', dado: '', fontes: [9] } }, fontesBets);
+    assert.deepStrictEqual(k.lado_b.fontes, []);
+    assert.strictEqual(r.ladoQueFalta(k), 'b');
+  });
+  const rot = pa.arrumarRoteiroBalanca(JSON.parse(JSON.stringify(respostaIA)), [tema]);
+  t('balança: a resposta da IA vira o roteiro de sempre (pergunta, fato, quem defende, quem critica, voto)', () => {
+    assert.strictEqual(rot.formato, 'balanca');
+    assert.deepStrictEqual(rot.cenas.map(x => x.papel), ['fato', 'a', 'b']);
+    assert.ok(rot.cenas.every(x => x.noticia === 1 && x.editoria === 'economia'));
+    assert.strictEqual(rot.cenas[1].tela, 'É caso de saúde pública');
+    assert.strictEqual(rot.cenas[2].destaque, '+ de 40%');
+    assert.strictEqual(rot.cenas[0].marcos.length, 2);
+    assert.ok(/Comenta sim ou não\.$/.test(rot.fechamento_fala), 'o fim sempre pede o voto');
+    assert.strictEqual(rot.fechamento_tela, 'Proibir as bets foi certo?');
+  });
+  t('balança: travas conferem o equilíbrio entre os lados e o número de cada cartão', () => {
+    const limpo = r.travasBalanca(rot, [tema]);
+    assert.deepStrictEqual(limpo, []);
+    const torto = JSON.parse(JSON.stringify(rot));
+    torto.cenas[1].fala += ' E ainda tem muito mais coisa para falar sobre esse lado, com outros dados e outros argumentos que ninguém ouviu.';
+    torto.cenas[2].destaque = '+ de 70%';
+    const al = r.travasBalanca(torto, [tema]);
+    assert.ok(al.some(a => a.includes('desequilibrados')), al.join(' | '));
+    assert.ok(al.some(a => a.includes('70')), al.join(' | '));
+    assert.ok(r.travasBalanca(Object.assign({}, rot, { cenas: rot.cenas.slice(0, 2) }), [tema]).some(a => a.includes('fato, quem defende e quem critica')));
+    // a abertura com a pergunta pode ter até 18 palavras (a regra de 9 é do formato antigo)
+    assert.ok(!r.travas(rot, [tema], cfgReal).some(a => a.includes('abertura longa')));
+  });
+  t('balança: cada lado sai com a sua voz; a narradora junta abertura, fato e fim', () => {
+    const blocos = pr.montarBlocos(rot);
+    assert.deepStrictEqual(blocos.map(b => b.voz || '-'), ['-', '-', 'a', 'b', '-']);
+    const g = vz.gruposDeVoz(blocos);
+    assert.deepStrictEqual([...g.entries()], [['narradora', [0, 1, 4]], ['a', [2]], ['b', [3]]]);
+  });
+  t('balança: as páginas de cada parte saem com pergunta fixa, cartões e balança', () => {
+    const bz = require('./balanca');
+    const leg = [{ inicio: 0, fim: 3, palavras: [{ p: 'Quem', inicio: 0, fim: .5 }, { p: 'defende', inicio: .5, fim: 1 }] }];
+    const dados = papel => ({ formato: 'balanca', papel, pergunta_curta: 'Proibir as bets foi certo?', duracaoVideo: 40, marcos: rot.cenas[0].marcos,
+      tela: papel === 'a' ? 'É caso de *saúde* pública' : 'Proibir as bets?', destaque: '+140%', quando_valor: 'cento', fonte: 'Governo federal' });
+    const pags = [['gancho', ''], ['cena', 'fato'], ['cena', 'a'], ['cena', 'b'], ['fechamento', '']]
+      .map(([tipo, papel]) => bz.htmlBalanca({ tipo, duracao: 8, inicioGlobal: 4, legendas: leg, dados: dados(papel) }));
+    for (const h of pags) assert.ok(h.includes('Proibir as bets foi certo?') && h.includes('window.setT') && !h.includes('<script>window.C={"papel":""'));
+    assert.ok(pags[0].includes('id="sim"') && pags[0].includes('id="nao"'));
+    assert.ok(pags[1].includes('id="m1"') && pags[1].includes('120 dias'));
+    assert.ok(pags[2].includes('id="card"') && pags[2].includes('+140%') && pags[2].includes('id="viga"'));
+    assert.ok(pags[2].includes('<span class="bz-mark">saúde</span>'));
+    assert.ok(pags[4].includes('Comenta') && !pags[4].includes('Amanhã'), 'sem promessa de resultado (o robô ainda não conta os votos)');
+    // pelo htmlAnimado (o caminho da filmagem) também chega à página da balança
+    assert.ok(v.htmlAnimado({ tipo: 'gancho', duracao: 5, legendas: leg, dados: dados('') }).includes('bz-perg'));
+  });
+  t('balança: legenda da rede sem "imagens ilustrativas" (o vídeo não tem foto)', () => {
+    const p = pautaTeste();
+    const ig = r.legendaRede(Object.assign({}, p, { roteiro: Object.assign({}, p.roteiro, { formato: 'balanca' }) }), 'instagram');
+    assert.ok(!ig.includes('Imagens ilustrativas') && ig.includes('O canal não toma lado'));
+  });
+}
 
 // 04/12/2026: se a filmagem animada falha (cena que não fica pronta, Chrome que não abre), o erro VOLTA para a produção,
 // que monta com as telas paradas. Antes, a queixa do FFmpeg estourava solta e derrubava o robô (sem plano B).
