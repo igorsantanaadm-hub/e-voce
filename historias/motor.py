@@ -160,14 +160,35 @@ def tempos_alinhados(pcm, texto, ini, fim):
     if len(grupos) < 2: return tempos_das_palavras(texto, ini, fim)
     pausas = silencios(pcm, ini, fim)
     pesos = [sum(len(w) + 1 for w in g) for g in grupos]; tot = sum(pesos)
-    folga = max(0.6, (fim - ini) * 0.15)
-    cortes, acumulado, anterior = [], 0, ini
+    escala = max(1.0, (fim - ini) * 0.25)
+    esperados, acumulado = [], 0
     for k in range(len(grupos) - 1):
-        acumulado += pesos[k]
-        esperado = ini + (fim - ini) * acumulado / tot
-        cands = [p for p in pausas if (p[0] + p[1]) / 2 > anterior + 0.15 and abs((p[0] + p[1]) / 2 - esperado) <= folga]
-        melhor = min(cands, key=lambda p: abs((p[0] + p[1]) / 2 - esperado)) if cands else (max(esperado, anterior + 0.15),) * 2
-        cortes.append(melhor); anterior = melhor[1]
+        acumulado += pesos[k]; esperados.append(ini + (fim - ini) * acumulado / tot)
+    # 09/12/2026 (teste com o Gemini): escolher a pausa mais PERTO do esperado errava quando a voz fazia uma pausinha
+    # no meio da frase ("Sete horas... da noite,"). Agora cada vírgula/ponto vai para a pausa que dá mais pontos:
+    # pausa longa vale mais, pausa longe do esperado vale menos, e a ordem é mantida (escolha em conjunto, DP).
+    def nota(p, esp): return (p[1] - p[0]) / (1 + abs((p[0] + p[1]) / 2 - esp) / escala)
+    B, P = len(esperados), len(pausas)
+    melhor = [[0.0] * (P + 1) for _ in range(B + 1)]    # melhor[k][j]: k cortes resolvidos usando as pausas [0, j)
+    escolha = [[None] * (P + 1) for _ in range(B + 1)]
+    for k in range(1, B + 1):
+        for j in range(P + 1):
+            opcoes = [(melhor[k - 1][j], ("nenhuma", j))]                      # este corte fica sem pausa
+            if j > 0:
+                opcoes.append((melhor[k][j - 1], ("pula", j - 1)))             # a pausa j-1 não é de corte
+                opcoes.append((melhor[k - 1][j - 1] + nota(pausas[j - 1], esperados[k - 1]), ("usa", j - 1)))
+            melhor[k][j], escolha[k][j] = max(opcoes, key=lambda o: o[0])
+    usada, k, j = [None] * B, B, P
+    while k > 0:
+        tipo, jj = escolha[k][j]
+        if tipo == "usa": usada[k - 1] = pausas[jj]; k -= 1; j = jj
+        elif tipo == "pula": j = jj
+        else: k -= 1
+    cortes, anterior = [], ini
+    for k in range(B):
+        c = usada[k] or (max(esperados[k], anterior + 0.15),) * 2
+        if c[0] < anterior: c = (anterior + 0.15,) * 2
+        cortes.append(c); anterior = c[1]
     out, comeco = [], ini
     for k, g in enumerate(grupos):
         final = cortes[k][0] if k < len(cortes) else fim
