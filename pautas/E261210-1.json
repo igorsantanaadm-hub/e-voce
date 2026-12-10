@@ -173,6 +173,14 @@
     {
       "ts": "2026-12-10T03:37:45.633Z",
       "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-10T15:02:14.703Z",
+      "acao": "publicado no instagram"
+    },
+    {
+      "ts": "2026-12-10T15:02:20.902Z",
+      "acao": "publicado no facebook"
     }
   ],
   "video": {
@@ -192,7 +200,6 @@
   "mensagens": [
     106
   ],
-  "agendado": "2026-12-10T15:00:00.000Z",
   "buffer_auto": {
     "youtube": {
       "id": "6b1a1e88563a660e2796f6ba",
@@ -205,6 +212,18 @@
       "quando": "2026-12-10T15:00:00.000Z",
       "conta": "canalevoce",
       "criado_em": "2026-12-10T03:37:45.633Z"
+    }
+  },
+  "redes": {
+    "instagram": {
+      "id": "18084676079721750",
+      "permalink": "https://www.instagram.com/reel/DgxbY4fOup4/",
+      "quando": "2026-12-10T15:02:08+0000"
+    },
+    "facebook": {
+      "id": "1485294603054193",
+      "permalink": "https://www.facebook.com/reel/1485294603054193/",
+      "quando": "2026-12-10T15:02:20.902Z"
     }
   }
 }
