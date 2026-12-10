@@ -1,0 +1,154 @@
+{
+  "id": "E261210-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Esqueceram de cobrar a comida no restaurante. O que você faria?",
+  "template": "e_se_fosse_voce",
+  "criada_em": "2026-12-10T03:33:07.085Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-10T03:33:07.085Z",
+  "producao_pedida": "2026-12-10T03:33:07.085Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-10T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-10T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Esqueceram de cobrar a comida no restaurante. O que você faria?",
+    "capa": "ERRO NA CONTA",
+    "elenco": [
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "garcom",
+        "nome": "Garçom"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Hora do almoço num restaurante movimentado. Você acabou de comer com o Marcos, seu colega de trabalho, e vocês pediram a conta.",
+        "cenario": "restaurante",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O garçom entrega a folha. Você olha o valor e toma um susto. Os pratos principais sumiram da conta, veio cobrando só os dois sucos.",
+        "cenario": "restaurante",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Caramba, que sorte a nossa! Eles esqueceram de cobrar a comida. Deixa o dinheiro na mesa e vamos embora logo antes que percebam!",
+        "quem": "marcos",
+        "cenario": "restaurante",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você olha pro lado e vê o garçom. Ele tá visivelmente cansado e comenta com o colega que é o primeiro dia dele no teste do emprego.",
+        "cenario": "restaurante",
+        "presentes": [
+          "marcos",
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Tomara que dê tudo certo hoje. Se fechar o caixa errado, o gerente desconta do meu pagamento no fim do dia.",
+        "quem": "garcom",
+        "cenario": "restaurante",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Não viaja! Se você avisar, o gerente vai ver que ele errou de qualquer jeito e pode até mandar o coitado embora na hora!",
+        "quem": "marcos",
+        "cenario": "restaurante",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O garçom se aproxima da sua mesa com a maquininha na mão, esperando o pagamento. O Marcos te dá uma cotovelada pra você ficar quieto.",
+        "cenario": "restaurante",
+        "presentes": [
+          "marcos",
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Se você falar do erro, o garçom pode levar bronca do chefe. Se não falar, ele paga o prejuízo do próprio bolso depois.",
+        "cenario": "restaurante",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "E aí, você avisa o garçom sobre o erro ou paga a conta mais barata e vai embora? Comenta aí!",
+        "cenario": "restaurante",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, você avisa o garçom sobre o erro ou paga a conta mais barata e vai embora? Comenta aí!",
+      "opcoes": [
+        "AVISA SOBRE O ERRO",
+        "PAGA E VAI EMBORA"
+      ]
+    },
+    "descricao": "Você está no restaurante e percebe um erro na conta a seu favor. Avisar o garçom ou ir embora?",
+    "hashtags": [
+      "dilema",
+      "historias",
+      "restaurante",
+      "evoce"
+    ],
+    "capa_caixa": "AVISA OU PAGA?",
+    "template": "e_se_fosse_voce",
+    "gancho_fala": "Hora do almoço num restaurante movimentado. Você acabou de comer com o Marcos, seu colega de trabalho, e vocês pediram a conta.",
+    "duracao_estimada": 81
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-10T03:33:07.085Z",
+      "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    }
+  ]
+}
