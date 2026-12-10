@@ -282,6 +282,7 @@ async function principal() {
     c.log('produzindo ' + pauta.id + ' — ' + pauta.tema);
     const inicio = Date.now();
     const res = await produzir(pauta, pasta);
+    require('./cotas').producao(true);   // vídeo montado: zera as falhas seguidas em dados/cotas.json (a Central lê)
     const minutos = ((Date.now() - inicio) / 60000).toFixed(1);
 
     const legenda = ['🎬 ' + pauta.id + (pauta.tipo === 'historia' ? ' · história desenhada' : ' · giro da ' + ((pauta.edicao && pauta.edicao.nome) || '?')),
@@ -380,6 +381,7 @@ async function principal() {
       await c.dispararWorkflow('producao.yml', {});
     }
   } catch (e) {
+    require('./cotas').producao(false, e);   // vigia de riscos (10/12): a Central conta as produções seguidas que falharam
     await c.avisarErro('produção do vídeo' + (pauta ? ' (' + pauta.id + ')' : ''), e);
     process.exit(1);
   }

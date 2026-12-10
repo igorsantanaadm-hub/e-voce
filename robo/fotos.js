@@ -54,6 +54,7 @@ const reservaDaEditoria = ed => RESERVA_EDITORIA[norm(ed).trim()] || 'newspaper'
 async function pixabay(termo, evitar) {
   const r = await c.buscar('https://pixabay.com/api/?key=' + process.env.PIXABAY_API_KEY + '&q=' + encodeURIComponent(termo) +
     '&image_type=photo&safesearch=true&per_page=30', {}, 30000);
+  require('./cotas').contar('pixabay', 1, require('./cotas').apelido('pixabay', process.env.PIXABAY_API_KEY));   // vigia de riscos (10/12)
   if (!r.ok) throw new Error('Pixabay HTTP ' + r.status);
   const f = sortear(((await r.json()).hits || []).filter(x => !evitar.has('pixabay:' + x.id) && fotoServe(x.tags || '', termo)));
   return f && { id: 'pixabay:' + f.id, url: f.largeImageURL || f.webformatURL, credito: 'Pixabay' + (f.user ? ' / ' + f.user : '') };
@@ -101,6 +102,7 @@ function escolherArquivoDeVideo(arquivos, maxMB = 25) {
 async function pixabayVideo(termo, evitar) {
   const r = await c.buscar('https://pixabay.com/api/videos/?key=' + process.env.PIXABAY_API_KEY + '&q=' + encodeURIComponent(termo) +
     '&video_type=film&safesearch=true&per_page=30', {}, 30000);
+  require('./cotas').contar('pixabay', 1, require('./cotas').apelido('pixabay', process.env.PIXABAY_API_KEY));   // vigia de riscos (10/12)
   if (!r.ok) throw new Error('Pixabay vídeos HTTP ' + r.status);
   const h = sortear(((await r.json()).hits || []).filter(x => !evitar.has('pixabayv:' + x.id) && x.duration >= 5 && fotoServe(x.tags || '', termo)));
   if (!h) return null;

@@ -93,3 +93,8 @@
 - A história E261207-2 (produto vencido) nunca saiu: o editor mandou o vídeo para o Igor, ele aprovou às 8h07 de 08/12 e o robô ficou esperando um 2º clique em "agendar". Venceu às 18h sem sair (o Igor postou à mão no TikTok em 09/12, como teste da conta).
 - Agora, com `revisor: sozinho`, o ✅ Aprovar vídeo também marca `revisor_agendar` e o agendamento automático põe no horário da edição; os botões continuam para mudar. Com o editor desligado, nada muda.
 - Giro 60 e Varzeiro têm o mesmo motor com o mesmo buraco (não mexi: o Giro 60 tem mudança local não salva).
+
+## 10/12/2026 — vigia de riscos: o robô anota as próprias cotas em `dados/cotas.json` [motor]
+- A Central (só lê) passa a avisar antes de faltar vídeo. Novo `robo/cotas.js` (igual no Sabia, Giro 60, VARzeiro e E Você?): conta imagens da conta dividida da Cloudflare (CF_ACCOUNT_ID) (58 neurons por imagem, 10 mil/dia), Gemini texto e voz, Groq, Tavily e Pixabay, e anota `esgotada_em` quando o serviço diz que a cota do dia/mês acabou. As vozes das histórias (modelos TTS só delas) entram na mesma linha "Voz (Gemini TTS)".
+- `producao`: vídeo montado zera `falhas_seguidas`; cada produção que falha soma. Grava sozinho no fim de cada rodada; o `git add ... dados` que já existe leva o arquivo junto. Formato: `central/docs/formatos.md` → "Vigia de riscos".
+- "conta" é um apelido (serviço + 6 letras embaralhadas da chave, ex.: `gemini-3fa9c1`), nunca a chave: chave igual em robôs diferentes = mesmo apelido = a Central mostra a cota dividida. 100 testes.
