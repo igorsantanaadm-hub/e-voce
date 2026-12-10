@@ -17,6 +17,9 @@
 // e o cliques.js grava na próxima rodada dele.
 const path = require('path');
 const c = require('./comum');
+// Vigia de riscos (10/12/2026): a encomenda roda fora da fila "dados" e não salva a pasta dados/; por isso não
+// grava dados/cotas.json (senão o arquivo ficaria alterado no meio do git pull). O gasto dela não entra na conta.
+if (require.main === module) require('./cotas').CONFIG.ligado = false;   // só quando a encomenda é o programa (cliques e pautas também carregam este arquivo)
 const r = require('./regras');
 const s = require('./servicos');
 const P = require('./prompts');
