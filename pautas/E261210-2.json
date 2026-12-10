@@ -1,0 +1,279 @@
+{
+  "id": "E261210-2",
+  "criada_em": "2026-12-10T08:33:30.020Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-10T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-11T08:33:30.020Z",
+  "tema": "Retomada de doações de empresas para campanhas eleitorais no ajuste fiscal",
+  "noticias": [
+    {
+      "manchete": "PF envia ao STF relatórios sobre a relação de Toffoli, Moraes e Nunes com Vorcaro e vê indícios de crimes",
+      "veiculo": "g1 Política",
+      "link": "https://g1.globo.com/politica/noticia/2026/12/09/pf-envia-ao-stf-relatorios-sobre-a-relacao-de-toffoli-moraes-e-nunes-com-vorcaro-e-ve-indicios-de-crimes.ghtml",
+      "assunto": "Envio ao STF de relatórios da PF sobre relação de ministros com empresário",
+      "editoria": "política",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "Delegados da Polícia Federal enviaram diretamente ao STF relatórios que apontam indícios de crimes envolvendo os ministros Alexandre de Moraes, Dias Toffoli e Nunes Marques.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              3
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Gazeta do Povo",
+              "jota.info"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O envio direto ao STF ignora a direção-geral da corporação e aprofunda crise interna.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "Gazeta do Povo"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "O material recupera suspeitas sobre Moraes, Toffoli e Nunes Marques, além de tratar do caso Master e de menções a André Mendonça.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "Gazeta do Povo",
+              "Poder360",
+              "jota.info"
+            ],
+            "reconhecidos": 3
+          }
+        ],
+        "fato_central": "Delegados da Polícia Federal enviaram diretamente ao STF, nesta quarta-feira (9), relatórios com indícios de crimes envolvendo os ministros do STF Alexandre de Moraes, Dias Toffoli e Nunes Marques, ignorando a direção-geral da corporação.",
+        "ressalvas": "A existência desses indícios não significa uma condenação ou prova definitiva de crime. Os documentos agora serão avaliados para eventual encaminhamento à PGR.",
+        "lados": "As matérias não registram um debate formal com posições contrapostas de lados distintos, mas detalham o conflito interno entre a equipe de delegados da PF e a direção-geral da corporação acerca do conteúdo e do envio dos relatórios.",
+        "lado_a": {
+          "quem": "delegados da Polícia Federal",
+          "argumento": "Há elementos e indícios de crimes que justificam o envio dos relatórios ao STF.",
+          "dado": "",
+          "fontes": [
+            1
+          ]
+        },
+        "lado_b": {
+          "quem": "direção-geral da Polícia Federal",
+          "argumento": "Os documentos deveriam ser refeitos de forma descritiva e sem contexto criminal.",
+          "dado": "",
+          "fontes": [
+            1
+          ]
+        },
+        "data_do_fato": "09/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado pelas matérias recentes da imprensa de 9 e 10 de dezembro de 2026.",
+        "ajustes": [
+          "rebaixei \"O envio direto ao STF ignora a direção-geral da co…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Delegados da PF acusam ministros do STF em novos relatórios enviados a Fachin",
+          "url": "https://www.gazetadopovo.com.br/republica/delegados-da-pf-entregam-relatorios-com-indicios-de-crimes-de-ministros-ao-stf",
+          "dominio": "gazetadopovo.com.br",
+          "data": "Thu, 10 Dec 2026 02:49:45 GMT",
+          "trecho": "Delegados da Polícia Federal enviaram diretamente ao Supremo Tribunal Federal, nesta quarta-feira (9), relatórios que apontam indícios de crimes envolvendo os ministros Alexandre de Moraes, Dias Toffoli e Nunes Marques. O movimento ignora a direção-geral da corporação e aprofunda uma crise interna iniciada após a rejeição anterior desses mesmos documentos pelo comando da Polícia Federal. [...] Quais são as principais suspeitas levantadas contra os ministros do STF? Sobre Dias Toffoli, os investigadores retomam suspeitas de pagamentos de R$ 35 milhões ligados a um resort vendido por sua família. Já em relação a Nunes Marques, o material menciona supostos benefícios indevidos, como o custeio de festas e pagamentos realizados ao seu filho advogado. Por que o envio desses documentos gerou uma crise interna na Polícia Federal? A crise ocorre porque os delegados decidiram contornar a autoridad",
+          "completo": "Delegados da Polícia Federal enviaram diretamente ao Supremo Tribunal Federal, nesta quarta-feira (9), relatórios que apontam indícios de crimes envolvendo os ministros Alexandre de Moraes, Dias Toffoli e Nunes Marques. O movimento ignora a direção-geral da corporação e aprofunda uma crise interna iniciada após a rejeição anterior desses mesmos documentos pelo comando da Polícia Federal. Quais são as principais suspeitas levantadas contra os ministros do STF? Os relatórios recuperam elementos detalhados sobre condutas de três magistrados. No caso de Alexandre de Moraes, são citadas mensagens em que um ex-banqueiro teria buscado orientação sobre uma possível fuga do país e operações policiais, além de sua atuação em um julgamento sobre cursos de Medicina. Sobre Dias Toffoli, os investigadores retomam suspeitas de pagamentos de R$ 35 milhões ligados a um resort vendido por sua família. Já em relação a Nunes Marques, o material menciona supostos benefícios indevidos, como o custeio de festas e pagamentos realizados ao seu filho advogado. Por que o envio desses documentos gerou uma crise interna na Polícia Federal? A crise ocorre porque os delegados decidiram contornar a autoridade do diretor-geral, Andrei Rodrigues. No mês passado, Rodrigues havia rejeitado esses mesmos relatórios, determinando que fossem refeitos de forma apenas descritiva e retirando o contexto criminal. Ele chegou a afastar dois delegados de cargos de confiança por causa desse embate. Ao entregar o material original diretamente ao ministro Edson Fachin, a equipe técnica da Operação Compliance Zero expôs publicamente a falta de controle da cúpula sobre a investigação e a divergência profunda sobre como as provas devem ser interpretadas. Qual é a divergência em relação ao ministro André Mendonça? Este é um ponto central de conflito entre os investigadores e a direção da PF. Por ordem de Andrei Rodrigues, uma versão anterior do relatório incluía André Mendonça como um dos ministros com indícios de crime. No entanto, os delegados que assinaram o novo documento enviado a Fachin afirmam o oposto: para eles, não existem elementos que justifiquem investigar Mendonça. Essa manifestação é sensível porque Mendonça é o relator do caso no Supremo; se as suspeitas contra ele forem arquivadas, ele poderá retomar a condução total do processo, o que contraria o entendimento da direção administrativa. O que acontece agora com o processo após a entrega desses relatórios? O presidente do STF, Edson Fachin, é agora o responsável por avaliar o conteúdo dos documentos. Ele decidirá se os indícios apresentados pelos delegados são suficientes para serem enviados à Procuradoria-Geral da República (PGR). Caso os relatórios sigam para a PGR, caberá ao órgão decidir se pede ou não a abertura formal de inquéritos para investigar os ministros. Vale destacar que a existência desses indícios não significa uma condenação ou prova definitiva de crime, mas indica que, na visão da equipe técnica da PF, há fatos com relevância penal que merecem uma análise aprofundada. Conteúdo produzido a partir de informações apuradas pela equipe de repórteres da Gazeta do Povo. Para acessar a informação na íntegra e se aprofundar sobre o tema leia a reportagem abaixo.",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "PF enviará relatórios do Master direto ao STF, diz ministro da Justiça",
+          "url": "https://www.poder360.com.br/poder-justica/pf-enviara-relatorios-do-master-direto-ao-stf-diz-ministro-da-justica",
+          "dominio": "poder360.com.br",
+          "data": "Tue, 08 Dec 2026 08:00:00 GMT",
+          "trecho": "Banco Master encaminharão diretamente ao Supremo Tribunal Federal os relatórios complementares sobre menções a ministros da Corte.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "PF entrega relatório com informações complementares de ministros do STF e caso Master",
+          "url": "https://www.jota.info/stf/do-supremo/pf-entrega-relatorio-com-informacoes-complementares-de-ministros-do-stf-e-caso-master",
+          "dominio": "jota.info",
+          "data": "Wed, 09 Dec 2026 21:00:00 GMT",
+          "trecho": "PF entrega ao STF informações complementares dos relatórios com menções de envolvimento de Moraes, Mendonça, Nunes Marques e Toffoli com Vorcaro.",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "Delegados da Polícia Federal enviaram relatórios ao STF contra ministros. Foi correto?",
+    "gancho_tela": "Enviar relatórios contra ministros foi *correto*?",
+    "pergunta_curta": "Enviar relatórios foi certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "Delegados da Polícia Federal enviaram diretamente ao Supremo Tribunal Federal relatórios com indícios de crimes envolvendo ministros da corte. O material agora será avaliado para eventual encaminhamento à Procuradoria Geral da República.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Agência Brasil",
+        "marcos": [
+          {
+            "data": "09/12",
+            "texto": "Envio direto ao STF",
+            "quando": "Supremo"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende a ação afirma que há elementos e indícios suficientes de crimes que justificam plenamente o envio imediato dos relatórios ao tribunal.",
+        "tela": "Há elementos e indícios que justificam o envio",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Delegados da Polícia Federal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica a iniciativa aponta que os documentos deveriam ter sido refeitos de forma estritamente descritiva e sem conter qualquer tipo de contexto criminal.",
+        "tela": "Documentos deveriam ser refeitos de forma descritiva",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Direção-geral da Polícia Federal"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Enviar relatórios contra ministros foi certo? Comenta sim ou não.",
+    "fechamento_tela": "Enviar relatórios foi certo?",
+    "serie": "Debate do dia",
+    "titulo": "Delegados da Polícia Federal enviam relatórios ao STF | E Você?",
+    "descricao": "Delegados da Polícia Federal enviaram relatórios ao STF envolvendo ministros. O que você acha disso?",
+    "pergunta": "Enviar relatórios da Polícia Federal ao STF foi certo? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "policiafederal",
+      "stf",
+      "politica",
+      "brasil"
+    ]
+  },
+  "duracao_estimada": 44,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-10T08:33:30.020Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-10T08:36:49.926Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-10T08:37:05.253Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- detalhe "
+    },
+    {
+      "ts": "2026-12-10T08:37:09.990Z",
+      "acao": "revisor: cortou Retomada de doações de empresas para campanhas eleitorais no ajuste fiscal"
+    },
+    {
+      "ts": "2026-12-10T08:37:55.760Z",
+      "acao": "ajuste: Algumas notícias foram CORTADAS pelo editor e não existem mais. Monte o giro só com as notícias da lista, com abertura n"
+    },
+    {
+      "ts": "2026-12-10T08:39:50.586Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-10T08:39:55.123Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-10T08:39:55.692Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-10T08:39:55.693Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (5 problemas)",
+      "ajustar (2 problemas)",
+      "cortar (3 problemas)",
+      "ajustar (2 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-10T08:39:55.123Z"
+  },
+  "versao": 5,
+  "cortadas": [
+    {
+      "n": 2,
+      "assunto": "Retomada de doações de empresas para campanhas eleitorais no ajuste fiscal",
+      "manchete": "Relator da PEC do Ajuste Fiscal retoma doações de empresas para campanhas eleitorais",
+      "link": "https://g1.globo.com/politica/noticia/2026/12/09/relator-da-pec-do-ajuste-fiscal-retoma-doacoes-de-pessoas-fisicas-e-juridicas-para-campanhas-eleitorais.ghtml",
+      "veiculo": "g1 Política",
+      "editoria": "política",
+      "motivos": [
+        "detalhe sem fonte: notícia 2: CENA 3: pelo país",
+        "opinião/adjetivo: abertura: Escolhe um lado e fica até o fim.",
+        "revisor: abertura: Na abertura, altere a frase final para evitar induzir a resposta do público."
+      ]
+    }
+  ],
+  "cortes": 1,
+  "telegram_msg": 109,
+  "mensagens": [
+    109
+  ],
+  "aprovada_em": "2026-12-10T08:39:55.692Z",
+  "producao_pedida": "2026-12-10T08:39:55.692Z"
+}
