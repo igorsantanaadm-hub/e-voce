@@ -1,0 +1,151 @@
+{
+  "id": "E261211-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "E se o caixa rápido cobrasse multa de quem passa do limite?",
+  "template": "na_minha_cidade",
+  "criada_em": "2026-12-11T06:35:01.647Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-11T06:35:01.647Z",
+  "producao_pedida": "2026-12-11T06:35:01.647Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-11T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-11T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "E se o caixa rápido cobrasse multa de quem passa do limite?",
+    "capa": "MULTA NO CAIXA RÁPIDO",
+    "elenco": [
+      {
+        "personagem": "biel",
+        "nome": "Biel"
+      },
+      {
+        "personagem": "pai",
+        "nome": "Pai do Biel"
+      },
+      {
+        "personagem": "garcom",
+        "nome": "Atendente"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Na minha cidade, se você entra no caixa rápido do mercado com mais de dez itens, você paga um item da compra de todo mundo da fila.",
+        "cenario": "mercado",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Meu pai é o maior fiscal desse caixa. Ele vive contando os produtos dos outros e reclamando de quem passa do limite.",
+        "cenario": "mercado",
+        "presentes": [
+          "pai",
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Ontem ele tava com muita pressa pra ver o futebol. Ele contou cravado: exatamente dez itens no carrinho.",
+        "cenario": "mercado",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Só que, enquanto ele olhava o celular, eu joguei uma barrinha de chocolate na esteira do caixa.",
+        "cenario": "mercado",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O atendente contou devagar na frente de todos: um, dois... onze itens!",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Regra é regra, chefe! Vai ter que pagar um item da compra de cada um da fila.",
+        "quem": "garcom",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Meu pai pagou o chocolate, o azeite do vizinho e ainda perdeu o começo do jogo.",
+        "cenario": "cozinha",
+        "presentes": [
+          "pai",
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Aqui no mundo de verdade é diferente: segundo o Procon, o caixa rápido é uma cortesia do mercado e não existe punição financeira pra quem passa do limite.",
+        "cenario": "sala",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, isso é justo? Quem passa do limite de itens no caixa rápido devia pagar multa ou é exagero? Comenta aí.",
+      "opcoes": [
+        "PAGAR MULTA",
+        "É EXAGERO"
+      ]
+    },
+    "descricao": "Na cidade do Biel, passar de 10 itens no caixa rápido custa caro. Veja o que aconteceu quando o pai dele caiu na própria regra.",
+    "hashtags": [
+      "debates",
+      "supermercado",
+      "direitodoconsumidor",
+      "historias"
+    ],
+    "capa_caixa": "MULTA OU EXAGERO?",
+    "template": "na_minha_cidade",
+    "gancho_fala": "Na minha cidade, se você entra no caixa rápido do mercado com mais de dez itens, você paga um item da compra de todo mundo da fila.",
+    "duracao_estimada": 73
+  },
+  "noticias": [],
+  "alertas": [
+    "fato real não confirmado (\"Aqui no mundo de verdade é diferente: segundo o Procon, o caixa rápido é uma cor\"): saiu do vídeo"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-11T06:35:01.647Z",
+      "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    }
+  ]
+}
