@@ -1,0 +1,283 @@
+{
+  "id": "E261211-2",
+  "criada_em": "2026-12-11T09:51:27.198Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-11T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-12T09:51:27.198Z",
+  "tema": "Proposta de CNH para dirigir aos 16 anos de idade",
+  "noticias": [
+    {
+      "manchete": "CNH para dirigir aos 16 anos? Entenda como seria a permissão e o que falta para virar lei",
+      "veiculo": "g1 Economia",
+      "link": "https://g1.globo.com/carros/noticia/2026/12/11/cnh-para-dirigir-aos-16-anos-entenda-como-seria-a-permissao-e-o-que-falta-para-virar-lei.ghtml",
+      "assunto": "Proposta de CNH para dirigir aos 16 anos de idade",
+      "editoria": "costumes",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "A comissão especial da Câmara dos Deputados aprovou um projeto de lei que permite a jovens de 16 e 17 anos dirigirem automóveis com acompanhante.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "independentes": 4,
+            "oficial": true,
+            "veiculos": [
+              "Câmara",
+              "CNN Brasil",
+              "Metrópoles",
+              "O Globo"
+            ],
+            "reconhecidos": 3
+          },
+          {
+            "texto": "O texto aprovado estabelece que os jovens poderão dirigir apenas em vias urbanas, das 5h às 23h59, acompanhados por um motorista habilitado há pelo menos dois anos.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              4
+            ],
+            "independentes": 3,
+            "oficial": true,
+            "veiculos": [
+              "Câmara",
+              "CNN Brasil",
+              "Metrópoles"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O projeto ainda precisa passar pela votação no Plenário da Câmara e retornar ao Senado antes de ir para sanção presidencial.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": true,
+            "veiculos": [
+              "Câmara",
+              "CNN Brasil"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "Uma comissão especial da Câmara dos Deputados aprovou, nesta quarta-feira (9), um projeto de lei que permite que jovens de 16 e 17 anos obtenham permissão para dirigir automóveis na categoria B, desde que acompanhados.",
+        "ressalvas": "A proposta ainda precisa ser votada pelo Plenário da Câmara e retornar ao Senado antes de eventual sanção presidencial.",
+        "lados": "Deputados debateram a segurança e a responsabilidade da medida: defensores apontam que o jovem só dirigirá com supervisão e que há respaldo em regras de formação; críticos argumentam que o adolescente não tem maturidade e que a exigência de acompanhante torna a permissão incoerente.",
+        "lado_a": {
+          "quem": "deputados defensores da proposta, como Jorge Goetten e o relator Aureo Ribeiro",
+          "argumento": "O jovem só dirigirá com supervisão e o texto garante segurança e apoio às escolas de trânsito.",
+          "dado": "permissão restrita a vias urbanas, das 5h às 23h59, com acompanhante habilitado",
+          "fontes": [
+            1
+          ]
+        },
+        "lado_b": {
+          "quem": "deputados contrários à medida, como Erika Kokay e Laura Carneiro",
+          "argumento": "O adolescente de 16 anos não tem maturidade para dirigir e a carga horária de aulas é insuficiente.",
+          "dado": "cinco horas de aula previstas",
+          "fontes": [
+            1
+          ]
+        },
+        "data_do_fato": "09/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central é recente, foi aprovado por comissão do Congresso e está amplamente confirmado pelas fontes oficiais e jornalísticas.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Comissão aprova mudanças no Código de Trânsito; texto permite a jovens de 16 e 17 anos dirigir com acompanhante - Portal da Câmara dos Deputados",
+          "url": "https://www.camara.leg.br/noticias/1327905-comissao-aprova-mudancas-no-codigo-de-transito-texto-permite-a-jovens-de-16-e-17-anos-dirigir-com-acompanhante",
+          "dominio": "camara.leg.br",
+          "data": "Thu, 10 Dec 2026 09:00:00 GMT",
+          "trecho": "Comissão aprova mudanças no Código de Trânsito; texto permite a jovens de 16 e 17 anos dirigir com acompanhante Habilitação O texto aprovado permite que jovens de 16 e 17 anos obtenham a permissão para dirigir na categoria B (automóveis). Eles só poderão dirigir em vias urbanas, das 5h às 23h59, com um acompanhante maior de 18 anos habilitado há pelo menos dois anos. Ao completar 18 anos, o condutor receberá a CNH definitiva automaticamente e sem custo, desde que não tenha cometido infração grave ou gravíssima nem reincidido em infração média. [...] Escolas de trânsito Pelo texto, as autoescolas passarão a se chamar escolas de trânsito. A carga horária mínima de aulas práticas será fixada em lei. O mínimo passará das atuais 2 horas-aula para 5 horas-aula nas categorias A e B e para 10 horas-aula nas categorias C, D e E (ônibus e caminhões). A idade mínima para obter a CNH nas categorias ",
+          "completo": "Comissão aprova mudanças no Código de Trânsito; texto permite a jovens de 16 e 17 anos dirigir com acompanhante Discussão e votação do Parecer do Relator. A comissão especial da Câmara dos Deputados que analisa mudanças no Código de Trânsito Brasileiro aprovou nesta quarta-feira (9) o parecer do relator, deputado Aureo Ribeiro (Solidariedade-RJ), ao Projeto de Lei 8085/14. O texto permite que jovens de 16 e 17 anos dirijam automóveis com acompanhante. O deputado Coronel Meira (PL-PE) preside a comissão. A proposta aprovada consolida 271 projetos de lei e ainda precisa ser votada pelo Plenário da Câmara antes de retornar ao Senado. Além de mudar as regras de habilitação de motoristas, o texto trata da circulação de patinetes e bicicletas elétricas, da fiscalização eletrônica de velocidade e de programas sociais. Para diversos parlamentares, a aprovação é uma resposta à Resolução 1.020/25 do Conselho Nacional de Trânsito (Contran), que retirou a obrigatoriedade de aulas em autoescolas para obter a Carteira Nacional de Habilitação (CNH). Aureo Ribeiro destacou que o texto é resultado de um trabalho coletivo em defesa das escolas de trânsito e da segurança no trânsito. “Significa reafirmar o compromisso com instrutores, trabalhadores que merecem nossa atenção para levar renda e sustento para suas casas”, afirmou. “As escolas de trânsito vão ter um papel importante, para que a gente possa ter um trânsito mais seguro no Brasil.” Discussão e votação do Parecer do Relator. Dep. Aureo Ribeiro (SOLIDARIEDADE - RJ) Habilitação O texto aprovado permite que jovens de 16 e 17 anos obtenham a permissão para dirigir na categoria B (automóveis). Eles só poderão dirigir em vias urbanas, das 5h às 23h59, com um acompanhante maior de 18 anos habilitado há pelo menos dois anos. Ao completar 18 anos, o condutor receberá a CNH definitiva automaticamente e sem custo, desde que não tenha cometido infração grave ou gravíssima nem reincidido em infração média. A redução da idade para dirigir foi votada em separado porque não houve consenso entre os deputados. Na avaliação da deputada Erika Kokay (PT-DF), o adolescente de 16 anos não deveria dirigir. “Até porque ele vai ter que estar acompanhado por um adulto habilitado. Por que, então, ele vai ter que dirigir, e o adulto não dirige? Ganhar experiência é manter a autoescola”, ponderou Erika Kokay. A deputada Laura Carneiro (PSD-RJ) considerou insuficiente o número de horas de aula previsto para esses jovens. Segundo ela, “esse menino de 16 anos terá cinco horas de aula e um instrutor autônomo poderá dar essas aulas”. Já o deputado Jorge Goetten (Republicanos-SC) defendeu a redução da idade e destacou que o jovem só poderá dirigir com supervisão. “Se o responsável entender que o menor não tem condições e aptidão para ter habilitação, ele nem vai levar esse menor para a autoescola, ele não vai autorizar.” Discussão e votação do Parecer do Relator. Dep. Laura Carneiro (PSD - RJ) Escolas de trânsito Pelo texto, as autoescolas passarão a se chamar escolas de trânsito. A carga horária mínima de aulas práticas será fixada em lei. O mínimo passará das atuais 2 horas-aula para 5 horas-aula nas categorias A e B e para 10 horas-aula nas categorias C, D e E (ônibus e caminhões). A idade mínima para obter a CNH nas categorias profissionais D e E cairá de 21 para 20 anos. Instrutores autônomos O relator propôs permitir que instrutores de trânsito autônomos se registrassem como pessoa jurídica para dar aulas teóricas e práticas nas categorias A e B. A comissão retirou essa autorização do texto. Laura Carneiro defendeu a retirada da medida. “Nós retiramos um parágrafo que permite que o autônomo tenha uma autoescola disfarçada. Se ele pode virar PJ, ele já é autoescola. Ou ele é autônomo ou é pessoa jurídica.” Outros deputados apoiaram a retirada. “Se a gente está colocando autônomo para fazer PJ, estamos fazendo uma autoescola. Aquilo que é para proteger vai concorrer”, disse o deputado Fausto Pinato (União-SP). Avaliação psicológica Pelo projeto, a avaliação psicológica será obrigatória em todas as renovações da CNH, e não apenas na primeira habilitação. O projeto também cria um prontuário nacional de perícias médicas e psicológicas, permanente e unificado entre os estados, para evitar divergências nos dados. Discussão e votação do Parecer do Relator. Dep. Fausto Pinato (UNIÃO - SP) Patinetes e bicicletas elétricas O texto aprovado inclui no Código de Trânsito Brasileiro definições para bicicletas elétricas, patinetes elétricos e equipamentos de mobilidade autopropelidos, hoje regulados de forma fragmentada por normas infralegais e leis municipais. Pelo texto, patinetes e bicicletas elétricas seguem as mesmas regras das bicicletas convencionais, salvo quando houver regra específica. Os condutores e passageiros de equipamentos autopropelidos terão de usar capacete. A exigência não se aplica a patinetes e bicicletas nem a triciclos e quadriciclos autopropelidos com cabine fechada. A circulação dos equ",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Comissão da Câmara aprova permissão para que maiores de 16 anos dirijam | CNN Brasil",
+          "url": "https://www.cnnbrasil.com.br/politica/comissao-da-camara-aprova-permissao-para-que-maiores-de-16-anos-dirijam",
+          "dominio": "cnnbrasil.com.br",
+          "data": "Wed, 09 Dec 2026 22:40:32 GMT",
+          "trecho": "Comissão da Câmara aprova permissão para que maiores de 16 anos dirijam A comissão especial da Câmara do Deputados que debate mudanças no CTB (Código de Trânsito Brasileiro) aprovou, nesta quarta-feira (9), o projeto de lei que permite adolescentes maiores de 16 anos a dirigirem veículos automotores da categoria B, ou seja, carros com capacidade para até oito passageiros. O colegiado analisou mais de 270 propostas de mudanças na legislação de trânsito e que tramitavam em conjunto. [...] O que muda O substitutivo aprovado, sob relatoria do deputado Áureo Ribeiro (Solidariedade-RJ), estabelece a autorização para que jovens de 16 a 17 anos obtenham uma Permissão para Dirigir na categoria B. O parecer prevê que os adolescentes terão circulação restrita ao perímetro urbano no intervalo entre 05h e 23h59 e exige o acompanhamento de um supervisor maior de 18 anos, habilitado há pelo menos dois ",
+          "completo": "Comissão da Câmara aprova permissão para que maiores de 16 anos dirijam Projeto seguirá para análise do plenário da Casa; proposta aprovada promove uma série de alterações no Código de Trânsito Brasileiro e cria regras para mobilidade elétrica Letícia Corrêa, da CNN Brasil\\ , Brasília A comissão especial da Câmara do Deputados que debate mudanças no CTB (Código de Trânsito Brasileiro) aprovou, nesta quarta-feira (9), o projeto de lei que permite adolescentes maiores de 16 anos a dirigirem veículos automotores da categoria B, ou seja, carros com capacidade para até oito passageiros. O colegiado analisou mais de 270 propostas de mudanças na legislação de trânsito e que tramitavam em conjunto. O texto seguirá para a análise do plenário da Câmara, e, se aprovado, deve voltar ao Senado, onde a pauta foi originada, para que os parlamentares decidam sobre as mudanças apresentadas pelos deputados. Caso a proposta receba o aval das duas Casas do Congresso Nacional, ela seguirá para sanção presidencial. O que muda O substitutivo aprovado, sob relatoria do deputado Áureo Ribeiro (Solidariedade-RJ), estabelece a autorização para que jovens de 16 a 17 anos obtenham uma Permissão para Dirigir na categoria B. O parecer prevê que os adolescentes terão circulação restrita ao perímetro urbano no intervalo entre 05h e 23h59 e exige o acompanhamento de um supervisor maior de 18 anos , habilitado há pelo menos dois anos e sujeito à realização do teste do bafômetro. Se o condutor completar a maioridade sem registrar infrações graves, gravíssimas ou reincidência em médias, a CNH (Carteira Nacional de Habilitação) definitiva será concedida de forma automática e gratuita . Caso o menor cometa infrações durante o período de permissão, ele perde o documento temporário e poderá recomeçar o processo de emissão da CNH a partir dos 18 anos. O projeto também reduz de 21 para 20 anos a idade mínima exigida para obter a habilitação nas categorias profissionais D e E (caminhões e ônibus). No processo pedagógico de formação, o documento fixa na legislação a exigência mínima de cinco aulas práticas para carros e motos (categoria A e B) e dez aulas práticas para veículos pesados. Regras para mobilidade elétrica A pauta também estabelece regras para bicicletas elétricas, patinetes e veículos autopropelidos. O capacete é obrigatório para condutores e passageiros para esses tipos de equipamento de mobilidade que tenham cabines abertas. A exigência do acessório não valerá para patinetes, bicicletas e triciclos e quadriciclos autopropelidos com cabine fechada. Esses veículos elétricos de mobilidade individual deverão trafegar preferencialmente em ciclovias, ciclofaixas e ciclorrotas, respeitando o limite de velocidade estabelecido pelo órgão de trânsito local. Nas localidades onde não houver infraestrutura própria para ciclistas, a legislação autoriza a circulação dos autopropelidos em áreas de circulação de pedestres, como calçadas e passeios públicos. Nesses espaços, a velocidade máxima do equipamento fica limitada a 6 km/h. Em último caso, na ausência de vias exclusivas ou espaços de pedestres, os equipamentos autopropelidos poderão utilizar vias urbanas comuns que tenham limite de velocidade regulamentado de até 60 km/h. Nessas ruas e avenidas, o condutor deve trafegar obrigatoriamente pela direita da pista de rolamento, com preferência ao bordo direito da via. O PL proíbe a circulação desses veículos em vias de trânsito rápido e em rodovias. O tráfego em trechos de alta velocidade é liberado apenas quando houver acostamento ou faixa própria de rolamento. Para garantir a aprovação, ficaram de fora do substitutivo as propostas de autorização para habilitação na categoria A aos 16 anos, a regulamentação de veículos autônomos e a isenção de infração para o avanço de sinal vermelho durante o período noturno. \\ Sob supervisão de Emilly Behnke",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "CNH para dirigir aos 16 anos? Entenda como seria a permissão e ...",
+          "url": "https://g1.globo.com/carros/noticia/2026/12/11/cnh-para-dirigir-aos-16-anos-entenda-como-seria-a-permissao-e-o-que-falta-para-virar-lei.ghtml",
+          "dominio": "g1.globo.com",
+          "data": "Fri, 11 Dec 2026 06:00:00 GMT",
+          "trecho": "O jovem teria de passar pelos exames de aptidão física e mental, pela avaliação psicológica e pelas provas teórica e prática. A Permissão para Dirigir (PPD)",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Câmara: comissão aprova PL que permite dirigir acompanhado aos 16 ...",
+          "url": "https://www.metropoles.com/brasil/camara-comissao-aprova-pl-que-permite-menor-de-idade-dirigir-acompanhado",
+          "dominio": "metropoles.com",
+          "data": "Thu, 10 Dec 2026 15:00:00 GMT",
+          "trecho": "Regras da proposta: adolescentes poderão conduzir veículos em vias urbanas entre 5h e 23h59, acompanhados por habilitados há pelo menos dois anos;; Trâmite",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 5,
+          "titulo": "Idade mínima para dirigir vai mudar para 16 anos? Entenda o que foi ...",
+          "url": "https://oglobo.globo.com/brasil/noticia/2026/12/10/idade-minima-para-dirigir-vai-mudar-para-16-anos-entenda-o-que-foi-aprovado-na-camara.ghtml",
+          "dominio": "oglobo.globo.com",
+          "data": "Thu, 10 Dec 2026 17:00:00 GMT",
+          "trecho": "Adolescentes de 16 e 17 anos poderão dirigir carros no Brasil, desde que acompanhados por um motorista habilitado. Essa é uma possibilidade que está",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "Jovens de dezesseis anos poderão dirigir automóveis com acompanhante. Foi a decisão certa? Escolhe um lado e fica até o fim.",
+    "gancho_tela": "Liberar a CNH aos *16* anos?",
+    "pergunta_curta": "Liberar CNH aos 16 anos?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "costumes",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "A Câmara dos Deputados aprovou um projeto que autoriza jovens de dezesseis anos a dirigirem acompanhados. A proposta ainda precisa passar pelo Plenário e pelo Senado para virar lei.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Agência Câmara",
+        "marcos": [
+          {
+            "data": "09/12",
+            "texto": "Comissão aprova autorização",
+            "quando": "aprovou"
+          },
+          {
+            "data": "Plenário",
+            "texto": "Votação pendente",
+            "quando": "Plenário"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "costumes",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende afirma que a permissão vale apenas das cinco da manhã até meia noite com acompanhante. O deputado relator diz que a medida garante segurança e reforça a formação.",
+        "tela": "Garante segurança com supervisão no trânsito",
+        "destaque": "5h-23h59",
+        "rotulo_valor": "Horário permitido para os jovens acompanhados",
+        "quando_valor": "cinco",
+        "fonte_tela": "Deputado relator"
+      },
+      {
+        "noticia": 1,
+        "editoria": "costumes",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica alerta que adolescentes de dezesseis anos não possuem maturidade suficiente no trânsito. A deputada contrária pontua que apenas cinco horas de aula prática são insuficientes.",
+        "tela": "Falta maturidade e formação suficiente",
+        "destaque": "5 horas",
+        "rotulo_valor": "Aulas práticas previstas no projeto",
+        "quando_valor": "cinco",
+        "fonte_tela": "Deputada contrária"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Liberar a CNH aos dezesseis anos é certo? Comenta sim ou não.",
+    "fechamento_tela": "Liberar CNH aos 16 anos?",
+    "serie": "Debate do dia",
+    "titulo": "Liberar CNH para jovens de 16 anos é certo? | E Você?",
+    "descricao": "A Câmara aprovou projeto que permite jovens de 16 e 17 anos dirigirem acompanhados. Confira os argumentos e dê a sua opinião.",
+    "pergunta": "Você é a favor da CNH para jovens de 16 anos acompanhados? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "cnh16anos",
+      "transitobrasil",
+      "camaradosdeputados"
+    ]
+  },
+  "duracao_estimada": 51,
+  "alertas": [
+    "duração estimada de 51 s, fora da faixa de 30 a 50 s",
+    "abertura longa (21 palavras; o ideal é até 17)"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-11T09:51:27.198Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-11T10:04:31.629Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-11T10:05:22.970Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- revisor:"
+    },
+    {
+      "ts": "2026-12-11T10:05:27.587Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-11T10:05:28.155Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-11T10:05:28.156Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): duração estimada de 51 s, fora da faixa de 30 a 50 s",
+      "ficou assim (forma, não conteúdo): abertura longa (21 palavras; o ideal é até 17)"
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (3 problemas)",
+      "ajustar (1 problema)",
+      "aprovar"
+    ],
+    "em": "2026-12-11T10:05:27.587Z"
+  },
+  "versao": 3,
+  "telegram_msg": 123,
+  "mensagens": [
+    123
+  ],
+  "aprovada_em": "2026-12-11T10:05:28.155Z",
+  "producao_pedida": "2026-12-11T10:05:28.155Z"
+}
