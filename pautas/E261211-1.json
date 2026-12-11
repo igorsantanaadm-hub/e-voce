@@ -158,6 +158,18 @@
     {
       "ts": "2026-12-11T06:46:09.654Z",
       "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-11T06:46:28.514Z",
+      "acao": "agendado para 2026-12-11T15:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-11T06:46:32.217Z",
+      "acao": "youtube agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-11T06:46:32.735Z",
+      "acao": "tiktok agendado pelo Buffer"
     }
   ],
   "video": {
@@ -177,5 +189,19 @@
   "mensagens": [
     120
   ],
-  "revisor_agendar": "2026-12-11T06:46:09.654Z"
+  "agendado": "2026-12-11T15:00:00.000Z",
+  "buffer_auto": {
+    "youtube": {
+      "id": "6b1b9c48f8a960ad80f1e0bf",
+      "quando": "2026-12-11T15:00:00.000Z",
+      "conta": "E Você?",
+      "criado_em": "2026-12-11T06:46:32.217Z"
+    },
+    "tiktok": {
+      "id": "6b1b9c48661563a3c28b4dd2",
+      "quando": "2026-12-11T15:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-11T06:46:32.735Z"
+    }
+  }
 }
