@@ -5,7 +5,7 @@
   "tema": "E se o caixa rápido cobrasse multa de quem passa do limite?",
   "template": "na_minha_cidade",
   "criada_em": "2026-12-11T06:35:01.647Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-11T06:35:01.647Z",
   "producao_pedida": "2026-12-11T06:35:01.647Z",
   "edicao": {
@@ -146,6 +146,36 @@
     {
       "ts": "2026-12-11T06:35:01.647Z",
       "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-11T06:46:09.650Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-11T06:46:09.653Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-11T06:46:09.654Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-11T06:46:09.650Z",
+    "duracao": 63.533333,
+    "tamanho_mb": 3.3,
+    "file_id": "BAACAgEAAxkDAAN4axucMSAcaxCjWJVfpmLGsPJfBrYAAmYJAAKBSOBEAf8aSnXfmiY9BA",
+    "telegram_msg": 120,
+    "prompts": [],
+    "minutos_producao": 1.1,
+    "voz": "Gemini (gemini-3.8-flash-tts, 2 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-11T06:46:09.653Z"
+  },
+  "mensagens": [
+    120
+  ],
+  "revisor_agendar": "2026-12-11T06:46:09.654Z"
 }
