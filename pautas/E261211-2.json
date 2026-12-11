@@ -1,7 +1,7 @@
 {
   "id": "E261211-2",
   "criada_em": "2026-12-11T09:51:27.198Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "categoria": "giro",
   "edicao": {
     "nome": "dia",
@@ -257,6 +257,18 @@
     {
       "ts": "2026-12-11T11:03:24.413Z",
       "acao": "revisor: refazer vídeo (longo demais: 64.3 s)"
+    },
+    {
+      "ts": "2026-12-11T11:07:19.490Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-11T11:07:19.492Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-11T11:07:19.494Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "descartes_edicao": 0,
@@ -280,7 +292,8 @@
   "versao": 3,
   "telegram_msg": 123,
   "mensagens": [
-    123
+    123,
+    127
   ],
   "aprovada_em": "2026-12-11T10:05:28.155Z",
   "producao_pedida": "2026-12-11T11:03:24.413Z",
@@ -291,5 +304,30 @@
     ],
     "trocas": [],
     "sem_imagem": []
-  }
+  },
+  "video": {
+    "produzido_em": "2026-12-11T11:07:19.490Z",
+    "duracao": 73,
+    "tamanho_mb": 7,
+    "file_id": "BAACAgEAAxkDAAN_axvZZjKURE4_PrrOE-L7OGZn6aMAAocJAAKBSOBEAZhhvXxCyPo9BA",
+    "telegram_msg": 127,
+    "prompts": [],
+    "minutos_producao": 3,
+    "voz": "Gemini (Kore, Charon, Aoede)",
+    "trilha": {
+      "arquivo": "propria-documentario.mp3",
+      "id": "propria-documentario",
+      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [
+      "longo demais: 73.0 s"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-11T11:07:19.492Z"
+  },
+  "revisor_agendar": "2026-12-11T11:07:19.494Z"
 }
