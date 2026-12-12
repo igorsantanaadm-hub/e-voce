@@ -801,6 +801,148 @@ t('agente revisor: vídeo limpo aprova; com problema refaz; quebrado não vai ao
   assert.strictEqual(rv.decidirVideo(pautaTeste(), ok, sozinho, new Date('2026-11-25T00:00:00Z')).acao, 'descartar', 'vencido não sai');
 });
 
+// ------------------------------------------------------------------ histórias: volume (12/12/2026)
+t('histórias: o som sai entre -15 e -13 LUFS, em estéreo e sem estourar (medido com ebur128)', () => {
+  const cp = require('child_process');
+  if (cp.spawnSync('ffmpeg', ['-version']).status !== 0) { console.log('   (sem FFmpeg aqui: roda só onde ele existe)'); return; }
+  const hs = require('./historias');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'evoce-vol-'));
+  const mp4 = path.join(pasta, 'historia.mp4');
+  // uma "história" de mentira como as de 05 a 07/12: mono, baixa (voz que liga e desliga) e com pico estourado
+  cp.execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=360x640:r=10:d=12',
+    '-f', 'lavfi', '-i', "aevalsrc='0.06*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*3*t))*gt(mod(t,2),0.4)+if(between(t,5,5.01),0.99,0)':s=24000:d=12",
+    '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', '-ac', '1', '-shortest', mp4]);
+  const medir = a => {
+    const r = cp.spawnSync('ffmpeg', ['-nostats', '-i', a, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+    const resumo = r.slice(r.lastIndexOf('Summary'));
+    return { I: Number((resumo.match(/I:\s+(-?[\d.]+) LUFS/) || [])[1]), pico: Number((resumo.match(/Peak:\s+(-?[\d.]+) dBFS/) || [])[1]) };
+  };
+  const antes = medir(mp4);
+  assert.ok(antes.I < -16, 'a história de teste começa baixa: ' + antes.I);
+  hs.normalizarVolume(mp4);
+  const depois = medir(mp4);
+  assert.ok(depois.I >= -15 && depois.I <= -13, 'volume depois: ' + depois.I + ' LUFS (antes ' + antes.I + ')');
+  assert.ok(depois.pico <= -1, 'pico depois: ' + depois.pico + ' dBFS (estourou)');
+  const canais = cp.execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=channels', '-of', 'csv=p=0', mp4], { encoding: 'utf8' }).trim();
+  assert.strictEqual(canais, '2', 'som em estéreo, como o do debate');
+  const dur = Number(cp.execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4], { encoding: 'utf8' }));
+  assert.ok(Math.abs(dur - 12) < 0.3, 'a duração não muda: ' + dur);
+});
+
+// ------------------------------------------------------------------ histórias: etiqueta do nome (12/12/2026)
+// Auditoria: em E261205-1 a etiqueta "LU"/"RAFA" caía na boca e nos óculos. Corrigido em 09/12 (pessoas acima de FG_Y,
+// etiqueta e legenda na faixa do pé). Este teste guarda isso: lê os números do historias/render.py e do desenho.py
+// (só com o Python, sem desenhar) e confere que nenhum queixo, em nenhum lugar de nenhum plano, desce até a faixa.
+t('histórias: a etiqueta do nome e a legenda nunca cobrem um rosto (nenhum queixo desce até a faixa do pé)', () => {
+  const cp = require('child_process');
+  const py = String.raw`
+import ast, json, re
+src = open('historias/render.py', encoding='utf-8').read()
+des = open('historias/desenho.py', encoding='utf-8').read()
+lug = ast.literal_eval(re.search(r'^LUGARES = (\{.*?\n\})', src, re.M | re.S).group(1))
+cab_p = ast.literal_eval(re.search(r'^CABECA_PESSOA = (\(.*?\))', src, re.M).group(1))
+cab_v = ast.literal_eval(re.search(r'^CABECA_VOCE = (\(.*?\))', src, re.M).group(1))
+fg = int(re.search(r'^FG_Y = (\d+)', des, re.M).group(1))
+etq = re.search(r'def cap_novela.*?box_text\(d, \(W / 2, (\d+)\).*?F\("black", (\d+)\).*?pad=\((\d+), (\d+)\)', src, re.S)
+print(json.dumps({'lug': {k: {str(n): v for n, v in d.items()} for k, d in lug.items()}, 'cab_p': cab_p, 'cab_v': cab_v, 'fg': fg,
+  'etq': [int(x) for x in etq.groups()]}))
+`;
+  const g = JSON.parse(cp.execFileSync('python3', ['-c', py], { encoding: 'utf8', cwd: c.RAIZ }));
+  // queixo no desenho (desenho.py → sprite: cabeça (230,230)-(970,1240) num quadro de 1200, encolhido para 560;
+  // boneco do "você": (230,120)-(570,470) num quadro de 800, encolhido para 400)
+  const QUEIXO_P = 1240 * 560 / 1200, QUEIXO_V = 470 * 400 / 800;
+  const EMPURRA = 1.05;   // a câmera chega até 5% mais perto no close
+  const problemas = [];
+  for (const [plano, porN] of Object.entries(g.lug)) for (const [n, [esc, hy, xs]] of Object.entries(porN)) {
+    const casos = [['adulto', hy, esc, QUEIXO_P - g.cab_p[1]], ['criança', hy + 70 * esc, esc * 0.84, QUEIXO_P - g.cab_p[1]],
+      ['você', hy, esc * 1.5, QUEIXO_V - g.cab_v[1]]];
+    for (const [quem, y, k, abaixo] of casos) {
+      const queixo = y + abaixo * k * EMPURRA;
+      if (queixo >= g.fg) problemas.push(plano + ' com ' + n + ' (' + quem + '): queixo em ' + Math.round(queixo) + ', faixa começa em ' + g.fg);
+    }
+  }
+  assert.deepStrictEqual(problemas, []);
+  // a etiqueta (centro, tamanho da letra, folga) começa abaixo de FG_Y
+  const [yEtq, letra, , folga] = g.etq;
+  assert.ok(yEtq - letra * 0.75 - folga > g.fg, 'etiqueta começa em ' + (yEtq - letra * 0.75 - folga) + ', acima da faixa (' + g.fg + ')');
+});
+
+// ------------------------------------------------------------------ balança: duração máxima (12/12/2026)
+// E261210-2 saiu com 70 s e E261211-2 com 73 s, com o máximo de 50: a estimativa achava 44 e 51 s.
+const roteiroBalancaDe = (palavrasPorParte) => {
+  const fala = n => Array.from({ length: n }, (_, i) => 'palavra' + i).join(' ');
+  const [g, f, a, b, v] = palavrasPorParte;
+  return { formato: 'balanca', gancho_fala: fala(g), pergunta_curta: 'Foi certo?', fechamento_fala: fala(v - 4) + ' Comenta sim ou não.',
+    cenas: [{ papel: 'fato', fala: fala(f), noticia: 1 }, { papel: 'a', fala: fala(a), tela: 'x', noticia: 1 }, { papel: 'b', fala: fala(b), tela: 'y', noticia: 1 }] };
+};
+t('balança: a estimativa usa a velocidade medida das vozes e barra o texto que não cabe em 50 s', () => {
+  const max = cfgReal.duracao_max_seg;
+  assert.strictEqual(cfgReal.formato, 'balanca');
+  assert.ok(max <= 50, 'o máximo do canal é 50 s');
+  const teto = r.palavrasQueCabem(max, r.PALAVRAS_POR_SEG_BALANCA);
+  // o texto do E261210-2 (105 palavras) agora é barrado, com o número de palavras a tirar
+  const longo = roteiroBalancaDe([12, 32, 23, 24, 14]);
+  assert.ok(r.estimarDuracao(longo) > max, 'estimado: ' + r.estimarDuracao(longo));
+  const alerta = r.travas(longo, [], cfgReal).find(m => /duração estimada/.test(m));
+  assert.ok(alerta && /tire \d+/.test(alerta), alerta);
+  // o que o pedido à IA manda (até o teto de palavras) cabe
+  const certo = roteiroBalancaDe([14, 22, 22, 22, 14]);
+  assert.ok(r.palavras([certo.gancho_fala, ...certo.cenas.map(c => c.fala), certo.fechamento_fala].join(' ')) <= teto);
+  assert.ok(r.estimarDuracao(certo) <= max, 'estimado: ' + r.estimarDuracao(certo));
+  assert.ok(!r.travas(certo, [], cfgReal).some(m => /duração/.test(m)));
+  // o pedido à IA leva o teto de palavras (o {PALAVRAS} é trocado pelo número)
+  assert.ok(require('./prompts').ROTEIRO_BALANCA.includes('{PALAVRAS}'));
+});
+
+t('balança: narração acima do máximo é acelerada (até 20%) e o que ainda passa volta para a IA encurtar', () => {
+  const max = cfgReal.duracao_max_seg;
+  assert.strictEqual(vz.fatorAceleracao(45, max, 1.2, 0.3), 1, 'dentro do máximo: não mexe');
+  for (const total of [50, 52, 55, 59]) {
+    const f = vz.fatorAceleracao(total, max, 1.2, 0.3);
+    assert.ok(f > 1 && f <= 1.2, total + ' s → fator ' + f);
+    assert.ok(total / f <= max, total + ' s acelerado para ' + (total / f).toFixed(1) + ' s passa de ' + max);
+  }
+  assert.strictEqual(vz.fatorAceleracao(70, max, 1.2, 0.3), 1.2, 'nunca mais que 20% (a voz fica estranha)');
+  // o que nem acelerando cabe: o editor refaz com o texto mais curto (gravar o mesmo texto não resolve)
+  assert.strictEqual(pr.cortePercentual(48, max), 0);
+  assert.strictEqual(pr.cortePercentual(55, max), 20);
+  assert.strictEqual(pr.cortePercentual(73, max), 40, 'no máximo 40% de uma vez');
+  const rv = require('./revisor');
+  const sozinho = Object.assign({}, cfgReal, { revisor: 'sozinho' });
+  const pauta = Object.assign(pautaTeste(), { vence_em: '2099-01-01T00:00:00Z' });
+  assert.strictEqual(rv.decidirVideo(pauta, { checagem: { problemas: ['longo demais: 70.3 s'], duracao: 70.3 } }, sozinho).acao, 'refazer');
+});
+
+t('balança: um vídeo acima do máximo é barrado na checagem técnica (folga de ' + cfgReal.duracao_folga_seg + ' s)', () => {
+  const temFF = require('child_process').spawnSync('ffmpeg', ['-version']).status === 0;
+  const max = cfgReal.duracao_max_seg, folga = cfgReal.duracao_folga_seg;
+  assert.ok(Number.isFinite(folga) && folga <= 1, 'o E Você? não aceita mais 5 s além do máximo');
+  if (!temFF) { console.log('   (sem FFmpeg aqui: a parte com vídeo de verdade roda só onde ele existe)'); return; }
+  const { execFileSync } = require('child_process');
+  const vd = require('./video');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'evoce-dur-'));
+  const fazer = (seg) => {
+    const arq = path.join(pasta, seg + '.mp4');
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=' + v.LARGURA + 'x' + v.ALTURA + ':r=1:d=' + seg,
+      '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', String(seg), '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', arq]);
+    return arq;
+  };
+  assert.deepStrictEqual(vd.conferir(fazer(max - 2), cfgReal).problemas, []);
+  const longo = vd.conferir(fazer(max + folga + 1.5), cfgReal);
+  assert.ok(longo.problemas.some(m => /longo demais/.test(m)), 'passou do máximo e não foi barrado: ' + longo.duracao + ' s');
+  // a narração acelerada cabe mesmo (atempo de verdade) e os silêncios compridos do Gemini são encurtados
+  const voz = path.join(pasta, 'voz.wav');
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono:d=3', '-f', 'lavfi', '-i', 'sine=f=300:r=24000:d=' + (max - 4),
+    '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono:d=6', '-filter_complex', '[0][1][2]concat=n=3:v=0:a=1', voz]);
+  const dur = a => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a], { encoding: 'utf8' }));
+  const aparado = vz.apararSilencios(voz);
+  assert.ok(dur(voz) - dur(aparado) > 7, 'silêncio do começo e do fim: ' + dur(voz) + ' → ' + dur(aparado) + ' s');
+  const total = dur(voz);   // 3 + 46 + 6 = 55 s: passa de 50
+  const f = vz.fatorAceleracao(total, max, 1.2, 0.3);
+  const [rapido] = vz.acelerar([{ destino: voz, duracao: total }], f);
+  assert.ok(dur(rapido.destino) <= max, 'acelerada ainda passa: ' + dur(rapido.destino) + ' s');
+});
+
 t('agente revisor assiste o vídeo: imagem ruim → troca; ainda ruim → fica de fora; sem conseguir assistir → aprova com aviso', () => {
   const rv = require('./revisor');
   const sozinho = Object.assign({}, cfg, { revisor: 'sozinho' });
@@ -1270,6 +1412,43 @@ function testesBalanca() {
     assert.ok(pags[4].includes('Comenta') && !pags[4].includes('Amanhã'), 'sem promessa de resultado (o robô ainda não conta os votos)');
     // pelo htmlAnimado (o caminho da filmagem) também chega à página da balança
     assert.ok(v.htmlAnimado({ tipo: 'gancho', duracao: 5, legendas: leg, dados: dados('') }).includes('bz-perg'));
+  });
+  t('balança: nada fica parado mais de ' + require('./balanca').MAX_PARADO + ' s (cartão de 27 s sem dado, fato com 1 marco)', () => {
+    // as partes de verdade do E261210-2 (medidas no vídeo): fato 20 s com 1 marco; quem critica 27,3 s SEM dado
+    const bz = require('./balanca');
+    const an = require('./animacao');
+    const parte = (fala, dur) => [{ inicio: 0, fim: dur, palavras: an.palavrasComTempo(fala, 0, dur) }];
+    const casos = [
+      ['fato', 20, { marcos: [{ data: '09/12', texto: 'Envio direto ao STF', quando: 'Supremo' }], fonte: 'Agência Brasil',
+        fala: 'Delegados da Polícia Federal enviaram diretamente ao Supremo Tribunal Federal relatórios com indícios de crimes envolvendo ministros da corte. O material agora será avaliado para eventual encaminhamento à Procuradoria Geral da República.' }],
+      ['b', 27.3, { tela: 'Relatórios deviam ser só *descritivos*', fonte: 'Direção-geral da Polícia Federal',
+        fala: 'Quem critica a iniciativa aponta que os documentos deveriam ter sido refeitos de forma estritamente descritiva e sem conter qualquer tipo de contexto criminal.' }],
+      ['a', 22.5, { tela: 'Regra com horário e acompanhante', destaque: '5h-23h59', quando_valor: 'cinco', rotulo_valor: 'Horário permitido', fonte: 'Deputado relator',
+        fala: 'Quem defende afirma que a permissão vale apenas das cinco da manhã até meia noite com acompanhante. O deputado relator diz que a medida garante segurança e reforça a formação.' }],
+      ['fato', 16.3, { marcos: [{ data: '09/12', texto: 'Comissão aprova', quando: 'aprovou' }, { data: 'Plenário', texto: 'Votação pendente', quando: 'xyz' }], fonte: 'Agência Câmara',
+        fala: 'A Câmara dos Deputados aprovou um projeto que autoriza jovens de dezesseis anos a dirigirem acompanhados. A proposta ainda precisa passar pelo Plenário e pelo Senado para virar lei.' }],
+      ['gancho', 11.2, { tela: 'Liberar a CNH aos 16 é *certo*?', fala: 'Jovens de dezesseis anos poderão dirigir com acompanhante. Foi a decisão certa? Escolhe um lado e fica até o fim.' }],
+      ['fechamento', 7.1, { fala: 'Agora é com você. Liberar a CNH aos dezesseis anos é certo? Comenta sim ou não.' }],
+    ];
+    for (const [papel, dur, d] of casos) {
+      const cena = { tipo: ['gancho', 'fechamento'].includes(papel) ? papel : 'cena', duracao: dur, legendas: parte(d.fala, dur), dados: Object.assign({ papel }, d) };
+      const ag = bz.agendaBalanca(cena, papel);
+      const parado = bz.maiorParado(ag, dur);
+      assert.ok(parado <= bz.MAX_PARADO + 0.01, papel + ' de ' + dur + ' s ficou ' + parado.toFixed(1) + ' s parado');
+      if (papel === 'b') assert.ok(ag.fonte > 3 && ag.extras.length >= 4, 'lado sem dado (1 frase só): a fonte entra depois e a balança balança nos trechos vazios');
+      if (papel === 'a') assert.strictEqual(ag.batidas.length, 1, 'a 2ª frase faz a balança reagir');
+      if (papel === 'a') assert.ok(ag.valor > 2 && ag.fonte > ag.valor, 'o dado entra quando a voz diz "cinco"; a fonte, depois');
+      if (papel === 'fato') {
+        assert.ok(ag.marcos.every(t => t > 0.5), 'marco não entra antes da fala');
+        assert.ok(ag.fonte > dur / 2, 'a fonte do fato entra no fim, não aos 0,8 s');
+      }
+      // a página leva a agenda e mostra a fonte do cartão só quando chega a hora
+      const h = bz.htmlBalanca(Object.assign({}, cena, { dados: Object.assign({ formato: 'balanca', pergunta_curta: 'Foi certo?', duracaoVideo: 70 }, cena.dados) }));
+      assert.ok(h.includes('"ag":{') && h.includes('"movimentos":['), papel);
+    }
+    // a regra que tapa os buracos: 20 s sem nada viram movimentos a cada 4 s no máximo
+    assert.deepStrictEqual(bz.preencher([], 20), [4, 8, 12, 16]);
+    assert.deepStrictEqual(bz.preencher([0, 3, 6], 8), []);
   });
   t('balança: legenda da rede sem "imagens ilustrativas" (o vídeo não tem foto)', () => {
     const p = pautaTeste();

@@ -45,6 +45,7 @@ const CSS = `
 .bz-marco{position:absolute;left:60px;right:60px;padding-left:110px;opacity:0}
 .bz-ponto{position:absolute;left:22px;top:10px;width:44px;height:44px;border-radius:50%;background:${AMARELO};border:8px solid ${FUNDO};box-shadow:0 0 0 4px ${AMARELO}}
 .bz-marco b{display:block;font-size:76px;font-weight:900;color:${AMARELO};line-height:1}
+.bz-marco.on span{color:${AMARELO}}.bz-marco.on .bz-ponto{background:#fff}
 .bz-marco span{display:block;font-size:46px;font-weight:700;margin-top:8px;line-height:1.1}
 .bz-fonte{position:absolute;left:60px;right:60px;top:1120px;font-size:30px;font-weight:700;color:#CDBFE6;opacity:0}
 .bz-outro{position:absolute;top:370px;width:26px;height:700px;opacity:.85}
@@ -55,7 +56,7 @@ const CSS = `
 .bz-valor{position:relative;margin-top:34px;font-size:180px;font-weight:900;line-height:.9;letter-spacing:-.03em;white-space:nowrap;
   font-variant-numeric:lining-nums tabular-nums;text-shadow:0 10px 0 rgba(0,0,0,.15);transform-origin:0 50%;opacity:0}
 .bz-vrot{position:relative;margin-top:16px;font-size:40px;font-weight:700;line-height:1.15;max-width:900px;opacity:0}
-.bz-cfonte{position:absolute;left:44px;right:44px;bottom:30px;font-size:27px;font-weight:700;color:rgba(255,255,255,.9)}
+.bz-cfonte{position:absolute;left:44px;right:44px;bottom:30px;font-size:27px;font-weight:700;color:rgba(255,255,255,.9);opacity:0}
 .bz-bal{position:absolute;left:0;top:1090px}
 .bz-chamada{position:absolute;left:60px;right:60px;top:420px;text-align:center;font-size:108px;font-weight:900;line-height:1.02;opacity:0}
 .bz-comenta{position:absolute;left:0;right:0;top:930px;text-align:center;font-size:62px;font-weight:900;opacity:0}
@@ -84,6 +85,85 @@ const botoes = top => `<div class="bz-bts" style="top:${top}px"><div class="bz-b
 
 const palavrasHtml = (texto, classe) => `<div class="${classe}">` + palavrasComMarca(texto).map(w =>
   `<span class="bz-w">${w.marca ? `<span class="bz-mark">${esc(w.p)}</span>` : esc(w.p)}${esc(w.resto)}</span>`).join(' ') + '</div>';
+
+// ------------------------------------------------------------------ agenda de movimentos (12/12/2026)
+// Auditoria: o cartão de quem critica ficou ~25 s igual (E261210-2) e "O fato" ~15 s quase vazio (E261211-2): tudo
+// acontecia no 1º segundo. Agora o robô marca ANTES, pela fala, quando cada coisa entra (puro, testável), e um trecho
+// de mais de MAX_PARADO segundos sem nada novo ganha um balanço da balança (ou um pulso, onde não há balança).
+const MAX_PARADO = 4;
+const normP = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+// instante em que a voz diz a palavra (a primeira que começa igual); null se não disser
+function quandoFala(alvo, legendas) {
+  const a = normP(String(alvo || '').split(/\s+/)[0]);
+  if (!a) return null;
+  for (const l of legendas || []) for (const w of l.palavras || []) if (normP(w.p).startsWith(a)) return w.inicio;
+  return null;
+}
+// começo de cada frase falada (depois da primeira): a legenda que vem depois de um ponto
+function comecosDeFrase(legendas) {
+  const ws = [].concat(...(legendas || []).map(l => l.palavras || []));
+  return ws.filter((w, i) => i > 0 && /[.!?;]$/.test(ws[i - 1].p)).map(w => w.inicio);
+}
+// Completa os buracos: entre dois movimentos com mais de "max" s, põe "extras" no meio (devolve a lista de extras)
+function preencher(tempos, duracao, max = MAX_PARADO) {
+  const t = [...new Set(tempos.filter(x => x != null && x >= 0 && x <= duracao).map(x => Math.round(x * 100) / 100))].sort((a, b) => a - b);
+  const pontos = [0].concat(t, [duracao]).sort((a, b) => a - b);
+  const extras = [];
+  for (let i = 1; i < pontos.length; i++) {
+    const gap = pontos[i] - pontos[i - 1];
+    const n = Math.ceil(gap / max) - 1;
+    for (let k = 1; k <= n; k++) extras.push(Math.round((pontos[i - 1] + gap * k / (n + 1)) * 100) / 100);
+  }
+  return extras;
+}
+// cena = { duracao, legendas, dados } → { movimentos: [segundos], ...horas de cada elemento }
+function agendaBalanca(cena, papel) {
+  const D = cena.duracao || 0, ls = cena.legendas || [], d = cena.dados || {};
+  const ini = ls.length ? ls[0].inicio : 0, fim = ls.length ? ls[ls.length - 1].fim : D;
+  const ag = { batidas: [], extras: [] };
+  let tempos = [];
+  if (papel === 'a' || papel === 'b') {
+    const nArg = palavrasComMarca(d.tela).length;
+    ag.arg = 0.25; tempos.push(0, 0.25 + nArg * 0.09 + 0.3);
+    ag.batidas = comecosDeFrase(ls).filter(t => t > 1.5 && t < D - 0.8);
+    if (d.destaque) {
+      ag.valor = quandoFala(d.quando_valor, ls);
+      if (ag.valor == null) ag.valor = Math.min(3, D * 0.5);
+      ag.vrot = ag.valor + 0.4;
+      tempos.push(ag.valor, ag.vrot);
+    }
+    // a fonte entra sozinha: depois do dado, ou na 2ª frase (lado sem dado), ou perto do meio
+    ag.fonte = ag.valor != null ? ag.valor + 1.8 : (ag.batidas[0] != null ? ag.batidas[0] + 0.6 : D * 0.4);
+    // o marca-texto da palavra-chave do argumento: no meio da fala
+    if (palavrasComMarca(d.tela).some(w => w.marca)) { ag.marca = ini + (fim - ini) * 0.55; tempos.push(ag.marca); }
+    tempos.push(ag.fonte, ...ag.batidas);
+  } else if (papel === 'fato') {
+    const qs = (d.marcos || []).map(m => m.quando || '');
+    const n = qs.length;
+    // marco sem a palavra na fala: espalhado ao longo da fala do fato (antes, todos nos primeiros 6 s)
+    ag.marcos = qs.map((q, i) => { const t = quandoFala(q, ls); return t != null ? t : ini + (fim - ini) * (i + 0.3) / Math.max(1, n); });
+    ag.fonte = d.fonte ? Math.max(ini + 1, fim - 2) : null;
+    tempos.push(0.1, ...ag.marcos, ag.fonte);
+  } else if (papel === 'gancho') {
+    const tb = quandoFala('escolhe', ls);
+    ag.botoes = tb != null ? tb : Math.max(1.2, D - 2.4);
+    tempos.push(0, 1, ag.botoes, D - 0.6);
+  } else {
+    const tb = quandoFala('comenta', ls);
+    ag.botoes = tb != null ? tb : Math.min(2, D * 0.4);
+    tempos.push(0, 0.5, ag.botoes, ag.botoes + 0.5);
+  }
+  ag.extras = preencher(tempos, D);
+  ag.movimentos = [...new Set(tempos.concat(ag.extras).filter(x => x != null).map(x => Math.round(x * 100) / 100))].sort((a, b) => a - b);
+  return ag;
+}
+// O maior trecho parado (puro, testável): usado no teste
+function maiorParado(ag, duracao) {
+  const p = [0].concat(ag.movimentos.filter(x => x >= 0 && x <= duracao), [duracao]).sort((a, b) => a - b);
+  let max = 0;
+  for (let i = 1; i < p.length; i++) max = Math.max(max, p[i] - p[i - 1]);
+  return max;
+}
 
 // cena: { tipo, duracao, inicioGlobal, legendas, dados } (como robo/animacao.js → linhaDoTempo monta)
 // dados: { papel, tela, destaque, rotulo_valor, quando_valor, marcos, fonte, pergunta_curta, duracaoVideo }
@@ -116,7 +196,7 @@ function htmlBalanca(cena, parado = false) {
     <div class="bz-fixa" id="fixa"><small>O DEBATE</small>${esc(d.pergunta_curta || '')}</div><div class="bz-prog"><i id="prog"></i></div>
     <div class="legenda" id="leg"><div id="legt"></div></div>`;
   const dados = { papel, duracao: cena.duracao, inicio: cena.inicioGlobal || 0, total: d.duracaoVideo || cena.duracao, destaque: d.destaque || '',
-    quando_valor: d.quando_valor || '', marcos: (d.marcos || []).map(m => m.quando || ''), parado,
+    quando_valor: d.quando_valor || '', marcos: (d.marcos || []).map(m => m.quando || ''), parado, ag: agendaBalanca(cena, papel),
     legendas: (cena.legendas || []).map(l => ({ inicio: l.inicio, fim: l.fim, palavras: l.palavras.map(w => [w.p, w.inicio, w.fim]) })) };
   const { contagem } = require('./animacao');
   return h + '<script>window.C=' + JSON.stringify(dados).replace(/</g, '\\u003c') + ';' + script(contagem.toString()) + '</script></body></html>';
@@ -130,18 +210,19 @@ const easeBack=x=>{x=clamp(x);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const escH=s=>String(s).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
 const contagem=${contagemFn};
-const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-// instante em que a voz diz a palavra (a primeira que começa igual); senão, o padrão
-function quando(alvo,padrao){ const a=norm(String(alvo||'').split(/\\s+/)[0]); if(!a) return padrao;
-  for(const l of C.legendas) for(const w of l.palavras) if(norm(w[0]).startsWith(a)) return w[1]; return padrao; }
 function entra(el,t0,t,dy=40,dur=.35,dx=0){ if(!el)return; const p=easeOut((t-t0)/dur); el.style.opacity=p;
   el.style.transform='translate('+((1-p)*dx)+'px,'+((1-p)*dy)+'px)'; }
 function estoura(el,t0,t,de=2.2,rot=0){ if(!el)return; const p=easeBack((t-t0)/.4); el.style.opacity=clamp((t-t0)/.15);
   el.style.transform='scale('+(de+(1-de)*p)+') rotate('+((1-clamp((t-t0)/.4))*rot)+'deg)'; }
 function marca(el,t0,t){ if(!el)return; const p=easeOut((t-t0)/.45); el.style.backgroundSize=(p*100)+'% 100%'; el.style.color=p>.5?'${FUNDO}':'#fff'; }
-// a balança: de "de" para "para" graus (negativo = lado A desce), com um balanço que assenta
-function balanca(de,para,t0,t){ const v=$('#viga'); if(!v) return; const p=clamp((t-t0)/1.6), mola=1-Math.exp(-5*p)*Math.cos(9*p);
-  const g=(de+(para-de)*mola)*Math.PI/180, dx=330*Math.cos(g), dy=330*Math.sin(g);
+// a balança: ângulo de "de" para "para" graus (negativo = lado A desce), com um balanço que assenta
+const molaG=(de,para,t0,t)=>{ const p=clamp((t-t0)/1.6); return de+(para-de)*(1-Math.exp(-5*p)*Math.cos(9*p)); };
+// reação à fala (12/12/2026): a cada frase o prato de quem fala desce mais um pouco e volta; nos trechos sem nada, um balanço leve
+const chute=(t,t0,amp)=>{ const x=t-t0; return x<0||x>1.4?0:amp*Math.sin(x/1.4*Math.PI)*Math.exp(-x); };
+const balanco=(t,t0,amp)=>{ const x=t-t0; return x<0||x>1.6?0:amp*Math.sin(x*Math.PI*2/.8)*(1-x/1.6); };
+// pulso (escala) de um elemento nos trechos sem nada novo
+function pulsa(el,ts,t){ if(!el) return; let s=1; for(const t0 of ts){ const x=t-t0; if(x>=0&&x<.6) s+= .045*Math.sin(x/.6*Math.PI); } el.style.transform='scale('+s.toFixed(4)+')'; }
+function balanca(g){ const v=$('#viga'); if(!v) return; g=g*Math.PI/180; const dx=330*Math.cos(g), dy=330*Math.sin(g);
   v.setAttribute('x1',(540-dx).toFixed(1)); v.setAttribute('y1',(60-dy).toFixed(1)); v.setAttribute('x2',(540+dx).toFixed(1)); v.setAttribute('y2',(60+dy).toFixed(1));
   $('#pa').setAttribute('transform','translate('+(540-dx).toFixed(1)+','+(60-dy).toFixed(1)+')');
   $('#pb').setAttribute('transform','translate('+(540+dx).toFixed(1)+','+(60+dy).toFixed(1)+')'); }
@@ -158,31 +239,45 @@ window.setT=function(t){
   $('#prog').style.width=(clamp((C.inicio+t)/C.total)*100).toFixed(2)+'%';
   // a pergunta fixa: na abertura ela entra no fim (antes, a pergunta grande está no meio da tela)
   const fx=$('#fixa'); if(P==='gancho'){ const p=easeBack((t-(D-.6))/.45); fx.style.opacity=clamp((t-(D-.6))/.2); fx.style.transform='translateY('+((1-p)*-60)+'px)'; }
+  const A=C.ag||{batidas:[],extras:[]};
   if(P==='gancho'){
     entra($('#sobre'),0,t,0,.3);
     $$('.bz-perg .bz-w').forEach((w,i)=>entra(w,.05+i*.05,t,40,.3));
     marca($('.bz-perg .bz-mark'),1,t);
-    const tb=quando('escolhe',Math.max(1.2,D-2.4)); estoura($('#sim'),tb,t,2.2,-8); estoura($('#nao'),tb+.22,t,2.2,8);
+    const tb=A.botoes; estoura($('#sim'),tb,t,2.2,-8); estoura($('#nao'),tb+.22,t,2.2,8);
+    pulsa($('.bz-perg'),A.extras,t);
   } else if(P==='fato'){
     entra($('#rot'),.1,t,0,.4,-300);
     const ini=C.legendas.length?C.legendas[0].inicio:0, fim=C.legendas.length?C.legendas[C.legendas.length-1].fim:D;
     $('#tr').style.height=(easeOut((t-ini)/Math.max(1,fim-ini-1))*100)+'%';
-    C.marcos.forEach((q,i)=>entra($('#m'+i),quando(q,ini+i*2),t,0,.45,120));
-    entra($('#fo'),.8,t,0,.4);
+    const tm=A.marcos||[];
+    // cada marco entra quando é falado; o marco da vez fica aceso até o próximo entrar
+    tm.forEach((t0,i)=>{ const el=$('#m'+i); entra(el,t0,t,0,.45,120); const prox=tm.filter(x=>x>t0).sort((a,b)=>a-b)[0];
+      if(el) el.classList.toggle('on',t>=t0&&t<(prox!=null?prox:D)); });
+    if(A.fonte!=null) entra($('#fo'),A.fonte,t,0,.4);
+    pulsa($('#fixa'),A.extras,t);
   } else if(P==='a'||P==='b'){
     const b=P==='b', card=$('#card'), p=easeOut(t/.5);
     card.style.transform='translateX('+((1-p)*(b?1100:-1100))+'px) rotate('+((1-p)*(b?4:-4))+'deg)';
-    $$('.bz-arg .bz-w').forEach((w,i)=>entra(w,.25+i*.09,t,40,.3));
-    const tv=quando(C.quando_valor,Math.min(3,D*.5)); const vl=$('#val');
-    if(vl){ estoura(vl,tv,t,.4); vl.textContent=contagem(C.destaque,(t-tv)/1); entra($('#vrot'),tv+.4,t,20,.4); }
-    balanca(b?-10:0,b?10:-10,.2,t);
+    $$('.bz-arg .bz-w').forEach((w,i)=>entra(w,A.arg+i*.09,t,40,.3));
+    if(A.marca!=null) marca($('.bz-arg .bz-mark'),A.marca,t);
+    const vl=$('#val');
+    if(vl&&A.valor!=null){ estoura(vl,A.valor,t,.4); vl.textContent=contagem(C.destaque,(t-A.valor)/1); entra($('#vrot'),A.vrot,t,20,.4); }
+    entra($('.bz-cfonte'),A.fonte,t,16,.4);
+    const lado=b?1:-1;
+    let g=molaG(b?-10:0,b?10:-10,.2,t);
+    for(const tb of A.batidas) g+=chute(t,tb,6*lado);
+    for(const te of A.extras) g+=balanco(t,te,4);
+    if(A.valor!=null) g+=chute(t,A.valor,8*lado);
+    balanca(g);
   } else {
     entra($('#ch'),0,t,60,.45); marca($('#ch .bz-mark'),.5,t);
-    const tb=quando('comenta',Math.min(2,D*.4)); estoura($('#sim'),tb,t,2.2,-8); estoura($('#nao'),tb+.22,t,2.2,8);
+    const tb=A.botoes; estoura($('#sim'),tb,t,2.2,-8); estoura($('#nao'),tb+.22,t,2.2,8);
     // depois de entrar, os dois botões pulsam, um de cada vez
     if(t>tb+.8){ const s=k=>1+.04*(.5-.5*Math.cos(Math.max(0,t-tb-.8-k)*Math.PI*2/.8)); $('#sim').style.transform='scale('+s(0).toFixed(3)+')'; $('#nao').style.transform='scale('+s(.4).toFixed(3)+')'; }
     entra($('#co'),tb+.5,t,40,.4);
-    balanca(10,0,.2,t);
+    let g=molaG(10,0,.2,t); for(const te of A.extras) g+=balanco(t,te,4);
+    balanca(g);
   }
   legenda(t);
 };
@@ -192,4 +287,4 @@ window.addEventListener('load',()=>{
   Promise.race([espera.then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,8000))]).then(pronto,pronto);
 });`;
 
-module.exports = { htmlBalanca, palavrasComMarca, LADO_A, LADO_B };
+module.exports = { htmlBalanca, palavrasComMarca, agendaBalanca, maiorParado, preencher, comecosDeFrase, MAX_PARADO, LADO_A, LADO_B };

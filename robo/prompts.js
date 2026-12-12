@@ -114,21 +114,22 @@ Escolha 1 tema da lista (o que tem os DOIS lados registrados com argumento e de 
 - gancho_tela: a PERGUNTA grande da abertura, até 8 palavras, com UMA palavra-chave entre *asteriscos*
   (ex.: "Proibir as bets foi a decisão *certa*?"). Números em algarismos.
 - pergunta_curta: a mesma pergunta em até 30 caracteres, para ficar fixa no topo (ex.: "Proibir as bets foi certo?").
-- fato: { fala (2 frases curtas, ~25 a 35 palavras: o que aconteceu e o que vem agora), marcos (2 ou 3, em ordem de data:
+- fato: { fala (2 frases curtas, ~18 a 24 palavras: o que aconteceu e o que vem agora), marcos (2 ou 3, em ordem de data:
   { data (curta: "25/09", "06/10", "120 dias", "2027"), texto (até 6 palavras), quando (UMA palavra da fala, dita na hora
   em que esse marco deve aparecer) }), fonte (o veículo ou órgão principal, ex.: "Agência Brasil") }.
-- lado_a (quem DEFENDE) e lado_b (quem CRITICA), cada um: { fala (2 frases, ~25 a 35 palavras, começando por "Quem defende…"
+- lado_a (quem DEFENDE) e lado_b (quem CRITICA), cada um: { fala (2 frases, ~18 a 24 palavras, começando por "Quem defende…"
   ou "Quem critica…", com o argumento e o dado ATRIBUÍDOS), argumento (até 7 palavras, a frase do cartão, ex.: "É caso de
   saúde pública"), valor (o dado GRANDE do cartão, até 10 caracteres, em algarismos: "+140%", "R$ 46 mil", "+ de 40%";
   vazio se o lado não tem número), rotulo_valor (até 9 palavras explicando o valor), quando_valor (UMA palavra da fala, dita
   na hora em que o valor deve aparecer: a primeira palavra do número por extenso, ex.: "cento"), fonte (quem disse o dado,
   curto: "Governo federal", "Levantamento BNLData") }.
   Os dois lados com o MESMO tamanho de fala (diferença de no máximo 5 palavras) e o mesmo cuidado.
-- voto_fala: o fim, até 16 palavras: "Agora é com você." + a pergunta + "Comenta sim ou não."
+- voto_fala: o fim, até 14 palavras: "Agora é com você." + a pergunta + "Comenta sim ou não."
   (ex.: "Agora é com você. Proibir as bets foi certo? Comenta sim ou não.").
 Regras da FALA: todo número POR EXTENSO ("cento e quarenta por cento", "seis de outubro"). Nenhum algarismo na fala.
 Siglas conhecidas podem ficar (STF, SUS, INSS). O nome do canal é sempre "E Você?".
-DURAÇÃO: entre {MIN} e {MAX} segundos no total (cerca de 2,5 palavras por segundo).
+DURAÇÃO: entre {MIN} e {MAX} segundos no total. As vozes falam uns 2 palavras por segundo: somando abertura, fato, os dois
+lados e o fim, NO MÁXIMO {PALAVRAS} palavras faladas. Passou disso, o vídeo fica longo demais e volta para você encurtar.
 - titulo: até 60 caracteres, a pergunta do debate começando pela palavra que alguém pesquisaria, terminando com " | E Você?"
   (ex.: "Proibir as bets foi a decisão certa? | E Você?").
 - descricao: 1 ou 2 frases com o tema e as palavras que alguém buscaria. Fontes e aviso de IA entram pelo sistema.

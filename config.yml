@@ -121,6 +121,7 @@ fontes_ignoradas:
 formato: balanca
 duracao_min_seg: 30               # balança: 30 a 50 s (o antigo usava 40 a 70; os vídeos de 64 s foram os piores)
 duracao_max_seg: 50
+duracao_folga_seg: 1                # 12/12/2026: passou de 51 s, o editor refaz com o texto mais curto (antes a folga era 5 s)
 # Vídeo animado (28/11/2026): legenda palavra por palavra, manchete entrando, número contando, fotos trocando.
 # false = volta às telas paradas com zoom (o robô também volta sozinho se a animação falhar).
 animacao: true

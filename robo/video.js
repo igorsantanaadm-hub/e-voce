@@ -97,7 +97,9 @@ function conferir(arquivo, cfg) {
   else if (video.width !== v.LARGURA || video.height !== v.ALTURA) problemas.push('tamanho ' + video.width + 'x' + video.height + ' (deveria ser ' + v.LARGURA + 'x' + v.ALTURA + ')');
   if (!audio) problemas.push('vídeo sem áudio');
   if (dur < cfg.duracao_min_seg) problemas.push('curto demais: ' + dur.toFixed(1) + ' s');
-  if (dur > cfg.duracao_max_seg + 5) problemas.push('longo demais: ' + dur.toFixed(1) + ' s');
+  // folga além do máximo (config duracao_folga_seg; sem a linha, 5 s como no motor)
+  const folga = Number.isFinite(cfg.duracao_folga_seg) ? cfg.duracao_folga_seg : 5;
+  if (dur > cfg.duracao_max_seg + folga) problemas.push('longo demais: ' + dur.toFixed(1) + ' s');
   if (mb > 45) problemas.push('arquivo grande: ' + mb.toFixed(1) + ' MB (o bot do Telegram envia até 50 MB)');
   return { problemas, duracao: dur, tamanho_mb: Number(mb.toFixed(1)) };
 }

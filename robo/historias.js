@@ -398,6 +398,29 @@ async function gravarVozes(falas, cfg, pasta, motores) {
   return { vozes: await montar('kokoro'), motor: 'Kokoro' + (falhas.length ? ' (reserva: ' + falhas.join('; ').slice(0, 160) + ')' : '') };
 }
 
+// ------------------------------------------------------------------ volume (12/12/2026)
+// Auditoria: as histórias saíam com -18 a -21 LUFS e os debates com -14 a -15 (o render.py não acertava o volume).
+// Depois de pronto, o som passa pelo loudnorm do FFmpeg em 2 passadas (mede, depois aplica): -14 LUFS, pico até -1,5 dB.
+// A imagem não é refeita (só copiada); o som sai em estéreo, como o do debate.
+const VOLUME = { I: -14, TP: -1.5, LRA: 11 };
+function medirVolume(arquivo) {
+  const r = require('child_process').spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', arquivo, '-vn', '-af',
+    'loudnorm=I=' + VOLUME.I + ':TP=' + VOLUME.TP + ':LRA=' + VOLUME.LRA + ':print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+  const m = String(r.stderr || '').match(/\{[^{}]*"input_i"[^{}]*\}/);
+  if (!m) throw new Error('não deu para medir o volume: ' + String(r.stderr || '').slice(-200));
+  return JSON.parse(m[0]);
+}
+function normalizarVolume(mp4) {
+  const m = medirVolume(mp4);
+  const tmp = mp4.replace(/\.mp4$/, '-volume.mp4');
+  const filtro = 'loudnorm=I=' + VOLUME.I + ':TP=' + VOLUME.TP + ':LRA=' + VOLUME.LRA + ':measured_I=' + m.input_i + ':measured_TP=' + m.input_tp +
+    ':measured_LRA=' + m.input_lra + ':measured_thresh=' + m.input_thresh + ':offset=' + m.target_offset + ':linear=true';
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', mp4, '-map', '0:v', '-map', '0:a', '-c:v', 'copy', '-af', filtro,
+    '-ar', '44100', '-ac', '2', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', tmp]);
+  fs.renameSync(tmp, mp4);
+  return { antes: Number(m.input_i), alvo: VOLUME.I };
+}
+
 async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   const roteiro = path.join(pasta, 'roteiro.json');
   fs.writeFileSync(roteiro, JSON.stringify(pauta.roteiro));
@@ -413,8 +436,10 @@ async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   const saida = execFileSync(py, args,
     { encoding: 'utf8', env: Object.assign({}, process.env, { HISTORIAS_CACHE: path.join(pasta, 'cache') }), maxBuffer: 20 * 1024 * 1024, timeout: 30 * 60000 });
   c.log(saida.trim().split('\n').slice(-2).join(' | '));
+  const vol = normalizarVolume(destino);
+  c.log('volume: ' + vol.antes.toFixed(1) + ' LUFS → ' + vol.alvo + ' LUFS');
   const h = cfgHist(cfg);
-  const checagem = require('./video').conferir(destino, Object.assign({}, cfg, { duracao_min_seg: h.duracao_min_seg, duracao_max_seg: h.duracao_max_seg }));
+  const checagem = require('./video').conferir(destino, Object.assign({}, cfg, { duracao_min_seg: h.duracao_min_seg, duracao_max_seg: h.duracao_max_seg, duracao_folga_seg: 5 }));
   return { mp4: destino, segs: [], frases: [], prompts: [], imagens: [], semFoto: 0, voz: motor, trilha: null,
     animado: true, falhaAnimacao: '', checagem };
 }
@@ -492,6 +517,6 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
+module.exports = { normalizarVolume, medirVolume, VOLUME, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA,
   cortarNaPalavra, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, audioDemais };

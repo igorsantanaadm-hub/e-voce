@@ -126,7 +126,19 @@ function pedidoGemini(blocos, cfg) {
   return '### DIRECTOR\'S NOTES (instruções de como falar; NÃO leia esta parte em voz alta)\n' + estilo +
     '\nLeia SOMENTE o texto da TRANSCRIPT, palavra por palavra, sem acrescentar nada.\n\n#### TRANSCRIPT\n' + fala;
 }
-async function gerarGemini(blocos, cfg, pasta, voz) {
+// Silêncio comprido no áudio do Gemini (12/12/2026): no E261210-2 "quem critica" ocupou 27 s para 24 palavras, e refazer
+// o mesmo texto deu de 64 a 75 s. O filtro tira o silêncio do começo (deixa 0,1 s) e encurta toda pausa de mais de 0,4 s
+// (no meio e no fim) para uns 0,6 s. Pausa curta (vírgula, troca de frase) fica como está.
+const FILTRO_APARAR = 'silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.1:' +
+  'stop_periods=-1:stop_duration=0.4:stop_threshold=-40dB:stop_silence=0.2';
+function apararSilencios(arquivo) {
+  const aparado = arquivo.replace(/\.wav$/, '-aparado.wav');
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', arquivo, '-af', FILTRO_APARAR, aparado]);
+  return aparado;
+}
+
+// opcoes.aparar: encurta os silêncios compridos (formato balança; a história usa as pausas para dar o ritmo)
+async function gerarGemini(blocos, cfg, pasta, voz, opcoes = {}) {
   const modelo = cfg.voz_gemini_modelo || 'gemini-3.1-flash-tts-preview';
   const texto = pedidoGemini(blocos, cfg);
   const corpo = {
@@ -156,7 +168,7 @@ async function gerarGemini(blocos, cfg, pasta, voz) {
   const pcm = path.join(pasta, 'gemini.pcm'), inteiro = path.join(pasta, 'gemini.wav');
   fs.writeFileSync(pcm, Buffer.from(parte.inlineData.data, 'base64'));
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 's16le', '-ar', String(taxa), '-ac', '1', '-i', pcm, inteiro]);
-  return cortarBlocos(inteiro, blocos, pasta);
+  return cortarBlocos(opcoes.aparar ? apararSilencios(inteiro) : inteiro, blocos, pasta);
 }
 
 // Corta o áudio inteiro em um arquivo por bloco, nos silêncios entre eles
@@ -170,6 +182,25 @@ function cortarBlocos(inteiro, blocos, pasta) {
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', inteiro, '-ss', limites[i].toFixed(3), '-to', limites[i + 1].toFixed(3),
       '-c:a', 'pcm_s16le', '-ar', '24000', '-ac', '1', destino]);
     return { destino, duracao: limites[i + 1] - limites[i] };
+  });
+}
+
+// ------------------------------------------------------------------ duração máxima (12/12/2026)
+// Se a narração inteira passar do máximo, a voz é acelerada de leve (o atempo do FFmpeg não afina a voz).
+// Puro, testável: devolve o fator (1 = não mexe), no máximo "teto" (1,2 = 20% mais rápido, ainda natural).
+// "folga" = os segundos que o vídeo tem além da voz (o respiro do fim).
+function fatorAceleracao(totalVoz, maxSeg, teto = 1.2, folga = 0) {
+  const cabe = maxSeg - folga;
+  if (!(totalVoz > cabe) || !(cabe > 0)) return 1;
+  return Math.min(teto, Math.ceil(totalVoz / cabe * 1000) / 1000);
+}
+// Acelera cada áudio [{ destino, duracao }] pelo fator; devolve a lista nova (mesma ordem)
+function acelerar(audios, fator) {
+  if (fator <= 1) return audios;
+  return audios.map(a => {
+    const destino = a.destino.replace(/\.wav$/, '-rapido.wav');
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', a.destino, '-af', 'atempo=' + fator, '-c:a', 'pcm_s16le', destino]);
+    return Object.assign({}, a, { destino, duracao: a.duracao / fator });
   });
 }
 
@@ -226,7 +257,8 @@ async function gerarPorVoz(blocos, cfg, pasta) {
   const nomes = [cfg.voz_gemini || 'Kore', lados.a || 'Charon', lados.b || 'Aoede'].join(', ');
   if ((cfg.voz_motor || 'gemini') === 'gemini') {
     try {
-      return { audios: await gravarTudo(gerarGemini, k => k === 'narradora' ? undefined : lados[k]), motor: 'Gemini (' + nomes + ')' };
+      const gemini = (b, cf, p, vz) => gerarGemini(b, cf, p, vz, { aparar: true });
+      return { audios: await gravarTudo(gemini, k => k === 'narradora' ? undefined : lados[k]), motor: 'Gemini (' + nomes + ')' };
     } catch (e) {
       c.log('voz do Gemini falhou, usando o Kokoro: ' + e.message);
       return { audios: await gravarTudo(gerarKokoro, k => k === 'narradora' ? undefined : ladosK[k]), motor: 'Kokoro (reserva: ' + e.message.slice(0, 120) + ')' };
@@ -235,5 +267,5 @@ async function gerarPorVoz(blocos, cfg, pasta) {
   return { audios: await gravarTudo(gerarKokoro, k => k === 'narradora' ? undefined : ladosK[k]), motor: 'Kokoro (vozes por lado)' };
 }
 
-module.exports = { gerar, gruposDeVoz, gerarGemini, pedidoGemini, gerarKokoro, cortarBlocos, escolherCortes, lerSilencios, frases, dividirLegenda,
+module.exports = { gerar, gruposDeVoz, gerarGemini, apararSilencios, FILTRO_APARAR, acelerar, fatorAceleracao, pedidoGemini, gerarKokoro, cortarBlocos, escolherCortes, lerSilencios, frases, dividirLegenda,
   repartirDuracao, baixarModelo, caminhos, PASTA_MODELO, PALAVRAS_MAX };

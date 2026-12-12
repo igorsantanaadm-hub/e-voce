@@ -98,3 +98,23 @@
 - A Central (só lê) passa a avisar antes de faltar vídeo. Novo `robo/cotas.js` (igual no Sabia, Giro 60, VARzeiro e E Você?): conta imagens da conta dividida da Cloudflare (CF_ACCOUNT_ID) (58 neurons por imagem, 10 mil/dia), Gemini texto e voz, Groq, Tavily e Pixabay, e anota `esgotada_em` quando o serviço diz que a cota do dia/mês acabou. As vozes das histórias (modelos TTS só delas) entram na mesma linha "Voz (Gemini TTS)".
 - `producao`: vídeo montado zera `falhas_seguidas`; cada produção que falha soma. Grava sozinho no fim de cada rodada; o `git add ... dados` que já existe leva o arquivo junto. Formato: `central/docs/formatos.md` → "Vigia de riscos".
 - "conta" é um apelido (serviço + 6 letras embaralhadas da chave, ex.: `gemini-3fa9c1`), nunca a chave: chave igual em robôs diferentes = mesmo apelido = a Central mostra a cota dividida. 100 testes.
+
+## 12/12/2026 — balança acima de 50 s (auditoria, item 1)
+- E261210-2 (70 s) e E261211-2 (73 s): a estimativa usava 2,5 palavras/s, mas as 3 vozes da balança dão ~2 (medido pela troca de tela). E o Gemini às vezes devolve silêncio comprido: "quem critica" do E261210-2 ocupou 27 s para 24 palavras, e refazer o mesmo texto deu 64→73 s e 75→70 s. A trava só avisava e o editor aprovava "ficou assim".
+- Agora: estimativa da balança a 2 palavras/s; o pedido à IA leva o teto de palavras (97 para 50 s) e falas menores (fato e lados ~18 a 24, fim até 14); passou, o alerta diz quantas tirar.
+- Produção: silêncio comprido do Gemini é encurtado (`apararSilencios`, só na balança); narração acima do máximo sai até 20% mais rápida (`atempo`, não afina). Checagem com folga de 1 s (`duracao_folga_seg`; histórias seguem com 5); vídeo longo → o editor manda a IA encurtar o texto antes de refazer (fica o antigo se o novo trouxer problema de conteúdo).
+- 3 testes novos (103): estimativa, aceleração e checagem com vídeo de verdade (FFmpeg) — falham se a duração passar do máximo.
+
+## 12/12/2026 — balança sem tela parada (auditoria, item 2)
+- Tudo entrava no 1º segundo de cada parte: o cartão de quem critica do E261210-2 (sem dado) ficou ~25 s igual e "O fato" do E261211-2 ficou vazio depois dos 6 s.
+- Agora `agendaBalanca` marca antes, pela fala, quando cada coisa entra: o dado na palavra falada, a fonte do cartão sozinha depois, o marca-texto do argumento no meio da fala, a balança reagindo a cada frase, cada marco do fato na sua palavra (sem a palavra, espalhado) e aceso enquanto é falado, a fonte do fato no fim.
+- Trecho de mais de 4 s sem nada novo ganha um balanço da balança (ou um pulso na pergunta). Teste com as partes reais do E261210-2/E261211-2 falha se algo ficar parado mais de 4 s. 104 testes; quadros conferidos no Chrome.
+
+## 12/12/2026 — volume das histórias (auditoria, item 3)
+- As histórias saíam em mono, baixas e às vezes estouradas: E261205-1 −20,4 LUFS, E261207-2 −18,8, E261211-1 −15,3 com pico de +4 dBFS (o `render.py` não acerta o volume; o debate passa pelo loudnorm do `video.js`).
+- Agora `normalizarVolume` (historias.js) roda depois do `render.py`: loudnorm em 2 passadas (mede e aplica), −14 LUFS, pico até −1,5 dB, som em estéreo; a imagem só é copiada (~5 s a mais).
+- Na E261211-1 de verdade: −15,3 → −14,4 LUFS, pico +4,0 → −3,1 dBFS. Teste com história de mentira (mono, baixa, pico estourado) medida com ebur128 exige −15 a −13 e pico até −1. 105 testes.
+
+## 12/12/2026 — etiqueta do nome em cima do rosto (auditoria, item 4)
+- Era do código antigo: a E261205-1 (05/12) tinha "LU"/"RAFA" na boca e nos óculos; a correção de 09/12 (pessoas acima de FG_Y, etiqueta e legenda na faixa do pé) já resolvia. Conferido desenhando de novo a mesma E261205-1 com o código de hoje (vozes de mentira): a etiqueta fica no móvel, abaixo de todos os rostos.
+- Teste novo (só Python, sem desenhar): lê `LUGARES`, cabeças e `FG_Y` e confere que nenhum queixo (adulto, criança, "você", câmera 5% mais perto) chega à faixa da etiqueta. Código da história não mudou. 106 testes.
