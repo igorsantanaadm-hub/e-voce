@@ -5,7 +5,7 @@
   "tema": "Quem está errado na briga pela chave do carro da empresa?",
   "template": "quem_esta_errado",
   "criada_em": "2026-12-12T06:05:36.339Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-12T06:05:36.339Z",
   "producao_pedida": "2026-12-12T06:05:36.339Z",
   "edicao": {
@@ -322,6 +322,36 @@
     {
       "ts": "2026-12-12T06:05:36.339Z",
       "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-12T06:09:05.116Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-12T06:09:05.118Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-12T06:09:05.120Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-12T06:09:05.116Z",
+    "duracao": 60.666667,
+    "tamanho_mb": 3.6,
+    "file_id": "BAACAgEAAxkDAAOFaxzlAAHmxJC2ehJBzk9_1E8rusdsAAJ-CQACgUjoREaA9_lQUQJJPQQ",
+    "telegram_msg": 133,
+    "prompts": [],
+    "minutos_producao": 1.1,
+    "voz": "Gemini (gemini-3.8-flash-tts, 4 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-12T06:09:05.118Z"
+  },
+  "mensagens": [
+    133
+  ],
+  "revisor_agendar": "2026-12-12T06:09:05.120Z"
 }
