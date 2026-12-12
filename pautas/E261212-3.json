@@ -1,0 +1,261 @@
+{
+  "id": "E261212-3",
+  "criada_em": "2026-12-12T10:57:44.081Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-12T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-13T10:57:44.081Z",
+  "tema": "Nomeacao de parentes para secretarias e julgamento de nepotismo",
+  "noticias": [
+    {
+      "manchete": "Governadores eleitos anunciam parentes para secretarias enquanto STF julga nepotismo",
+      "veiculo": "g1 Política",
+      "link": "https://g1.globo.com/politica/noticia/2026/12/12/governadores-eleitos-anunciam-parentes-para-secretarias-enquanto-stf-julga-nepotismo.ghtml",
+      "assunto": "Nomeacao de parentes para secretarias e julgamento de nepotismo",
+      "editoria": "política",
+      "nota": 8,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "Governadores eleitos anunciam parentes para secretarias enquanto o STF julga se a proibição do nepotismo se aplica a cargos políticos.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "g1",
+              "gazetadoparana.com.br",
+              "nsctotal.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "O governador eleito do Paraná, Sergio Moro, anunciou sua esposa, Rosangela Moro, para comandar a Secretaria de Políticas Sociais Integradas.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "g1",
+              "gazetadoparana.com.br",
+              "nsctotal.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "O Supremo Tribunal Federal analisa o Recurso Extraordinário 1133118, com repercussão geral, que discute a nomeação de parentes para cargos de secretário.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "g1"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "Governadores eleitos anunciam parentes para secretarias enquanto o Supremo Tribunal Federal julga se a proibição do nepotismo se estende a cargos políticos do primeiro escalão.",
+        "ressalvas": "A nomeação atual é considerada regular segundo o entendimento jurídico vigente, pois a proibição da Súmula Vinculante 13 não abrange automaticamente cargos políticos quando o nomeado possui qualificações profissionais, aguardando o desfecho do julgamento no STF.",
+        "lados": "Especialistas apontam que a nomeação de parentes para cargos políticos é permitida pela jurisprudência atual do STF desde que haja qualificação profissional, mas o tribunal avalia se há desvio de finalidade ou fraude quando a indicação visa favorecimento político sem capacitação adequada.",
+        "lado_a": {
+          "quem": "especialistas em direito",
+          "argumento": "A nomeação de parentes para cargos políticos é válida se houver qualificação.",
+          "dado": "A Súmula Vinculante 13 autoriza a indicação para cargos políticos de primeiro escalão.",
+          "fontes": [
+            1
+          ]
+        },
+        "lado_b": {
+          "quem": "críticos e ações judiciais sob análise do STF",
+          "argumento": "A prática pode configurar nepotismo e fraude quando usada para favorecimento.",
+          "dado": "O STF julga o RE 1133118 com repercussão geral para reavaliar a permissão.",
+          "fontes": [
+            1,
+            2,
+            3
+          ]
+        },
+        "data_do_fato": "10/12/2026",
+        "veredito": "PASSA",
+        "motivo": "A notícia é recente, baseada em fatos confirmados pelas fontes e sem extrapolações.",
+        "ajustes": [
+          "rebaixei \"O Supremo Tribunal Federal analisa o Recurso Extra…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Nomeação de Rosangela Moro no Paraná pode ser considerada nepotismo? | G1",
+          "url": "https://g1.globo.com/pr/parana/noticia/2026/12/10/nomeacao-rosangela-moro-secretaria-parana-nepotismo-entenda.ghtml",
+          "dominio": "g1.globo.com",
+          "data": "Thu, 10 Dec 2026 06:00:00 GMT",
+          "trecho": "Julgamento no STF pode mudar situação de Rosangela Moro O professor conta que a Súmula Vinculante 13 é o objeto jurídico que proíbe a nomeação de parentes para cargos públicos, cargos em comissão, e cargos que são de livre nomeação e exoneração. A exceção está para a nomeação de cargos políticos, quando o parente em questão tem os requisitos profissionais para ocupar a cadeira. [...] Um exemplo, que foi inclusive mencionado no processo envolvendo o Município de Tupã, foi registrado na Prefeitura do Rio de Janeiro, quando o prefeito Marcelo Bezerra Crivella nomeou o filho, Marcelo Hodge Crivella, para exercer o cargo de secretário chefe da Casa Civil. O filho era formado em psicologia cristã, não tinha conhecimento em administração pública, e estava residindo anteriormente no exterior, nos Estados Unidos. Rosangela Moro — Foto: Divulgação [...] Julgamento de caso de São Paulo pode repercu",
+          "completo": "Rosangela Moro é anunciada para comandar Secretaria de Políticas Sociais do Paraná Rosangela Moro é anunciada para comandar Secretaria de Políticas Sociais do Paraná Adicione o g1 como Fonte Preferida no Google Adicionar Uma decisão do Supremo Tribunal Federal (STF) poderá impactar na nomeação de Rosangela Moro (PL), esposa do governador eleito Sergio Moro (PL), como secretária estadual de Políticas Sociais Integradas (Sepin). Isso porquê a Corte analisa se a proibição do nepotismo no poder público também se aplica aos cargos políticos do primeiro escalão dos Executivos federal, estadual e municipal. Entenda abaixo. Rosangela Moro, esposa do atual senador do Paraná e governador eleito Sergio Moro, atualmente é deputada federal por São Paulo. Ela foi eleita como deputada federal pelo Paraná nas eleições gerais de 2026 e irá se licenciar do mandato para assumir a pasta estadual em 2027. Rosangela Moro ao lado do marido Sergio Moro, eleito governador do Paraná — Foto: Foto: Divulgação/ Redes Sociais De acordo com o advogado doutor em Direito do Estado e professor da Universidade Federal do Paraná (UFPR) Rodrigo Luís Kanayama, neste momento, antes do julgamento do STF, a nomeação de Rosangela ao cargo político é considerada regular, sem nenhuma violação à regra. O entendimento jurídico atual é de que a nomeação para cargos políticos está autorizada, desde que o parente em questão tenha os requisitos profissionais para ocupar a vaga. “No caso atual, do Paraná, o governador eleito Sergio Moro está nomeando \\[Rosangela Moro] para um cargo político, que o Supremo autoriza, e que não me parece uma violação à regra, já que a esposa do governador eleito tem suas qualidades profissionais, é advogada e deputada federal, conhece de política. Então, por estes fatos, isso não se caracteriza como um desvio do entendimento da Súmula Vinculante 13. A nomeação de Rosangela Moro está dentro do que o Supremo decidiu”, explica. Julgamento no STF pode mudar situação de Rosangela Moro O professor conta que a Súmula Vinculante 13 é o objeto jurídico que proíbe a nomeação de parentes para cargos públicos, cargos em comissão, e cargos que são de livre nomeação e exoneração. A exceção está para a nomeação de cargos políticos , quando o parente em questão tem os requisitos profissionais para ocupar a cadeira. \"Na época, estabeleceu-se o entendimento de que não é possível a nomeação de cônjuges, companheiros ou parentes até terceiro grau linha reta, colateral ou por afinidade, para cargos em comissão, funções gratificadas ou cargos de confiança. Mas o Supremo entendeu que para cargos políticos, nomeação política, pode. Não tem problema nenhum. Então pode parentes, essa regra não se aplica nesses casos\", diz o doutor Kanayama. Porém, com o tempo, o professor conta que começaram a aparecer \"situações estranhas em que havia uma nomeação de parente com clara intenção de favorecer aquela pessoa nomeada, que não tinha qualidades para ocupar o cargo\". \"Nesses casos, o Supremo começou a entender que haveria algum tipo de fraude na nomeação e não poderia permitir então que se fizesse\", diz. Um exemplo, que foi inclusive mencionado no processo envolvendo o Município de Tupã, foi registrado na Prefeitura do Rio de Janeiro, quando o prefeito Marcelo Bezerra Crivella nomeou o filho, Marcelo Hodge Crivella, para exercer o cargo de secretário chefe da Casa Civil. O filho era formado em psicologia cristã, não tinha conhecimento em administração pública, e estava residindo anteriormente no exterior, nos Estados Unidos. Rosangela Moro — Foto: Divulgação Julgamento de caso de São Paulo pode repercutir em todo o país Tramita no Supremo Tribunal Federal (STF) o Recurso Extraordinário (RE) 1133118, apresentado pelo Município de Tupã, em São Paulo, contra uma decisão do Tribunal de Justiça de São Paulo (TJ-SP) que declarou inconstitucional uma lei municipal que permitia expressamente a nomeação de parentes de até terceiro grau para o cargo de secretário municipal. A Corte reconheceu o caso como de repercussão geral, assim, a decisão que for tomada pelo STF deverá basear processos semelhantes em todos os tribunais do país. Com isso, o resultado do julgamento de Tupã pode interferir em outros julgamentos, ou seja, pode ser usado como precedente em outros casos concretos. “Então essa tese do Tema 1.000 pode ser aplicada a todo o Estado, a todos os órgãos do Estado”, relata o professor Kanayama. O professor explica que, no momento da decisão, os ministros do STF podem estabelecer o momento da aplicação, tanto para o futuro, ou seja, a partir do momento da publicação da ata, ou ainda para todos os casos que já estejam em andamento, todos os nomeados. \"Mesmo que o Supremo não diga nada, pode ficar uma dúvida de interpretação: se vai retroagir nas nomeações anteriores ou não. Então o Moro pode dizer assim: ‘Eu não reconheço para o caso da Rosangela porque eu nomeei antes’. Nesta situação, alguém vai ter que provocar o Judiciário para dizer se vale ou não\", complement",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Nomeação de Rosangela Moro à Secretaria de Políticas Sociais pode ser impactada pelo STF",
+          "url": "https://gazetadoparana.com.br/publico/nomeacao-de-rosangela-moro-a-secretaria-de-politicas-sociais-pode-ser-impactada-pelo-stf",
+          "dominio": "gazetadoparana.com.br",
+          "data": "Thu, 10 Dec 2026 11:00:00 GMT",
+          "trecho": "STF avalia ampliar proibição ao nepotismo para cargos políticos; decisão pode impedir indicação de Rosangela Moro à Secretaria de Políticas Sociais do",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Rosangela Moro, esposa de Sergio Moro, pode ser impedida de assumir secretaria no Paraná se STF ampliar veto ao nepotismo",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNTEIwclFtckRHSzcxTnJQeXBTZlJTTmpyR0VOc1dnWEJTWFc2aWEwaWo1UnhwZmxGTEU0UW5RZVk4ME9vcV8wRW9xdDFIdXZmb2pTblNTZEdOT3FYRXNvNE1nemM5emRTLW96UlBjOEI3ZmY0MEJVczNBWTI0OVI2Z2NLU0RnT0ZZSUx5ZzFURVQ4Y2Y4VG9NODlVTEFOMnRfMFNPWVRMeDlBa25PRnZEbGZaVC10QS1xYW56cHg3dFl4X1Nhdk9kV2lZdXdUY2c4NVUyMldLX0QyUkxZZU1jSFl3V2JncEhtd21IRw?oc=5",
+          "dominio": "nsctotal.com.br",
+          "data": "2026-12-10",
+          "trecho": "Rosangela Moro, esposa de Sergio Moro, pode ser impedida de assumir secretaria no Paraná se STF ampliar veto ao nepotismo",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "Governadores anunciam parentes para secretarias. A pratica e permitida? Deixe sua opiniao nos comentarios.",
+    "gancho_tela": "Nomear parentes para secretarias e *permitido*?",
+    "pergunta_curta": "Nepotismo em secretarias e certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "Governadores eleitos anunciam parentes para secretarias estaduais. Agora o Supremo Tribunal Federal decide se a pratica viola a regra contra o nepotismo.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "STF",
+        "marcos": [
+          {
+            "data": "10/12/2026",
+            "texto": "Anuncio de parentes",
+            "quando": "Governadores"
+          },
+          {
+            "data": "Em analise",
+            "texto": "Julgamento no STF",
+            "quando": "Supremo"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende lembra que especialistas dizem que a nomeacao de parentes e valida se houver qualificacao. Segundo a Sumula Vinculante treze, a indicacao para cargos politicos e autorizada.",
+        "tela": "Nomeacao e valida com qualificacao profissional",
+        "destaque": "SV 13",
+        "rotulo_valor": "autoriza a indicacao para cargos de primeiro escalao",
+        "quando_valor": "Sumula",
+        "fonte_tela": "Especialistas"
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que acoes judiciais sob analise do Supremo alertam que a pratica pode configurar fraude. Segundo o tribunal, o processo avalia a reavaliacao da permissao.",
+        "tela": "Pratica pode configurar nepotismo e fraude",
+        "destaque": "STF",
+        "rotulo_valor": "sob repercussao geral para reavaliar a permissao",
+        "quando_valor": "processo",
+        "fonte_tela": "Acoes judiciais"
+      }
+    ],
+    "fechamento_fala": "Agora e com voce. Nomear parentes para secretarias e certo? Comenta sim ou nao.",
+    "fechamento_tela": "Nepotismo em secretarias e certo?",
+    "serie": "Debate do dia",
+    "titulo": "Nepotismo em secretarias de governadores e permitido? | E Voce?",
+    "descricao": "Governadores anunciam parentes para secretarias enquanto o STF julga se a regra do nepotismo se aplica a cargos politicos.",
+    "pergunta": "Nomear parentes para secretarias e permitido? Comenta SIM ou NAO 👇",
+    "hashtags": [
+      "nepotismo",
+      "politica",
+      "stf"
+    ]
+  },
+  "duracao_estimada": 44,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-12T10:57:44.081Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-12T11:02:39.260Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-12T11:02:55.597Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- opinião/"
+    },
+    {
+      "ts": "2026-12-12T11:03:00.277Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-12T11:03:00.835Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-12T11:03:00.835Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 1,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: A abertura deve comecar informando o fato mais forte do giro, em vez de fazer uma pergunta generica."
+    ],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): revisor: abertura: A abertura deve comecar informando o fato mais forte do giro, em vez de fazer uma pergunta generica."
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (6 problemas)",
+      "ajustar (2 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-12T11:03:00.277Z"
+  },
+  "versao": 3,
+  "telegram_msg": 137,
+  "mensagens": [
+    137
+  ],
+  "aprovada_em": "2026-12-12T11:03:00.835Z",
+  "producao_pedida": "2026-12-12T11:03:00.835Z"
+}
