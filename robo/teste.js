@@ -801,6 +801,34 @@ t('agente revisor: vídeo limpo aprova; com problema refaz; quebrado não vai ao
   assert.strictEqual(rv.decidirVideo(pautaTeste(), ok, sozinho, new Date('2026-11-25T00:00:00Z')).acao, 'descartar', 'vencido não sai');
 });
 
+// ------------------------------------------------------------------ histórias: volume (12/12/2026)
+t('histórias: o som sai entre -15 e -13 LUFS, em estéreo e sem estourar (medido com ebur128)', () => {
+  const cp = require('child_process');
+  if (cp.spawnSync('ffmpeg', ['-version']).status !== 0) { console.log('   (sem FFmpeg aqui: roda só onde ele existe)'); return; }
+  const hs = require('./historias');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'evoce-vol-'));
+  const mp4 = path.join(pasta, 'historia.mp4');
+  // uma "história" de mentira como as de 05 a 07/12: mono, baixa (voz que liga e desliga) e com pico estourado
+  cp.execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=360x640:r=10:d=12',
+    '-f', 'lavfi', '-i', "aevalsrc='0.06*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*3*t))*gt(mod(t,2),0.4)+if(between(t,5,5.01),0.99,0)':s=24000:d=12",
+    '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', '-ac', '1', '-shortest', mp4]);
+  const medir = a => {
+    const r = cp.spawnSync('ffmpeg', ['-nostats', '-i', a, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+    const resumo = r.slice(r.lastIndexOf('Summary'));
+    return { I: Number((resumo.match(/I:\s+(-?[\d.]+) LUFS/) || [])[1]), pico: Number((resumo.match(/Peak:\s+(-?[\d.]+) dBFS/) || [])[1]) };
+  };
+  const antes = medir(mp4);
+  assert.ok(antes.I < -16, 'a história de teste começa baixa: ' + antes.I);
+  hs.normalizarVolume(mp4);
+  const depois = medir(mp4);
+  assert.ok(depois.I >= -15 && depois.I <= -13, 'volume depois: ' + depois.I + ' LUFS (antes ' + antes.I + ')');
+  assert.ok(depois.pico <= -1, 'pico depois: ' + depois.pico + ' dBFS (estourou)');
+  const canais = cp.execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=channels', '-of', 'csv=p=0', mp4], { encoding: 'utf8' }).trim();
+  assert.strictEqual(canais, '2', 'som em estéreo, como o do debate');
+  const dur = Number(cp.execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4], { encoding: 'utf8' }));
+  assert.ok(Math.abs(dur - 12) < 0.3, 'a duração não muda: ' + dur);
+});
+
 // ------------------------------------------------------------------ balança: duração máxima (12/12/2026)
 // E261210-2 saiu com 70 s e E261211-2 com 73 s, com o máximo de 50: a estimativa achava 44 e 51 s.
 const roteiroBalancaDe = (palavrasPorParte) => {

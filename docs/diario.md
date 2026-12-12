@@ -109,3 +109,8 @@
 - Tudo entrava no 1º segundo de cada parte: o cartão de quem critica do E261210-2 (sem dado) ficou ~25 s igual e "O fato" do E261211-2 ficou vazio depois dos 6 s.
 - Agora `agendaBalanca` marca antes, pela fala, quando cada coisa entra: o dado na palavra falada, a fonte do cartão sozinha depois, o marca-texto do argumento no meio da fala, a balança reagindo a cada frase, cada marco do fato na sua palavra (sem a palavra, espalhado) e aceso enquanto é falado, a fonte do fato no fim.
 - Trecho de mais de 4 s sem nada novo ganha um balanço da balança (ou um pulso na pergunta). Teste com as partes reais do E261210-2/E261211-2 falha se algo ficar parado mais de 4 s. 104 testes; quadros conferidos no Chrome.
+
+## 12/12/2026 — volume das histórias (auditoria, item 3)
+- As histórias saíam em mono, baixas e às vezes estouradas: E261205-1 −20,4 LUFS, E261207-2 −18,8, E261211-1 −15,3 com pico de +4 dBFS (o `render.py` não acerta o volume; o debate passa pelo loudnorm do `video.js`).
+- Agora `normalizarVolume` (historias.js) roda depois do `render.py`: loudnorm em 2 passadas (mede e aplica), −14 LUFS, pico até −1,5 dB, som em estéreo; a imagem só é copiada (~5 s a mais).
+- Na E261211-1 de verdade: −15,3 → −14,4 LUFS, pico +4,0 → −3,1 dBFS. Teste com história de mentira (mono, baixa, pico estourado) medida com ebur128 exige −15 a −13 e pico até −1. 105 testes.
