@@ -98,3 +98,9 @@
 - A Central (só lê) passa a avisar antes de faltar vídeo. Novo `robo/cotas.js` (igual no Sabia, Giro 60, VARzeiro e E Você?): conta imagens da conta dividida da Cloudflare (CF_ACCOUNT_ID) (58 neurons por imagem, 10 mil/dia), Gemini texto e voz, Groq, Tavily e Pixabay, e anota `esgotada_em` quando o serviço diz que a cota do dia/mês acabou. As vozes das histórias (modelos TTS só delas) entram na mesma linha "Voz (Gemini TTS)".
 - `producao`: vídeo montado zera `falhas_seguidas`; cada produção que falha soma. Grava sozinho no fim de cada rodada; o `git add ... dados` que já existe leva o arquivo junto. Formato: `central/docs/formatos.md` → "Vigia de riscos".
 - "conta" é um apelido (serviço + 6 letras embaralhadas da chave, ex.: `gemini-3fa9c1`), nunca a chave: chave igual em robôs diferentes = mesmo apelido = a Central mostra a cota dividida. 100 testes.
+
+## 12/12/2026 — balança acima de 50 s (auditoria, item 1)
+- E261210-2 (70 s) e E261211-2 (73 s): a estimativa usava 2,5 palavras/s, mas as 3 vozes da balança dão ~2 (medido pela troca de tela). E o Gemini às vezes devolve silêncio comprido: "quem critica" do E261210-2 ocupou 27 s para 24 palavras, e refazer o mesmo texto deu 64→73 s e 75→70 s. A trava só avisava e o editor aprovava "ficou assim".
+- Agora: estimativa da balança a 2 palavras/s; o pedido à IA leva o teto de palavras (97 para 50 s) e falas menores (fato e lados ~18 a 24, fim até 14); passou, o alerta diz quantas tirar.
+- Produção: silêncio comprido do Gemini é encurtado (`apararSilencios`, só na balança); narração acima do máximo sai até 20% mais rápida (`atempo`, não afina). Checagem com folga de 1 s (`duracao_folga_seg`; histórias seguem com 5); vídeo longo → o editor manda a IA encurtar o texto antes de refazer (fica o antigo se o novo trouxer problema de conteúdo).
+- 3 testes novos (103): estimativa, aceleração e checagem com vídeo de verdade (FFmpeg) — falham se a duração passar do máximo.

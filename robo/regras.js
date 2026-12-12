@@ -217,6 +217,11 @@ function escolherNoticias(aprovadas, quantas, maxPorEditoria = 2) {
 // ------------------------------------------------------------------ roteiro
 // Fala em português: uns 2,5 palavras por segundo. Mais 1,5 s de respiro no fim.
 const PALAVRAS_POR_SEG = 2.5;
+// Formato balança (12/12/2026): medido nos vídeos de 10 e 11/12, as 3 vozes do Gemini com as trocas de voz e as pausas
+// dão uns 2 palavras por segundo (a estimativa de 2,5 dizia 44 s e o vídeo saiu com 70 s).
+const PALAVRAS_POR_SEG_BALANCA = 2.0;
+// Quantas palavras faladas cabem no máximo de segundos (puro, testável): é o teto que vai no pedido à IA
+const palavrasQueCabem = (maxSeg, porSeg) => Math.floor((maxSeg - 1.5) * porSeg);
 const FECHAMENTO_FALA = 'Discorda? Comenta aqui. E segue o E Você? para o próximo debate.';
 // Série (1 tema por dia, decisão de 02/12/2026): um tema que divide o Brasil, com os dados de cada lado.
 // O código põe a despedida; a pergunta "E você…?" a IA escreve no fim da última cena.
@@ -235,7 +240,8 @@ function nomeDoCanal(k) {
 const falas = r => [r.gancho_fala].concat((r.cenas || []).map(c => c.fala), [r.fechamento_fala]).filter(Boolean);
 const telas = r => [r.gancho_tela, r.titulo].concat((r.cenas || []).map(c => c.tela)).filter(Boolean);
 function estimarDuracao(roteiro) {
-  return Math.round(palavras(falas(roteiro).join(' ')) / PALAVRAS_POR_SEG + 1.5);
+  const porSeg = roteiro && roteiro.formato === 'balanca' ? PALAVRAS_POR_SEG_BALANCA : PALAVRAS_POR_SEG;
+  return Math.round(palavras(falas(roteiro).join(' ')) / porSeg + 1.5);
 }
 
 // Números de um texto, normalizados: "1.000" e "1,000" viram 1000; "3,5" vira 3.5; "70%" vira 70.
@@ -255,9 +261,14 @@ function numeros(texto) {
 function travas(roteiro, noticias, cfg) {
   const alertas = [];
   const dur = estimarDuracao(roteiro);
-  if (dur < cfg.duracao_min_seg || dur > cfg.duracao_max_seg)
-    alertas.push('duração estimada de ' + dur + ' s, fora da faixa de ' + cfg.duracao_min_seg + ' a ' + cfg.duracao_max_seg + ' s');
   const balanca = roteiro.formato === 'balanca';
+  if (dur < cfg.duracao_min_seg || dur > cfg.duracao_max_seg) {
+    // longo demais: diz à IA quantas palavras tirar (sem o número, ela encurtava pouco)
+    const teto = palavrasQueCabem(cfg.duracao_max_seg, balanca ? PALAVRAS_POR_SEG_BALANCA : PALAVRAS_POR_SEG);
+    const total = palavras(falas(roteiro).join(' '));
+    alertas.push('duração estimada de ' + dur + ' s, fora da faixa de ' + cfg.duracao_min_seg + ' a ' + cfg.duracao_max_seg + ' s' +
+      (dur > cfg.duracao_max_seg ? ' (são ' + total + ' palavras faladas; o máximo é ' + teto + ': tire ' + (total - teto) + ', dividindo entre as partes)' : ''));
+  }
   const maxAbertura = balanca ? 18 : 10;
   if (palavras(roteiro.gancho_fala) > maxAbertura) alertas.push('abertura longa (' + palavras(roteiro.gancho_fala) + ' palavras; o ideal é até ' + (maxAbertura - 1) + ')');
   // abertura em forma de lista ("X, Y e mais") não prende: tem de ser 1 fato só
@@ -389,7 +400,7 @@ function legendaRede(pauta, rede) {
 module.exports = {
   norm, palavras, host, limpa, naoConta, ehOficial, ehReconhecido, RECONHECIDOS, grupoSite, nomeVeiculo, emPortugues, chaves, mesmoAssunto, relevantes,
   dec, lerRss, naoENoticia, intercalar, STATUS, aplicarRegras, fontesUsadas, escolherNoticias,
-  PALAVRAS_POR_SEG, FECHAMENTO_FALA, FECHAMENTO_TELA, SERIES, serieDaEdicao, nomeDoCanal, estimarDuracao, numeros, travas,
+  PALAVRAS_POR_SEG, PALAVRAS_POR_SEG_BALANCA, palavrasQueCabem, FECHAMENTO_FALA, FECHAMENTO_TELA, SERIES, serieDaEdicao, nomeDoCanal, estimarDuracao, numeros, travas,
   ladoQueFalta, travasBalanca,
   legendaRede, hashtagsFinais, fontesDoGiro, fontesParaMostrar, AVISO_IA, AVISO_IA_META,
 };

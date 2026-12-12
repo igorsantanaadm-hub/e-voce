@@ -112,6 +112,32 @@ async function imagemDaCena(cena, n, termo, destino, usadas) {
   return fotosBanco.buscarFoto(termo, destino, usadas, cena.editoria);
 }
 
+// ------------------------------------------------------------------ vídeo longo demais (12/12/2026)
+// Quanto encurtar a fala (puro, testável): a parte que passou do máximo, mais 10% de margem, entre 10% e 40%
+function cortePercentual(duracao, maxSeg) {
+  if (!(duracao > maxSeg)) return 0;
+  return Math.min(40, Math.max(10, Math.ceil((1 - maxSeg / duracao) * 100) + 10));
+}
+// O texto volta para a IA encurtar (os fatos e as fontes não mudam). Quem guarda é o código: se o texto novo trouxer
+// problema de conteúdo que o antigo não tinha, fica o antigo (o vídeo sai acelerado do mesmo jeito).
+async function encurtarRoteiro(cfg, pauta, duracao) {
+  const pct = cortePercentual(duracao, cfg.duracao_max_seg);
+  const antes = { roteiro: pauta.roteiro, noticias: pauta.noticias, noticias_fora: pauta.noticias_fora, versao: pauta.versao,
+    duracao_estimada: pauta.duracao_estimada, alertas: pauta.alertas };
+  const graves = l => (l || []).filter(m => require('./revisor').GRAVE.test(m));
+  try {
+    await require('./pautas').refazerRoteiro(cfg, pauta, 'O vídeo saiu com ' + duracao.toFixed(0) + ' s e o máximo é ' + cfg.duracao_max_seg +
+      ' s. Deixe as falas ' + pct + '% mais curtas (abertura, fato, os dois lados e o fim), sem tirar o dado e a fonte de cada lado ' +
+      'e com os dois lados do mesmo tamanho. O resto fica igual.');
+    const novos = graves(pauta.alertas).filter(m => !graves(antes.alertas).includes(m));
+    if (novos.length) { Object.assign(pauta, antes); return '✂️ O texto mais curto trouxe problema (' + novos[0].slice(0, 80) + '): ficou o antigo.'; }
+    return '✂️ Texto ' + pct + '% mais curto (estimado em ' + pauta.duracao_estimada + ' s).';
+  } catch (e) {
+    Object.assign(pauta, antes);
+    return '✂️ Não deu para encurtar o texto (' + e.message.slice(0, 80) + ').';
+  }
+}
+
 // ------------------------------------------------------------------ principal
 async function produzir(pauta, pasta, opcoes = {}) {
   // história desenhada (05/12/2026): o vídeo sai do historias/render.py (desenho próprio + voz do Edge)
@@ -122,6 +148,15 @@ async function produzir(pauta, pasta, opcoes = {}) {
   // 1. narração: uma gravação por bloco (define a duração de tudo)
   c.log('1/4 narração: ' + blocos.length + ' blocos');
   const narr = await voz.gerar(blocos, c.lerConfig(), pasta);
+  // duração máxima (12/12/2026): a narração passou do máximo do config.yml? acelera de leve (até 20%) para caber
+  const maxSeg = c.lerConfig().duracao_max_seg;
+  const totalVoz = narr.audios.reduce((s, a) => s + a.duracao, 0);
+  const fator = maxSeg ? voz.fatorAceleracao(totalVoz, maxSeg, 1.2, 0.3) : 1;
+  if (fator > 1) {
+    c.log('1/4 narração de ' + totalVoz.toFixed(1) + ' s passa de ' + maxSeg + ' s: voz ' + Math.round((fator - 1) * 100) + '% mais rápida');
+    narr.audios = voz.acelerar(narr.audios, fator);
+    narr.motor += ' · ' + Math.round((fator - 1) * 100) + '% mais rápida para caber em ' + maxSeg + ' s';
+  }
   const frases = [];
   blocos.forEach((b, i) => {
     const durs = voz.repartirDuracao(b.frases.map(f => f.texto), narr.audios[i].duracao);
@@ -321,6 +356,9 @@ async function principal() {
       // problema: 1ª vez troca as imagens ruins; 2ª vez, imagem ainda ruim fica de fora (o vídeo com defeito nem é mandado)
       const trocadas = (decisao.trocas || []).map(x => require('./cliques').trocarImagem(pauta, 'cena ' + x.cena + ': ' + x.termos));
       for (const i of decisao.semImagem || []) if (pauta.roteiro.cenas[i - 1]) pauta.roteiro.cenas[i - 1].sem_imagem = true;
+      // longo demais (12/12/2026): gravar o MESMO texto de novo não resolve; o texto volta para a IA encurtar
+      const longo = !hi && decisao.motivos.find(m => /longo demais/i.test(m));
+      if (longo) trocadas.push(await encurtarRoteiro(cfg, pauta, res.checagem.duracao));
       if ((decisao.semImagem || []).length) trocadas.push('Na dúvida, fica de fora: notícia(s) ' + decisao.semImagem.join(', ') + ' sem imagem (fundo da editoria).');
       pauta.revisor_video = { refeitos: ((pauta.revisor_video && pauta.revisor_video.refeitos) || 0) + 1, motivos: decisao.motivos,
         trocas: decisao.trocas || [], sem_imagem: decisao.semImagem || [] };
@@ -388,4 +426,4 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { planoDeFotos, SEGUNDOS_POR_FOTO, montarFrases, montarBlocos, montarSegmentos, calcularZoom, produzir, precisaVideo, filaDeProducao, BOTOES_VIDEO };
+module.exports = { cortePercentual, encurtarRoteiro, planoDeFotos, SEGUNDOS_POR_FOTO, montarFrases, montarBlocos, montarSegmentos, calcularZoom, produzir, precisaVideo, filaDeProducao, BOTOES_VIDEO };

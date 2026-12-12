@@ -414,7 +414,7 @@ async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
     { encoding: 'utf8', env: Object.assign({}, process.env, { HISTORIAS_CACHE: path.join(pasta, 'cache') }), maxBuffer: 20 * 1024 * 1024, timeout: 30 * 60000 });
   c.log(saida.trim().split('\n').slice(-2).join(' | '));
   const h = cfgHist(cfg);
-  const checagem = require('./video').conferir(destino, Object.assign({}, cfg, { duracao_min_seg: h.duracao_min_seg, duracao_max_seg: h.duracao_max_seg }));
+  const checagem = require('./video').conferir(destino, Object.assign({}, cfg, { duracao_min_seg: h.duracao_min_seg, duracao_max_seg: h.duracao_max_seg, duracao_folga_seg: 5 }));
   return { mp4: destino, segs: [], frases: [], prompts: [], imagens: [], semFoto: 0, voz: motor, trilha: null,
     animado: true, falhaAnimacao: '', checagem };
 }

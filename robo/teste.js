@@ -801,6 +801,82 @@ t('agente revisor: vídeo limpo aprova; com problema refaz; quebrado não vai ao
   assert.strictEqual(rv.decidirVideo(pautaTeste(), ok, sozinho, new Date('2026-11-25T00:00:00Z')).acao, 'descartar', 'vencido não sai');
 });
 
+// ------------------------------------------------------------------ balança: duração máxima (12/12/2026)
+// E261210-2 saiu com 70 s e E261211-2 com 73 s, com o máximo de 50: a estimativa achava 44 e 51 s.
+const roteiroBalancaDe = (palavrasPorParte) => {
+  const fala = n => Array.from({ length: n }, (_, i) => 'palavra' + i).join(' ');
+  const [g, f, a, b, v] = palavrasPorParte;
+  return { formato: 'balanca', gancho_fala: fala(g), pergunta_curta: 'Foi certo?', fechamento_fala: fala(v - 4) + ' Comenta sim ou não.',
+    cenas: [{ papel: 'fato', fala: fala(f), noticia: 1 }, { papel: 'a', fala: fala(a), tela: 'x', noticia: 1 }, { papel: 'b', fala: fala(b), tela: 'y', noticia: 1 }] };
+};
+t('balança: a estimativa usa a velocidade medida das vozes e barra o texto que não cabe em 50 s', () => {
+  const max = cfgReal.duracao_max_seg;
+  assert.strictEqual(cfgReal.formato, 'balanca');
+  assert.ok(max <= 50, 'o máximo do canal é 50 s');
+  const teto = r.palavrasQueCabem(max, r.PALAVRAS_POR_SEG_BALANCA);
+  // o texto do E261210-2 (105 palavras) agora é barrado, com o número de palavras a tirar
+  const longo = roteiroBalancaDe([12, 32, 23, 24, 14]);
+  assert.ok(r.estimarDuracao(longo) > max, 'estimado: ' + r.estimarDuracao(longo));
+  const alerta = r.travas(longo, [], cfgReal).find(m => /duração estimada/.test(m));
+  assert.ok(alerta && /tire \d+/.test(alerta), alerta);
+  // o que o pedido à IA manda (até o teto de palavras) cabe
+  const certo = roteiroBalancaDe([14, 22, 22, 22, 14]);
+  assert.ok(r.palavras([certo.gancho_fala, ...certo.cenas.map(c => c.fala), certo.fechamento_fala].join(' ')) <= teto);
+  assert.ok(r.estimarDuracao(certo) <= max, 'estimado: ' + r.estimarDuracao(certo));
+  assert.ok(!r.travas(certo, [], cfgReal).some(m => /duração/.test(m)));
+  // o pedido à IA leva o teto de palavras (o {PALAVRAS} é trocado pelo número)
+  assert.ok(require('./prompts').ROTEIRO_BALANCA.includes('{PALAVRAS}'));
+});
+
+t('balança: narração acima do máximo é acelerada (até 20%) e o que ainda passa volta para a IA encurtar', () => {
+  const max = cfgReal.duracao_max_seg;
+  assert.strictEqual(vz.fatorAceleracao(45, max, 1.2, 0.3), 1, 'dentro do máximo: não mexe');
+  for (const total of [50, 52, 55, 59]) {
+    const f = vz.fatorAceleracao(total, max, 1.2, 0.3);
+    assert.ok(f > 1 && f <= 1.2, total + ' s → fator ' + f);
+    assert.ok(total / f <= max, total + ' s acelerado para ' + (total / f).toFixed(1) + ' s passa de ' + max);
+  }
+  assert.strictEqual(vz.fatorAceleracao(70, max, 1.2, 0.3), 1.2, 'nunca mais que 20% (a voz fica estranha)');
+  // o que nem acelerando cabe: o editor refaz com o texto mais curto (gravar o mesmo texto não resolve)
+  assert.strictEqual(pr.cortePercentual(48, max), 0);
+  assert.strictEqual(pr.cortePercentual(55, max), 20);
+  assert.strictEqual(pr.cortePercentual(73, max), 40, 'no máximo 40% de uma vez');
+  const rv = require('./revisor');
+  const sozinho = Object.assign({}, cfgReal, { revisor: 'sozinho' });
+  const pauta = Object.assign(pautaTeste(), { vence_em: '2099-01-01T00:00:00Z' });
+  assert.strictEqual(rv.decidirVideo(pauta, { checagem: { problemas: ['longo demais: 70.3 s'], duracao: 70.3 } }, sozinho).acao, 'refazer');
+});
+
+t('balança: um vídeo acima do máximo é barrado na checagem técnica (folga de ' + cfgReal.duracao_folga_seg + ' s)', () => {
+  const temFF = require('child_process').spawnSync('ffmpeg', ['-version']).status === 0;
+  const max = cfgReal.duracao_max_seg, folga = cfgReal.duracao_folga_seg;
+  assert.ok(Number.isFinite(folga) && folga <= 1, 'o E Você? não aceita mais 5 s além do máximo');
+  if (!temFF) { console.log('   (sem FFmpeg aqui: a parte com vídeo de verdade roda só onde ele existe)'); return; }
+  const { execFileSync } = require('child_process');
+  const vd = require('./video');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'evoce-dur-'));
+  const fazer = (seg) => {
+    const arq = path.join(pasta, seg + '.mp4');
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=' + v.LARGURA + 'x' + v.ALTURA + ':r=1:d=' + seg,
+      '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', String(seg), '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', arq]);
+    return arq;
+  };
+  assert.deepStrictEqual(vd.conferir(fazer(max - 2), cfgReal).problemas, []);
+  const longo = vd.conferir(fazer(max + folga + 1.5), cfgReal);
+  assert.ok(longo.problemas.some(m => /longo demais/.test(m)), 'passou do máximo e não foi barrado: ' + longo.duracao + ' s');
+  // a narração acelerada cabe mesmo (atempo de verdade) e os silêncios compridos do Gemini são encurtados
+  const voz = path.join(pasta, 'voz.wav');
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono:d=3', '-f', 'lavfi', '-i', 'sine=f=300:r=24000:d=' + (max - 4),
+    '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono:d=6', '-filter_complex', '[0][1][2]concat=n=3:v=0:a=1', voz]);
+  const dur = a => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a], { encoding: 'utf8' }));
+  const aparado = vz.apararSilencios(voz);
+  assert.ok(dur(voz) - dur(aparado) > 7, 'silêncio do começo e do fim: ' + dur(voz) + ' → ' + dur(aparado) + ' s');
+  const total = dur(voz);   // 3 + 46 + 6 = 55 s: passa de 50
+  const f = vz.fatorAceleracao(total, max, 1.2, 0.3);
+  const [rapido] = vz.acelerar([{ destino: voz, duracao: total }], f);
+  assert.ok(dur(rapido.destino) <= max, 'acelerada ainda passa: ' + dur(rapido.destino) + ' s');
+});
+
 t('agente revisor assiste o vídeo: imagem ruim → troca; ainda ruim → fica de fora; sem conseguir assistir → aprova com aviso', () => {
   const rv = require('./revisor');
   const sozinho = Object.assign({}, cfg, { revisor: 'sozinho' });
