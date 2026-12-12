@@ -829,6 +829,44 @@ t('histórias: o som sai entre -15 e -13 LUFS, em estéreo e sem estourar (medid
   assert.ok(Math.abs(dur - 12) < 0.3, 'a duração não muda: ' + dur);
 });
 
+// ------------------------------------------------------------------ histórias: etiqueta do nome (12/12/2026)
+// Auditoria: em E261205-1 a etiqueta "LU"/"RAFA" caía na boca e nos óculos. Corrigido em 09/12 (pessoas acima de FG_Y,
+// etiqueta e legenda na faixa do pé). Este teste guarda isso: lê os números do historias/render.py e do desenho.py
+// (só com o Python, sem desenhar) e confere que nenhum queixo, em nenhum lugar de nenhum plano, desce até a faixa.
+t('histórias: a etiqueta do nome e a legenda nunca cobrem um rosto (nenhum queixo desce até a faixa do pé)', () => {
+  const cp = require('child_process');
+  const py = String.raw`
+import ast, json, re
+src = open('historias/render.py', encoding='utf-8').read()
+des = open('historias/desenho.py', encoding='utf-8').read()
+lug = ast.literal_eval(re.search(r'^LUGARES = (\{.*?\n\})', src, re.M | re.S).group(1))
+cab_p = ast.literal_eval(re.search(r'^CABECA_PESSOA = (\(.*?\))', src, re.M).group(1))
+cab_v = ast.literal_eval(re.search(r'^CABECA_VOCE = (\(.*?\))', src, re.M).group(1))
+fg = int(re.search(r'^FG_Y = (\d+)', des, re.M).group(1))
+etq = re.search(r'def cap_novela.*?box_text\(d, \(W / 2, (\d+)\).*?F\("black", (\d+)\).*?pad=\((\d+), (\d+)\)', src, re.S)
+print(json.dumps({'lug': {k: {str(n): v for n, v in d.items()} for k, d in lug.items()}, 'cab_p': cab_p, 'cab_v': cab_v, 'fg': fg,
+  'etq': [int(x) for x in etq.groups()]}))
+`;
+  const g = JSON.parse(cp.execFileSync('python3', ['-c', py], { encoding: 'utf8', cwd: c.RAIZ }));
+  // queixo no desenho (desenho.py → sprite: cabeça (230,230)-(970,1240) num quadro de 1200, encolhido para 560;
+  // boneco do "você": (230,120)-(570,470) num quadro de 800, encolhido para 400)
+  const QUEIXO_P = 1240 * 560 / 1200, QUEIXO_V = 470 * 400 / 800;
+  const EMPURRA = 1.05;   // a câmera chega até 5% mais perto no close
+  const problemas = [];
+  for (const [plano, porN] of Object.entries(g.lug)) for (const [n, [esc, hy, xs]] of Object.entries(porN)) {
+    const casos = [['adulto', hy, esc, QUEIXO_P - g.cab_p[1]], ['criança', hy + 70 * esc, esc * 0.84, QUEIXO_P - g.cab_p[1]],
+      ['você', hy, esc * 1.5, QUEIXO_V - g.cab_v[1]]];
+    for (const [quem, y, k, abaixo] of casos) {
+      const queixo = y + abaixo * k * EMPURRA;
+      if (queixo >= g.fg) problemas.push(plano + ' com ' + n + ' (' + quem + '): queixo em ' + Math.round(queixo) + ', faixa começa em ' + g.fg);
+    }
+  }
+  assert.deepStrictEqual(problemas, []);
+  // a etiqueta (centro, tamanho da letra, folga) começa abaixo de FG_Y
+  const [yEtq, letra, , folga] = g.etq;
+  assert.ok(yEtq - letra * 0.75 - folga > g.fg, 'etiqueta começa em ' + (yEtq - letra * 0.75 - folga) + ', acima da faixa (' + g.fg + ')');
+});
+
 // ------------------------------------------------------------------ balança: duração máxima (12/12/2026)
 // E261210-2 saiu com 70 s e E261211-2 com 73 s, com o máximo de 50: a estimativa achava 44 e 51 s.
 const roteiroBalancaDe = (palavrasPorParte) => {

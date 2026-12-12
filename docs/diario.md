@@ -114,3 +114,7 @@
 - As histórias saíam em mono, baixas e às vezes estouradas: E261205-1 −20,4 LUFS, E261207-2 −18,8, E261211-1 −15,3 com pico de +4 dBFS (o `render.py` não acerta o volume; o debate passa pelo loudnorm do `video.js`).
 - Agora `normalizarVolume` (historias.js) roda depois do `render.py`: loudnorm em 2 passadas (mede e aplica), −14 LUFS, pico até −1,5 dB, som em estéreo; a imagem só é copiada (~5 s a mais).
 - Na E261211-1 de verdade: −15,3 → −14,4 LUFS, pico +4,0 → −3,1 dBFS. Teste com história de mentira (mono, baixa, pico estourado) medida com ebur128 exige −15 a −13 e pico até −1. 105 testes.
+
+## 12/12/2026 — etiqueta do nome em cima do rosto (auditoria, item 4)
+- Era do código antigo: a E261205-1 (05/12) tinha "LU"/"RAFA" na boca e nos óculos; a correção de 09/12 (pessoas acima de FG_Y, etiqueta e legenda na faixa do pé) já resolvia. Conferido desenhando de novo a mesma E261205-1 com o código de hoje (vozes de mentira): a etiqueta fica no móvel, abaixo de todos os rostos.
+- Teste novo (só Python, sem desenhar): lê `LUGARES`, cabeças e `FG_Y` e confere que nenhum queixo (adulto, criança, "você", câmera 5% mais perto) chega à faixa da etiqueta. Código da história não mudou. 106 testes.
