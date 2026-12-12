@@ -104,3 +104,8 @@
 - Agora: estimativa da balança a 2 palavras/s; o pedido à IA leva o teto de palavras (97 para 50 s) e falas menores (fato e lados ~18 a 24, fim até 14); passou, o alerta diz quantas tirar.
 - Produção: silêncio comprido do Gemini é encurtado (`apararSilencios`, só na balança); narração acima do máximo sai até 20% mais rápida (`atempo`, não afina). Checagem com folga de 1 s (`duracao_folga_seg`; histórias seguem com 5); vídeo longo → o editor manda a IA encurtar o texto antes de refazer (fica o antigo se o novo trouxer problema de conteúdo).
 - 3 testes novos (103): estimativa, aceleração e checagem com vídeo de verdade (FFmpeg) — falham se a duração passar do máximo.
+
+## 12/12/2026 — balança sem tela parada (auditoria, item 2)
+- Tudo entrava no 1º segundo de cada parte: o cartão de quem critica do E261210-2 (sem dado) ficou ~25 s igual e "O fato" do E261211-2 ficou vazio depois dos 6 s.
+- Agora `agendaBalanca` marca antes, pela fala, quando cada coisa entra: o dado na palavra falada, a fonte do cartão sozinha depois, o marca-texto do argumento no meio da fala, a balança reagindo a cada frase, cada marco do fato na sua palavra (sem a palavra, espalhado) e aceso enquanto é falado, a fonte do fato no fim.
+- Trecho de mais de 4 s sem nada novo ganha um balanço da balança (ou um pulso na pergunta). Teste com as partes reais do E261210-2/E261211-2 falha se algo ficar parado mais de 4 s. 104 testes; quadros conferidos no Chrome.

@@ -1347,6 +1347,43 @@ function testesBalanca() {
     // pelo htmlAnimado (o caminho da filmagem) também chega à página da balança
     assert.ok(v.htmlAnimado({ tipo: 'gancho', duracao: 5, legendas: leg, dados: dados('') }).includes('bz-perg'));
   });
+  t('balança: nada fica parado mais de ' + require('./balanca').MAX_PARADO + ' s (cartão de 27 s sem dado, fato com 1 marco)', () => {
+    // as partes de verdade do E261210-2 (medidas no vídeo): fato 20 s com 1 marco; quem critica 27,3 s SEM dado
+    const bz = require('./balanca');
+    const an = require('./animacao');
+    const parte = (fala, dur) => [{ inicio: 0, fim: dur, palavras: an.palavrasComTempo(fala, 0, dur) }];
+    const casos = [
+      ['fato', 20, { marcos: [{ data: '09/12', texto: 'Envio direto ao STF', quando: 'Supremo' }], fonte: 'Agência Brasil',
+        fala: 'Delegados da Polícia Federal enviaram diretamente ao Supremo Tribunal Federal relatórios com indícios de crimes envolvendo ministros da corte. O material agora será avaliado para eventual encaminhamento à Procuradoria Geral da República.' }],
+      ['b', 27.3, { tela: 'Relatórios deviam ser só *descritivos*', fonte: 'Direção-geral da Polícia Federal',
+        fala: 'Quem critica a iniciativa aponta que os documentos deveriam ter sido refeitos de forma estritamente descritiva e sem conter qualquer tipo de contexto criminal.' }],
+      ['a', 22.5, { tela: 'Regra com horário e acompanhante', destaque: '5h-23h59', quando_valor: 'cinco', rotulo_valor: 'Horário permitido', fonte: 'Deputado relator',
+        fala: 'Quem defende afirma que a permissão vale apenas das cinco da manhã até meia noite com acompanhante. O deputado relator diz que a medida garante segurança e reforça a formação.' }],
+      ['fato', 16.3, { marcos: [{ data: '09/12', texto: 'Comissão aprova', quando: 'aprovou' }, { data: 'Plenário', texto: 'Votação pendente', quando: 'xyz' }], fonte: 'Agência Câmara',
+        fala: 'A Câmara dos Deputados aprovou um projeto que autoriza jovens de dezesseis anos a dirigirem acompanhados. A proposta ainda precisa passar pelo Plenário e pelo Senado para virar lei.' }],
+      ['gancho', 11.2, { tela: 'Liberar a CNH aos 16 é *certo*?', fala: 'Jovens de dezesseis anos poderão dirigir com acompanhante. Foi a decisão certa? Escolhe um lado e fica até o fim.' }],
+      ['fechamento', 7.1, { fala: 'Agora é com você. Liberar a CNH aos dezesseis anos é certo? Comenta sim ou não.' }],
+    ];
+    for (const [papel, dur, d] of casos) {
+      const cena = { tipo: ['gancho', 'fechamento'].includes(papel) ? papel : 'cena', duracao: dur, legendas: parte(d.fala, dur), dados: Object.assign({ papel }, d) };
+      const ag = bz.agendaBalanca(cena, papel);
+      const parado = bz.maiorParado(ag, dur);
+      assert.ok(parado <= bz.MAX_PARADO + 0.01, papel + ' de ' + dur + ' s ficou ' + parado.toFixed(1) + ' s parado');
+      if (papel === 'b') assert.ok(ag.fonte > 3 && ag.extras.length >= 4, 'lado sem dado (1 frase só): a fonte entra depois e a balança balança nos trechos vazios');
+      if (papel === 'a') assert.strictEqual(ag.batidas.length, 1, 'a 2ª frase faz a balança reagir');
+      if (papel === 'a') assert.ok(ag.valor > 2 && ag.fonte > ag.valor, 'o dado entra quando a voz diz "cinco"; a fonte, depois');
+      if (papel === 'fato') {
+        assert.ok(ag.marcos.every(t => t > 0.5), 'marco não entra antes da fala');
+        assert.ok(ag.fonte > dur / 2, 'a fonte do fato entra no fim, não aos 0,8 s');
+      }
+      // a página leva a agenda e mostra a fonte do cartão só quando chega a hora
+      const h = bz.htmlBalanca(Object.assign({}, cena, { dados: Object.assign({ formato: 'balanca', pergunta_curta: 'Foi certo?', duracaoVideo: 70 }, cena.dados) }));
+      assert.ok(h.includes('"ag":{') && h.includes('"movimentos":['), papel);
+    }
+    // a regra que tapa os buracos: 20 s sem nada viram movimentos a cada 4 s no máximo
+    assert.deepStrictEqual(bz.preencher([], 20), [4, 8, 12, 16]);
+    assert.deepStrictEqual(bz.preencher([0, 3, 6], 8), []);
+  });
   t('balança: legenda da rede sem "imagens ilustrativas" (o vídeo não tem foto)', () => {
     const p = pautaTeste();
     const ig = r.legendaRede(Object.assign({}, p, { roteiro: Object.assign({}, p.roteiro, { formato: 'balanca' }) }), 'instagram');
