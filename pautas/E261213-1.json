@@ -5,7 +5,7 @@
   "tema": "O que você faria se achasse um celular caro no ônibus na chuva?",
   "template": "e_se_fosse_voce",
   "criada_em": "2026-12-13T05:12:56.592Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-13T05:12:56.592Z",
   "producao_pedida": "2026-12-13T05:12:56.592Z",
   "edicao": {
@@ -140,6 +140,36 @@
     {
       "ts": "2026-12-13T05:12:56.592Z",
       "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-13T05:20:36.781Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-13T05:20:36.785Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-13T05:20:36.786Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-13T05:20:36.781Z",
+    "duracao": 54.133333,
+    "tamanho_mb": 3,
+    "file_id": "BAACAgEAAxkDAAOUax4rJA_jMsOFckdPuEyMWirvm88AApUNAAJpRvFEh6aIJjEsxQ09BA",
+    "telegram_msg": 148,
+    "prompts": [],
+    "minutos_producao": 1.1,
+    "voz": "Gemini (gemini-3.8-flash-tts, 3 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-13T05:20:36.785Z"
+  },
+  "mensagens": [
+    148
+  ],
+  "revisor_agendar": "2026-12-13T05:20:36.786Z"
 }
