@@ -1,0 +1,145 @@
+{
+  "id": "E261213-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "O que você faria se achasse um celular caro no ônibus na chuva?",
+  "template": "e_se_fosse_voce",
+  "criada_em": "2026-12-13T05:12:56.592Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-13T05:12:56.592Z",
+  "producao_pedida": "2026-12-13T05:12:56.592Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-13T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-13T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "O que você faria se achasse um celular caro no ônibus na chuva?",
+    "capa": "O CELULAR NO ÔNIBUS",
+    "elenco": [
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "bia",
+        "nome": "Bia"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Sete da noite, ônibus lotado e uma chuva caindo lá fora. Você acha um banco vago e senta cansado depois de um dia longo.",
+        "cenario": "onibus",
+        "presentes": [
+          "marcos",
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "No assento do lado, um celular do ano pisca na tela. Ninguém pegou ainda.",
+        "cenario": "onibus",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Caramba, irmão! Alguém esqueceu essa fortuna aí. Liga pro dono rápido!",
+        "quem": "marcos",
+        "cenario": "onibus",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você pega o aparelho e ele começa a tocar na sua mão. É o dono, desesperado.",
+        "cenario": "onibus",
+        "presentes": [
+          "marcos",
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Ele diz que tá no terminal final e oferece duzentos reais se você levar o celular até lá agora.",
+        "cenario": "onibus",
+        "presentes": [
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Não faz isso! É seu ponto de descer. Se for até o terminal, perde o último ônibus e fica ilhado na chuva!",
+        "quem": "bia",
+        "cenario": "onibus",
+        "presentes": [
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Mano, duzentos contos salvam seu mês! Ajuda o cara e pega o táxi de volta!",
+        "quem": "marcos",
+        "cenario": "onibus",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "A porta do ônibus abre no seu ponto. A chuva tá fortíssima lá fora e o motorista já vai arrancar.",
+        "cenario": "onibus",
+        "presentes": [
+          "marcos",
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, você desce e entrega pro motorista ou leva no terminal? Comenta.",
+      "opcoes": [
+        "ENTREGA PRO MOTORISTA",
+        "LEVA NO TERMINAL"
+      ]
+    },
+    "descricao": "Você achou um celular no ônibus e o dono quer pagar recompensa no terminal, mas é seu ponto de descer na chuva. O que você faria?",
+    "hashtags": [
+      "dilema",
+      "historias",
+      "evoce",
+      "onibus"
+    ],
+    "capa_caixa": "DESCE OU CONTINUA?",
+    "template": "e_se_fosse_voce",
+    "gancho_fala": "Sete da noite, ônibus lotado e uma chuva caindo lá fora. Você acha um banco vago e senta cansado depois de um dia longo.",
+    "duracao_estimada": 54
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-13T05:12:56.592Z",
+      "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    }
+  ]
+}
