@@ -32,7 +32,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
 
       - name: Preparar o Python
         uses: actions/setup-python@v5
@@ -45,14 +44,21 @@ jobs:
           path: .kokoro
           key: kokoro-v1.0-fp32
 
+      - name: Recuperar as dependências guardadas (sem npm)
+        # 14/12/2026: o servidor do GitHub congelava nos passos que chamam o npm (ci/test) e a rodada ficava presa
+        # 30 min. Com a pasta node_modules no cache, o npm só roda quando o package-lock.json muda.
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
       - name: Instalar FFmpeg, fontes, dependências e as vozes
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core
-          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          test -f node_modules/js-yaml/package.json || npm ci --no-audit --no-fund || npm install --no-audit --no-fund
           pip install --quiet kokoro-onnx soundfile pillow edge-tts
 
       - name: Testar as regras (se falhar, não roda)
-        run: npm test
+        run: node robo/teste.js
 
       - name: Desenhar a história com cada voz e mandar no Telegram
         env:

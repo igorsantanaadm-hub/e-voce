@@ -33,13 +33,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
 
+      - name: Recuperar as dependências guardadas (sem npm)
+        # 14/12/2026: o servidor do GitHub congelava nos passos que chamam o npm (ci/test) e a rodada ficava presa
+        # 30 min. Com a pasta node_modules no cache, o npm só roda quando o package-lock.json muda.
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
       - name: Instalar dependências
-        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+        run: test -f node_modules/js-yaml/package.json || npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 
       - name: Testar as regras (se falhar, o robô não roda)
-        run: npm test
+        run: node robo/teste.js
 
       - name: Montar o giro
         env:
@@ -67,3 +73,40 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node robo/aviso.js "salvar no repositório (pautas)" "O robô trabalhou, mas não conseguiu gravar o resultado no GitHub (git push). Abra a aba Actions e veja o passo 'Salvar'."
+
+  # 🛟 Vigia (14/12/2026): o servidor do GitHub às vezes congela no começo da rodada (no npm, antes de "Montar o giro")
+  # e ela fica presa até estourar o tempo, sem log; com duas travadas seguidas o debate não saía. O vigia roda ao lado,
+  # sem npm (só a API do GitHub): se em 6 min o passo não começou, ele chama outra rodada e derruba a travada.
+  # No máximo 2 rodadas extras (tentativa vai no client_payload). Nada vai pro Telegram (o robô tenta sozinho).
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.event_name != 'workflow_dispatch' && (github.event.client_payload.tentativa || 0) < 2
+    steps:
+      - name: Conferir se a rodada andou
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RODADA: ${{ github.run_id }}
+          TENTATIVA: ${{ github.event.client_payload.tentativa || 0 }}
+        run: |
+          for i in $(seq 1 70); do
+            sleep 15
+            # fim = a rodada acabou · andou = o passo principal já começou · esperando = ainda sem servidor · número = segundos parada
+            estado=$(gh api "repos/$REPO/actions/runs/$RODADA/jobs" -q '.jobs[] | select(.name == "pautas") |
+              if .status == "completed" then "fim"
+              elif ([.steps[]? | select(.name == "Montar o giro" and .status != "pending" and .status != "queued")] | length) > 0 then "andou"
+              elif .started_at == null or .status == "queued" or .status == "waiting" then "esperando"
+              else ((now - (.started_at | fromdate)) | floor | tostring) end' || echo "erro")
+            echo "$(date -u +%H:%M:%S) $estado"
+            case "$estado" in
+              fim|andou) exit 0 ;;
+              ''|esperando|erro) continue ;;
+            esac
+            if [ "$estado" -ge 360 ]; then
+              echo "A rodada congelou antes de começar: chamando outra (tentativa $((TENTATIVA + 1))) e derrubando esta."
+              gh api -X POST "repos/$REPO/dispatches" -f event_type=largada -F "client_payload[tentativa]=$((TENTATIVA + 1))"
+              gh api -X POST "repos/$REPO/actions/runs/$RODADA/force-cancel"
+              exit 0
+            fi
+          done

@@ -59,6 +59,36 @@ function pautaTeste() {
   };
 }
 
+
+// ================================================================== GitHub congelando no npm (14/12/2026)
+t('workflows: o npm só roda se o cache das dependências faltar (14/12/2026: o GitHub congelava no npm)', () => {
+  const pasta = path.join(__dirname, '..', '.github', 'workflows');
+  for (const f of fs.readdirSync(pasta).filter(x => x.endsWith('.yml'))) {
+    const txt = fs.readFileSync(path.join(pasta, f), 'utf8');
+    assert.ok(!/npm test/.test(txt.replace(/#.*$/gm, '')), f + ': testes com node robo/teste.js, não npm test');
+    assert.ok(!/cache: npm/.test(txt), f + ': o cache é da pasta node_modules, não do npm');
+    for (const linha of txt.split('\n').filter(l => /npm ci/.test(l)))
+      assert.ok(/test -f node_modules\/js-yaml\/package\.json \|\| npm ci/.test(linha), f + ': npm ci só sem o cache');
+    if (/npm ci/.test(txt)) assert.ok(/path: node_modules/.test(txt), f + ': falta o passo que recupera o node_modules');
+  }
+});
+
+t('vigia: pauta e história chamam outra rodada e derrubam a travada (no máximo 2 extras, nunca no botão manual)', () => {
+  for (const [arq, job, passo, ev] of [['pautas.yml', 'pautas', 'Montar o giro', 'largada'],
+    ['historias.yml', 'historia', 'Escrever a história (IA + conferência do código + editor)', 'historia']]) {
+    const w = require('js-yaml').load(fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', arq), 'utf8'));
+    const vg = w.jobs.vigia;
+    assert.ok(vg && !vg.needs, arq + ': o vigia roda ao lado da rodada');
+    assert.ok(/workflow_dispatch/.test(vg.if) && /tentativa \|\| 0\) < 2/.test(vg.if));
+    const run = vg.steps.map(s2 => s2.run || '').join('\n');
+    assert.ok(!/npm/.test(run));
+    assert.ok(run.includes('select(.name == "' + job + '")') && w.jobs[job], arq + ': o vigia procura o job certo');
+    assert.ok(run.includes('"' + passo + '"') && w.jobs[job].steps.some(s2 => s2.name === passo), arq + ': o nome do passo tem de bater');
+    assert.ok(run.indexOf('dispatches') < run.indexOf('force-cancel'), 'chama a nova antes de derrubar');
+    assert.ok(run.includes('event_type=' + ev) && w.on.repository_dispatch.types.includes(ev), arq + ': o workflow atende o chamado do vigia');
+  }
+});
+
 // ================================================================== configuração e datas
 t('config.yml: tem os campos que o robô precisa', () => {
   for (const campo of ['modelo', 'edicoes', 'validade_horas', 'noticias_por_giro', 'noticias_minimo', 'candidatas_checadas', 'editorias',
@@ -935,7 +965,7 @@ t('encomenda: /pauta, pedido limpo, mensagem do Telegram e workflow seguro', () 
   assert.strictEqual(job.env.PAUTA, '${{ inputs.pauta }}');
   assert.ok(job.steps.every(s => !String(s.run || '').includes('inputs.')), 'pedido colado no comando');
   assert.ok(wf.concurrency.group !== 'giro-dados' && wf.concurrency['cancel-in-progress'] === false);
-  assert.ok(job.steps.some(s => s.run === 'npm test'));
+  assert.ok(job.steps.some(s => s.run === 'node robo/teste.js'));
   assert.ok(job.steps.filter(s => /git add/.test(s.run || '')).every(s => /git add pautas 2/.test(s.run) && !/dados/.test(s.run)));
 });
 
@@ -1067,7 +1097,7 @@ t('histórias: legenda diz que é ficção e não fala em "checado em 2 veículo
 t('histórias: o workflow começa no horário do config e a produção instala o desenho', () => {
   const yml = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'historias.yml'), 'utf8');
   const prod = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'producao.yml'), 'utf8');
-  assert.ok(/cron: '37 12 \* \* \*'/.test(yml) && /npm test/.test(yml) && /historias\.js --produzir/.test(yml));
+  assert.ok(/cron: '37 12 \* \* \*'/.test(yml) && /node robo\/teste\.js/.test(yml) && /historias\.js --produzir/.test(yml));
   assert.ok(/fonts-noto-core/.test(prod) && /edge-tts/.test(prod) && /pillow/.test(prod));
   assert.strictEqual(hs.cfgHist(cfgReal).publica, '12:00', 'mudou o horário? mude o cron do historias.yml (9h37 = 12h37 UTC)');
   // 09/12/2026: o teste de voz só lê o repositório e manda no Telegram (nunca grava, nunca publica)
