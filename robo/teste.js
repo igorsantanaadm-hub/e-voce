@@ -68,7 +68,7 @@ t('workflows: o npm só roda se o cache das dependências faltar (14/12/2026: o 
     assert.ok(!/npm test/.test(txt.replace(/#.*$/gm, '')), f + ': testes com node robo/teste.js, não npm test');
     assert.ok(!/cache: npm/.test(txt), f + ': o cache é da pasta node_modules, não do npm');
     for (const linha of txt.split('\n').filter(l => /npm ci/.test(l)))
-      assert.ok(/test -f node_modules\/js-yaml\/package\.json \|\| npm ci/.test(linha), f + ': npm ci só sem o cache');
+      assert.ok(/bash ferramentas\/instalar\.sh \|\| npm ci/.test(linha), f + ': npm ci só se o instalador sem npm falhar');
     if (/npm ci/.test(txt)) assert.ok(/path: node_modules/.test(txt), f + ': falta o passo que recupera o node_modules');
   }
 });

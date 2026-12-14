@@ -42,7 +42,7 @@ jobs:
 
       - name: Recuperar as dependências guardadas (sem npm)
         # 14/12/2026: o servidor do GitHub congelava nos passos que chamam o npm (ci/test) e a rodada ficava presa
-        # 30 min. Com a pasta node_modules no cache, o npm só roda quando o package-lock.json muda.
+        # 30 min. node_modules vem do cache; sem cache, ferramentas/instalar.sh (curl, sem npm).
         uses: actions/cache@v4
         with:
           path: node_modules
@@ -50,7 +50,7 @@ jobs:
       - name: Instalar FFmpeg, dependências e a voz (Kokoro)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          test -f node_modules/js-yaml/package.json || npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          bash ferramentas/instalar.sh || npm ci --no-audit --no-fund || npm install --no-audit --no-fund
           pip install --quiet kokoro-onnx soundfile
 
       - name: Testar as regras (se falhar, o robô não roda)

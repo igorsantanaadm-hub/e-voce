@@ -102,3 +102,4 @@
 - Igual ao VARzeiro: as rodadas travadas (17 desde 04/12) pararam todas em `npm ci` ou `npm test`; o servidor do GitHub congela, o limite de 5 min do passo não age e não sobra log.
 - `node_modules` no cache do GitHub (`actions/cache`, chave = `package-lock.json`); `npm ci` só se o cache faltar; testes com `node robo/teste.js`; sai o `cache: npm`.
 - Vigia (job `vigia`, só a API do GitHub) no `pautas.yml` e no `historias.yml`: se em 6 min o passo principal não começou, chama outra rodada (`repository_dispatch` largada / historia, no máximo 2 extras) e derruba a travada. O `historias.yml` passou a atender `repository_dispatch: historia`. Não roda no botão manual. +2 testes (102).
+- Complemento (14/12): sem cache, o `npm ci` também travava (1ª rodada do teste no E Você?), e aí o cache nunca era gravado. Agora quem instala é `ferramentas/instalar.sh` (curl + tar, confere o sha512 do package-lock.json); o npm só entra se o instalador falhar.
