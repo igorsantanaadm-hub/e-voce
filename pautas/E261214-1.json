@@ -5,7 +5,7 @@
   "tema": "O presente de aniversário do tamanho errado",
   "template": "na_minha_cidade",
   "criada_em": "2026-12-14T03:57:37.803Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-14T03:57:37.803Z",
   "producao_pedida": "2026-12-14T03:57:37.803Z",
   "edicao": {
@@ -164,6 +164,36 @@
     {
       "ts": "2026-12-14T03:57:37.803Z",
       "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-14T04:03:09.664Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-14T04:03:09.667Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-14T04:03:09.668Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-14T04:03:09.664Z",
+    "duracao": 75.533333,
+    "tamanho_mb": 4,
+    "file_id": "BAACAgEAAxkDAAOiax9qfQQ2KuYP6d-tbZpCwVC892sAAg0JAAJpRvlESNvuVY7ZIrQ9BA",
+    "telegram_msg": 162,
+    "prompts": [],
+    "minutos_producao": 1,
+    "voz": "Gemini (gemini-3.8-flash-tts, 3 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-14T04:03:09.667Z"
+  },
+  "mensagens": [
+    162
+  ],
+  "revisor_agendar": "2026-12-14T04:03:09.668Z"
 }
