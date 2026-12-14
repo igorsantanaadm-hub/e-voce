@@ -11,6 +11,10 @@ on:
         description: 'Só testar: manda o vídeo no Telegram sem mexer na pauta (use com o ID de um giro)'
         type: boolean
         default: false
+      tentativa:
+        description: 'Uso do vigia (deixe 0): quantas vezes esta produção já foi chamada de novo porque a máquina travou'
+        type: number
+        default: 0
 
 permissions:
   contents: write
@@ -114,3 +118,43 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node robo/aviso.js "salvar no repositório (producao)" "O robô trabalhou, mas não conseguiu gravar o resultado no GitHub (git push). Abra a aba Actions e veja o passo 'Salvar'."
+
+  # 🛟 Vigia (14/12/2026): a máquina do GitHub às vezes perde contato nos primeiros segundos (diagnóstico de 14/12 no
+  # diário) e a rodada fica presa até estourar o tempo, sem log; o vídeo ficava parado. O vigia roda ao lado, em outra
+  # máquina e sem npm (só a API do GitHub): se em 6 min "Produzir o vídeo" não começou, ele chama outra rodada igual e
+  # derruba a travada. No máximo 2 rodadas extras. Nada vai pro Telegram (o robô tenta sozinho).
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: (inputs.tentativa || 0) < 2
+    steps:
+      - name: Conferir se a rodada andou
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RODADA: ${{ github.run_id }}
+          TENTATIVA: ${{ inputs.tentativa || 0 }}
+          PAUTA: ${{ inputs.pauta }}
+          TESTE: ${{ inputs.teste }}
+          REF: ${{ github.ref_name }}
+        run: |
+          for i in $(seq 1 70); do
+            sleep 15
+            # fim = a rodada acabou · andou = o passo principal já começou · esperando = ainda sem servidor · número = segundos parada
+            estado=$(gh api "repos/$REPO/actions/runs/$RODADA/jobs" -q '.jobs[] | select(.name == "video") |
+              if .status == "completed" then "fim"
+              elif ([.steps[]? | select(.name == "Produzir o vídeo" and .status != "pending" and .status != "queued")] | length) > 0 then "andou"
+              elif .started_at == null or .status == "queued" or .status == "waiting" then "esperando"
+              else ((now - (.started_at | fromdate)) | floor | tostring) end' || echo "erro")
+            echo "$(date -u +%H:%M:%S) $estado"
+            case "$estado" in
+              fim|andou) exit 0 ;;
+              ''|esperando|erro) continue ;;
+            esac
+            if [ "$estado" -ge 360 ]; then
+              echo "A rodada congelou antes de começar: chamando outra (tentativa $((TENTATIVA + 1))) e derrubando esta."
+              gh api -X POST "repos/$REPO/actions/workflows/producao.yml/dispatches" -f ref="$REF" -f "inputs[pauta]=$PAUTA" -f "inputs[teste]=$TESTE" -f "inputs[tentativa]=$((TENTATIVA + 1))"
+              gh api -X POST "repos/$REPO/actions/runs/$RODADA/force-cancel"
+              exit 0
+            fi
+          done

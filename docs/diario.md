@@ -103,3 +103,6 @@
 - `node_modules` no cache do GitHub (`actions/cache`, chave = `package-lock.json`); `npm ci` só se o cache faltar; testes com `node robo/teste.js`; sai o `cache: npm`.
 - Vigia (job `vigia`, só a API do GitHub) no `pautas.yml` e no `historias.yml`: se em 6 min o passo principal não começou, chama outra rodada (`repository_dispatch` largada / historia, no máximo 2 extras) e derruba a travada. O `historias.yml` passou a atender `repository_dispatch: historia`. Não roda no botão manual. +2 testes (102).
 - Complemento (14/12): sem cache, o `npm ci` também travava (1ª rodada do teste no E Você?), e aí o cache nunca era gravado. Agora quem instala é `ferramentas/instalar.sh` (curl + tar, confere o sha512 do package-lock.json); o npm só entra se o instalador falhar.
+## 14/12/2026 — vigia também na produção e nos cliques [motor]
+- Em 14/12 a produção refeita do giro travou (máquina do GitHub perdeu contato) e o vídeo só saiu com "Re-run" à mão; o robô não chamava outra porque via a travada "rodando".
+- `producao.yml`: job `vigia` (6 min sem "Produzir o vídeo" → chama a mesma produção, mesma pauta e mesmo `teste`, com a entrada nova `tentativa`, e derruba a travada; no máximo 2 extras). `cliques.yml`: o mesmo, repetindo o tipo de chamado da Cloudflare (`telegram`/`agendada`; no horário ou no botão, `telegram`). +1 teste.

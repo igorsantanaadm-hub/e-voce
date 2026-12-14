@@ -60,6 +60,26 @@ function pautaTeste() {
 }
 
 
+t('vigia: produção e cliques chamam outra rodada igual e derrubam a travada (no máximo 2 extras)', () => {
+  const ler = a => require('js-yaml').load(fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', a), 'utf8'));
+  for (const [arq, job, passo] of [['producao.yml', 'video', 'Produzir o vídeo'], ['cliques.yml', 'cliques', 'Ler e processar os cliques']]) {
+    const w = ler(arq), vg = w.jobs.vigia;
+    assert.ok(vg && !vg.needs, arq + ': o vigia roda ao lado da rodada');
+    assert.ok(/tentativa \|\| 0\) < 2/.test(vg.if), arq + ': no máximo 2 extras');
+    const run = vg.steps.map(s2 => s2.run || '').join('\n');
+    assert.ok(!/npm/.test(run));
+    assert.ok(run.includes('select(.name == "' + job + '")') && w.jobs[job], arq + ': o vigia procura o job certo');
+    assert.ok(run.includes('"' + passo + '"') && w.jobs[job].steps.some(s2 => s2.name === passo), arq + ': o nome do passo tem de bater');
+    assert.ok(run.indexOf('force-cancel') > run.indexOf('dispatches'), 'chama a nova antes de derrubar');
+  }
+  const pr = ler('producao.yml');
+  assert.strictEqual(pr.on.workflow_dispatch.inputs.tentativa.default, 0);
+  const env = pr.jobs.vigia.steps[0].env, runPr = pr.jobs.vigia.steps[0].run;
+  assert.ok(/inputs\[pauta\]=\$PAUTA/.test(runPr) && /inputs\[teste\]=\$TESTE/.test(runPr) && env.PAUTA === '${{ inputs.pauta }}', 'a produção repetida é a mesma (mesma pauta)');
+  const cq = ler('cliques.yml');
+  assert.ok(/event_type="\$TIPO"/.test(cq.jobs.vigia.steps[0].run) && cq.on.repository_dispatch.types.includes('telegram'), 'cliques: repete o mesmo tipo de chamado');
+});
+
 // ================================================================== GitHub congelando no npm (14/12/2026)
 t('workflows: o npm só roda se o cache das dependências faltar (14/12/2026: o GitHub congelava no npm)', () => {
   const pasta = path.join(__dirname, '..', '.github', 'workflows');
