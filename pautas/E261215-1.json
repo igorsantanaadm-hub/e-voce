@@ -5,7 +5,7 @@
   "tema": "Quem está errado na briga pelo carregador no trabalho?",
   "template": "quem_esta_errado",
   "criada_em": "2026-12-15T10:24:03.937Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-15T10:24:03.937Z",
   "producao_pedida": "2026-12-15T10:24:03.937Z",
   "edicao": {
@@ -317,6 +317,36 @@
     {
       "ts": "2026-12-15T10:24:03.937Z",
       "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-15T10:42:14.792Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-15T10:42:14.796Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-15T10:42:14.797Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-15T10:42:14.792Z",
+    "duracao": 56.4,
+    "tamanho_mb": 3.2,
+    "file_id": "BAACAgEAAxkDAAOvayEZhkd0GNRo4k6FS-15KYz2BegAArUIAAJc-ghFB6ylx6drgBE9BA",
+    "telegram_msg": 175,
+    "prompts": [],
+    "minutos_producao": 1,
+    "voz": "Gemini (gemini-3.8-flash-tts, 4 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-15T10:42:14.796Z"
+  },
+  "mensagens": [
+    175
+  ],
+  "revisor_agendar": "2026-12-15T10:42:14.797Z"
 }
