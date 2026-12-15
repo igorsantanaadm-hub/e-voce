@@ -1,0 +1,322 @@
+{
+  "id": "E261215-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Quem está errado na briga pelo carregador no trabalho?",
+  "template": "quem_esta_errado",
+  "criada_em": "2026-12-15T10:24:03.937Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-15T10:24:03.937Z",
+  "producao_pedida": "2026-12-15T10:24:03.937Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-15T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-15T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Quem está errado na briga pelo carregador no trabalho?",
+    "capa": "O CARREGADOR SUMIU",
+    "elenco": [
+      {
+        "personagem": "bia",
+        "nome": "Bia"
+      },
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "lu",
+        "nome": "Lu"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "fala",
+        "texto": "Marcos, você pegou o meu carregador da minha mesa de novo sem pedir?",
+        "quem": "bia",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia",
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [
+          {
+            "personagem": "bia",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "surpreso"
+          },
+          {
+            "personagem": "lu",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Peguei sim, Bia! Meu celular estava no zero e eu precisava ligar pra um cliente urgente.",
+        "quem": "marcos",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia",
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "bia",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "lu",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Mas agora meu celular descarregou e eu preciso chamar o aplicativo pra ir embora!",
+        "quem": "bia",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia",
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [
+          {
+            "personagem": "bia",
+            "expressao": "triste"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "lu",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Você deixa a tomada ocupada o dia inteiro só pra carregar o fone de ouvido.",
+        "quem": "marcos",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia",
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "bia",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "lu",
+            "expressao": "desconfiado"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Bia atende clientes pelo celular e Marcos faz vendas externas.",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia",
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [
+          {
+            "personagem": "bia",
+            "expressao": "neutro"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "neutro"
+          },
+          {
+            "personagem": "lu",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Gente, calma. O Marcos pegou o cabo por causa de uma emergência do trabalho.",
+        "quem": "lu",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia",
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "neutro"
+          },
+          {
+            "personagem": "bia",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "feliz"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Emergência nada, Lu! Ele vive pegando minhas coisas sem me pedir licença!",
+        "quem": "bia",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia",
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [
+          {
+            "personagem": "bia",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "lu",
+            "expressao": "triste"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Eu ia devolver em cinco minutos se você não tivesse começado a gritar comigo!",
+        "quem": "marcos",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia",
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "bia",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "lu",
+            "expressao": "surpreso"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Só que tinha um detalhe...",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia",
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [
+          {
+            "personagem": "bia",
+            "expressao": "neutro"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "neutro"
+          },
+          {
+            "personagem": "lu",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "O carregador na tomada era o meu, Bia. O seu estava guardado na sua bolsa.",
+        "quem": "lu",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia",
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "bia",
+            "expressao": "surpreso"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "surpreso"
+          }
+        ],
+        "plano": "close"
+      }
+    ],
+    "pergunta": {
+      "fala": "Quem está errado? Comenta, e não vale mentir.",
+      "opcoes": [
+        "Bia",
+        "Marcos",
+        "Lu"
+      ]
+    },
+    "descricao": "Uma briga calorosa sobre pegar coisas no escritório sem avisar revela uma grande confusão de propriedade.",
+    "hashtags": [
+      "trabalho",
+      "cotidiano",
+      "confusao",
+      "debate"
+    ],
+    "capa_caixa": "BIA OU MARCOS?",
+    "template": "quem_esta_errado",
+    "gancho_fala": "Marcos, você pegou o meu carregador da minha mesa de novo sem pedir?",
+    "duracao_estimada": 51
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-15T10:24:03.937Z",
+      "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    }
+  ]
+}
