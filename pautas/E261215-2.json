@@ -278,6 +278,10 @@
     {
       "ts": "2026-12-15T19:58:59.607Z",
       "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-15T20:14:05.990Z",
+      "acao": "revisor: refazer vídeo (longo demais: 62.5 s)"
     }
   ],
   "descartes_edicao": 0,
@@ -322,5 +326,13 @@
     181
   ],
   "aprovada_em": "2026-12-15T19:58:59.606Z",
-  "producao_pedida": "2026-12-15T19:58:59.606Z"
+  "producao_pedida": "2026-12-15T20:14:05.990Z",
+  "revisor_video": {
+    "refeitos": 1,
+    "motivos": [
+      "longo demais: 62.5 s"
+    ],
+    "trocas": [],
+    "sem_imagem": []
+  }
 }
