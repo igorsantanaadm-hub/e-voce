@@ -106,3 +106,9 @@
 ## 14/12/2026 — vigia também na produção e nos cliques [motor]
 - Em 14/12 a produção refeita do giro travou (máquina do GitHub perdeu contato) e o vídeo só saiu com "Re-run" à mão; o robô não chamava outra porque via a travada "rodando".
 - `producao.yml`: job `vigia` (6 min sem "Produzir o vídeo" → chama a mesma produção, mesma pauta e mesmo `teste`, com a entrada nova `tentativa`, e derruba a travada; no máximo 2 extras). `cliques.yml`: o mesmo, repetindo o tipo de chamado da Cloudflare (`telegram`/`agendada`; no horário ou no botão, `telegram`). +1 teste.
+
+## 15/12/2026 — banco de ideias das histórias
+- `historias/banco.yml` (novo): premissas escritas com antecedência, uma lista por template. No dia do template, `historias.js` pega a 1ª que ainda não saiu e manda a IA desenvolver (bloco "IDEIA DO DONO DO CANAL" no pedido); lista vazia = a IA inventa, como antes.
+- O uso fica em `dados/historias.jsonl` (campo `ideia_banco`). Conferência do código, editor e checagem do fato real não mudaram.
+- Banco inicial: 8 ideias por template, dilemas do dia a dia (melhores na análise de 10/12). +1 teste (104).
+- O banco se alimenta sozinho (`reabastecerBanco` em `historias.js`): formato com menos de `historias.banco_minimo` (3) ganha `banco_lote` (8) premissas novas em `dados/historias_banco_auto.yml`, com as histórias de mais visualizações como exemplo; o código confere antes de guardar. Falhou? A história segue. `historias/banco.yml` nunca é reescrito e sai primeiro. +1 teste (105).

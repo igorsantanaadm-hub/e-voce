@@ -40,6 +40,8 @@ historias:
   modelo: gemini-3.6-flash        # modelo mais forte só para ESCREVER a história (2 a 3 pedidos/dia; o resto usa o "modelo" de cima)
   youtube_categoria: "24"         # 24 = Entretenimento (o debate usa 25 = Notícias)
   memoria: 30                     # a IA vê os títulos das últimas 30 histórias para não repetir assunto
+  banco_minimo: 3                 # 15/12: lista de um formato no historias/banco.yml com menos que isso? o robô gera premissas novas sozinho (0 = não gera)
+  banco_lote: 8                   # quantas premissas ele gera de cada vez para cada formato que estiver acabando
 
 # ---------------------------------------------------------------- agente revisor (30/11/2026)
 # Faz a revisão no seu lugar: aprova a pauta, confere e aprova o vídeo e agenda no horário da edição (as 4 redes).

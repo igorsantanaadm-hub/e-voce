@@ -114,8 +114,123 @@ POR QUE É BOM: regra absurda dita na 1ª frase; o defensor da regra é quem é 
 concretos (43 pratos); o fato real é sobre o MESMO tema e tem a instituição que diz.`,
 };
 
-// O que a IA recebe: o template da vez, o catálogo e os assuntos que já saíram
-function pedidoDaHistoria(template, usados = []) {
+// ------------------------------------------------------------------ banco de ideias (15/12/2026)
+// Dois arquivos, uma lista por template:
+//   historias/banco.yml            → as premissas que VOCÊ escreve (saem primeiro; o robô nunca mexe nele)
+//   dados/historias_banco_auto.yml → as que o ROBÔ gera sozinho quando a lista de um template está acabando
+// No dia de cada template, o robô pega a 1ª premissa daquela lista que ainda não saiu e manda a IA desenvolver.
+// Reabastecimento: template com menos de "banco_minimo" premissas ganha um lote de "banco_lote", escrito pela IA com as
+// histórias que mais tiveram visualizações como exemplo; o código confere cada uma antes de guardar.
+// Se a IA falhar, a história do dia sai normal (com o que tiver ou inventada, como antes).
+const yaml = require('js-yaml');
+const ARQ_BANCO = path.join(__dirname, '..', 'historias', 'banco.yml');
+const ARQ_BANCO_AUTO = path.join(__dirname, '..', 'dados', 'historias_banco_auto.yml');
+const normalizar = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+function lerArquivoBanco(arquivo) {
+  if (!fs.existsSync(arquivo)) return {};
+  const dados = yaml.load(fs.readFileSync(arquivo, 'utf8')) || {};
+  const banco = {};
+  for (const [template, lista] of Object.entries(dados)) {
+    if (Array.isArray(lista)) banco[template] = lista.map(x => String(x || '').trim()).filter(Boolean);
+  }
+  return banco;
+}
+// Junta os dois: no mesmo template, os seus vêm antes dos do robô
+function lerBanco(arquivo = ARQ_BANCO, arquivoAuto = ARQ_BANCO_AUTO) {
+  const banco = lerArquivoBanco(arquivo);
+  for (const [t, lista] of Object.entries(lerArquivoBanco(arquivoAuto))) banco[t] = (banco[t] || []).concat(lista);
+  return banco;
+}
+const usadasDoBanco = registros => new Set(registros.map(x => normalizar(x.ideia_banco)).filter(Boolean));
+// Puro (testável): a próxima premissa do template que ainda não saiu (registros = dados/historias.jsonl), ou null
+function ideiaDoBanco(banco, template, registros = []) {
+  const usadas = usadasDoBanco(registros);
+  return (banco[template] || []).find(x => !usadas.has(normalizar(x))) || null;
+}
+function restantesPorTemplate(banco, templates, registros = []) {
+  const usadas = usadasDoBanco(registros);
+  return Object.fromEntries(templates.map(t => [t, (banco[t] || []).filter(x => !usadas.has(normalizar(x))).length]));
+}
+
+// Visualizações de um registro de métrica, qualquer que seja a rede; um total por história (o maior de cada rede, somado)
+function viewsDe(m) {
+  const n = m.numeros || {};
+  return Math.max(0, ...[m.views, m.fb_reels_total_plays, m.blue_reels_play_count, n.visualizacoes, (m.bruto || {})['Video Views']]
+    .map(Number).filter(Number.isFinite));
+}
+function desempenhoHistorias(registros = [], metricas = []) {
+  const porId = {};
+  for (const m of metricas) {
+    if (m.erro || !m.id) continue;
+    (porId[m.id] = porId[m.id] || {})[m.rede] = Math.max((porId[m.id] || {})[m.rede] || 0, viewsDe(m));
+  }
+  return registros.filter(x => porId[x.id]).map(x => ({ id: x.id, template: x.template, titulo: x.titulo,
+    views: Object.values(porId[x.id]).reduce((s, v) => s + v, 0) })).sort((a, b) => b.views - a.views);
+}
+
+// Confere o que a IA propôs (puro, testável): template certo, tamanho, sem repetir, sem palavra proibida, até a cota
+function filtrarIdeias(propostas, { cotas, jaExistem = [], proibidas = [] }) {
+  const vistas = new Set(jaExistem.map(normalizar));
+  const conta = {};
+  const aceitas = [];
+  for (const p of propostas || []) {
+    const ideia = String((p && p.ideia) || '').replace(/\s+/g, ' ').trim();
+    const t = p && p.template;
+    if (!cotas[t] || ideia.length < 25 || ideia.length > 260) continue;
+    if (vistas.has(normalizar(ideia)) || proibidas.some(w => normalizar(ideia).includes(normalizar(w)))) continue;
+    if ((conta[t] || 0) >= cotas[t]) continue;
+    conta[t] = (conta[t] || 0) + 1;
+    vistas.add(normalizar(ideia));
+    aceitas.push({ template: t, ideia });
+  }
+  return aceitas;
+}
+
+const SISTEMA_BANCO = `Você é o roteirista-chefe das histórias INVENTADAS do canal "E Você?" (vídeos curtos em português do Brasil).
+Escreva premissas para as próximas semanas: 1 ou 2 frases cada, com a situação e o conflito (os detalhes e a virada ficam para depois).
+Regras:
+- Dilemas do dia a dia em que cada lado tem um motivo justo e o público quer comentar: família, vizinhos, trabalho, amigos, dinheiro, trânsito.
+- Siga o TIPO de situação das histórias que mais deram visualizações, com assuntos NOVOS. Evite o tipo das que renderam pouco.
+- Nada de pessoa, marca, político, partido ou cidade real; nada de preconceito, crime violento, tragédia ou política.
+- Não repita nem parafraseie as premissas já usadas ou guardadas.
+- Respeite exatamente quantas premissas cada template pede, e o jeito de cada template.`;
+
+// (arquivo, arquivoAuto e gemini só mudam nos testes)
+async function reabastecerBanco(cfg, registros = [], { metricas = c.lerJsonl(path.join(c.RAIZ || path.join(__dirname, '..'), 'dados', 'metricas.jsonl')),
+  gemini = null, arquivo = ARQ_BANCO, arquivoAuto = ARQ_BANCO_AUTO } = {}) {
+  const h = cfgHist(cfg);
+  const minimo = Number(h.banco_minimo ?? 3), lote = Number(h.banco_lote ?? 8);
+  const banco = lerBanco(arquivo, arquivoAuto);
+  const restam = restantesPorTemplate(banco, h.templates, registros);
+  const cotas = Object.fromEntries(h.templates.filter(t => minimo && restam[t] < minimo).map(t => [t, lote]));
+  if (!Object.keys(cotas).length) return { restam, novas: [] };
+
+  const vistas = desempenhoHistorias(registros, metricas);
+  const lista = vs => vs.map(v => '- ' + v.titulo + ' (' + v.template + ', ' + v.views + ' visualizações)').join('\n') || '(sem dados ainda)';
+  const jaExistem = registros.map(x => x.ideia_banco || x.titulo).filter(Boolean).concat(Object.values(banco).flat());
+  const pedido = 'QUANTAS PREMISSAS POR TEMPLATE:\n' + Object.entries(cotas).map(([t, n]) => '- ' + t + ' (' + CAT.templates[t].nome + ': ' + CAT.templates[t].como + '): ' + n).join('\n') +
+    '\n\nAS QUE MAIS DERAM CERTO:\n' + lista(vistas.slice(0, 6)) + '\n\nAS QUE RENDERAM POUCO:\n' + lista(vistas.slice(6).slice(-4)) +
+    '\n\nJÁ USADAS OU GUARDADAS (não repita):\n' + jaExistem.slice(-150).map(x => '- ' + String(x).slice(0, 140)).join('\n');
+  const schema = { type: 'OBJECT', properties: { ideias: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
+    template: { type: 'STRING', enum: Object.keys(cotas) }, ideia: { type: 'STRING' } }, required: ['template', 'ideia'] } } }, required: ['ideias'] };
+  const chamar = gemini || require('./servicos').gemini;
+  const resp = await chamar(h.modelo ? Object.assign({}, cfg, { modelo: h.modelo }) : cfg, SISTEMA_BANCO, pedido, schema, 0.9, 'Banco de histórias');
+  const novas = filtrarIdeias(resp.ideias, { cotas, jaExistem, proibidas: cfg.palavras_proibidas || [] });
+
+  // grava o arquivo do robô: só o que ainda não saiu + as novas
+  const usadas = usadasDoBanco(registros);
+  const saida = {};
+  for (const [t, l] of Object.entries(lerArquivoBanco(arquivoAuto))) saida[t] = l.filter(x => !usadas.has(normalizar(x)));
+  for (const n of novas) (saida[n.template] = saida[n.template] || []).push(n.ideia);
+  for (const t of Object.keys(saida)) if (!saida[t].length) delete saida[t];
+  fs.writeFileSync(arquivoAuto, '# 🤖 Premissas geradas pelo robô quando a lista do historias/banco.yml estava acabando (robo/historias.js).\n' +
+    '# O robô reescreve este arquivo: para guardar uma ideia sua, use o historias/banco.yml. Pode apagar daqui o que não gostar.\n\n' +
+    yaml.dump(saida, { lineWidth: 300 }));
+  return { restam, novas, cotas };
+}
+
+// O que a IA recebe: o template da vez, o catálogo, a premissa do banco (se houver) e os assuntos que já saíram
+function pedidoDaHistoria(template, usados = [], ideia = null) {
   const t = CAT.templates[template];
   return ['TEMPLATE: ' + t.nome + ' (id ' + template + ')', 'COMO É: ' + t.como, '', EXEMPLOS[template], '',
     'CATÁLOGO', 'Personagens (id: como é):', ...PERSONAGENS.map(p => '- ' + p + ': ' + CAT.personagens[p].descricao),
@@ -125,6 +240,7 @@ function pedidoDaHistoria(template, usados = []) {
     template === 'quem_esta_errado' ? 'Elenco: 2 ou 3 personagens. De 8 a 12 falas (cada uma com até 20 palavras), 2 cartelas: uma de contexto no meio e a da virada ("Só que tinha um detalhe..."), seguida da revelação. Sem narração no meio. Em cada fala, preencha "expressoes" de TODOS os presentes.'
       : template === 'e_se_fosse_voce' ? 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tudo "narracao" em 2ª pessoa; personagens podem ter 1 fala curta cada. Use "destaque" em 3 ou mais cenas.'
         : 'Elenco: o 1º é a CRIANÇA que narra (biel ou rafa) e mais 1 ou 2 da família/cidade. Tudo é "narracao" da criança (pode ter 1 ou 2 "fala" de outro personagem). Obrigatório o "fato_real" com "texto" (a frase falada, começando por "Aqui no mundo de verdade..."), "tela" (até 9 palavras) e "busca" (o que pesquisar na web para confirmar).',
+    ...(ideia ? ['', 'IDEIA DO DONO DO CANAL (desenvolva ESTA premissa no template acima; os nomes, os detalhes concretos e a virada são seus): ' + ideia] : []),
     '', 'ASSUNTOS JÁ USADOS (não repita):', ...(usados.length ? usados.map(u => '- ' + u) : ['- (nenhum)'])].join('\n');
 }
 
@@ -211,9 +327,9 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
 }
 
 // ------------------------------------------------------------------ IA: escrever, revisar e checar o fato (internet)
-async function escreverHistoria(cfg, template, usados, correcao) {
+async function escreverHistoria(cfg, template, usados, correcao, ideia = null) {
   const s = require('./servicos');
-  const pedido = pedidoDaHistoria(template, usados) + (correcao ? '\n\nA VERSÃO ANTERIOR FOI BARRADA. Corrija isto:\n' + correcao.map(x => '- ' + x).join('\n') : '');
+  const pedido = pedidoDaHistoria(template, usados, ideia) + (correcao ? '\n\nA VERSÃO ANTERIOR FOI BARRADA. Corrija isto:\n' + correcao.map(x => '- ' + x).join('\n') : '');
   const modelo = cfgHist(cfg).modelo;
   return s.gemini(modelo ? Object.assign({}, cfg, { modelo }) : cfg, P.HISTORIA, pedido, SCHEMA, 1, 'História (' + template + ')');
 }
@@ -239,10 +355,10 @@ async function checarFato(cfg, fato) {
 
 // Escreve, confere e revisa (até TENTATIVAS vezes; eram 3, viraram 4 em 08/12). Devolve { k, avisos } ou lança erro com os motivos.
 const TENTATIVAS = 4;
-async function criarHistoria(cfg, template, usados) {
+async function criarHistoria(cfg, template, usados, ideia = null) {
   let correcao = null, ultimo = [];
   for (let tentativa = 1; tentativa <= TENTATIVAS; tentativa++) {
-    const bruta = await escreverHistoria(cfg, template, usados, correcao);
+    const bruta = await escreverHistoria(cfg, template, usados, correcao, ideia);
     const { k, problemas } = validarHistoria(bruta, template, cfg, { ultima: tentativa === TENTATIVAS });
     let todos = problemas;
     if (!todos.length) todos = (await revisarHistoria(cfg, k)).map(p => 'editor: ' + p);
@@ -470,13 +586,19 @@ async function principal() {
     const registros = lerRegistros();
     const template = process.env.TEMPLATE && TEMPLATES.includes(process.env.TEMPLATE) ? process.env.TEMPLATE : escolherTemplate(cfg, registros);
     const usados = registros.slice(-h.memoria).map(x => x.titulo + (x.resumo ? ' — ' + x.resumo : ''));
-    c.log('história de ' + edicao.publicar_em + ': template ' + template);
-    const { k, avisos, tentativas } = await criarHistoria(cfg, template, usados);
+    // lista do template acabando? o robô gera premissas novas a partir das métricas (se falhar, segue)
+    try {
+      const rb = await reabastecerBanco(cfg, registros);
+      if (rb.novas.length) c.log('banco de histórias reabastecido: ' + rb.novas.length + ' premissas novas (' + Object.keys(rb.cotas).join(', ') + ')');
+    } catch (e) { c.log('reabastecer o banco de histórias falhou (a história segue): ' + e.message.slice(0, 200)); }
+    const ideia = ideiaDoBanco(lerBanco(), template, registros);
+    c.log('história de ' + edicao.publicar_em + ': template ' + template + (ideia ? ' · ideia do banco: ' + ideia : ' · sem ideia no banco (a IA inventa)'));
+    const { k, avisos, tentativas } = await criarHistoria(cfg, template, usados, ideia);
     const id = c.novoId(require('./pautas').proximoNumero(agora), agora);
     const pauta = montarPauta(k, id, edicao, cfg, agora);
     if (avisos.length) pauta.alertas = avisos;
     c.salvarJson(path.join(c.ARQ.pautas, id + '.json'), pauta);
-    c.acrescentarJsonl(ARQ_HIST, { data: agora.toISOString(), id, template, titulo: k.titulo, resumo: k.descricao.slice(0, 120), tentativas });
+    c.acrescentarJsonl(ARQ_HIST, { data: agora.toISOString(), id, template, titulo: k.titulo, resumo: k.descricao.slice(0, 120), tentativas, ...(ideia ? { ideia_banco: ideia } : {}) });
     fs.writeFileSync(ARQ_ULTIMA, id);
     if (pauta.status === 'aprovada') {
       await c.telegram('🤖 Editor aprovou a história do dia. O vídeo vem a seguir; sai às ' + h.publica + '.\n\n' + textoDaHistoria(pauta) +
@@ -492,6 +614,6 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
+module.exports = { lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA,
   cortarNaPalavra, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, audioDemais };

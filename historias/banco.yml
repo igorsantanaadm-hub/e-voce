@@ -1,0 +1,47 @@
+# 📚 BANCO DE IDEIAS DAS HISTÓRIAS DAS 12H (15/12/2026)
+# Premissas guardadas com antecedência: é aqui que entra o "dia de planejar".
+# No dia de cada formato, o robô pega a 1ª ideia daquela lista que ainda não saiu e a IA desenvolve
+# (nomes, detalhes e a virada são dela). A conferência do código e o editor continuam iguais.
+# Lista vazia ou acabou: a IA inventa sozinha, como antes.
+#
+# Como mexer (pelo site do GitHub, no lápis ✏️):
+#   - Uma ideia por linha, começando com "  - " (dois espaços, traço, espaço). Uma ou duas frases bastam.
+#   - Ideia que já saiu não sai de novo (o robô anota em dados/historias.jsonl, campo "ideia_banco").
+#   - Os 3 nomes de lista têm que ficar como estão (são os formatos do config.yml → historias → templates).
+#   - Cada formato sai 1 vez a cada 3 dias: 8 ideias por formato dão uns 24 dias de histórias.
+#   - Não precisa reabastecer: quando um formato fica com menos de 3 (config.yml → historias → banco_minimo), o robô gera
+#     sozinho mais 8 em dados/historias_banco_auto.yml, no estilo das histórias que deram mais visualizações. As suas saem primeiro.
+#
+# Por que essas: na análise da semana (10/12) os dilemas do dia a dia foram os melhores
+# ("O envelope esquecido no ônibus": 22x o normal no Instagram, 5,4% de engajamento).
+# Nada de pessoa real, marca, político ou cidade real.
+
+quem_esta_errado:
+  - Colega de trabalho comeu a marmita da outra da geladeira do escritório achando que era a dele; as duas eram iguais.
+  - Cunhado devolveu o carro emprestado sem gasolina e com um arranhão "que já estava lá".
+  - Casal divide a conta do restaurante meio a meio, mas um pediu só salada e o outro pediu picanha e três cervejas.
+  - Irmão mais velho vendeu o videogame antigo que estava encostado na casa dos pais; o caçula diz que era dele.
+  - Vizinha reclama do latido do cachorro do prédio, mas ela mesma cria um galo que canta às cinco da manhã.
+  - Amiga desmarcou o aniversário da outra uma hora antes, e depois apareceu nos stories numa festa.
+  - Mãe postou no grupo da família a foto do filho adolescente dormindo de boca aberta.
+  - Vizinho para o carro na frente da garagem "só cinco minutinhos" para descarregar as compras, todo dia.
+
+e_se_fosse_voce:
+  - O caixa do mercado te deu troco a mais, cinquenta reais, e a fila atrás de você está enorme.
+  - Um Pix de valor alto caiu na sua conta por engano, e a pessoa ainda não percebeu.
+  - Seu melhor amigo pede para você dizer à namorada dele que ele passou a noite na sua casa.
+  - Você vê um colega colando na prova da promoção que vocês dois estão disputando.
+  - A conta do restaurante veio sem a sobremesa que você comeu, e o garçom é novo.
+  - Você descobre que o presente caro que ganhou no aniversário foi reaproveitado de outra pessoa.
+  - O motorista do aplicativo esqueceu a carteira no banco de trás, e você já desceu do carro.
+  - Você encontra o celular desbloqueado do seu chefe na mesa do café, com uma mensagem sobre você aberta na tela.
+
+na_minha_cidade:
+  - Quem estaciona em vaga de idoso tem que empurrar o carrinho de compras de todos os idosos do mercado naquele dia.
+  - Quem fura fila vai para o fim de todas as filas da cidade por uma semana.
+  - Quem não devolve o pote da vizinha que trouxe comida paga multa em bolo.
+  - Quem manda áudio de mais de um minuto no grupo tem que transcrever tudo à mão.
+  - Quem não dá seta no trânsito fica um dia sem poder virar à esquerda.
+  - Quem fala alto no celular dentro do ônibus tem que cantar uma música para o ônibus inteiro.
+  - Quem chega atrasado em aniversário de criança tem que ser o palhaço da festa.
+  - Quem pede emprestado e não devolve tem o nome escrito no mural da padaria.

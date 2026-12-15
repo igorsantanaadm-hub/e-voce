@@ -1025,6 +1025,19 @@ t('histórias: rodízio dos templates (nunca usado primeiro; depois o que está 
     { template: 'quem_esta_errado' }]), 'e_se_fosse_voce');
   assert.strictEqual(hs.escolherTemplate({ historias: { templates: ['na_minha_cidade', 'nao_existe'] } }, []), 'na_minha_cidade');
 });
+t('histórias: banco de ideias lê, usa os nomes dos templates, não repete e entra no pedido da IA', () => {
+  const banco = hs.lerBanco();
+  assert.ok(Object.keys(banco).length, 'historias/banco.yml vazio ou com erro de formato');
+  for (const tpl of Object.keys(banco)) assert.ok(hs.TEMPLATES.includes(tpl), 'lista "' + tpl + '" do historias/banco.yml não é um template do catálogo');
+  const b = { quem_esta_errado: ['Marmita trocada', 'Carro sem gasolina'], e_se_fosse_voce: [] };
+  assert.strictEqual(hs.ideiaDoBanco(b, 'quem_esta_errado', []), 'Marmita trocada');
+  assert.strictEqual(hs.ideiaDoBanco(b, 'quem_esta_errado', [{ ideia_banco: 'marmita  TROCADA' }]), 'Carro sem gasolina', 'a que já saiu não volta');
+  assert.strictEqual(hs.ideiaDoBanco(b, 'quem_esta_errado', [{ ideia_banco: 'Marmita trocada' }, { ideia_banco: 'Carro sem gasolina' }]), null, 'acabou: a IA inventa');
+  assert.strictEqual(hs.ideiaDoBanco(b, 'e_se_fosse_voce', []), null);
+  assert.strictEqual(hs.ideiaDoBanco(b, 'na_minha_cidade', []), null);
+  assert.ok(hs.pedidoDaHistoria('quem_esta_errado', [], 'Marmita trocada').includes('IDEIA DO DONO DO CANAL') && hs.pedidoDaHistoria('quem_esta_errado', [], 'Marmita trocada').includes('Marmita trocada'));
+  assert.ok(!hs.pedidoDaHistoria('quem_esta_errado', []).includes('IDEIA DO DONO'), 'sem ideia, o pedido fica como antes');
+});
 t('histórias: o código conserta o que dá e barra o que não dá (catálogo, voto, tamanho)', () => {
   const { k, problemas } = hs.validarHistoria(historiaTeste(), 'quem_esta_errado', cfgReal);
   assert.deepStrictEqual(k.elenco.map(e => e.personagem), ['lu', 'marcos'], 'personagem fora do catálogo sai do elenco');
@@ -1236,6 +1249,8 @@ import('../cloudflare/largada.mjs').then(L => {
 }).then(() => {
   return testesVozHistoria();
 }).then(() => {
+  return testesBancoHistorias();
+}).then(() => {
   console.log('\n' + n + ' testes passaram.');
 }).catch(e => { console.error(e); process.exit(1); });
 
@@ -1437,4 +1452,48 @@ async function testesVozHistoria() {   // é assíncrono: roda no fim, na fila
   const edge = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { voz_motor: 'edge' }) });
   assert.deepStrictEqual(await hs.gravarVozes(falas, edge, pasta, m), { vozes: null, motor: 'Edge (grátis)' });
   n++; console.log('✅ histórias: voz do Gemini com Kokoro de reserva (nunca mistura as duas; muitas vozes vão direto para o Kokoro)');
+}
+
+// ------------------------------------------------------------------ banco de histórias que se alimenta sozinho (15/12/2026)
+async function testesBancoHistorias() {
+  const hs = require('./historias');
+  // desempenho: o maior número de cada rede, somando as redes; registro com erro não conta
+  const regs = [{ id: 'E1', template: 'quem_esta_errado', titulo: 'Marmita' }, { id: 'E2', template: 'e_se_fosse_voce', titulo: 'Troco' }, { id: 'E3', template: 'na_minha_cidade', titulo: 'Sem dado' }];
+  const met = [{ id: 'E1', rede: 'instagram', views: 10 }, { id: 'E1', rede: 'instagram', views: 400 }, { id: 'E1', rede: 'youtube', numeros: { visualizacoes: 100 } },
+    { id: 'E2', rede: 'youtube', bruto: { 'Video Views': 50 } }, { id: 'E3', rede: 'tiktok', erro: 'ainda não saiu', views: 999 }];
+  assert.deepStrictEqual(hs.desempenhoHistorias(regs, met).map(v => [v.id, v.views]), [['E1', 500], ['E2', 50]]);
+  // conferência do que a IA propõe
+  const ok = hs.filtrarIdeias([
+    { template: 'quem_esta_errado', ideia: 'Vizinho usa o wi-fi da vizinha sem pedir e ainda reclama da velocidade.' },
+    { template: 'quem_esta_errado', ideia: 'Vizinho usa o wi-fi da vizínha sem pedir e ainda reclama da velocidade.' },
+    { template: 'quem_esta_errado', ideia: 'Passaria da cota de uma premissa por template neste teste aqui.' },
+    { template: 'e_se_fosse_voce', ideia: 'Template que não está acabando não recebe premissa nova nenhuma.' },
+    { template: 'na_minha_cidade', ideia: 'curta' },
+    { template: 'na_minha_cidade', ideia: 'Quem fala do deputado no grupo da família tem que pagar o almoço.' },
+  ], { cotas: { quem_esta_errado: 1, na_minha_cidade: 3 }, proibidas: ['deputado'] });
+  assert.deepStrictEqual(ok.map(x => x.template), ['quem_esta_errado']);
+  // reabastece só o template que está acabando, sem mexer no seu arquivo
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'banco-hist-'));
+  const seu = path.join(pasta, 'seu.yml'), auto = path.join(pasta, 'auto.yml');
+  const seuTexto = 'quem_esta_errado:\n  - Marmita trocada na geladeira do escritório\ne_se_fosse_voce:\n  - A\n  - B\n  - C\nna_minha_cidade:\n  - X\n  - Y\n  - Z\n';
+  fs.writeFileSync(seu, seuTexto);
+  fs.writeFileSync(auto, 'quem_esta_errado:\n  - Premissa velha do robô que já saiu\n');
+  const usadas = [{ id: 'E9', template: 'quem_esta_errado', titulo: 'T', ideia_banco: 'Premissa velha do robô que já saiu' }];
+  const cfgB = Object.assign({}, cfgReal, { palavras_proibidas: [], historias: Object.assign({}, cfgReal.historias, { banco_minimo: 3, banco_lote: 2 }) });
+  let pedidos = 0, texto = '';
+  const gemini = async (cfgX, sistema, pedido) => { pedidos++; texto = pedido; return { ideias: [
+    { template: 'quem_esta_errado', ideia: 'Sogra reorganiza a cozinha da nora toda vez que vem visitar o neto.' },
+    { template: 'quem_esta_errado', ideia: 'Marmita trocada na geladeira do escritório' },
+    { template: 'quem_esta_errado', ideia: 'Amigo cobra a gasolina da carona que ele mesmo ofereceu para a festa.' }] }; };
+  const r1 = await hs.reabastecerBanco(cfgB, usadas, { metricas: [], gemini, arquivo: seu, arquivoAuto: auto });
+  assert.strictEqual(pedidos, 1);
+  assert.ok(texto.includes('quem_esta_errado') && !texto.includes('- e_se_fosse_voce ('), 'só pede para o template que está acabando');
+  assert.strictEqual(r1.novas.length, 2, 'repetida do seu banco não entra');
+  assert.deepStrictEqual(hs.lerArquivoBanco(auto).quem_esta_errado.length, 2, 'tira a que já saiu e guarda as novas');
+  assert.strictEqual(fs.readFileSync(seu, 'utf8'), seuTexto, 'o seu arquivo nunca muda');
+  assert.strictEqual(hs.ideiaDoBanco(hs.lerBanco(seu, auto), 'quem_esta_errado', usadas), 'Marmita trocada na geladeira do escritório', 'as suas saem primeiro');
+  await hs.reabastecerBanco(cfgB, usadas, { metricas: [], gemini, arquivo: seu, arquivoAuto: auto });
+  assert.strictEqual(pedidos, 1, 'todas as listas com o suficiente: não gasta IA');
+  fs.rmSync(pasta, { recursive: true, force: true });
+  n++; console.log('✅ histórias: banco de ideias reabastece sozinho o formato que está acabando, sem mexer no seu arquivo');
 }
