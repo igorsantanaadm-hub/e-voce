@@ -1,0 +1,326 @@
+{
+  "id": "E261215-2",
+  "criada_em": "2026-12-15T19:43:35.185Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-15T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-16T19:43:35.185Z",
+  "tema": "Decisão do STF sobre a transição do fim da escala 6x1",
+  "noticias": [
+    {
+      "manchete": "STF forma maioria contra pedido de empresários para adiar fim da escala 6x1",
+      "veiculo": "Portal VV8",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTXJzTmFkRURxTkx2YXNNSHBwLXc3U1JuQXJ4aDdWWnVTTlJKaWNXaGdfZEQ1THVlYkp6TmlJLTZkWG1Eak94WmxpSVkxQml3Nmt3Q0FiMFFQVTNlT0hPeVYzbXQ3U3RKa3pPbEoybUVvLXJYaXY0VDBEQXc5cW5hWk5XWGl2bWNWVzFGNnZJbnBUSlFzeW5tdFNVZjJnNlFNb2VMNnkybTIxWWxsVXVrVHZfVjA?oc=5",
+      "assunto": "Decisão do STF sobre a transição do fim da escala 6x1",
+      "editoria": "trabalho",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O STF formou maioria contra o pedido de empresários para adiar o fim da escala 6x1.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "independentes": 5,
+            "oficial": false,
+            "veiculos": [
+              "Agência Brasil",
+              "Folha",
+              "InfoMoney",
+              "O Globo",
+              "pontodepauta.com"
+            ],
+            "reconhecidos": 4
+          },
+          {
+            "texto": "A transição para 42 horas semanais começa nesta quarta-feira, com dois dias de repouso remunerado, segundo o voto do relator Flávio Dino.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              3,
+              5
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "InfoMoney",
+              "O Globo"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "A Procuradoria-Geral da República (PGR) defendeu o adiamento das mudanças, enquanto o governo federal atuou pela manutenção do cronograma.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              5
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "O Globo"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "O Supremo Tribunal Federal (STF) formou maioria contra o pedido de empresários para adiar o início do fim da escala 6x1, mantendo o cronograma de redução da jornada para 42 horas semanais a partir de quarta-feira.",
+        "ressalvas": "O julgamento do mérito no plenário virtual tem previsão de encerramento até o fim do prazo estipulado pelo tribunal.",
+        "lados": "O setor empresarial (CNC e CNI) defendeu o adiamento do prazo sob o argumento de insuficiência de tempo para reorganizar escalas, apoiado pela PGR. Em contrapartida, o governo federal defendeu a manutenção do cronograma aprovado pelo Congresso.",
+        "lado_a": {
+          "quem": "Governo federal",
+          "argumento": "Manutenção do cronograma da reforma aprovada pelo Congresso",
+          "dado": "",
+          "fontes": [
+            5
+          ]
+        },
+        "lado_b": {
+          "quem": "Setor empresarial (CNC e CNI) e PGR",
+          "argumento": "Prazo de dois meses é insuficiente para reorganizar as escalas",
+          "dado": "",
+          "fontes": [
+            5
+          ]
+        },
+        "data_do_fato": "14/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado pelas matérias fornecidas e é recente.",
+        "ajustes": [
+          "rebaixei \"A Procuradoria-Geral da República (PGR) defendeu o…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "STF tem três votos contra adiamento do fim da escala 6x1",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPS1g2bnRmR2RySEx1VXZSc2xvMTVtWFBqQUVNNXFqbk5NUHd2Ym9YYnEwLTd0ZmZYTmZ1YnM1dFlfQVhscndXYlpFUmVOcTdsSFQ2UU5BTlpMel92ZFJxTEI2dEF3YVR2eXV3X1NtV01CNTVpRjFHMWh0eTdMUENKU2VTbDlYYndyd3VveFVpb0pEVFU0cV9aUGJXZC1CZWtrZ0RENUR6VE1HbFVaRzRjUENGbkphaWZfRWo2Q0FPM1UwVmdtSmpoSGJJSWxCUQ?oc=5",
+          "dominio": "agenciabrasil.ebc.com.br",
+          "data": "2026-12-14",
+          "trecho": "STF tem três votos contra adiamento do fim da escala 6x1",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 2,
+          "titulo": "STF forma maioria contra adiamento da nova escala 5x2; Zanin e Toffoli acompanham relator",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOT2J6QndaMUJYM1pXTWJfMVJaTWotb2Nfd0N1UW9OSi1xZWhKRWR2eWhQN0MtRWZVMUlHVHA4ZWU4YzF1dV9fbktkbXUwZ0xiSFJrdFNseW9OcU51SWRhSHRmTFU0WkhUTjdzSzZLUE5Iek4wdERCVE0wOXM2SGc5MzVXZkowc2tESXh2RzlfdllkcmtIRVZSX2hDR215OUVKemhaNUVKeGxUOVB3UWp6MmZRT0dXVVFDdzB5ZGJvelpYQUF5TTd6Q240RQ?oc=5",
+          "dominio": "folha.uol.com.br",
+          "data": "2026-12-15",
+          "trecho": "STF forma maioria contra adiamento da nova escala 5x2; Zanin e Toffoli acompanham relator",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 3,
+          "titulo": "STF forma maioria para manter início da escala 5×2 nesta quarta-feira",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQYXRrLU11V01ha1lQdEpyYmlLRVRfVTZWMUIzOEtwMXJTRE85eVFwbUZTYW55RWp6SHlEc0NKYnJFUEJWSE50cGVheTJSSF8xSGdGV3J4MEJkTlN6dFgxeDR1TmhOQ2w1aVlPb2d2ZmlKdGdiYkRtVFdmVkkzb3BKcXA2b0ZUZ0xFbVVsSkRCaUM4WWZQWXduWm0tekpmMnZpYXBsYU5xaUoyQ3Jr0gGyAUFVX3lxTFBmSFRlajZRanpMaUpBQnhCOEF0NnN6Nk5iZ09OYVptS0FIUEFpbnd1cjdYVm5IN3ZPSnlGZTNqdGZEajlFa1F5eXJhSkVCb2RiMmRpdFhqdF9FanJkdXl3ZV9fNDhPQ3Vrbl9QVmQ5SHN0MUJ1bXBVaXcycGY3MTM3S2gwVU5CalViSUdaci1TQWRrSURERFJGdEdiTVFGckd3OFljdm1aR2dmSTBGSHlYenc?oc=5",
+          "dominio": "infomoney.com.br",
+          "data": "2026-12-15",
+          "trecho": "STF forma maioria para manter início da escala 5×2 nesta quarta-feira",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Fim da escala 6x1: STF tem quatro votos contra adiamento do início da nova jornada",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1DNnV1NnBmYXJXWkZhNDMzNXY4bF9aSTBFSllXWjJDMUhoZWd0ODRWMFhiM0pyYko1eUFoOExZWjIyN0dyX3pIaHlmMmQ1dUlwODJKV0FZSHRIQ1BjRUMxcDJvdVBYaUdaMkJ6WUFmRS0xOU9P0gGDAUFVX3lxTE5uYy1LUUpVZnNscjRud3dXS2tpbW9lWTFsQnFDNi16ZkhhZ0RuUEk0R1dlbTNDRk53ZHFNb2w4ZnR1M1BIdWRRdFlycW5NTFhvbzJ2ZFk5Tmg2SFJDejJpT3VPa2JSNUtiZzIxRlRLbW9HZ3NseVVycWU5ME1OWkl5ME9V?oc=5",
+          "dominio": "oglobo.globo.com",
+          "data": "2026-12-14",
+          "trecho": "Fim da escala 6x1: STF tem quatro votos contra adiamento do início da nova jornada",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "STF retoma nesta segunda julgamento sobre fim da escala 6x1, às vésperas do início da redução da jornada",
+          "url": "https://oglobo.globo.com/economia/noticia/2026/12/14/stf-retoma-nesta-segunda-julgamento-sobre-fim-da-escala-6x1-as-vesperas-do-inicio-da-reducao-da-jornada.ghtml",
+          "dominio": "oglobo.globo.com",
+          "data": "Mon, 14 Dec 2026 03:00:00 GMT",
+          "trecho": "PGR defende adiamento das mudanças, enquanto governo federal atua pela manutenção do cronograma aprovado pelo Congresso A dois dias da entrada em vigor da redução da jornada de trabalho, o Supremo Tribunal Federal (STF) retoma nesta segunda-feira o julgamento de quatro ações que questionam as regras para o fim da escala 6x1. Neste domingo, o relator, ministro Flávio Dino, antecipou voto para manter o início da transição para 42 horas semanais em 16 de dezembro, com dois dias de repouso remunerado. [...] STF retoma nesta segunda julgamento sobre fim da escala 6x1, às vésperas do início da redução da jornada Pressão por adiamento Gonet não sugeriu uma nova data para o início da transição, mas defendeu manter dezembro de 2027 como prazo para a jornada de 40 horas. Reação do governo A posição contraria a do governo Lula, que fez do fim da escala 6x1 uma de suas principais bandeiras neste ano",
+          "completo": "STF retoma nesta segunda julgamento sobre fim da escala 6x1, às vésperas do início da redução da jornada PGR defende adiamento das mudanças, enquanto governo federal atua pela manutenção do cronograma aprovado pelo Congresso A sede do Supremo Tribunal Federal, em Brasília A dois dias da entrada em vigor da redução da jornada de trabalho, o Supremo Tribunal Federal (STF) retoma nesta segunda-feira o julgamento de quatro ações que questionam as regras para o fim da escala 6x1. Neste domingo, o relator, ministro Flávio Dino, antecipou voto para manter o início da transição para 42 horas semanais em 16 de dezembro, com dois dias de repouso remunerado. O julgamento ocorre em meio a uma divergência entre o governo do presidente Luiz Inácio Lula da Silva (PT) e a Procuradoria-Geral da República (PGR) sobre o prazo de adaptação das empresas. Enquanto o procurador-geral, Paulo Gonet, defende o adiamento da primeira etapa, a Advocacia-Geral da União (AGU) se manifestou pela manutenção do cronograma aprovado pelo Congresso. Dino rejeita a prorrogação generalizada do prazo. “Não reputo admissível que, após amplo debate legislativo, se pretenda, pela via jurisdicional, postergar, indistintamente, a concretização de uma reforma constitucional que \\[...] já se revela tardia”, escreveu. O ministro afirma que eventuais dificuldades devem ser tratadas conforme as particularidades de cada setor: “Eventuais dificuldades de implementação devem ser equacionadas na medida das especificidades que as ensejam”. - Após decisão do STF: Gratificação de juízes por varas acumuladas triplica, para R$ 161 milhões Pela emenda constitucional promulgada pelo Congresso, a jornada máxima cairá de 44 para 42 horas semanais a partir de quarta-feira, com a garantia de dois dias de descanso remunerado, sem redução salarial. A jornada máxima de 40 horas está prevista para dezembro de 2027. Se não houver acordo ou convenção coletiva até terça-feira, Dino propõe que as 42 horas sejam distribuídas em cinco jornadas diárias de até 8h24, sem pagamento de horas extras pelos 24 minutos que excederem a oitava hora. “Entendo cabível \\[...] a distribuição das 42 horas semanais em cinco jornadas diárias de até 8 horas e 24 minutos, sem incidência do adicional de horas extraordinárias”, escreveu. O presidente do Supremo, Edson Fachin, convocou uma sessão extraordinária do plenário virtual a pedido de Dino. A previsão é que o julgamento termine às 23h59 de terça-feira, na véspera da entrada em vigor das novas regras. A análise havia sido interrompida em novembro por um pedido de destaque do ministro Luiz Fux, retirado na quinta-feira. Na ocasião, Alexandre de Moraes, Cármen Lúcia e Gilmar Mendes haviam acompanhado Dino na manutenção do calendário, durante o julgamento do referendo da liminar. Agora, o plenário examina o mérito das quatro ações. Pressão por adiamento A Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC) e a Confederação Nacional da Indústria (CNI) acionaram o Supremo, sob o argumento de que o prazo de dois meses é insuficiente para reorganizar as escalas de trabalho. Entre as preocupações do setor empresarial está a proximidade das festas de fim de ano, período de maior movimento no comércio. Em parecer encaminhado ao STF na sexta-feira, Gonet acolheu parcialmente os argumentos das entidades e defendeu que a Corte estabeleça novo prazo tanto para a redução da jornada para 42 horas quanto para a concessão do segundo dia de descanso semanal remunerado. “O vício reside na concentração, em dois meses, da negociação das condições de trabalho e das medidas de execução que dependem de seu resultado”, escreveu Paulo Gonet. Gonet não sugeriu uma nova data para o início da transição, mas defendeu manter dezembro de 2027 como prazo para a jornada de 40 horas. Reação do governo A posição contraria a do governo Lula, que fez do fim da escala 6x1 uma de suas principais bandeiras neste ano. Após a antecipação do voto de Dino, o secretário executivo do Ministério do Trabalho e Emprego, Chico Macena, afirmou que o entendimento do relator respalda as medidas adotadas pelo Executivo para implementar a reforma. — Nós esperamos que a maioria, se não a unanimidade do STF, vote a favor — afirmou o secretário-executivo. Macena destacou que Dino citou em seu voto as portarias publicadas pelo Ministério do Trabalho e apresentou alternativas para solucionar os problemas enfrentados pelos empregadores sem alterar o cronograma da reforma. — O ministro também reconhece as dificuldades operacionais apresentadas pelos empregadores, oferece soluções específicas, preserva a negociação coletiva e rejeita a utilização dessas dificuldades como justificativa para o adiamento generalizado da conquista de todos os trabalhadores. O secretário antecipou que fará, nesta segunda-feira, uma nova manifestação sobre o voto de Dino ao lado do ministro do Trabalho, Luiz Marinho, na sede da pasta. Em vídeo publicado nas redes sociais no sábado, Marinho defendeu o calendário e afi",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "STF já tem dois votos para confirmar fim da escala 6×1 a partir desta quarta-feira",
+          "url": "https://pontodepauta.com/2026/12/14/stf-ja-tem-dois-votos-para-confirmar-fim-da-escala-6x1-a-partir-desta-quarta-feira",
+          "dominio": "pontodepauta.com",
+          "data": "Mon, 14 Dec 2026 19:00:00 GMT",
+          "trecho": "Flávio Dino e Alexandre de Moraes votaram pela manutenção do calendário aprovado pelo Congresso Nacional, que prevê a redução da jornada semanal de 44 para",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "O Supremo Tribunal Federal manteve a escala seis por um. O fim da jornada tradicional divide opiniões.",
+    "gancho_tela": "Fim da escala seis por um é *certo*?",
+    "pergunta_curta": "Fim da escala 6x1 é certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O Supremo Tribunal Federal formou maioria contra o pedido de empresários para adiar a redução da jornada. A transição para quarenta e duas horas semanais começa nesta quarta-feira.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Agência Brasil",
+        "marcos": [
+          {
+            "data": "14/12",
+            "texto": "Maioria formada",
+            "quando": "Supremo"
+          },
+          {
+            "data": "17/12",
+            "texto": "Início da transição",
+            "quando": "quarta-feira"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta a necessidade de manter o cronograma aprovado pelo Congresso. Segundo o governo federal, a medida cumpre os prazos legais estabelecidos.",
+        "tela": "Manutenção do cronograma aprovado pelo Congresso",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Governo federal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que falta tempo para a adaptação. Segundo a Confederação Nacional do Comércio, o prazo é insuficiente para reorganizar escalas de trabalho.",
+        "tela": "Prazo curto para reorganizar as escalas",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "CNC e CNI"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. O fim da escala seis por um foi mantido. Comenta sim ou não.",
+    "fechamento_tela": "Fim da escala 6x1 é certo?",
+    "serie": "Debate do dia",
+    "titulo": "Fim da escala 6x1 mantido pelo STF divide opiniões | E Você?",
+    "descricao": "O Supremo Tribunal Federal mantém o início da redução da escala 6x1. Debate com dados e fontes sobre a jornada de trabalho.",
+    "pergunta": "Conta aqui: e você, o que acha?",
+    "hashtags": [
+      "escala6por1",
+      "trabalho",
+      "stf",
+      "economia"
+    ]
+  },
+  "duracao_estimada": 45,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-15T19:43:35.185Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-15T19:56:40.682Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-15T19:57:07.337Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-15T19:57:18.050Z",
+      "acao": "revisor: cortou Regras de transição definidas pelo STF para redução da jornada laboral"
+    },
+    {
+      "ts": "2026-12-15T19:57:42.088Z",
+      "acao": "ajuste: Algumas notícias foram CORTADAS pelo editor e não existem mais. Monte o giro só com as notícias da lista, com abertura n"
+    },
+    {
+      "ts": "2026-12-15T19:58:01.907Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-15T19:58:09.316Z",
+      "acao": "revisor: texto seguro em pergunta"
+    },
+    {
+      "ts": "2026-12-15T19:58:57.462Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-15T19:58:59.606Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-15T19:58:59.607Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (11 problemas)",
+      "ajustar (1 problema)",
+      "cortar (1 problema)",
+      "ajustar (5 problemas)",
+      "texto_seguro (1 problema)",
+      "aprovar"
+    ],
+    "em": "2026-12-15T19:58:57.462Z"
+  },
+  "versao": 5,
+  "cortadas": [
+    {
+      "n": 2,
+      "assunto": "Regras de transição definidas pelo STF para redução da jornada laboral",
+      "manchete": "STF define regras para a transição da redução da jornada de trabalho: o que sua empresa precisa saber",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYmVnOXd2aEk0dXhUbkRlMUZPaGNtZFZxbl9lWHZwRnpMOGIxVjZ3YzUwckF0ZzgzckpMeE1QZE1lQWZBNzR4N1FGOFdRQzYzU2tSb183UWZleW5FZXVua1cxbU4tTXFkYlNqeDdEelFTTjRsbFNJbUFja21DTjdPc3A1TlJyMXZtY3htVEFOU19CUW1QZkxQX0xDOW10bFBQenhERXNUZjVBN3hEeF9hb194bU5SZXdrWmM4?oc=5",
+      "veiculo": "Firjan",
+      "editoria": "trabalho",
+      "motivos": [
+        "revisor: abertura: Retire a frase \"Escolhe um lado e fica até o fim.\" porque toma partido e induz comportamento inadequado."
+      ]
+    }
+  ],
+  "cortes": 1,
+  "texto_seguro": [
+    "pergunta"
+  ],
+  "telegram_msg": 181,
+  "mensagens": [
+    180,
+    181
+  ],
+  "aprovada_em": "2026-12-15T19:58:59.606Z",
+  "producao_pedida": "2026-12-15T19:58:59.606Z"
+}
