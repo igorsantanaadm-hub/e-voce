@@ -2,6 +2,7 @@
 // 2º vídeo do dia (config.yml → historias, publica 12h): uma história INVENTADA num dos 3 templates, em rodízio:
 //   quem_esta_errado (briga de família/vizinho com virada e voto) · e_se_fosse_voce (dilema em 2ª pessoa, boneco sem rosto)
 //   na_minha_cidade (criança narra uma regra absurda + 1 fato real checado + "isso é justo?")
+//   sou_obrigado (15/12/2026: situação comum que dá briga + a LEI de verdade, checada em fonte oficial + "e você?")
 // Caminho: a IA escreve (Gemini; reserva Groq) → o CÓDIGO confere (catálogo, tamanho, palavras proibidas) → o editor (IA) lê →
 // fato real checado na web (na dúvida, sai) → pauta "aprovada" → producao.yml desenha (historias/render.py) → editor assiste → agenda 12h.
 // O debate de notícia das 19h não muda. Custo zero: Gemini/Groq/Tavily nas cotas grátis; voz do Gemini TTS (reserva Kokoro, no servidor) e desenho próprio.
@@ -66,6 +67,9 @@ const SCHEMA = { type: 'OBJECT', properties: {
     expressoes: { type: 'ARRAY', items: { type: 'OBJECT', properties: { personagem: { type: 'STRING' }, expressao: { type: 'STRING' } }, required: ['personagem', 'expressao'] } },
     plano: { type: 'STRING' }, objeto: { type: 'STRING' }, destaque: { type: 'STRING' }, clima: { type: 'STRING' } }, required: ['tipo', 'texto'] } },
   fato_real: { type: 'OBJECT', properties: { texto: { type: 'STRING' }, tela: { type: 'STRING' }, busca: { type: 'STRING' } } },
+  // 15/12/2026, só no "Sou obrigado?": a lei que responde a dúvida (o cartão da lei no vídeo)
+  lei: { type: 'OBJECT', properties: { codigo: { type: 'STRING' }, artigo: { type: 'STRING' }, resumo: { type: 'STRING' },
+    pena: { type: 'STRING' }, texto: { type: 'STRING' }, busca: { type: 'STRING' } } },
   pergunta: { type: 'OBJECT', properties: { fala: { type: 'STRING' }, opcoes: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['fala', 'opcoes'] },
   hashtags: { type: 'ARRAY', items: { type: 'STRING' } },
 }, required: ['titulo', 'capa', 'elenco', 'cenas', 'pergunta', 'descricao', 'hashtags'] };
@@ -112,6 +116,17 @@ fato_real: Aqui no mundo de verdade é diferente: segundo o Procon, os dez por c
 pergunta: E aí, isso é justo? Se o atendimento foi ruim, você paga os dez por cento, ou não paga? Comenta aí.
 POR QUE É BOM: regra absurda dita na 1ª frase; o defensor da regra é quem é testado por ela; detalhes engraçados e
 concretos (43 pratos); o fato real é sobre o MESMO tema e tem a instituição que diz.`,
+  sou_obrigado: `EXEMPLO (só o nível; NÃO copie o tema): "FAROL ALTO NA ESQUERDA" / "SAI OU SEGURA?", cenário pista, sem elenco.
+Você tá na faixa da esquerda, cravado nos oitenta, que é o limite da pista. [destaque: NO LIMITE]
+O carro de trás cola e pisca o farol alto. Uma vez. Duas. [destaque: FAROL ALTO]
+Você pensa: eu tô no limite, quem quer correr que espere. Você é obrigado a sair? [destaque: OBRIGADO?]
+Metade dos motoristas acha que não. A outra metade acha que quem segura a faixa é que tá errado.
+lei: codigo "CTB", artigo "Art. 30, I e Art. 198", resumo "Quem quer passar pela esquerda tem preferência: vá para a direita", pena "Infração média: R$ 130,16 e 4 pontos",
+  texto "Pelo Código de Trânsito, quando alguém quer ultrapassar, você vai para a faixa da direita, sem acelerar. Não dar passagem é infração média: cento e trinta reais e quatro pontos. Só não precisa sair se a direita estiver fechada.",
+  busca "CTB artigo 30 artigo 198 deixar de dar passagem pela esquerda infração média"
+pergunta: E você, sai na hora ou segura no limite? Comenta. [opções: SAIO NA HORA / SEGURO NO LIMITE]
+POR QUE É BOM: a dúvida está na 1ª cena; a situação é comum e todo mundo já viveu um dos lados; mostra que a opinião se
+divide ANTES de dar a lei; a lei tem artigo, pena e a exceção; a pergunta final deixa a pessoa defender o próprio jeito.`,
 };
 
 // ------------------------------------------------------------------ banco de ideias (15/12/2026)
@@ -229,6 +244,17 @@ async function reabastecerBanco(cfg, registros = [], { metricas = c.lerJsonl(pat
   return { restam, novas, cotas };
 }
 
+// 15/12/2026: o "Sou obrigado? É multa?" (base @organize.io). A situação é inventada; a LEI é real e checada antes de aprovar.
+const INSTRUCAO_LEI = 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tudo "narracao" em 2ª pessoa; personagens podem ter 1 fala curta cada. '
+  + 'A 1ª cena já traz a DÚVIDA (obrigado? multa? crime?). Use "destaque" em 3 ou mais cenas. Trânsito: cenário "pista" (vista de cima). '
+  + 'De 5 a 8 cenas ANTES da lei; NÃO conte a resposta nas cenas: ela vem só no campo "lei". '
+  + 'Obrigatório o campo "lei": "codigo" (sigla ou nome curto da lei FEDERAL, até 30 letras: CTB, CDC, Código Civil, Código Penal), '
+  + '"artigo" (ex.: "Art. 30, I", até 24 letras), "resumo" (o que a lei diz, até 12 palavras, para a tela), '
+  + '"pena" (até 6 palavras para a tela, com o valor e os pontos em algarismos, ou "Não é infração"), '
+  + '"texto" (a fala: o que a lei diz + a pena + a exceção, de 25 a 50 palavras, números por extenso, começando por "Pelo [nome da lei]...") '
+  + 'e "busca" (o que pesquisar para achar o artigo no site oficial). Só lei federal em vigor, com artigo que você tem CERTEZA que existe; '
+  + 'na dúvida sobre o artigo ou o valor, escolha outra situação. Sem "fato_real". Pergunta final: "E você, X ou Y? Comenta." com as 2 opções.';
+
 // O que a IA recebe: o template da vez, o catálogo, a premissa do banco (se houver) e os assuntos que já saíram
 function pedidoDaHistoria(template, usados = [], ideia = null) {
   const t = CAT.templates[template];
@@ -239,6 +265,7 @@ function pedidoDaHistoria(template, usados = [], ideia = null) {
     'Objetos (id: o que é; use em 1 ou 2 cenas com "plano": "objeto" quando a história gira em torno de um deles):', ...OBJETOS.map(x => '- ' + x + ': ' + CAT.objetos[x].descricao), '',
     template === 'quem_esta_errado' ? 'Elenco: 2 ou 3 personagens. De 8 a 12 falas (cada uma com até 20 palavras), 2 cartelas: uma de contexto no meio e a da virada ("Só que tinha um detalhe..."), seguida da revelação. Sem narração no meio. Em cada fala, preencha "expressoes" de TODOS os presentes.'
       : template === 'e_se_fosse_voce' ? 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tudo "narracao" em 2ª pessoa; personagens podem ter 1 fala curta cada. Use "destaque" em 3 ou mais cenas.'
+        : template === 'sou_obrigado' ? INSTRUCAO_LEI
         : 'Elenco: o 1º é a CRIANÇA que narra (biel ou rafa) e mais 1 ou 2 da família/cidade. Tudo é "narracao" da criança (pode ter 1 ou 2 "fala" de outro personagem). Obrigatório o "fato_real" com "texto" (a frase falada, começando por "Aqui no mundo de verdade..."), "tela" (até 9 palavras) e "busca" (o que pesquisar na web para confirmar).',
     ...(ideia ? ['', 'IDEIA DO DONO DO CANAL (desenvolva ESTA premissa no template acima; os nomes, os detalhes concretos e a virada são seus): ' + ideia] : []),
     '', 'ASSUNTOS JÁ USADOS (não repita):', ...(usados.length ? usados.map(u => '- ' + u) : ['- (nenhum)'])].join('\n');
@@ -247,7 +274,7 @@ function pedidoDaHistoria(template, usados = [], ideia = null) {
 // ------------------------------------------------------------------ conferência pelo CÓDIGO (pura, testável)
 // Conserta o que dá (tira espaços, corta o que passou do limite, completa o elenco nos presentes) e lista o que não dá.
 function palavrasDe(k) {
-  return [].concat((k.cenas || []).filter(x => x.tipo !== 'cartela').map(x => x.texto), [(k.fato_real || {}).texto, (k.pergunta || {}).fala])
+  return [].concat((k.cenas || []).filter(x => x.tipo !== 'cartela').map(x => x.texto), [(k.fato_real || {}).texto, (k.lei || {}).texto, (k.pergunta || {}).fala])
     .filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
 }
 function estimarDuracao(k) {
@@ -272,7 +299,7 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
   const ids = k.elenco.map(e => e.personagem);
   const n = k.elenco.length;
   if (template === 'quem_esta_errado' && (n < 2 || n > 3)) problemas.push('o "Quem está errado?" precisa de 2 ou 3 personagens (veio ' + n + ')');
-  if (template === 'e_se_fosse_voce' && n > 2) { k.elenco = k.elenco.slice(0, 2); }
+  if ((template === 'e_se_fosse_voce' || template === 'sou_obrigado') && n > 2) { k.elenco = k.elenco.slice(0, 2); }
   if (template === 'na_minha_cidade' && (!n || CAT.personagens[ids[0]].faixa !== 'crianca')) problemas.push('o "Na minha cidade" precisa de uma criança (biel ou rafa) como 1º do elenco');
   let ultimo = null;
   k.cenas = (k.cenas || []).map(x => {
@@ -312,11 +339,26 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
   if (k.fato_real && limpa(k.fato_real.texto)) k.fato_real = { texto: limpa(k.fato_real.texto), tela: limpa(k.fato_real.tela).slice(0, 70), busca: limpa(k.fato_real.busca) || limpa(k.fato_real.texto) };
   else delete k.fato_real;
   if (template === 'na_minha_cidade' && !k.fato_real) problemas.push('o "Na minha cidade" precisa do fato_real');
+  // "Sou obrigado?": a lei é o coração do vídeo. Sem ela inteira, volta para a IA. Nos outros templates, não existe.
+  if (template === 'sou_obrigado') {
+    delete k.fato_real;
+    const l = k.lei || {};
+    k.lei = { codigo: limpa(l.codigo).slice(0, 40), artigo: limpa(l.artigo), resumo: limpa(l.resumo), pena: limpa(l.pena),
+      texto: limpa(l.texto), busca: limpa(l.busca) || (limpa(l.codigo) + ' ' + limpa(l.artigo)) };
+    const faltam = ['codigo', 'artigo', 'resumo', 'pena', 'texto'].filter(x => !k.lei[x]);
+    if (faltam.length) problemas.push('a "lei" está incompleta (falta: ' + faltam.join(', ') + ')');
+    if (k.lei.artigo.length > 30) problemas.push('o "artigo" da lei está longo demais para a tela (até 30 letras): "' + k.lei.artigo + '"');
+    if (k.lei.resumo.split(' ').length > 14) problemas.push('o "resumo" da lei está longo demais para a tela (até 12 palavras)');
+    if (k.lei.pena.split(' ').length > 8) problemas.push('a "pena" está longa demais para a tela (até 6 palavras)');
+    const pl = k.lei.texto.split(' ').length;
+    if (k.lei.texto && (pl < 15 || pl > 60)) problemas.push('a fala da lei precisa de 25 a 50 palavras (veio ' + pl + ')');
+    if (!/\?/.test(k.cenas.slice(0, 3).map(x => x.texto).join(' '))) problemas.push('a dúvida ("é obrigado?", "dá multa?") tem que aparecer nas 3 primeiras cenas');
+  } else delete k.lei;
   const dur = estimarDuracao(k);
   if (dur < h.duracao_min_seg) problemas.push('curta demais: uns ' + Math.round(dur) + ' s (mínimo ' + h.duracao_min_seg + ')');
   const maximo = ultima ? h.duracao_max_seg : h.duracao_max_seg - 5;
   if (dur > maximo) problemas.push('longa demais: uns ' + Math.round(dur) + ' s (máximo ' + maximo + ')');
-  const tudo = r.norm([k.titulo, k.capa, k.capa_caixa, k.descricao, ...k.cenas.map(x => x.texto + ' ' + (x.destaque || '')), (k.fato_real || {}).texto, k.pergunta.fala].join(' '));
+  const tudo = r.norm([k.titulo, k.capa, k.capa_caixa, k.descricao, ...k.cenas.map(x => x.texto + ' ' + (x.destaque || '')), (k.fato_real || {}).texto, (k.lei || {}).texto, (k.lei || {}).resumo, k.pergunta.fala].join(' '));
   for (const p of (cfg && cfg.palavras_proibidas) || []) if (new RegExp('\\b' + r.norm(p) + '\\b').test(tudo)) problemas.push('palavra proibida: ' + p);
   k.hashtags = (k.hashtags || []).map(x => String(x).replace(/[#\s]/g, '')).filter(Boolean).slice(0, 5);
   k.descricao = limpa(k.descricao).slice(0, 300);
@@ -353,6 +395,15 @@ async function checarFato(cfg, fato) {
   return { texto: String(v.frase_corrigida || fato.texto).trim(), tela: fato.tela, fonte: r.nomeVeiculo(f.dominio), url: f.url };
 }
 
+// A lei do "Sou obrigado?" (15/12/2026): a frase inteira (artigo, o que diz, a pena e a exceção) tem que bater com fonte
+// oficial ou veículo reconhecido. Diferente do fato_real, aqui a fala da IA fica como está (não troca pela frase corrigida):
+// ou confirma tudo, ou a história volta para a IA escolher outra situação. Na dúvida, fica de fora.
+async function checarLei(cfg, lei) {
+  const frase = lei.texto + ' (' + lei.codigo + ', ' + lei.artigo + ': ' + lei.resumo + '; pena: ' + lei.pena + ')';
+  const ok = await checarFato(cfg, { texto: frase, tela: lei.resumo, busca: lei.busca });
+  return ok ? Object.assign({}, lei, { fonte: ok.fonte, url: ok.url }) : null;
+}
+
 // Escreve, confere e revisa (até TENTATIVAS vezes; eram 3, viraram 4 em 08/12). Devolve { k, avisos } ou lança erro com os motivos.
 const TENTATIVAS = 4;
 async function criarHistoria(cfg, template, usados, ideia = null) {
@@ -362,6 +413,11 @@ async function criarHistoria(cfg, template, usados, ideia = null) {
     const { k, problemas } = validarHistoria(bruta, template, cfg, { ultima: tentativa === TENTATIVAS });
     let todos = problemas;
     if (!todos.length) todos = (await revisarHistoria(cfg, k)).map(p => 'editor: ' + p);
+    if (!todos.length && k.lei) {
+      const ok = await checarLei(cfg, k.lei).catch(e => { c.log('checagem da lei falhou: ' + e.message.slice(0, 100)); return null; });
+      if (ok) k.lei = ok;
+      else todos = ['a lei não foi confirmada em fonte oficial (' + k.lei.codigo + ', ' + k.lei.artigo + '): escolha OUTRA situação, com artigo e pena que você tem certeza'];
+    }
     if (!todos.length) {
       const avisos = [];
       if (k.fato_real) {
@@ -396,18 +452,21 @@ function textoDaHistoria(p) {
     '🎭 ' + CAT.templates[k.template].nome + ' · uns ' + k.duracao_estimada + ' s', '📌 ' + k.titulo, '',
     ...k.cenas.map(x => x.tipo === 'cartela' ? '🟨 ' + x.texto : x.tipo === 'fala' ? nome(x.quem) + ': ' + x.texto : '🎙️ ' + x.texto),
     ...(k.fato_real ? ['', '✅ Fato real: ' + k.fato_real.texto + ' (' + k.fato_real.fonte + ')'] : []),
+    ...(k.lei ? ['', '⚖️ ' + k.lei.codigo + ', ' + k.lei.artigo + ' — ' + k.lei.pena, '🎙️ ' + k.lei.texto + (k.lei.fonte ? ' (' + k.lei.fonte + ')' : '')] : []),
     '', '❓ ' + k.pergunta.fala + ' [' + k.pergunta.opcoes.join(' / ') + ']'].join('\n');
 }
 
 // Legenda das redes (regras.legendaRede chama esta quando a pauta é história)
 const AVISO_FICCAO = '📖 História fictícia, criada para o debate: personagens e situações são inventados. Desenho próprio; narração por IA.';
+const AVISO_LEI = '📖 Situação fictícia, criada para o debate; a lei citada é real e foi conferida na fonte. Não é orientação jurídica. Desenho próprio; narração por IA.';
 function legendaHistoria(pauta, rede) {
   const k = pauta.roteiro || {};
   const l = [];
   if (rede !== 'youtube') l.push(k.titulo || '', '');
   l.push(k.descricao || '', '', '🗣️ ' + ((k.pergunta || {}).fala || ''), '');
   if (k.fato_real && k.fato_real.fonte) l.push('Dado real: ' + k.fato_real.fonte + (rede === 'youtube' && k.fato_real.url ? ' — ' + k.fato_real.url : ''), '');
-  l.push(AVISO_FICCAO, '', r.hashtagsFinais(k.hashtags).join(' '));
+  if (k.lei && k.lei.fonte) l.push('⚖️ ' + k.lei.codigo + ', ' + k.lei.artigo + ' (' + k.lei.pena + '). Fonte: ' + k.lei.fonte + (rede === 'youtube' && k.lei.url ? ' — ' + k.lei.url : ''), '');
+  l.push(k.lei ? AVISO_LEI : AVISO_FICCAO, '', r.hashtagsFinais(k.hashtags).join(' '));
   let texto = l.join('\n');
   if (rede === 'youtube') texto = texto.replace(/[<>]/g, '');
   return texto.slice(0, rede === 'youtube' ? 5000 : 2200);

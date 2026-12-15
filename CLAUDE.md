@@ -15,8 +15,9 @@ Publica no Instagram e no Facebook (API da Meta) e no YouTube e no TikTok (Buffe
 O **motor** (Telegram, cliques, Cloudflare, produção, voz, Meta, Buffer, editor automático) veio do Giro 60, que juntou o
 do **Sabia Não?** com a coleta e checagem do **Jararaca**. O que vale para todos leva **[motor]** no diário.
 
-**Histórias desenhadas (05/12/2026):** 2º vídeo do dia (12h), uma história INVENTADA do cotidiano em rodízio entre 3 templates
-(`quem_esta_errado`, `e_se_fosse_voce`, `na_minha_cidade`). A IA escreve com o catálogo `historias/catalogo.json`, o código e o
+**Histórias desenhadas (05/12/2026):** 2º vídeo do dia (12h), uma história INVENTADA do cotidiano em rodízio entre 4 templates
+(`quem_esta_errado`, `e_se_fosse_voce`, `na_minha_cidade`, `sou_obrigado`). O `sou_obrigado` (15/12/2026) traz uma LEI real no
+campo `lei`, checada em fonte oficial antes de aprovar (sem lei confirmada, não sai). A IA escreve com o catálogo `historias/catalogo.json`, o código e o
 editor conferem (`robo/historias.js`), e a produção desenha em Python (`historias/render.py`: Pillow). Pauta com
 `tipo: "historia"`; legenda própria com aviso de ficção.
 Voz (09/12/2026, aprovada pelo Igor): Gemini TTS, 1 pedido por voz (`gravarVozes`). Fila para não deixar de publicar:

@@ -1083,6 +1083,32 @@ t('histórias: opção do voto cabe inteira no botão e o objeto em close vem do
   const desenho = fs.readFileSync(path.join(__dirname, '..', 'historias', 'desenho.py'), 'utf8');
   for (const x of hs.OBJETOS) assert.ok(desenho.includes('"' + x + '":'), 'objeto sem desenho: ' + x);
 });
+t('histórias: "Sou obrigado? É multa?" exige a lei inteira, a dúvida no começo e avisa que a lei é real (15/12/2026)', () => {
+  const lei = () => { const x = historiaTeste(); x.elenco = []; x.cenas = [
+      { tipo: 'narracao', texto: 'Você tá na faixa da esquerda, cravado nos oitenta, que é o limite da pista.', cenario: 'pista', destaque: 'NO LIMITE' },
+      { tipo: 'narracao', texto: 'O carro de trás cola e pisca o farol alto. Uma vez. Duas. Você é obrigado a sair?', destaque: 'FAROL ALTO' },
+      { tipo: 'narracao', texto: 'Você pensa: eu tô no limite, quem quer correr que espere aí atrás, com calma e paciência.' },
+      { tipo: 'narracao', texto: 'O outro motorista buzina, acende o farol de novo e encosta mais ainda no seu para-choque.' },
+      { tipo: 'narracao', texto: 'Metade dos motoristas acha que não precisa sair. A outra metade acha que quem segura a faixa é que tá errado.', destaque: 'QUEM TÁ ERRADO?' }];
+    x.lei = { codigo: 'CTB', artigo: 'Art. 30, I e Art. 198', resumo: 'Quem quer passar pela esquerda tem preferência: vá para a direita',
+      pena: 'Infração média: R$ 130,16 e 4 pontos', texto: 'Pelo Código de Trânsito, quando alguém quer ultrapassar, você vai para a faixa da direita, sem acelerar. Não dar passagem é infração média: cento e trinta reais e quatro pontos. Só não precisa sair se a direita estiver fechada.' };
+    x.fato_real = { texto: 'Segundo alguém, algo.', tela: 'algo' };
+    x.pergunta = { fala: 'E você, sai na hora ou segura no limite? Comenta.', opcoes: ['SAIO NA HORA', 'SEGURO NO LIMITE'] }; return x; };
+  const cfgCurto = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { duracao_min_seg: 20 }) });
+  const a = hs.validarHistoria(lei(), 'sou_obrigado', cfgCurto);
+  assert.deepStrictEqual(a.problemas, []);
+  assert.ok(!a.k.fato_real && a.k.lei.busca, 'sem fato_real; a busca da lei é montada se a IA não mandar');
+  assert.ok(a.k.cenas.every(c => c.cenario === 'pista'), 'a pista segue nas cenas seguintes');
+  const semLei = lei(); delete semLei.lei.pena;
+  assert.ok(/lei" está incompleta \(falta: pena\)/.test(hs.validarHistoria(semLei, 'sou_obrigado', cfgCurto).problemas.join(' | ')));
+  const semDuvida = lei(); semDuvida.cenas[1].texto = 'O carro de trás cola e pisca o farol alto. Uma vez. Duas.';
+  assert.ok(/dúvida/.test(hs.validarHistoria(semDuvida, 'sou_obrigado', cfgCurto).problemas.join(' | ')));
+  assert.ok(!hs.validarHistoria(lei(), 'e_se_fosse_voce', cfgCurto).k.lei, 'nos outros templates não existe lei');
+  assert.ok(hs.pedidoDaHistoria('sou_obrigado', []).includes('Obrigatório o campo "lei"'));
+  const pauta = { roteiro: Object.assign(a.k, { lei: Object.assign(a.k.lei, { fonte: 'Planalto', url: 'https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm' }) }) };
+  const leg = hs.legendaHistoria(pauta, 'instagram');
+  assert.ok(/a lei citada é real/.test(leg) && /CTB, Art\. 30/.test(leg) && !/personagens e situações são inventados/.test(leg), leg);
+});
 t('histórias: toda voz do catálogo tem Gemini e Kokoro (com tom de criança mais agudo)', () => {
   const kokoro = ['pf_dora', 'pm_alex', 'pm_santa'];
   for (const ch of Object.keys(hs.CAT.personagens).concat(['narrador', 'narrador_voce'])) {
@@ -1475,7 +1501,7 @@ async function testesBancoHistorias() {
   // reabastece só o template que está acabando, sem mexer no seu arquivo
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'banco-hist-'));
   const seu = path.join(pasta, 'seu.yml'), auto = path.join(pasta, 'auto.yml');
-  const seuTexto = 'quem_esta_errado:\n  - Marmita trocada na geladeira do escritório\ne_se_fosse_voce:\n  - A\n  - B\n  - C\nna_minha_cidade:\n  - X\n  - Y\n  - Z\n';
+  const seuTexto = 'quem_esta_errado:\n  - Marmita trocada na geladeira do escritório\ne_se_fosse_voce:\n  - A\n  - B\n  - C\nna_minha_cidade:\n  - X\n  - Y\n  - Z\nsou_obrigado:\n  - L1\n  - L2\n  - L3\n';
   fs.writeFileSync(seu, seuTexto);
   fs.writeFileSync(auto, 'quem_esta_errado:\n  - Premissa velha do robô que já saiu\n');
   const usadas = [{ id: 'E9', template: 'quem_esta_errado', titulo: 'T', ideia_banco: 'Premissa velha do robô que já saiu' }];

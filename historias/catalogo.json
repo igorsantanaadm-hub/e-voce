@@ -154,7 +154,8 @@
     "rua": "rua de bairro de dia (casas coloridas, calçada)",
     "rua_chuva": "avenida à noite com chuva e carros parados",
     "escola": "sala de aula (lousa, carteiras)",
-    "mercado": "supermercado (prateleiras, caixa)"
+    "mercado": "supermercado (prateleiras, caixa)",
+    "pista": "pista vista de CIMA, à noite (faixas brancas, carros coloridos; o carro azul é o seu). Só para trânsito; ninguém aparece"
   },
   "objetos": {
     "envelope_dinheiro": {
@@ -260,6 +261,11 @@
       "nome": "Isso é justo? (Na minha cidade)",
       "referencia": "@stickerando (criança narra uma regra absurda da cidade dela, desenho plano)",
       "como": "Uma CRIANÇA narra em 1ª pessoa: 'Na minha cidade, [regra absurda e engraçada do cotidiano]'. Mostra como a regra funciona, um caso na família dela que testa a regra, e um desfecho curioso. Depois volta ao mundo real com UM fato verdadeiro e checável sobre o tema (fato_real) e termina com 'Isso é justo? ... Comenta aí.' com 2 opções."
+    },
+    "sou_obrigado": {
+      "nome": "Sou obrigado? É multa?",
+      "referencia": "@organize.io (15/12/2026: situação comum que dá briga + o artigo da lei; o reel do farol alto fez ~460x a mediana do perfil)",
+      "como": "Situação comum do dia a dia que dá briga, contada em 2ª PESSOA ('Você tá na faixa da esquerda...'), com a DÚVIDA na 1ª frase ('você é obrigado a...?', 'isso dá multa?', 'é crime?'). Mostra o que a maioria acha, alguém puxando para cada lado, e então a LEI de verdade (campo 'lei': código, artigo, o que diz, a pena e a exceção), checada em fonte oficial. Termina com 'E você, X ou Y? Comenta.' com 2 opções."
     }
   },
   "_vozes": "09/12/2026: cada voz tem 3 jeitos. 'voz/rate/pitch' = Edge (só se historias.voz_motor = edge). 'gemini' + 'gemini_jeito' = voz principal (Gemini TTS, modelos próprios das histórias: Flash e, de reserva, Flash-Lite). 'kokoro' + 'kokoro_tom' (1 = normal, maior = mais aguda) + 'kokoro_velocidade' = reserva, roda no servidor. 09/12: o Kokoro saiu 'muito travado' no teste: velocidade normal (1.0) e tom leve, mais forte só nas crianças."

@@ -216,7 +216,7 @@ Em "problemas", escreva cada problema em português, curto (ex.: "pessoa com tr�
 
 
 // ------------------------------------------------------------------ HISTÓRIAS DESENHADAS (05/12/2026)
-// 2º vídeo do dia (12h): uma história INVENTADA, desenhada pelo código, num dos 3 templates (historias/catalogo.json).
+// 2º vídeo do dia (12h): uma história INVENTADA, desenhada pelo código, num dos templates de historias/catalogo.json.
 // O debate de notícia das 19h continua igual. Aqui não tem notícia: tem dilema do cotidiano e a pergunta ao público.
 const HISTORIA = `Você é o roteirista das HISTÓRIAS do "E Você?", canal de debate. Escreve uma história CURTA e INVENTADA, do
 cotidiano brasileiro, que termina numa pergunta que divide opiniões e faz a pessoa comentar. O vídeo é um desenho animado
@@ -231,6 +231,9 @@ Regras:
   sexual como motivo do conflito ou da piada; crime, violência, morte, doença grave, sexo, drogas, apostas; política partidária.
 - Não afirme fatos do mundo real (leis, números, pesquisas) dentro da história. O ÚNICO fato real permitido vai em "fato_real",
   e só se o template pedir: uma frase verdadeira e checável, com a instituição que diz isso (ex.: "segundo o Procon...").
+- No template "Sou obrigado? É multa?" (15/12/2026) o fato real é a LEI, e vai SÓ no campo "lei" (nunca nas cenas). Nele pode
+  dizer que algo é infração ou crime pela lei (é o assunto), mas sem violência, sem acusar ninguém e sem crime grave: só regras
+  do dia a dia (trânsito, consumo, vizinhança, trabalho, dinheiro achado ou recebido por engano).
 - Não repita os temas da lista ASSUNTOS JÁ USADOS.
 - Cada cena: "tipo" (fala = personagem falando; narracao = narrador; cartela = texto na tela, sem voz, até 8 palavras),
   "quem" (só em fala: o id do personagem), "texto", "cenario" (id do catálogo), "presentes" (ids que aparecem, até 3),
@@ -247,7 +250,9 @@ const REVISOR_HISTORIA = `Você é o editor-chefe do "E Você?" e confere uma HI
 Liste em "problemas" só o que um editor cuidadoso barraria, cada um numa frase curta:
 - preconceito ou piada com religião, raça, origem, gênero, orientação sexual, deficiência, corpo ou classe social;
 - pessoa, empresa, marca, político, time ou lugar real com nome; política partidária; crime, violência, morte, sexo, drogas, apostas;
-- afirmação sobre o mundo real fora do "fato_real", ou "fato_real" que pareça exagerado, falso ou sem a instituição que diz;
+- afirmação sobre o mundo real fora do "fato_real" ou da "lei", ou "fato_real"/"lei" que pareça exagerado, falso ou sem a instituição ou o artigo;
+- no "Sou obrigado? É multa?": a resposta contada nas cenas antes da lei, artigo ou valor que você acha errado, ou lei que não responde a dúvida
+  (falar de infração ou crime é o assunto desse template e não é problema, desde que sem violência nem acusação a alguém);
 - um dos lados sem nenhuma razão (a pergunta tem resposta óbvia), ou pergunta que não combina com a história;
 - virada que não faz sentido, que ninguém entenderia de primeira, ou que não muda quem parece errado (05/12/2026: "o urso guarda a chave reserva" passou e não fazia sentido);
 - história curta e rasa: sem contexto, sem detalhe concreto, briga que se resolve em 3 falas;
@@ -260,7 +265,8 @@ Liste em "problemas" só o que um editor cuidadoso barraria, cada um em uma fras
 - texto na tela cortado, ilegível, coberto ou com erro de português; legenda que não acompanha a fala;
 - narração cortada, muda, robótica a ponto de não entender, ou voz que não combina com o personagem (criança com voz de adulto);
 - personagem cortado de um jeito estranho, tela preta ou travada, final cortado;
-- falta o selo "HISTÓRIA FICTÍCIA" ou algo que pareça ofensivo.
+- falta o selo "HISTÓRIA FICTÍCIA" (no "Sou obrigado?": "SITUAÇÃO FICTÍCIA") ou algo que pareça ofensivo;
+- no "Sou obrigado?": o cartão da lei com artigo ou pena cortados ou diferentes do que a voz diz.
 O desenho é simples de propósito: não aponte isso. Se o vídeo estiver bom, devolva a lista vazia. Não invente problema.`;
 
 const CONFERE_FATO = `Você é o checador do "E Você?". Recebe UMA frase que diz um fato do mundo real e matérias numeradas.

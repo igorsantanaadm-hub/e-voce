@@ -112,3 +112,9 @@
 - O uso fica em `dados/historias.jsonl` (campo `ideia_banco`). Conferência do código, editor e checagem do fato real não mudaram.
 - Banco inicial: 8 ideias por template, dilemas do dia a dia (melhores na análise de 10/12). +1 teste (104).
 - O banco se alimenta sozinho (`reabastecerBanco` em `historias.js`): formato com menos de `historias.banco_minimo` (3) ganha `banco_lote` (8) premissas novas em `dados/historias_banco_auto.yml`, com as histórias de mais visualizações como exemplo; o código confere antes de guardar. Falhou? A história segue. `historias/banco.yml` nunca é reescrito e sai primeiro. +1 teste (105).
+
+## 15/12/2026 — 4º formato das histórias: "Sou obrigado? É multa?"
+- Base: @organize.io (reel do farol alto: ~460x a mediana do perfil, 6,5 comentários a cada 100 curtidas). Situação comum que dá briga, em 2ª pessoa, com a dúvida na 1ª cena; a resposta é uma LEI federal no campo `lei` (código, artigo, resumo, pena, fala).
+- A lei é checada em fonte oficial/veículo reconhecido (`checarLei`) ANTES de aprovar; não confirmou = volta para a IA escolher outra situação (não sai sem lei). Legenda com a fonte e "a lei citada é real; não é orientação jurídica"; selo "SITUAÇÃO FICTÍCIA · LEI REAL".
+- Desenho novo: cenário `pista` (vista de cima, faixas correndo, carro azul = você, vermelho = o outro, farol alto piscando) e o cartão da lei (`cena_lei`) com a pena num carimbo vermelho. Fora do trânsito usa os cenários de sempre com o boneco "você".
+- Entrou no rodízio (`config.yml → historias → templates`): cada formato sai 1 vez a cada 4 dias. 8 ideias em `historias/banco.yml`. +1 teste (106).

@@ -7,8 +7,8 @@
 # Como mexer (pelo site do GitHub, no lápis ✏️):
 #   - Uma ideia por linha, começando com "  - " (dois espaços, traço, espaço). Uma ou duas frases bastam.
 #   - Ideia que já saiu não sai de novo (o robô anota em dados/historias.jsonl, campo "ideia_banco").
-#   - Os 3 nomes de lista têm que ficar como estão (são os formatos do config.yml → historias → templates).
-#   - Cada formato sai 1 vez a cada 3 dias: 8 ideias por formato dão uns 24 dias de histórias.
+#   - Os 4 nomes de lista têm que ficar como estão (são os formatos do config.yml → historias → templates).
+#   - Cada formato sai 1 vez a cada 4 dias: 8 ideias por formato dão uns 32 dias de histórias.
 #   - Não precisa reabastecer: quando um formato fica com menos de 3 (config.yml → historias → banco_minimo), o robô gera
 #     sozinho mais 8 em dados/historias_banco_auto.yml, no estilo das histórias que deram mais visualizações. As suas saem primeiro.
 #
@@ -45,3 +45,15 @@ na_minha_cidade:
   - Quem fala alto no celular dentro do ônibus tem que cantar uma música para o ônibus inteiro.
   - Quem chega atrasado em aniversário de criança tem que ser o palhaço da festa.
   - Quem pede emprestado e não devolve tem o nome escrito no mural da padaria.
+
+# 15/12/2026: "Sou obrigado? É multa?" (base @organize.io). Situação comum que dá briga; a resposta é uma LEI federal,
+# que o robô confere em fonte oficial antes de aprovar (não confirmou = troca de situação). Escreva só a dúvida.
+sou_obrigado:
+  - Caiu um Pix de 800 reais na sua conta por engano, de alguém que você não conhece. Você é obrigado a devolver?
+  - Você acha uma carteira com dinheiro e documento na calçada. Ficar com o dinheiro é crime?
+  - Dirigir de chinelo dá multa?
+  - O preço na prateleira do mercado é menor que o que passou no caixa. Você tem direito de pagar o da prateleira?
+  - O bar cobra consumação mínima na entrada. Pode cobrar isso?
+  - A loja cobra mais caro no cartão de crédito do que no Pix. Isso é permitido?
+  - O vizinho buzina na frente do prédio às 6 da manhã para chamar a carona. Buzinar assim dá multa?
+  - Parar em fila dupla na porta da escola "só um minutinho" para pegar o filho. Dá multa?
