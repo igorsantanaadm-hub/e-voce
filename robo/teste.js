@@ -1279,6 +1279,131 @@ t('cotas: grava dados/cotas.json no fim da rodada (arquivo de teste) e não grav
   } finally { Object.assign(q.CONFIG, antes); fs.rmSync(pasta, { recursive: true, force: true }); }
 });
 
+// ------------------------------------------------------------------ debates da semana (16/12/2026, vídeo longo)
+{
+  const sm = require('./semana');
+  const hz = require('./horizontal');
+  const yt = require('./youtube_envio');
+  const agora = new Date('2026-12-20T15:30:00Z');   // domingo, 12h30 de Brasília
+  const fonteT = (n, dominio) => ({ n, dominio, url: 'https://' + dominio + '/m' + n, titulo: 't', trecho: 'x', completo: '' });
+  const tema = (assunto) => ({ n: 1, assunto, manchete: assunto, editoria: 'trabalho', fontes: [fonteT(1, 'g1.globo.com'), fonteT(2, 'folha.uol.com.br')],
+    checagem: { fato_central: assunto, afirmacoes: [{ texto: assunto, status: 'CONFIRMADO', fontes: [1, 2] }], veredito: 'PASSA',
+      lado_a: { quem: 'governo', argumento: 'cumpre a lei', dado: '', fontes: [1] }, lado_b: { quem: 'empresas', argumento: 'prazo curto', dado: '', fontes: [2] } } });
+  const partes = id => ['fato', 'a', 'b'].map(papel => ({ noticia: 1, editoria: 'trabalho', papel, fala: 'fala do dia ' + papel, imagens: [],
+    tela: papel === 'fato' ? 'O fato' : 'Cartão ' + papel + ' ' + id, destaque: '', fonte_tela: 'Agência Brasil', marcos: papel === 'fato' ? [{ data: '14/12', texto: 'Marco', quando: 'Supremo' }] : undefined }));
+  const debate = (id, criada, status, assunto, extra = {}) => Object.assign({ id, criada_em: criada, status, categoria: 'giro',
+    edicao: { nome: 'dia', publicar_em: criada }, noticias: [tema(assunto)],
+    roteiro: { formato: 'balanca', pergunta_curta: 'Pergunta ' + id + '?', cenas: partes(id) } }, extra);
+  const pautas = [
+    debate('E261214-1', '2026-12-14T19:40:00Z', 'video_aprovado', 'STF mantém fim da escala 6x1 para trabalhadores'),
+    debate('E261215-1', '2026-12-15T19:40:00Z', 'video_aprovado', 'Câmara vota redução da maioridade penal'),
+    debate('E261216-1', '2026-12-16T19:40:00Z', 'video_aprovado', 'STF confirma fim da escala 6x1 para trabalhadores nesta quarta'),
+    debate('E261217-1', '2026-12-17T19:40:00Z', 'descartada', 'Debate descartado não entra'),
+    debate('E261217-2', '2026-12-17T15:00:00Z', 'video_aprovado', 'História inventada não entra', { tipo: 'historia', categoria: 'historia' }),
+    debate('E261218-1', '2026-12-18T19:40:00Z', 'video_aprovado', 'Formato antigo não entra', { roteiro: { cenas: [{ noticia: 1, tela: 'x' }] } }),
+    debate('E261210-1', '2026-12-10T19:40:00Z', 'video_aprovado', 'Debate velho fora da janela'),
+    debate('E261220-1', '2026-12-20T15:00:00Z', 'video_aprovado', 'Senado aprova CNH aos dezesseis anos', { edicao: { publicar_em: '2026-12-20T22:00:00Z' } }),
+  ];
+
+  t('semana: id, período e debates da semana (no ar, na janela, formato balança; sem história e sem tema repetido)', () => {
+    assert.strictEqual(sm.idSemana(agora), 'S261220');
+    assert.strictEqual(sm.rotuloSemana(agora, 7), '14 a 20/12');
+    assert.strictEqual(sm.rotuloSemana(new Date('2026-12-02T15:00:00Z'), 7), '26/11 a 02/12');
+    const ds = sm.debatesDaSemana(pautas, agora, 7);
+    assert.deepStrictEqual(ds.map(d => d._pauta), ['E261215-1', 'E261216-1'], 'a 6x1 de 14/12 sai (voltou em 16/12); a de hoje 19h ainda não foi ao ar');
+    assert.deepStrictEqual(ds.map(d => d.n), [1, 2]);
+    assert.strictEqual(ds[1]._cenas[1].tela, 'Cartão a E261216-1');
+    const bloco = sm.blocoParaIA(ds);
+    assert.ok(bloco.includes('DEBATE 2 [trabalho] · foi ao ar na quarta, 16/12') && bloco.includes('Lado B (quem critica): empresas: prazo curto'));
+  });
+
+  const ds = sm.debatesDaSemana(pautas.concat([debate('E261218-3', '2026-12-18T19:40:00Z', 'video_aprovado', 'Proposta proíbe celular nas escolas públicas'),
+    debate('E261219-1', '2026-12-19T19:40:00Z', 'video_aprovado', 'Governo anuncia mudança no Bolsa Família')]), agora, 7);
+  const capIA = (debate, extra = {}) => Object.assign({ debate, capitulo: 'Capítulo ' + debate, fala_fato: 'O fato longo.', fala_a: 'Quem defende diz isso aqui.',
+    fala_b: 'Quem critica diz aquilo ali.', pergunta: 'Foi a decisão certa' }, extra);
+  const resposta = { gancho_fala: 'Três temas dividiram o Brasil.', titulo: 'Debates da semana: tudo', capa_texto: '*Escala 6x1*', descricao: 'd',
+    pergunta: 'Qual debate divide a sua casa? 👇', hashtags: ['debate'], capitulos: [capIA(2), capIA(2), capIA(9), capIA(1, { pergunta: 'A 6x1 acabou?' }), capIA(3)] };
+
+  t('semana: cada debate vira 1 capítulo com as telas do dia, as falas da IA e a pergunta numerada', () => {
+    const k = sm.arrumarSemana(resposta, ds, sm.PADRAO, '14 a 20/12');
+    assert.deepStrictEqual(k.cenas.map(x => x.noticia + x.papel), ['2fato', '2a', '2b', '2pergunta', '1fato', '1a', '1b', '1pergunta', '3fato', '3a', '3b', '3pergunta']);
+    assert.strictEqual(k.cenas[1].tela, 'Cartão a E261216-1', 'tela do dia');
+    assert.strictEqual(k.cenas[1].fala, 'Quem defende diz isso aqui.', 'fala da IA');
+    assert.strictEqual(k.cenas[0].pergunta_curta, 'Pergunta E261216-1?', 'cada parte leva a pergunta do seu debate');
+    assert.strictEqual(k.cenas[4].fixa_rotulo, 'DEBATE 2');
+    assert.strictEqual(k.cenas[3].fala, 'E você? Foi a decisão certa? Comenta: debate um, sim ou não.');
+    assert.strictEqual(k.cenas[7].fala, 'E você? Qual lado você escolhe? Comenta: debate dois, sim ou não.', 'pergunta com algarismo não vai para a fala');
+    assert.strictEqual(k.cenas[7].comenta, 'Comenta *2* + SIM ou NÃO');
+    assert.strictEqual(k.titulo, 'Debates da semana: tudo | E Você?');
+    assert.strictEqual(k.capa_texto, 'Escala 6x1');
+    assert.ok(k.fechamento_fala.includes('qual debate divide a sua casa?') && !/\d|👇/u.test(k.fechamento_fala));
+    assert.ok(k.sem_botoes && k.formato === 'balanca');
+    assert.deepStrictEqual(sm.ladosDaSemana(k), []);
+    k.cenas[2].fala = 'Curta.';
+    assert.deepStrictEqual(sm.ladosDaSemana(k), ['notícia 2: lados desequilibrados (quem defende tem 5 palavras e quem critica 1)']);
+  });
+
+  t('semana: alertas graves travam o envio; na dúvida o debate inteiro sai (se sobrarem 3) e a numeração refaz', () => {
+    const { graves, avisos } = sm.separarAlertas(['notícia 2: detalhe sem fonte: data', 'abertura longa (22 palavras)', 'o fim não pede "Comenta sim ou não"',
+      'formato balança: as partes têm de ser fato, quem defende e quem critica (veio: x)', 'duração estimada de 600 s, fora da faixa', 'notícia 1: lados desequilibrados (x)']);
+    assert.deepStrictEqual(graves, ['notícia 2: detalhe sem fonte: data', 'notícia 1: lados desequilibrados (x)']);
+    assert.deepStrictEqual(avisos, ['duração estimada de 600 s, fora da faixa']);
+    const rot = () => sm.arrumarSemana(Object.assign({}, resposta, { capitulos: [capIA(1), capIA(2), capIA(3), capIA(4)] }), ds, sm.PADRAO);
+    const c1 = sm.cortarCapitulos(rot(), ['notícia 2: opinião/adjetivo: x', 'título: detalhe sem fonte'], 3);
+    assert.deepStrictEqual([...new Set(c1.roteiro.cenas.map(x => x.noticia))], [1, 3, 4]);
+    assert.deepStrictEqual(c1.cortadas, [2]);
+    assert.deepStrictEqual(c1.resto, ['título: detalhe sem fonte'], 'problema fora de capítulo continua travando');
+    assert.strictEqual(c1.roteiro.cenas[4].fixa_rotulo, 'DEBATE 2', 'renumera depois do corte');
+    const c2 = sm.cortarCapitulos(rot(), ['cena 10: impacto sem fonte'], 3);
+    assert.deepStrictEqual(c2.cortadas, [3], '"cena 10" é a 2ª parte do 3º debate');
+    const c3 = sm.cortarCapitulos(rot(), ['notícia 1: x', 'debate 2: x'], 3);
+    assert.strictEqual(c3.roteiro.cenas.length, 16, 'sobrariam 2: não corta, segura o envio');
+    assert.strictEqual(c3.resto.length, 2);
+  });
+
+  t('semana: capítulos agrupam as partes de cada debate (painel e YouTube, nada abaixo de 10 s)', () => {
+    const roteiro = { cenas: [{ noticia: 2, capitulo: 'Escala 6x1' }, { noticia: 2 }, { noticia: 2 }, { noticia: 5, pergunta_curta: 'CNH aos *16*?' }, { noticia: 5 }, { noticia: 7, capitulo: 'Bolsa' }] };
+    const segs = [{ tipo: 'gancho', cena: -1, duracao: 4 }, { tipo: 'cena', cena: 0, duracao: 20 }, { tipo: 'cena', cena: 1, duracao: 15 }, { tipo: 'cena', cena: 2, duracao: 10 },
+      { tipo: 'cena', cena: 3, duracao: 4 }, { tipo: 'cena', cena: 4, duracao: 4 }, { tipo: 'cena', cena: 5, duracao: 40 }, { tipo: 'fechamento', cena: -2, duracao: 8 }];
+    const caps = hz.capitulos(segs, roteiro);
+    assert.deepStrictEqual(caps.titulos, ['Escala 6x1', 'CNH aos 16?', 'Bolsa']);
+    assert.deepStrictEqual(caps.painel.map(p => [p.tipo, p.cap, p.inicio, p.fim]), [['gancho', null, 0, 4], ['cena', 0, 4, 49], ['cena', 1, 49, 57], ['cena', 2, 57, 97], ['fechamento', null, 97, 105]]);
+    assert.deepStrictEqual(caps.youtube, [{ inicio: 0, titulo: 'Escala 6x1' }, { inicio: 49, titulo: 'CNH aos 16? e Bolsa' }]);
+    assert.strictEqual(hz.textoCapitulos(caps.youtube), '0:00 Escala 6x1\n0:49 CNH aos 16? e Bolsa');
+    assert.strictEqual(hz.tempo(3725), '1:02:05');
+    assert.strictEqual(hz.bitratePrevia(360), 891);
+    const painel = hz.htmlPainel({ semana: '14 a 20/12', titulos: ['A', 'B'], atual: 1 });
+    assert.ok(painel.includes('Debate 2 de 2') && painel.includes('VOCÊ?') && painel.includes('Debates da semana'));
+    assert.ok(hz.htmlCapa({ texto: 'Escala 6x1', semana: 'Semana de 14 a 20/12' }).includes('NÃO'));
+  });
+
+  t('semana: descrição do YouTube e dados do envio (público, marcado como IA, Notícias, canal certo)', () => {
+    const d = sm.descricaoYoutube({ descricao: 'Os temas da semana.', pergunta: 'Qual? 👇', hashtags: ['debate'] }, '0:00 A', [{ dominio: 'g1.globo.com', url: 'https://g1.globo.com/x' }]);
+    assert.ok(d.startsWith('Os temas da semana.') && d.includes('Capítulos:\n0:00 A') && d.includes('https://g1.globo.com/x') && d.includes('não toma lado') && d.includes('#evoce'));
+    const m = yt.metadados({ titulo: 'Debates <da> semana', descricao: 'x', tags: ['debate'] });
+    assert.strictEqual(m.snippet.title, 'Debates da semana');
+    assert.strictEqual(m.snippet.categoryId, '25');
+    assert.strictEqual(m.status.privacyStatus, 'public');
+    assert.strictEqual(m.status.containsSyntheticMedia, true);
+    assert.ok(yt.canalCerto('E Você?', 'e voce') && yt.canalCerto('E VOCE', 'e você') && !yt.canalCerto('VARzeiro', 'e voce'));
+  });
+
+  t('semana: narração em partes, fotos por cena e balança com a pergunta de cada debate', () => {
+    assert.deepStrictEqual(pr.gruposDeBlocos(7, 3), [[0, 1, 2], [3, 4, 5], [6]]);
+    assert.deepStrictEqual(pr.gruposDeBlocos(2, 3), [[0, 1]]);
+    const segs = () => [{ tipo: 'cena', cena: 0, duracao: 40 }];
+    assert.strictEqual(pr.planoDeFotos(segs()).get(0), 3, 'dia: no máximo 3');
+    assert.strictEqual(pr.planoDeFotos(segs(), 6).get(0), 6);
+    const bz = require('./balanca');
+    const abertura = bz.htmlBalanca({ tipo: 'gancho', duracao: 3, legendas: [], dados: { tela: 'Os debates da *semana*', sobre: 'Semana de 14 a 20/12', sem_botoes: true, pergunta_curta: 'Debates da semana', fixa_rotulo: 'SEMANA DE 14 A 20/12' } });
+    assert.ok(abertura.includes('Semana de 14 a 20/12') && !abertura.includes('id="sim"') && abertura.includes('SEMANA DE 14 A 20/12'));
+    const fim = bz.htmlBalanca({ tipo: 'cena', duracao: 3, legendas: [], dados: { papel: 'pergunta', comenta: 'Comenta *2* + SIM ou NÃO', pergunta_curta: 'CNH aos 16?' } });
+    assert.ok(fim.includes('>2</b> + SIM ou NÃO') && fim.includes('id="sim"'));
+    const dia = bz.htmlBalanca({ tipo: 'gancho', duracao: 3, legendas: [], dados: { tela: 'X?', pergunta_curta: 'X?' } });
+    assert.ok(dia.includes('O debate de hoje') && dia.includes('id="sim"') && dia.includes('>O DEBATE<'), 'o debate do dia continua igual');
+  });
+}
+
 // largada.mjs é do Worker (módulo ES): carrega à parte e só então fecha a contagem
 import('../cloudflare/largada.mjs').then(L => {
   t('largada: próxima no minuto certo, de hoje ou de amanhã, e nunca a mesma duas vezes', () => {

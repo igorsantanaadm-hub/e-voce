@@ -26,7 +26,11 @@ só último recurso). O Edge saiu (termos sem uso comercial claro). A legenda ma
 tempos saem das pausas do áudio (`motor.tempos_alinhados`). Teste sem publicar: `historia_teste.yml` (manda no Telegram). Liga/desliga em `config.yml → historias`. A linha editorial do debate
 vale aqui no que couber: nada de pessoa/marca real, preconceito, crime ou política; fato do mundo real só no `fato_real`, checado.
 
-Documentos: `docs/configurar.md` (contas e segredos), `docs/meta.md` (Meta e Cloudflare), `docs/custos.md` (cotas).
+**Debates da semana (16/12/2026, vídeo longo):** todo domingo às 12h27, um vídeo LONGO e DEITADO (16:9, 4 a 9 min) para o
+YouTube com os debates que foram ao ar na semana; histórias (ficção) não entram (`robo/semana.js`, `robo/horizontal.js`,
+`semana.yml`). Sobe direto pela API do YouTube (`robo/youtube_envio.js`; o Buffer só publica Shorts).
+
+Documentos: `docs/youtube-automatico.md` (envio do vídeo longo), `docs/configurar.md` (contas e segredos), `docs/meta.md` (Meta e Cloudflare), `docs/custos.md` (cotas).
 
 ## Quem é o dono
 Igor: pouca experiência com programação, constrói com IA. Portanto:
@@ -81,6 +85,17 @@ Igor: pouca experiência com programação, constrói com IA. Portanto:
 `pautas.js`: RSS (rodízio entre feeds) → filtro de não-notícia e assunto repetido → triagem pela IA (nota, assunto,
 editoria) → checagem uma a uma (Tavily + Gemini + `aplicarRegras`) até juntar 2 temas → roteiro (a IA escolhe 1 tema, em até 4 partes) → travas + revisão → agente revisor (corrige até 2×, aprova sozinho) → produção → revisor assiste o vídeo → agenda 19h.
 Com `revisor: desligado`, os botões do Telegram (`cliques.js`) voltam a esperar o Igor.
+
+## Fluxo dos debates da semana (`robo/semana.js`)
+Debates (não história) com status `video_aprovado`, formato balança, criados nos últimos 7 dias e já publicados → sem repetir
+tema (fica o mais novo) → a IA escreve, para cada debate, a fala mais longa do fato e de cada lado, o título do capítulo e a
+pergunta (as TELAS são as do dia, já conferidas; nada de pesquisa nova) → cada debate vira 1 capítulo de 4 partes (fato, quem
+defende, quem critica, pergunta "E você? ... Comenta: debate N, sim ou não") → travas + equilíbrio dos lados de CADA debate +
+revisão (a mesma do dia); problema grave → reescreve 1 vez → o debate que sobrar com problema é cortado inteiro (mínimo 3) →
+`producao.produzir` faz as partes em pé (formato balança, pergunta fixa do próprio debate) → `horizontal.js` põe a parte à
+esquerda e o painel de capítulos (um por debate) à direita (1920×1080) e faz a capa → YouTube (público, marcado como IA,
+categoria 25, trava de canal "e voce") só se tudo estiver limpo e os segredos existirem; senão, Telegram + artefato.
+Menos de 3 debates na semana: avisa no Telegram e não faz. Registro em `semana/S<AAMMDD>.json`.
 
 ## Convenções
 - Fuso `America/Sao_Paulo`. Cron em UTC e **fora da hora cheia**.

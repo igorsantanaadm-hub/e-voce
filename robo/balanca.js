@@ -87,13 +87,16 @@ const palavrasHtml = (texto, classe) => `<div class="${classe}">` + palavrasComM
 
 // cena: { tipo, duracao, inicioGlobal, legendas, dados } (como robo/animacao.js → linhaDoTempo monta)
 // dados: { papel, tela, destaque, rotulo_valor, quando_valor, marcos, fonte, pergunta_curta, duracaoVideo }
+// Opcionais dos DEBATES DA SEMANA (robo/semana.js, 16/12/2026), vazios no debate do dia (fica tudo como antes):
+//   sobre (o rótulo da abertura), sem_botoes (abertura sem SIM e NÃO), fixa_rotulo (o rótulo da pergunta fixa: "DEBATE 2"),
+//   comenta (a linha de baixo do fim: "Comenta *2* + SIM ou NÃO"; o que está entre *asteriscos* fica em amarelo)
 // parado = true: a página já abre no último quadro (tela parada, plano B quando a filmagem falha)
 function htmlBalanca(cena, parado = false) {
   const d = cena.dados || {}, tipo = cena.tipo, papel = tipo === 'cena' ? d.papel : tipo;
   let h = cabeca().replace('</style>', CSS + '</style>').replace('<div class="faixa"></div>', '');
   h += '<div class="bz-raios" id="raios"></div>';
   if (papel === 'gancho') {
-    h += `<div class="bz-sobre" id="sobre">O debate de hoje</div>` + palavrasHtml(d.tela, 'bz-perg') + botoes(1120);
+    h += `<div class="bz-sobre" id="sobre">${esc(d.sobre || 'O debate de hoje')}</div>` + palavrasHtml(d.tela, 'bz-perg') + (d.sem_botoes ? '' : botoes(1120));
   } else if (papel === 'fato') {
     const marcos = d.marcos || [];
     h += `<div class="bz-pill" id="rot" style="background:${AMARELO};color:${FUNDO}">O fato</div>` +
@@ -110,10 +113,11 @@ function htmlBalanca(cena, parado = false) {
       ${d.fonte ? `<div class="bz-cfonte">Fonte: ${esc(d.fonte)}</div>` : ''}</div>` + balancaSvg(papel);
   } else {
     h += `<div class="bz-chamada" id="ch">Agora é com <span class="bz-mark">você</span></div>` + botoes(730) +
-      `<div class="bz-comenta" id="co">Comenta <b style="color:${LADO_A}">SIM</b> ou <b style="color:${LADO_B}">NÃO</b></div>` + balancaSvg('');
+      `<div class="bz-comenta" id="co">${d.comenta ? esc(d.comenta).replace(/\*([^*]+)\*/g, `<b style="color:${AMARELO}">$1</b>`)
+        : `Comenta <b style="color:${LADO_A}">SIM</b> ou <b style="color:${LADO_B}">NÃO</b>`}</div>` + balancaSvg('');
   }
   h += `<div class="bz-logo"><b>E</b><span>VOCÊ?</span></div>
-    <div class="bz-fixa" id="fixa"><small>O DEBATE</small>${esc(d.pergunta_curta || '')}</div><div class="bz-prog"><i id="prog"></i></div>
+    <div class="bz-fixa" id="fixa"><small>${esc(d.fixa_rotulo || 'O DEBATE')}</small>${esc(d.pergunta_curta || '')}</div><div class="bz-prog"><i id="prog"></i></div>
     <div class="legenda" id="leg"><div id="legt"></div></div>`;
   const dados = { papel, duracao: cena.duracao, inicio: cena.inicioGlobal || 0, total: d.duracaoVideo || cena.duracao, destaque: d.destaque || '',
     quando_valor: d.quando_valor || '', marcos: (d.marcos || []).map(m => m.quando || ''), parado,

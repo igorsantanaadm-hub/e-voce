@@ -152,6 +152,25 @@ voz_gemini_estilo: "Narre em português do Brasil como quem puxa uma conversa s�
 voz: pf_dora                      # voz do Kokoro (reserva). Outras em português: pf_dora, pm_santa
 velocidade_voz: 1.08              # velocidade do Kokoro (1.0 = normal)
 
+# ---------------------------------------------------------------- debates da semana (16/12/2026, vídeo longo)
+# Todo domingo às 12h27 (workflow "Debates da semana"): um vídeo LONGO e DEITADO (16:9, 4 a 9 min) para o YouTube, com os
+# debates que foram ao ar nos últimos 7 dias (fatos e lados já checados; as histórias inventadas NÃO entram). Um capítulo
+# por debate: o fato, quem defende, quem critica e a pergunta. Nenhuma pesquisa nova.
+# Sobe direto pela API do YouTube (o Buffer só publica Shorts). Antes, crie os 3 segredos: docs/youtube-automatico.md.
+# Sem os segredos, ou se o revisor achar problema, o vídeo chega no Telegram e fica na aba Actions para você subir à mão.
+semana:
+  ligado: true                    # false = não faz o vídeo (o botão "Run workflow" com "forçar" ainda faz)
+  publicar: youtube               # youtube = sobe sozinho (com os segredos) · telegram = só manda o vídeo para você subir
+  dias: 7                         # debates dos últimos X dias
+  debates_max: 7                  # capítulos, no máximo
+  debates_min: 3                  # semana com menos debates do que isso fica sem vídeo longo (avisa no Telegram)
+  duracao_min_seg: 240            # 4 minutos
+  duracao_max_seg: 540            # 9 minutos
+  # Voz: 0 = uma gravação por voz (narradora + cada lado = 3 pedidos, ~2 a 3 min cada). Um número (ex.: 8) grava de 8 em 8
+  # partes, mas cada grupo gasta até 3 pedidos da cota de voz do Gemini (pequena, ~10 por dia); se acabar, o Kokoro grava.
+  blocos_por_voz: 0
+  canal: e voce                   # trava: o canal autorizado no YouTube tem que ter este nome (sem contar acento)
+
 # ---------------------------------------------------------------- publicação
 # Buffer (YouTube e TikTok). Instagram e Facebook o robô publica direto, pela Meta.
 # buffer_auto: rede → NOME da conta como aparece no "Teste do Buffer". Vazio = não agenda sozinho.

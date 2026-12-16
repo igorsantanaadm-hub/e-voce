@@ -124,3 +124,9 @@
 - A correção leva a versão barrada ("mude só o que foi apontado"), menos quando pede OUTRA situação. O formato do Gemini trava 5 a 14 cenas e, no `sou_obrigado`, a lei inteira (`schemaDaHistoria`).
 - RECITATION (o Gemini bloqueia texto copiado, como o artigo da lei) derrubava o robô: agora tenta o modelo reserva e, se falhar, conta como tentativa barrada ("use as suas palavras"). Cota e chave seguem derrubando. +1 teste (107).
 - Atenção: `GROQ_API_KEY` está vazio no Actions, então hoje não há reserva Groq.
+
+## 16/12/2026 — debates da semana: vídeo longo no YouTube (plano de vídeos longos)
+- Formato escolhido pelo Igor: "Debates da semana". `robo/semana.js` + `semana.yml` (domingo 12h27): os debates que foram ao ar na semana (só formato balança; histórias fora; sem pesquisa nova), 1 capítulo por debate com as telas do dia e a fala mais longa da IA (fato, cada lado, pergunta "Comenta: debate N, sim ou não"). Veio do resumo da semana do VARzeiro, com as lições dos 2 testes (corte por "cena N", roteiro curto pedido de novo, nada de frase de enchimento).
+- Revisor: equilíbrio dos lados conferido em CADA debate; grave reescreve 1 vez e depois corta o debate inteiro (mínimo 3); sobrou problema, não sobe sozinho. `horizontal.js` agrupa as partes de cada debate num capítulo (painel e lista do YouTube), com as cores do canal; capa sem foto (SIM e NÃO).
+- `balanca.js` ganhou opções só do vídeo da semana (abertura sem SIM/NÃO, rótulo "DEBATE N" na pergunta fixa, linha "Comenta 2 + SIM ou NÃO"); o debate do dia não muda. Voz: 3 pedidos (um por voz), `blocos_por_voz: 0`.
+- Envio direto pela API do YouTube (`youtube_envio.js`, `ferramentas/youtube-autorizar.js`), trava de canal "e voce" sem contar acento. +6 testes (113). Seleção com as pautas reais em 16/12: 6 debates (10 a 15/12). Falta: criar os 3 segredos do YouTube e rodar um teste no GitHub.
