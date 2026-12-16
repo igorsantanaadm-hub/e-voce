@@ -1109,6 +1109,33 @@ t('histórias: "Sou obrigado? É multa?" exige a lei inteira, a dúvida no come�
   const leg = hs.legendaHistoria(pauta, 'instagram');
   assert.ok(/a lei citada é real/.test(leg) && /CTB, Art\. 30/.test(leg) && !/personagens e situações são inventados/.test(leg), leg);
 });
+t('histórias: pena de crime cabe, correção parte da versão anterior e RECITATION vira nova tentativa (16/12/2026)', () => {
+  const cfgCurto = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { duracao_min_seg: 20 }) });
+  const base = () => { const x = historiaTeste(); x.elenco = []; x.cenas = [
+      { tipo: 'narracao', texto: 'Caiu um Pix de oitocentos reais na sua conta, de alguém que você nem conhece. Você é obrigado a devolver?', cenario: 'sala', destaque: 'PIX' },
+      { tipo: 'narracao', texto: 'O nome no comprovante é de uma pessoa de outro estado, e ninguém te mandou mensagem nenhuma até agora.' },
+      { tipo: 'narracao', texto: 'Você pensa no aluguel atrasado, na conta de luz, e no tanto de coisa que dava pra pagar com esse dinheiro.', destaque: 'ALUGUEL' },
+      { tipo: 'narracao', texto: 'Seu primo diz que o banco que se vire, que o erro não foi seu e que dinheiro achado não tem dono.' },
+      { tipo: 'narracao', texto: 'Sua mãe diz que isso é coisa de quem não presta, e que o dinheiro tem que voltar hoje mesmo.', destaque: 'DEVOLVE?' }];
+    x.lei = { codigo: 'Código Penal', artigo: 'Art. 169', resumo: 'Ficar com dinheiro recebido por engano é crime',
+      pena: 'Crime: 1 mês a 1 ano de detenção ou multa', texto: 'Pelo Código Penal, ficar com dinheiro que caiu na sua conta por engano é apropriação de coisa havida por erro. Dá de um mês a um ano de detenção, ou multa. O certo é avisar o banco e devolver.', busca: 'Código Penal artigo 169 apropriação de coisa havida por erro' };
+    x.pergunta = { fala: 'E você, devolve na hora ou espera o dono pedir? Comenta.', opcoes: ['DEVOLVO NA HORA', 'ESPERO PEDIR'] }; return x; };
+  const a = hs.validarHistoria(base(), 'sou_obrigado', cfgCurto);
+  assert.ok(!a.problemas.some(p => /pena/.test(p)), 'pena de crime com 42 letras passa: ' + a.problemas.join(' | '));
+  const longa = base(); longa.lei.pena = 'Detenção de um mês a um ano, ou multa, conforme o artigo';
+  assert.ok(hs.validarHistoria(longa, 'sou_obrigado', cfgCurto).problemas.some(p => /"pena" está longa/.test(p)));
+  // formato: cenas de 5 a 14 sempre; a lei inteira obrigatória só no "Sou obrigado?"
+  const s = hs.schemaDaHistoria('sou_obrigado');
+  assert.ok(s.properties.cenas.minItems === 5 && s.properties.cenas.maxItems === 14 && s.required.includes('lei') && s.properties.lei.required.includes('pena'));
+  assert.ok(!hs.schemaDaHistoria('quem_esta_errado').required.includes('lei') && !hs.SCHEMA.properties.cenas.minItems, 'o SCHEMA original não muda');
+  // correção: manda a versão anterior quando ela tem cenas; sem cenas, pede a história completa
+  assert.ok(hs.pedidoDeCorrecao(['a pena longa'], a.k).includes('VERSÃO ANTERIOR (mantenha'));
+  assert.ok(/COMPLETA/.test(hs.pedidoDeCorrecao(['x'], { cenas: [{ texto: 'só uma' }] })));
+  assert.strictEqual(hs.pedidoDeCorrecao(null, a.k), '');
+  // resposta bloqueada vira tentativa; cota e chave continuam derrubando
+  assert.ok(hs.respostaRuim(new Error('História (sou_obrigado): resposta vazia (RECITATION) em gemini-3.6-flash')));
+  assert.ok(!hs.respostaRuim(new Error('História: gemini: HTTP 429 quota')));
+});
 t('histórias: toda voz do catálogo tem Gemini e Kokoro (com tom de criança mais agudo)', () => {
   const kokoro = ['pf_dora', 'pm_alex', 'pm_santa'];
   for (const ch of Object.keys(hs.CAT.personagens).concat(['narrador', 'narrador_voce'])) {

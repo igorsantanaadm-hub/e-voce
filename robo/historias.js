@@ -73,6 +73,16 @@ const SCHEMA = { type: 'OBJECT', properties: {
   pergunta: { type: 'OBJECT', properties: { fala: { type: 'STRING' }, opcoes: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['fala', 'opcoes'] },
   hashtags: { type: 'ARRAY', items: { type: 'STRING' } },
 }, required: ['titulo', 'capa', 'elenco', 'cenas', 'pergunta', 'descricao', 'hashtags'] };
+// 16/12/2026: o formato também trava o nº de cenas (veio 1 cena em duas tentativas) e, no "Sou obrigado?", exige a lei inteira
+function schemaDaHistoria(template) {
+  const s = JSON.parse(JSON.stringify(SCHEMA));
+  Object.assign(s.properties.cenas, { minItems: 5, maxItems: 14 });
+  if (template === 'sou_obrigado') {
+    s.properties.lei.required = ['codigo', 'artigo', 'resumo', 'pena', 'texto', 'busca'];
+    s.required = s.required.concat('lei');
+  }
+  return s;
+}
 
 // Um exemplo BOM de cada template (os testes aprovados pelo Igor em 04/12/2026). 05/12/2026: sem exemplo, o 1º teste real
 // saiu com 33 s, virada sem lógica ("o urso guarda a chave") e pergunta sem "comenta". O exemplo mostra o nível esperado.
@@ -245,15 +255,20 @@ async function reabastecerBanco(cfg, registros = [], { metricas = c.lerJsonl(pat
 }
 
 // 15/12/2026: o "Sou obrigado? É multa?" (base @organize.io). A situação é inventada; a LEI é real e checada antes de aprovar.
+// 16/12/2026: o carimbo da pena tem 2 linhas; conta LETRAS, não palavras (a pena de crime, "detenção de 1 mês a 1 ano",
+// não cabia em 6 palavras, e a IA se perdia tentando encurtar)
+const MAX_PENA = 42;
 const INSTRUCAO_LEI = 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tudo "narracao" em 2ª pessoa; personagens podem ter 1 fala curta cada. '
   + 'A 1ª cena já traz a DÚVIDA (obrigado? multa? crime?). Use "destaque" em 3 ou mais cenas. Trânsito: cenário "pista" (vista de cima). '
   + 'De 5 a 8 cenas ANTES da lei; NÃO conte a resposta nas cenas: ela vem só no campo "lei". '
   + 'Obrigatório o campo "lei": "codigo" (sigla ou nome curto da lei FEDERAL, até 30 letras: CTB, CDC, Código Civil, Código Penal), '
   + '"artigo" (ex.: "Art. 30, I", até 24 letras), "resumo" (o que a lei diz, até 12 palavras, para a tela), '
-  + '"pena" (até 6 palavras para a tela, com o valor e os pontos em algarismos, ou "Não é infração"), '
+  + '"pena" (curta, para a tela: até ' + MAX_PENA + ' letras, números em algarismos; ex.: "Infração média: R$ 130,16 e 4 pontos", '
+  + '"Crime: 1 mês a 1 ano de detenção", "Não é infração", "Não é crime"), '
   + '"texto" (a fala: o que a lei diz + a pena + a exceção, de 25 a 50 palavras, números por extenso, começando por "Pelo [nome da lei]...") '
   + 'e "busca" (o que pesquisar para achar o artigo no site oficial). Só lei federal em vigor, com artigo que você tem CERTEZA que existe; '
-  + 'na dúvida sobre o artigo ou o valor, escolha outra situação. Sem "fato_real". Pergunta final: "E você, X ou Y? Comenta." com as 2 opções.';
+  + 'na dúvida sobre o artigo ou o valor, escolha outra situação. NUNCA copie o texto do artigo palavra por palavra: explique com as suas palavras, '
+  + 'em linguagem de conversa (cópia literal de lei faz a resposta ser bloqueada). Sem "fato_real". Pergunta final: "E você, X ou Y? Comenta." com as 2 opções.';
 
 // O que a IA recebe: o template da vez, o catálogo, a premissa do banco (se houver) e os assuntos que já saíram
 function pedidoDaHistoria(template, usados = [], ideia = null) {
@@ -349,7 +364,7 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
     if (faltam.length) problemas.push('a "lei" está incompleta (falta: ' + faltam.join(', ') + ')');
     if (k.lei.artigo.length > 30) problemas.push('o "artigo" da lei está longo demais para a tela (até 30 letras): "' + k.lei.artigo + '"');
     if (k.lei.resumo.split(' ').length > 14) problemas.push('o "resumo" da lei está longo demais para a tela (até 12 palavras)');
-    if (k.lei.pena.split(' ').length > 8) problemas.push('a "pena" está longa demais para a tela (até 6 palavras)');
+    if (k.lei.pena.length > MAX_PENA) problemas.push('a "pena" está longa demais para a tela (até ' + MAX_PENA + ' letras, veio ' + k.lei.pena.length + '): "' + k.lei.pena + '"');
     const pl = k.lei.texto.split(' ').length;
     if (k.lei.texto && (pl < 15 || pl > 60)) problemas.push('a fala da lei precisa de 25 a 50 palavras (veio ' + pl + ')');
     if (!/\?/.test(k.cenas.slice(0, 3).map(x => x.texto).join(' '))) problemas.push('a dúvida ("é obrigado?", "dá multa?") tem que aparecer nas 3 primeiras cenas');
@@ -369,11 +384,20 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
 }
 
 // ------------------------------------------------------------------ IA: escrever, revisar e checar o fato (internet)
-async function escreverHistoria(cfg, template, usados, correcao, ideia = null) {
+// anterior (16/12/2026): a versão barrada vai junto, para a IA consertar SÓ o que foi apontado (sem ela, reescrevia do zero
+// e piorava: uma pena longa virou uma história de 1 cena, sem artigo e sem pena)
+function pedidoDeCorrecao(correcao, anterior) {
+  if (!correcao) return '';
+  const temCenas = anterior && (anterior.cenas || []).length >= 5;
+  return '\n\nA VERSÃO ANTERIOR FOI BARRADA. Corrija isto:\n' + correcao.map(x => '- ' + x).join('\n') +
+    (temCenas ? '\n\nVERSÃO ANTERIOR (mantenha tudo o que está bom, inclusive todas as cenas; mude só o necessário para corrigir os itens acima):\n' +
+      JSON.stringify(anterior) : '\n\nEscreva a história COMPLETA de novo, com todas as cenas.');
+}
+async function escreverHistoria(cfg, template, usados, correcao, ideia = null, anterior = null) {
   const s = require('./servicos');
-  const pedido = pedidoDaHistoria(template, usados, ideia) + (correcao ? '\n\nA VERSÃO ANTERIOR FOI BARRADA. Corrija isto:\n' + correcao.map(x => '- ' + x).join('\n') : '');
+  const pedido = pedidoDaHistoria(template, usados, ideia) + pedidoDeCorrecao(correcao, anterior);
   const modelo = cfgHist(cfg).modelo;
-  return s.gemini(modelo ? Object.assign({}, cfg, { modelo }) : cfg, P.HISTORIA, pedido, SCHEMA, 1, 'História (' + template + ')');
+  return s.gemini(modelo ? Object.assign({}, cfg, { modelo }) : cfg, P.HISTORIA, pedido, schemaDaHistoria(template), 1, 'História (' + template + ')');
 }
 async function revisarHistoria(cfg, k) {
   const s = require('./servicos');
@@ -406,10 +430,23 @@ async function checarLei(cfg, lei) {
 
 // Escreve, confere e revisa (até TENTATIVAS vezes; eram 3, viraram 4 em 08/12). Devolve { k, avisos } ou lança erro com os motivos.
 const TENTATIVAS = 4;
+const respostaRuim = e => /resposta vazia|não veio em JSON|RECITATION/.test(String((e && e.message) || ''));
 async function criarHistoria(cfg, template, usados, ideia = null) {
-  let correcao = null, ultimo = [];
+  let correcao = null, ultimo = [], anterior = null;
   for (let tentativa = 1; tentativa <= TENTATIVAS; tentativa++) {
-    const bruta = await escreverHistoria(cfg, template, usados, correcao, ideia);
+    let bruta;
+    try { bruta = await escreverHistoria(cfg, template, usados, correcao, ideia, anterior); }
+    catch (e) {
+      // 16/12/2026: resposta bloqueada (RECITATION = copiou texto pronto, como o artigo de uma lei) ou fora do formato
+      // derrubava o robô na hora. Agora conta como uma tentativa barrada e a IA escreve de novo. Cota, chave etc. seguem derrubando.
+      if (!respostaRuim(e)) throw e;
+      const motivo = /RECITATION/.test(e.message)
+        ? 'a resposta foi bloqueada por copiar texto pronto (RECITATION): escreva TUDO com as suas palavras, sem transcrever o artigo da lei'
+        : 'a resposta veio vazia ou fora do formato (' + e.message.slice(0, 80) + '): mande a história completa no formato pedido';
+      c.log('história barrada (tentativa ' + tentativa + '): ' + motivo);
+      correcao = (correcao || []).filter(x => !/^a resposta (foi bloqueada|veio vazia)/.test(x)).concat(motivo); ultimo = [motivo];
+      continue;
+    }
     const { k, problemas } = validarHistoria(bruta, template, cfg, { ultima: tentativa === TENTATIVAS });
     let todos = problemas;
     if (!todos.length) todos = (await revisarHistoria(cfg, k)).map(p => 'editor: ' + p);
@@ -428,7 +465,8 @@ async function criarHistoria(cfg, template, usados, ideia = null) {
       return { k, avisos, tentativas: tentativa };
     }
     c.log('história barrada (tentativa ' + tentativa + '): ' + todos.join(' | ').slice(0, 300));
-    correcao = todos; ultimo = todos;
+    // quando a correção pede OUTRA situação (lei não confirmada), a versão anterior não vai junto
+    correcao = todos; ultimo = todos; anterior = todos.some(x => /OUTRA situação/.test(x)) ? null : k;
   }
   throw new Error('a IA não acertou a história em ' + TENTATIVAS + ' tentativas: ' + ultimo.join(' · ').slice(0, 400));
 }
@@ -674,5 +712,5 @@ async function principal() {
 
 if (require.main === module) principal();
 module.exports = { lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
-  montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA,
+  montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
   cortarNaPalavra, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, audioDemais };

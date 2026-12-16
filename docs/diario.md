@@ -118,3 +118,9 @@
 - A lei é checada em fonte oficial/veículo reconhecido (`checarLei`) ANTES de aprovar; não confirmou = volta para a IA escolher outra situação (não sai sem lei). Legenda com a fonte e "a lei citada é real; não é orientação jurídica"; selo "SITUAÇÃO FICTÍCIA · LEI REAL".
 - Desenho novo: cenário `pista` (vista de cima, faixas correndo, carro azul = você, vermelho = o outro, farol alto piscando) e o cartão da lei (`cena_lei`) com a pena num carimbo vermelho. Fora do trânsito usa os cenários de sempre com o boneco "você".
 - Entrou no rodízio (`config.yml → historias → templates`): cada formato sai 1 vez a cada 4 dias. 8 ideias em `historias/banco.yml`. +1 teste (106).
+
+## 16/12/2026 — "Sou obrigado?": a história do Pix não saía (2 erros no Telegram)
+- Premissa do Pix por engano (Código Penal, art. 169): a pena ("detenção de 1 mês a 1 ano, ou multa") não cabia em 6 palavras; a IA, corrigindo do zero, piorou até mandar 1 cena sem artigo e sem pena. Agora a pena conta letras (até 42, o carimbo de 2 linhas), com exemplos de crime no pedido.
+- A correção leva a versão barrada ("mude só o que foi apontado"), menos quando pede OUTRA situação. O formato do Gemini trava 5 a 14 cenas e, no `sou_obrigado`, a lei inteira (`schemaDaHistoria`).
+- RECITATION (o Gemini bloqueia texto copiado, como o artigo da lei) derrubava o robô: agora tenta o modelo reserva e, se falhar, conta como tentativa barrada ("use as suas palavras"). Cota e chave seguem derrubando. +1 teste (107).
+- Atenção: `GROQ_API_KEY` está vazio no Actions, então hoje não há reserva Groq.
