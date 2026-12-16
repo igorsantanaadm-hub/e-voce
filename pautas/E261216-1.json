@@ -1,7 +1,7 @@
 {
   "id": "E261216-1",
   "criada_em": "2026-12-16T09:21:05.353Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "categoria": "giro",
   "edicao": {
     "nome": "dia",
@@ -330,6 +330,18 @@
     {
       "ts": "2026-12-16T09:32:19.934Z",
       "acao": "revisor: refazer vídeo (longo demais: 212.1 s)"
+    },
+    {
+      "ts": "2026-12-16T09:36:45.477Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-16T09:36:45.479Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-16T09:36:45.480Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "descartes_edicao": 0,
@@ -355,7 +367,8 @@
   "telegram_msg": 195,
   "mensagens": [
     194,
-    195
+    195,
+    199
   ],
   "aprovada_em": "2026-12-16T09:23:41.576Z",
   "producao_pedida": "2026-12-16T09:32:19.934Z",
@@ -366,5 +379,30 @@
     ],
     "trocas": [],
     "sem_imagem": []
-  }
+  },
+  "video": {
+    "produzido_em": "2026-12-16T09:36:45.477Z",
+    "duracao": 69.5,
+    "tamanho_mb": 6.8,
+    "file_id": "BAACAgEAAxkDAAPHayJbrMaSJqi99jxmgc2STCUMh70AAtMQAAIbchFF02_17TXkzI49BA",
+    "telegram_msg": 199,
+    "prompts": [],
+    "minutos_producao": 2.4,
+    "voz": "Gemini (Kore, Charon, Aoede)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "id": "propria-pulso",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [
+      "longo demais: 69.5 s"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-16T09:36:45.479Z"
+  },
+  "revisor_agendar": "2026-12-16T09:36:45.480Z"
 }
