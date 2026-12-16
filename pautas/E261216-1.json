@@ -1,0 +1,358 @@
+{
+  "id": "E261216-1",
+  "criada_em": "2026-12-16T09:21:05.353Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-16T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-17T09:21:05.353Z",
+  "tema": "Inicio da validade do fim da escala 6x1 e seus impactos gerais na economia",
+  "noticias": [
+    {
+      "manchete": "Fim da escala 6x1 começa nesta quarta-feira: veja o que muda e os impactos na economia",
+      "veiculo": "Exame",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQYVRzdm5TSEU1V3VnMkVmZDZOcVRUT3Bpc1g1U0dIekZURGc2WWdST3prcGxkZ01GUnNBNmVtcFNudjNiTUV6LWR2NklmZ2hIeDljMjFobjBDRENuYVNJWk5UUHNWUG9jM2U4MGU4TldlTW5HZ0t0Wm5QS0t3M2hKQUtaS1pkOHZfU3NWRE5UMUVxcHdMRHI0UjVFV2xWNzRCMDNQd0t1TjR0bS1hQkVxTw?oc=5",
+      "assunto": "Inicio da validade do fim da escala 6x1 e seus impactos gerais na economia",
+      "editoria": "trabalho",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O fim da escala 6x1 e o início da transição para a jornada de 42 horas semanais com dois dias de descanso remunerado começam a valer nesta quarta-feira, sem redução salarial.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "independentes": 6,
+            "oficial": false,
+            "veiculos": [
+              "Exame",
+              "Folha",
+              "O Globo",
+              "Estadão",
+              "Gazeta do Povo",
+              "CNN Brasil"
+            ],
+            "reconhecidos": 6
+          },
+          {
+            "texto": "O STF formou maioria para manter o calendário do fim da escala 6x1 e rejeitou a prorrogação generalizada do prazo.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              2,
+              7,
+              8
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "itatiaia.com.br",
+              "Gazeta do Povo",
+              "O Globo"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "A Procuradoria-Geral da República (PGR) defendeu o adiamento do início da transição por considerar o prazo insuficiente para a adaptação das empresas.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              2,
+              8,
+              9
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "itatiaia.com.br",
+              "O Globo",
+              "CNN Brasil"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O governo federal atuou pela manutenção do cronograma aprovado pelo Congresso e argumenta que o adiamento geraria insegurança jurídica.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              8,
+              9
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "O Globo",
+              "CNN Brasil"
+            ],
+            "reconhecidos": 2
+          }
+        ],
+        "fato_central": "O fim da escala 6x1 e o início da transição para a jornada semanal de 42 horas, com dois dias de descanso remunerado e sem redução salarial, entram em vigor nesta quarta-feira, após o STF formar maioria para manter o calendário.",
+        "ressalvas": "A segunda fase da transição, reduzindo o teto para 40 horas semanais, está marcada para dezembro de 2027.",
+        "lados": "O governo federal e a base de apoio defendem a manutenção imediata do cronograma aprovado pelo Congresso para garantir a eficácia dos direitos dos trabalhadores. Por outro lado, confederações industriais e comerciais, além da Procuradoria-Geral da República (PGR), criticam a rapidez da medida e pedem o adiamento do prazo, apontando falta de tempo para adaptação das empresas, risco à economia e elevação de custos.",
+        "lado_a": {
+          "quem": "governo federal",
+          "argumento": "A manutenção do cronograma é necessária para garantir direitos trabalhistas e evitar insegurança jurídica.",
+          "dado": "Jornada máxima cai de 44 para 42 horas semanais com dois dias de descanso remunerado.",
+          "fontes": [
+            8,
+            9
+          ]
+        },
+        "lado_b": {
+          "quem": "entidades empresariais e PGR",
+          "argumento": "O prazo curto para adaptação gera instabilidade, elevação de custos e ameaça aos empregos.",
+          "dado": "Dois meses de prazo foram considerados insuficientes pelas confederações e pela PGR.",
+          "fontes": [
+            2,
+            3,
+            8,
+            9
+          ]
+        },
+        "data_do_fato": "16/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado pelas matérias recentes, com respaldo nas decisões do STF e nos decretos que entram em vigor na data informada.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Fim da escala 6x1 começa nesta quarta-feira: veja o que muda e os impactos na economia",
+          "url": "https://exame.com/brasil/fim-da-escala-6x1-comeca-nesta-quarta-feira-veja-o-que-muda-e-os-impactos-na-economia",
+          "dominio": "exame.com",
+          "data": "Wed, 16 Dec 2026 08:00:00 GMT",
+          "trecho": "Jornada semanal cai de 44 para 42 horas, com dois dias de descanso remunerado e sem redução salarial; empresas preveem aumento de custos, alta de preços e",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "FIEMG vê risco à economia com fim da escala 6x1 e critica falta de prazo para adaptação",
+          "url": "https://www.itatiaia.com.br/economia/fiemg-ve-risco-a-economia-com-fim-da-escala-6x1-e-critica-falta-de-prazo-para-adaptacao",
+          "dominio": "itatiaia.com.br",
+          "data": "Tue, 15 Dec 2026 20:00:00 GMT",
+          "trecho": "Federação das Indústrias de Minas Gerais aponta instabilidade, elevação de custos e ameaça a empregos; STF formou maioria nesta terça (15) para manter",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Manutenção do calendário para fim da escala 6×1 é arriscada e comprometerá a economia brasileira, afirma FIEMG",
+          "url": "https://www.fiemg.com.br/regional-rio-doce/noticias/manutencao-do-calendario-para-fim-da-escala-6x1-e-arriscada-e-comprometera-a-economia-brasileira-afirma-fiemg",
+          "dominio": "fiemg.com.br",
+          "data": "Tue, 15 Dec 2026 20:00:00 GMT",
+          "trecho": "A Federação das Indústrias do Estado de Minas Gerais (FIEMG) considera arriscada e precipitada a manutenção do calendário que determina o início,",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Escala 5x2 começa a valer nesta quarta-feira (16); veja o que muda para trabalhadores e empregadores",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNY1E0NkhrQVQzOG01ZXgzSzAtS0J0RU9uTWZQek1qNjNQT1hGNUVjdGtIT1p6NnpqUmVjUm00SE9yMVNLb0JOQ1F0eGlQSHRQOTVScUNUNTRVaVRuRm1LU240QjU2blZCcmpkTWlISWo3a0JDaGxwQ0ttTm5yZXhtZmxFLTAxRE5TN1ZTanBMZ2tmZmd4a25qa2VVVHZWb3VzVUFvSkpHRGxweVZ2c1ZpejVHSGY5ajJwNDA0dWQ3Yk5HSzg?oc=5",
+          "dominio": "folha.uol.com.br",
+          "data": "2026-12-16",
+          "trecho": "Escala 5x2 começa a valer nesta quarta-feira (16); veja o que muda para trabalhadores e empregadores",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Escala 5x2: saiba o que muda a partir de hoje para empregadores de babás, cuidadores e domésticas",
+          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPUXI4QXByLUdScFdfV21aN0EzUFZIU0R0MG00QUNUZ0tENVJLaE9VZFZleGM5bk1fd0swMFo2VklkWnFrRFBQLXc0a1o0UWNEY3dMaUtMVjZydDloanl3Q3pETWZzMlJYQ0N1LWc0SWk3Y1czTGp5MjJVYnVlbnhDbTJRRTYyU296M0V6N0NGZTUwcnZPOWlFUDFqMjE3YWZNMnlGVi1KR1BteThNRy1JRU5SYzI3dlBQUmFKOEhNUktkZUVId3NlOGFaU05Nd0M2SW9JNHBrcXhEMWpOZjFiOFlrTHBBYUN0ZHfSAfgBQVVfeXFMTmxQN2h2RTdVSnJuaUdWREpsN0JWcmVsM3pWNG9oRGJPQnNpLVVKV25TMl9GXzVHTjFZdzZYT0ZUUXRiQTJETGRyUWRWbUJQMC10Y21nWVlUSkw3eVJIdzNoU2dhZTJqaXFCQkREZU45NnlPT0g1RDVjckpiSkxTQ3N2VzRSMTlkMGxqTGtPSW52dElDU0k2Z2dqU3VtSkxRbXRVQXFfbnBiZXUxdkE1OThScVdoZ0o0MkZsTk9iWDBFOUlQY05PV0dmTGJSZmtTcVhaR3dxNHJZX0NsemQ1a0prS2FSSERtOVAySy01aFhJcUVsYk10Wkk?oc=5",
+          "dominio": "oglobo.globo.com",
+          "data": "2026-12-16",
+          "trecho": "Escala 5x2: saiba o que muda a partir de hoje para empregadores de babás, cuidadores e domésticas",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 6,
+          "titulo": "Fim da 6x1: Veja o que muda a partir desta quarta-feira, 1ª etapa da transição com escala 5x2",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQNk42S3NoTjh6VFdlMHVfN1JsWXlHd1hWX3N6R1o3R2xLbThfM2RJLWlRS2ZNWGhlQUlYb3dqSHluMzlvQmI2eWlGSkk5cG83TE1BeHBfVW1wSW9zejk3aU9uSmw2OWhFRUU3dXB0RGdHaFNmYlFfeTU1NExJYzZBSU9WdWluZmpqSWdRQ0FuNGZOT2tYZjN3aFhZWjVsNUNRY2VrOV9tcGFOWTVpRlNsVi1SMEN3Mnh2ZkdSN3lrYWlvSDdfLVE?oc=5",
+          "dominio": "estadao.com.br",
+          "data": "2026-12-16",
+          "trecho": "Fim da 6x1: Veja o que muda a partir desta quarta-feira, 1ª etapa da transição com escala 5x2",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 7,
+          "titulo": "STF confirma fim da escala 6x1. O que muda a partir desta quarta",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNM2N1dXNLcWV5MjBhcUZxMFkwek04LTZfeWpfeVBtdDZpODZxZlBQNm9pVEV5Z3hUVElkM0pIRlZqdmJsdE5XUWt4VWpDYWZPVEliWDFza0NxcEtsaU1McHFLdHJuZ0RGcGpubjc3RmZoN0p3UDFHMG5NMGh5czlYRTJiQ3FTOFlCOWxBSE95MXQyY0U0RWRN?oc=5",
+          "dominio": "gazetadopovo.com.br",
+          "data": "2026-12-16",
+          "trecho": "STF confirma fim da escala 6x1. O que muda a partir desta quarta",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 8,
+          "titulo": "STF retoma nesta segunda julgamento sobre fim da escala 6x1, às vésperas do início da redução da jornada",
+          "url": "https://oglobo.globo.com/economia/noticia/2026/12/14/stf-retoma-nesta-segunda-julgamento-sobre-fim-da-escala-6x1-as-vesperas-do-inicio-da-reducao-da-jornada.ghtml",
+          "dominio": "oglobo.globo.com",
+          "data": "Mon, 14 Dec 2026 03:00:00 GMT",
+          "trecho": "PGR defende adiamento das mudanças, enquanto governo federal atua pela manutenção do cronograma aprovado pelo Congresso A dois dias da entrada em vigor da redução da jornada de trabalho, o Supremo Tribunal Federal (STF) retoma nesta segunda-feira o julgamento de quatro ações que questionam as regras para o fim da escala 6x1. Neste domingo, o relator, ministro Flávio Dino, antecipou voto para manter o início da transição para 42 horas semanais em 16 de dezembro, com dois dias de repouso remunerado. [...] STF retoma nesta segunda julgamento sobre fim da escala 6x1, às vésperas do início da redução da jornada Pressão por adiamento A Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC) e a Confederação Nacional da Indústria (CNI) acionaram o Supremo, sob o argumento de que o prazo de dois meses é insuficiente para reorganizar as escalas de trabalho. Entre as preocupações do se",
+          "completo": "STF retoma nesta segunda julgamento sobre fim da escala 6x1, às vésperas do início da redução da jornada PGR defende adiamento das mudanças, enquanto governo federal atua pela manutenção do cronograma aprovado pelo Congresso A sede do Supremo Tribunal Federal, em Brasília A dois dias da entrada em vigor da redução da jornada de trabalho, o Supremo Tribunal Federal (STF) retoma nesta segunda-feira o julgamento de quatro ações que questionam as regras para o fim da escala 6x1. Neste domingo, o relator, ministro Flávio Dino, antecipou voto para manter o início da transição para 42 horas semanais em 16 de dezembro, com dois dias de repouso remunerado. O julgamento ocorre em meio a uma divergência entre o governo do presidente Luiz Inácio Lula da Silva (PT) e a Procuradoria-Geral da República (PGR) sobre o prazo de adaptação das empresas. Enquanto o procurador-geral, Paulo Gonet, defende o adiamento da primeira etapa, a Advocacia-Geral da União (AGU) se manifestou pela manutenção do cronograma aprovado pelo Congresso. Dino rejeita a prorrogação generalizada do prazo. “Não reputo admissível que, após amplo debate legislativo, se pretenda, pela via jurisdicional, postergar, indistintamente, a concretização de uma reforma constitucional que \\[...] já se revela tardia”, escreveu. O ministro afirma que eventuais dificuldades devem ser tratadas conforme as particularidades de cada setor: “Eventuais dificuldades de implementação devem ser equacionadas na medida das especificidades que as ensejam”. - Após decisão do STF: Gratificação de juízes por varas acumuladas triplica, para R$ 161 milhões Pela emenda constitucional promulgada pelo Congresso, a jornada máxima cairá de 44 para 42 horas semanais a partir de quarta-feira, com a garantia de dois dias de descanso remunerado, sem redução salarial. A jornada máxima de 40 horas está prevista para dezembro de 2027. Se não houver acordo ou convenção coletiva até terça-feira, Dino propõe que as 42 horas sejam distribuídas em cinco jornadas diárias de até 8h24, sem pagamento de horas extras pelos 24 minutos que excederem a oitava hora. “Entendo cabível \\[...] a distribuição das 42 horas semanais em cinco jornadas diárias de até 8 horas e 24 minutos, sem incidência do adicional de horas extraordinárias”, escreveu. O presidente do Supremo, Edson Fachin, convocou uma sessão extraordinária do plenário virtual a pedido de Dino. A previsão é que o julgamento termine às 23h59 de terça-feira, na véspera da entrada em vigor das novas regras. A análise havia sido interrompida em novembro por um pedido de destaque do ministro Luiz Fux, retirado na quinta-feira. Na ocasião, Alexandre de Moraes, Cármen Lúcia e Gilmar Mendes haviam acompanhado Dino na manutenção do calendário, durante o julgamento do referendo da liminar. Agora, o plenário examina o mérito das quatro ações. Pressão por adiamento A Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC) e a Confederação Nacional da Indústria (CNI) acionaram o Supremo, sob o argumento de que o prazo de dois meses é insuficiente para reorganizar as escalas de trabalho. Entre as preocupações do setor empresarial está a proximidade das festas de fim de ano, período de maior movimento no comércio. Em parecer encaminhado ao STF na sexta-feira, Gonet acolheu parcialmente os argumentos das entidades e defendeu que a Corte estabeleça novo prazo tanto para a redução da jornada para 42 horas quanto para a concessão do segundo dia de descanso semanal remunerado. “O vício reside na concentração, em dois meses, da negociação das condições de trabalho e das medidas de execução que dependem de seu resultado”, escreveu Paulo Gonet. Gonet não sugeriu uma nova data para o início da transição, mas defendeu manter dezembro de 2027 como prazo para a jornada de 40 horas. Reação do governo A posição contraria a do governo Lula, que fez do fim da escala 6x1 uma de suas principais bandeiras neste ano. Após a antecipação do voto de Dino, o secretário executivo do Ministério do Trabalho e Emprego, Chico Macena, afirmou que o entendimento do relator respalda as medidas adotadas pelo Executivo para implementar a reforma. — Nós esperamos que a maioria, se não a unanimidade do STF, vote a favor — afirmou o secretário-executivo. Macena destacou que Dino citou em seu voto as portarias publicadas pelo Ministério do Trabalho e apresentou alternativas para solucionar os problemas enfrentados pelos empregadores sem alterar o cronograma da reforma. — O ministro também reconhece as dificuldades operacionais apresentadas pelos empregadores, oferece soluções específicas, preserva a negociação coletiva e rejeita a utilização dessas dificuldades como justificativa para o adiamento generalizado da conquista de todos os trabalhadores. O secretário antecipou que fará, nesta segunda-feira, uma nova manifestação sobre o voto de Dino ao lado do ministro do Trabalho, Luiz Marinho, na sede da pasta. Em vídeo publicado nas redes sociais no sábado, Marinho defendeu o calendário e afi",
+          "manchete": false
+        },
+        {
+          "n": 9,
+          "titulo": "Governo envia ao STF pedido para rejeitar ação que adia o fim da 6x1 | CNN Brasil",
+          "url": "https://www.cnnbrasil.com.br/politica/governo-envia-ao-stf-pedido-para-rejeitar-acao-que-adia-o-fim-da-6x1",
+          "dominio": "cnnbrasil.com.br",
+          "data": "Sat, 12 Dec 2026 18:49:31 GMT",
+          "trecho": "Governo envia ao STF pedido para rejeitar ação que adia o fim da 6x1 A partir dessa data, o limite semanal de trabalho cai de 44 para 42 horas, com dois dias de descanso remunerado e sem redução salarial. A segunda fase está marcada para dezembro de 2027, quando o teto passará para 40 horas semanais. [...] A AGU também pediu que a Corte negue liminares para suspender as regras antes da próxima quarta-feira. Para o órgão, derrubar o decreto e a portaria não impediria a cobrança dos direitos já previstos na Constituição, mas deixaria trabalhadores, empregadores, sindicatos e fiscais sem parâmetros claros de aplicação. [...] Os documentos rebatem ainda os argumentos da indústria e das escolas sobre o impacto financeiro e o cálculo dos salários. De acordo com a AGU, a adaptação dos divisores usados para calcular o valor da hora trabalhada segue a regra já prevista na CLT (Consolidação das Le",
+          "completo": "Governo envia ao STF pedido para rejeitar ação que adia o fim da 6x1 Em manifestações enviadas ao Supremo neste sábado (12), AGU e Presidência defendem manutenção das regras da nova jornada e alertam para insegurança jurídica; escala 5x2 entra em vigor na quarta-feira (16) Aline Marcolinoe Fernanda Fonseca, da CNN Brasil, Brasília O governo federal enviou ao STF (Supremo Tribunal Federal) neste sábado (12) manifestações para pedir a rejeição das ações que tentam suspender ou adiar o início da escala de trabalho 5x2 e o fim da jornada 6x1. Os documentos respondem a questionamentos apresentados pela CNI (Confederação Nacional da Indústria) e pela Confenen (Confederação Nacional dos Estabelecimentos de Ensino). O plenário virtual do STF começa a julgar ações sobre o tema na segunda-feira (14). A definição ocorre a dois dias do início da transição, em meio a dúvidas sobre como ficará a aplicação da escala 5x2 caso a Corte não conclua a análise antes de quarta-feira (16), quando a mudança deverá entra em vigor. A partir dessa data, o limite semanal de trabalho cai de 44 para 42 horas, com dois dias de descanso remunerado e sem redução salarial. A segunda fase está marcada para dezembro de 2027, quando o teto passará para 40 horas semanais. O envio das manifestações ocorre um dia depois de o procurador-geral da República, Paulo Gonet , defender que o STF adie o início da escala 5x2 por considerar o prazo insuficiente para adaptação das empresas. Mais cedo neste sábado, o presidente Luiz Inácio Lula da Silva (PT) afirmou que não há necessidade de atrasar o começo das novas regras. Ele também disse ter avisa do Gonet sobre ser contrário ao adiamento. As manifestações foram encaminhadas ao ministro Flávio Dino , relator dos processos sobre o tema no Supremo. O governo argumenta que a redução da jornada e a ampliação das folgas decorrem diretamente da proposta que encerra a escala 6x1, promulgada pelo Congresso em outubro deste ano. Segundo a Presidência, as normas editadas pelo Executivo não criam novos direitos nem invadem o papel do Legislativo, mas apenas orientam como aplicar a legislação trabalhista vigente aos novos limites constitucionais. \"Não se trata de regulamentar emenda constitucional por decreto autônomo, como afirma a inicial, mas de regulamentar leis vigentes cuja execução passou a observar novos limites constitucionais\", justificou o Planalto no documento enviado ao STF. A AGU também pediu que a Corte negue liminares para suspender as regras antes da próxima quarta-feira. Para o órgão, derrubar o decreto e a portaria não impediria a cobrança dos direitos já previstos na Constituição, mas deixaria trabalhadores, empregadores, sindicatos e fiscais sem parâmetros claros de aplicação. \"A supressão dos parâmetros regulamentares destinados a orientar a implementação dessas alterações, em momento imediatamente anterior ao início da produção de seus principais efeitos, apresenta potencial para agravar o cenário de insegurança jurídica invocado pela própria requerente\", alertou Jorge Messias, advogado-geral da União, na manifestação. Os documentos rebatem ainda os argumentos da indústria e das escolas sobre o impacto financeiro e o cálculo dos salários. De acordo com a AGU, a adaptação dos divisores usados para calcular o valor da hora trabalhada segue a regra já prevista na CLT (Consolidação das Leis do Trabalho) e adotada pelos tribunais desde a Constituição de 1988. Com a mudança, o divisor passa de 220 para 210 na etapa de 42 horas semanais e chegará a 200 quando a jornada cair para 40 horas. O governo também esclareceu que a criação do segundo dia de descanso semanal não gera uma parcela salarial extra automática na folha de pagamento. Segundo a portaria do Ministério do Trabalho, a ampliação do repouso \"não altera a base de cálculo de sua remuneração\" e \"não gera, por si só, acréscimo na remuneração do empregado\", garantindo apenas que ninguém sofra perda de renda com a redução de horas. Sobre jornadas específicas, o Executivo sustentou que a escala 12x36 e os turnos ininterruptos de revezamento podem ser mantidos, desde que respeitem os novos limites na média mensal e o que for definido em negociação coletiva . A AGU defendeu ainda que as regras alcancem, no que couber, os trabalhadores avulsos, respeitadas as leis próprias dessa categoria. No caso específico da ação apresentada pela Confenen, a União apontou que a entidade não tem legitimidade para pedir a suspensão da regra para todos os trabalhadores do país, mas apenas para os funcionários de escolas. O governo destacou também que a remuneração dos professores continua calculada pelo número de aulas semanais e que eventuais variações de custo podem ser repassadas nas mensalidades escolares conforme a lei do setor, sem justificar o adiamento da transição. Além da indústria e das escolas, entidades do comércio e o setor de transportes também acionaram o Supremo para pedir o adiamento do prazo de implantação da escala 5x2. Na sexta-feira (11), o Mini",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "O fim da escala seis por um entrou em vigor hoje. Foi a decisão certa?",
+    "gancho_tela": "Fim da escala seis por um foi *certo*?",
+    "pergunta_curta": "Fim da escala 6x1 foi certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O fim da escala seis por um e a transição para quarenta e duas horas semanais entram em vigor hoje. A medida foi mantida após o Supremo Tribunal Federal formar maioria.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Agência Brasil",
+        "marcos": [
+          {
+            "data": "16/12",
+            "texto": "Início da transição",
+            "quando": "hoje"
+          },
+          {
+            "data": "16/12",
+            "texto": "STF mantém cronograma",
+            "quando": "Supremo"
+          },
+          {
+            "data": "2027",
+            "texto": "Próxima redução para 40h",
+            "quando": "transição"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende o início imediato argumenta que a manutenção do cronograma é necessária para garantir direitos. Segundo o governo, a jornada máxima cai para quarenta e duas horas semanais.",
+        "tela": "Garante direitos e evita insegurança jurídica",
+        "destaque": "42h",
+        "rotulo_valor": "Jornada máxima semanal com dois dias de descanso",
+        "quando_valor": "quarenta",
+        "fonte_tela": "Governo federal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que o prazo curto para adaptação gera instabilidade e elevação de custos. Segundo as entidades empresariais, o prazo reduzido foi considerado insuficiente para a adaptação.",
+        "tela": "Prazo curto eleva custos e ameaça empregos",
+        "destaque": "2 meses",
+        "rotulo_valor": "Prazo considerado insuficiente para adaptação",
+        "quando_valor": "dois",
+        "fonte_tela": "Entidades empresariais e PGR"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. O fim da escala seis por um foi certo? Comenta sim ou não.",
+    "fechamento_tela": "Fim da escala 6x1 foi certo?",
+    "serie": "Debate do dia",
+    "titulo": "Fim da escala 6x1 começou a valer | E Você?",
+    "descricao": "O fim da escala 6x1 e a transição para 42 horas semanais começaram a valer. O STF manteve o calendário, mas o setor empresarial criticou o prazo. Entenda os dois lados.",
+    "pergunta": "Conta aqui: e você, o que acha?",
+    "hashtags": [
+      "escala6por1",
+      "trabalho",
+      "stf",
+      "economia"
+    ]
+  },
+  "duracao_estimada": 50,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-16T09:21:05.353Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-16T09:23:06.973Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-16T09:23:23.486Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- revisor:"
+    },
+    {
+      "ts": "2026-12-16T09:23:28.038Z",
+      "acao": "revisor: texto seguro em pergunta"
+    },
+    {
+      "ts": "2026-12-16T09:23:39.571Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-16T09:23:41.576Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-16T09:23:41.576Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (5 problemas)",
+      "ajustar (1 problema)",
+      "texto_seguro (3 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-16T09:23:39.571Z"
+  },
+  "versao": 3,
+  "texto_seguro": [
+    "pergunta"
+  ],
+  "telegram_msg": 195,
+  "mensagens": [
+    194,
+    195
+  ],
+  "aprovada_em": "2026-12-16T09:23:41.576Z",
+  "producao_pedida": "2026-12-16T09:23:41.576Z"
+}
