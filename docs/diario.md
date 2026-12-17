@@ -160,3 +160,8 @@
 - E261211-2 (~38 s): "Fonte: Deputado relator" em cima de "acompanhados". O argumento real tinha 3 linhas e o rótulo do dado 2, e a fonte ficava presa no pé do cartão (`position:absolute`). Reproduzido no Chrome com o texto real.
 - Agora o cartão é uma coluna: a fonte vem depois do rótulo, no pé só se sobrar espaço; se não couber tudo, as letras do argumento, do valor e do rótulo diminuem juntas (até 60%) antes do 1º quadro.
 - Teste no Chrome (o mesmo da filmagem; pulado se não houver): caso real, pior caso permitido (60/12/70/50 letras) e lado sem dado; falha se um texto encostar em outro ou sair do cartão (com o código antigo, falha no caso real). 121 testes.
+
+## 17/12/2026 — abertura do "Na minha cidade" com o dilema primeiro (auditoria, item 7)
+- E261207-2 e E261211-1 abriam com "Na minha cidade," e o dilema só ficava claro depois de 5 s. Agora a 1ª frase falada é o dilema em pergunta, em até 6 palavras (~2 s), e só depois vem "Na minha cidade, ...".
+- A regra mora em `catalogo.json → templates.na_minha_cidade.abertura` (texto a decidir com o Igor: é só trocar ali) e `abertura_palavras`; entra no pedido à IA e o código confere (`dilemaNoComeco`): fora da regra volta para a IA; na última tentativa sai como veio (a história tem de sair). O exemplo do prompt também abre com o dilema.
+- Teste com a E261211-1 de verdade (barrada) e a mesma com o dilema na frente (passa). 122 testes.

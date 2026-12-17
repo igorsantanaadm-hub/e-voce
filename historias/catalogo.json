@@ -260,7 +260,10 @@
     "na_minha_cidade": {
       "nome": "Isso é justo? (Na minha cidade)",
       "referencia": "@stickerando (criança narra uma regra absurda da cidade dela, desenho plano)",
-      "como": "Uma CRIANÇA narra em 1ª pessoa: 'Na minha cidade, [regra absurda e engraçada do cotidiano]'. Mostra como a regra funciona, um caso na família dela que testa a regra, e um desfecho curioso. Depois volta ao mundo real com UM fato verdadeiro e checável sobre o tema (fato_real) e termina com 'Isso é justo? ... Comenta aí.' com 2 opções."
+      "como": "Uma CRIANÇA narra em 1ª pessoa. Abre com o DILEMA em forma de pergunta e logo depois diz: 'Na minha cidade, [regra absurda e engraçada do cotidiano]'. Mostra como a regra funciona, um caso na família dela que testa a regra, e um desfecho curioso. Depois volta ao mundo real com UM fato verdadeiro e checável sobre o tema (fato_real) e termina com 'Isso é justo? ... Comenta aí.' com 2 opções.",
+      "_abertura": "17/12/2026 (auditoria item 7): o dilema só ficava claro depois de 5 s ('Na minha cidade, ...'). O texto desta regra é decidido pelo Igor: troque só 'abertura' (o código lê daqui); 'abertura_palavras' = em até quantas palavras a pergunta tem de terminar (6 palavras ≈ 2 s de fala).",
+      "abertura": "A 1ª FRASE falada pela criança é o DILEMA do vídeo em forma de pergunta, curta (ex.: 'Serviço ruim, e ainda paga os dez por cento?'). Só DEPOIS vem 'Na minha cidade, ...'.",
+      "abertura_palavras": 6
     },
     "sou_obrigado": {
       "nome": "Sou obrigado? É multa?",

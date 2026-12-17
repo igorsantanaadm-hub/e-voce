@@ -879,6 +879,31 @@ t('histórias: o som sai entre -15 e -13 LUFS, em estéreo e sem estourar (medid
   assert.ok(Math.abs(dur - 12) < 0.3, 'a duração não muda: ' + dur);
 });
 
+// ------------------------------------------------------------------ histórias: abertura do "Na minha cidade" (17/12/2026)
+// Auditoria: em E261207-2 e E261211-1 as primeiras palavras eram "Na minha cidade," e o dilema só ficava claro depois de 5 s.
+t('histórias: o "Na minha cidade" abre com o dilema em forma de pergunta (até 6 palavras, ~2 s)', () => {
+  const hs = require('./historias');
+  const tpl = hs.CAT.templates.na_minha_cidade;
+  assert.ok(tpl.abertura && tpl.abertura_palavras, 'a regra da abertura mora no catálogo (fácil de trocar)');
+  assert.strictEqual(hs.dilemaNoComeco('Na minha cidade, se você entra no caixa rápido do mercado com mais de dez itens, você paga?', 6), false);
+  assert.strictEqual(hs.dilemaNoComeco('Serviço ruim, e ainda paga os dez por cento? Na minha cidade...', 6), false, '8 palavras: passa de 2 s');
+  assert.strictEqual(hs.dilemaNoComeco('Paga os dez por cento? Na minha cidade, quem não paga lava a louça.', 6), true);
+  assert.strictEqual(hs.dilemaNoComeco('Multa no caixa rápido? Na minha cidade...', 6), true);
+  // a história de verdade de 11/12 volta para a IA; na última tentativa sai como veio (a história do dia tem de sair)
+  const real = () => JSON.parse(JSON.stringify(require('../pautas/E261211-1.json').roteiro));
+  const v1 = hs.validarHistoria(real(), 'na_minha_cidade', cfgReal);
+  assert.ok(v1.problemas.some(p => /começar pelo dilema/.test(p)), v1.problemas.join(' | '));
+  const v2 = hs.validarHistoria(real(), 'na_minha_cidade', cfgReal, { ultima: true });
+  assert.ok(!v2.problemas.some(p => /começar pelo dilema/.test(p)));
+  // com o dilema primeiro, passa
+  const bom = real(); const i = bom.cenas.findIndex(x => x.tipo !== 'cartela');
+  bom.cenas[i].texto = 'Multa no caixa rápido? ' + bom.cenas[i].texto;
+  assert.ok(!hs.validarHistoria(bom, 'na_minha_cidade', cfgReal).problemas.some(p => /começar pelo dilema/.test(p)));
+  // o pedido à IA leva a regra do catálogo; os outros modelos não mudam
+  assert.ok(hs.pedidoDaHistoria('na_minha_cidade').includes('ABERTURA (obrigatório') && hs.pedidoDaHistoria('na_minha_cidade').includes(tpl.abertura));
+  assert.ok(!hs.pedidoDaHistoria('quem_esta_errado').includes('ABERTURA (obrigatório'));
+});
+
 // ------------------------------------------------------------------ histórias: tela final do voto (12/12/2026)
 // Auditoria: "ENTREGAR PRO MOT", "POSTAR NA INTERN" e "DINHEIRO DE VOLT" (05 e 07/12). O limite de 24 letras (acima) cuida
 // do texto da IA; este cuida do DESENHO: historias/teste_voto.py desenha a tela final de cada modelo e confere que cada
