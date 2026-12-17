@@ -222,7 +222,14 @@ def caber(texto, larg, alt, linhas=2, maior=120, menor=54):
         f = F("black", tam); q = wrap(texto, f, larg).split("\n")
         if len(q) <= linhas and all(f.getlength(x) <= larg for x in q) and len(q) * tam * 1.12 <= alt:
             return f, "\n".join(q)
-    f = F("black", menor); return f, wrap(texto, f, larg)
+    # 12/12/2026: palavra muito comprida ("DESCONSTITUCIONALIZAÇÃO") passava da borda mesmo na menor letra.
+    # Nunca corta a palavra: a letra continua diminuindo (até 30) até tudo caber na largura.
+    tam = menor
+    while tam > 30:
+        f = F("black", tam); q = wrap(texto, f, larg).split("\n")
+        if all(f.getlength(x) <= larg for x in q) and len(q) * tam * 1.12 <= alt: return f, "\n".join(q)
+        tam -= 2
+    f = F("black", 30); return f, wrap(texto, f, larg)
 
 def cartao(img, d, caixa, cor, letra, texto, rosto=None, escuro=False):
     x0, y0, x1, y1 = caixa; alt = y1 - y0

@@ -150,3 +150,8 @@
 - Revisor: equilíbrio dos lados conferido em CADA debate; grave reescreve 1 vez e depois corta o debate inteiro (mínimo 3); sobrou problema, não sobe sozinho. `horizontal.js` agrupa as partes de cada debate num capítulo (painel e lista do YouTube), com as cores do canal; capa sem foto (SIM e NÃO).
 - `balanca.js` ganhou opções só do vídeo da semana (abertura sem SIM/NÃO, rótulo "DEBATE N" na pergunta fixa, linha "Comenta 2 + SIM ou NÃO"); o debate do dia não muda. Voz: 3 pedidos (um por voz), `blocos_por_voz: 0`.
 - Envio direto pela API do YouTube (`youtube_envio.js`, `ferramentas/youtube-autorizar.js`), trava de canal "e voce" sem contar acento. +6 testes (113). Seleção com as pautas reais em 16/12: 6 debates (10 a 15/12). Falta: criar os 3 segredos do YouTube e rodar um teste no GitHub.
+
+## 17/12/2026 — opções do voto cortadas (auditoria, item 5)
+- "ENTREGAR PRO MOT", "POSTAR NA INTERN", "DINHEIRO DE VOLT" (05 e 07/12) eram de antes do limite de 24 letras (09/12), que já tinha teste no texto da IA. Faltava conferir o DESENHO.
+- `historias/teste_voto.py` desenha a tela final de cada modelo (incluindo "Sou obrigado?" e o pior caso de 24 letras) e exige o texto inteiro, em até 2 linhas, dentro do cartão; roda pelo npm test quando o Pillow existe (workflows que desenham histórias).
+- Achou uma brecha: palavra muito comprida ("DESCONSTITUCIONALIZAÇÃO") passava da borda mesmo na menor letra. Agora `caber` continua diminuindo a letra (até 30) sem nunca partir a palavra. 120 testes.

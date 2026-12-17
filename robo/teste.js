@@ -879,6 +879,20 @@ t('histórias: o som sai entre -15 e -13 LUFS, em estéreo e sem estourar (medid
   assert.ok(Math.abs(dur - 12) < 0.3, 'a duração não muda: ' + dur);
 });
 
+// ------------------------------------------------------------------ histórias: tela final do voto (12/12/2026)
+// Auditoria: "ENTREGAR PRO MOT", "POSTAR NA INTERN" e "DINHEIRO DE VOLT" (05 e 07/12). O limite de 24 letras (acima) cuida
+// do texto da IA; este cuida do DESENHO: historias/teste_voto.py desenha a tela final de cada modelo e confere que cada
+// cartão mostra o texto inteiro, em até 2 linhas, sem passar da borda. Precisa do Pillow (no GitHub, nos workflows que
+// desenham histórias); sem ele, o teste é pulado com aviso.
+t('histórias: a tela final do voto mostra cada opção inteira, sem passar da borda do cartão', () => {
+  const cp = require('child_process');
+  if (cp.spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8' }).status !== 0) {
+    console.log('   (sem o Pillow aqui: o desenho do voto é conferido nos workflows que desenham histórias)'); return;
+  }
+  const r = cp.spawnSync('python3', [path.join(c.RAIZ, 'historias', 'teste_voto.py')], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0, (r.stdout || '') + (r.stderr || ''));
+});
+
 // ------------------------------------------------------------------ histórias: etiqueta do nome (12/12/2026)
 // Auditoria: em E261205-1 a etiqueta "LU"/"RAFA" caía na boca e nos óculos. Corrigido em 09/12 (pessoas acima de FG_Y,
 // etiqueta e legenda na faixa do pé). Este teste guarda isso: lê os números do historias/render.py e do desenho.py
