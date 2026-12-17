@@ -5,7 +5,7 @@
   "tema": "Caiu Pix por engano na conta: é obrigado a devolver ou pode ficar?",
   "template": "sou_obrigado",
   "criada_em": "2026-12-17T17:36:44.018Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-17T17:36:44.018Z",
   "producao_pedida": "2026-12-17T17:36:44.018Z",
   "edicao": {
@@ -140,6 +140,36 @@
     {
       "ts": "2026-12-17T17:36:44.018Z",
       "acao": "história escrita pela IA (sou_obrigado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-17T17:44:18.824Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-17T17:44:18.826Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-17T17:44:18.828Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-17T17:44:18.824Z",
+    "duracao": 71.467,
+    "tamanho_mb": 3.7,
+    "file_id": "BAACAgEAAxkDAAPVayQfcgdISMpT5E-z9nknXMVD3d8AAuQIAAKLgCFFVaUFXVo0eAg9BA",
+    "telegram_msg": 213,
+    "prompts": [],
+    "minutos_producao": 1.1,
+    "voz": "Gemini (gemini-3.8-flash-tts, 3 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-17T17:44:18.826Z"
+  },
+  "mensagens": [
+    213
+  ],
+  "revisor_agendar": "2026-12-17T17:44:18.828Z"
 }
