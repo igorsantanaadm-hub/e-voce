@@ -23,7 +23,8 @@ require('./cotas').CONFIG.ligado = false;   // os testes nunca mexem no dados/co
 const cfgReal = c.lerConfig();
 const cfg = { ...cfgReal, edicoes: [{ nome: 'manhã', publica: '07:30' }, { nome: 'noite', publica: '18:30' }],
   validade_horas: 9, youtube_categoria: '25', duracao_min_seg: 30, duracao_max_seg: 75,
-  noticias_por_giro: 5, noticias_minimo: 3, cenas_por_noticia: 1 };
+  noticias_por_giro: 5, noticias_minimo: 3, cenas_por_noticia: 1,
+  formato: 'classico' };   // 17/12/2026: os roteiros de exemplo do motor são do formato de giro (a trava do formato não vale aqui)
 
 // ------------------------------------------------------------------ um giro de exemplo (3 notícias)
 const fonte = (n, dominio, titulo, trecho) => ({ n, dominio, url: 'https://' + dominio + '/materia-' + n, titulo, trecho, completo: '' });
@@ -851,6 +852,187 @@ t('agente revisor: vídeo limpo aprova; com problema refaz; quebrado não vai ao
   assert.strictEqual(rv.decidirVideo(pautaTeste(), ok, sozinho, new Date('2026-11-25T00:00:00Z')).acao, 'descartar', 'vencido não sai');
 });
 
+// ------------------------------------------------------------------ histórias: volume (12/12/2026)
+t('histórias: o som sai entre -15 e -13 LUFS, em estéreo e sem estourar (medido com ebur128)', () => {
+  const cp = require('child_process');
+  if (cp.spawnSync('ffmpeg', ['-version']).status !== 0) { console.log('   (sem FFmpeg aqui: roda só onde ele existe)'); return; }
+  const hs = require('./historias');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'evoce-vol-'));
+  const mp4 = path.join(pasta, 'historia.mp4');
+  // uma "história" de mentira como as de 05 a 07/12: mono, baixa (voz que liga e desliga) e com pico estourado
+  cp.execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=360x640:r=10:d=12',
+    '-f', 'lavfi', '-i', "aevalsrc='0.06*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*3*t))*gt(mod(t,2),0.4)+if(between(t,5,5.01),0.99,0)':s=24000:d=12",
+    '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', '-ac', '1', '-shortest', mp4]);
+  const medir = a => {
+    const r = cp.spawnSync('ffmpeg', ['-nostats', '-i', a, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+    const resumo = r.slice(r.lastIndexOf('Summary'));
+    return { I: Number((resumo.match(/I:\s+(-?[\d.]+) LUFS/) || [])[1]), pico: Number((resumo.match(/Peak:\s+(-?[\d.]+) dBFS/) || [])[1]) };
+  };
+  const antes = medir(mp4);
+  assert.ok(antes.I < -16, 'a história de teste começa baixa: ' + antes.I);
+  hs.normalizarVolume(mp4);
+  const depois = medir(mp4);
+  assert.ok(depois.I >= -15 && depois.I <= -13, 'volume depois: ' + depois.I + ' LUFS (antes ' + antes.I + ')');
+  assert.ok(depois.pico <= -1, 'pico depois: ' + depois.pico + ' dBFS (estourou)');
+  const canais = cp.execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=channels', '-of', 'csv=p=0', mp4], { encoding: 'utf8' }).trim();
+  assert.strictEqual(canais, '2', 'som em estéreo, como o do debate');
+  const dur = Number(cp.execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4], { encoding: 'utf8' }));
+  assert.ok(Math.abs(dur - 12) < 0.3, 'a duração não muda: ' + dur);
+});
+
+// ------------------------------------------------------------------ histórias: abertura do "Na minha cidade" (17/12/2026)
+// Auditoria: em E261207-2 e E261211-1 as primeiras palavras eram "Na minha cidade," e o dilema só ficava claro depois de 5 s.
+t('histórias: o "Na minha cidade" abre com o dilema em forma de pergunta (até 6 palavras, ~2 s)', () => {
+  const hs = require('./historias');
+  const tpl = hs.CAT.templates.na_minha_cidade;
+  assert.ok(tpl.abertura && tpl.abertura_palavras, 'a regra da abertura mora no catálogo (fácil de trocar)');
+  assert.strictEqual(hs.dilemaNoComeco('Na minha cidade, se você entra no caixa rápido do mercado com mais de dez itens, você paga?', 6), false);
+  assert.strictEqual(hs.dilemaNoComeco('Serviço ruim, e ainda paga os dez por cento? Na minha cidade...', 6), false, '8 palavras: passa de 2 s');
+  assert.strictEqual(hs.dilemaNoComeco('Paga os dez por cento? Na minha cidade, quem não paga lava a louça.', 6), true);
+  assert.strictEqual(hs.dilemaNoComeco('Multa no caixa rápido? Na minha cidade...', 6), true);
+  // a história de verdade de 11/12 volta para a IA; na última tentativa sai como veio (a história do dia tem de sair)
+  const real = () => JSON.parse(JSON.stringify(require('../pautas/E261211-1.json').roteiro));
+  const v1 = hs.validarHistoria(real(), 'na_minha_cidade', cfgReal);
+  assert.ok(v1.problemas.some(p => /começar pelo dilema/.test(p)), v1.problemas.join(' | '));
+  const v2 = hs.validarHistoria(real(), 'na_minha_cidade', cfgReal, { ultima: true });
+  assert.ok(!v2.problemas.some(p => /começar pelo dilema/.test(p)));
+  // com o dilema primeiro, passa
+  const bom = real(); const i = bom.cenas.findIndex(x => x.tipo !== 'cartela');
+  bom.cenas[i].texto = 'Multa no caixa rápido? ' + bom.cenas[i].texto;
+  assert.ok(!hs.validarHistoria(bom, 'na_minha_cidade', cfgReal).problemas.some(p => /começar pelo dilema/.test(p)));
+  // o pedido à IA leva a regra do catálogo; os outros modelos não mudam
+  assert.ok(hs.pedidoDaHistoria('na_minha_cidade').includes('ABERTURA (obrigatório') && hs.pedidoDaHistoria('na_minha_cidade').includes(tpl.abertura));
+  assert.ok(!hs.pedidoDaHistoria('quem_esta_errado').includes('ABERTURA (obrigatório'));
+});
+
+// ------------------------------------------------------------------ histórias: tela final do voto (12/12/2026)
+// Auditoria: "ENTREGAR PRO MOT", "POSTAR NA INTERN" e "DINHEIRO DE VOLT" (05 e 07/12). O limite de 24 letras (acima) cuida
+// do texto da IA; este cuida do DESENHO: historias/teste_voto.py desenha a tela final de cada modelo e confere que cada
+// cartão mostra o texto inteiro, em até 2 linhas, sem passar da borda. Precisa do Pillow (no GitHub, nos workflows que
+// desenham histórias); sem ele, o teste é pulado com aviso.
+t('histórias: a tela final do voto mostra cada opção inteira, sem passar da borda do cartão', () => {
+  const cp = require('child_process');
+  if (cp.spawnSync('python3', ['-c', 'import PIL'], { encoding: 'utf8' }).status !== 0) {
+    console.log('   (sem o Pillow aqui: o desenho do voto é conferido nos workflows que desenham histórias)'); return;
+  }
+  const r = cp.spawnSync('python3', [path.join(c.RAIZ, 'historias', 'teste_voto.py')], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0, (r.stdout || '') + (r.stderr || ''));
+});
+
+// ------------------------------------------------------------------ histórias: etiqueta do nome (12/12/2026)
+// Auditoria: em E261205-1 a etiqueta "LU"/"RAFA" caía na boca e nos óculos. Corrigido em 09/12 (pessoas acima de FG_Y,
+// etiqueta e legenda na faixa do pé). Este teste guarda isso: lê os números do historias/render.py e do desenho.py
+// (só com o Python, sem desenhar) e confere que nenhum queixo, em nenhum lugar de nenhum plano, desce até a faixa.
+t('histórias: a etiqueta do nome e a legenda nunca cobrem um rosto (nenhum queixo desce até a faixa do pé)', () => {
+  const cp = require('child_process');
+  const py = String.raw`
+import ast, json, re
+src = open('historias/render.py', encoding='utf-8').read()
+des = open('historias/desenho.py', encoding='utf-8').read()
+lug = ast.literal_eval(re.search(r'^LUGARES = (\{.*?\n\})', src, re.M | re.S).group(1))
+cab_p = ast.literal_eval(re.search(r'^CABECA_PESSOA = (\(.*?\))', src, re.M).group(1))
+cab_v = ast.literal_eval(re.search(r'^CABECA_VOCE = (\(.*?\))', src, re.M).group(1))
+fg = int(re.search(r'^FG_Y = (\d+)', des, re.M).group(1))
+etq = re.search(r'def cap_novela.*?box_text\(d, \(W / 2, (\d+)\).*?F\("black", (\d+)\).*?pad=\((\d+), (\d+)\)', src, re.S)
+print(json.dumps({'lug': {k: {str(n): v for n, v in d.items()} for k, d in lug.items()}, 'cab_p': cab_p, 'cab_v': cab_v, 'fg': fg,
+  'etq': [int(x) for x in etq.groups()]}))
+`;
+  const g = JSON.parse(cp.execFileSync('python3', ['-c', py], { encoding: 'utf8', cwd: c.RAIZ }));
+  // queixo no desenho (desenho.py → sprite: cabeça (230,230)-(970,1240) num quadro de 1200, encolhido para 560;
+  // boneco do "você": (230,120)-(570,470) num quadro de 800, encolhido para 400)
+  const QUEIXO_P = 1240 * 560 / 1200, QUEIXO_V = 470 * 400 / 800;
+  const EMPURRA = 1.05;   // a câmera chega até 5% mais perto no close
+  const problemas = [];
+  for (const [plano, porN] of Object.entries(g.lug)) for (const [n, [esc, hy, xs]] of Object.entries(porN)) {
+    const casos = [['adulto', hy, esc, QUEIXO_P - g.cab_p[1]], ['criança', hy + 70 * esc, esc * 0.84, QUEIXO_P - g.cab_p[1]],
+      ['você', hy, esc * 1.5, QUEIXO_V - g.cab_v[1]]];
+    for (const [quem, y, k, abaixo] of casos) {
+      const queixo = y + abaixo * k * EMPURRA;
+      if (queixo >= g.fg) problemas.push(plano + ' com ' + n + ' (' + quem + '): queixo em ' + Math.round(queixo) + ', faixa começa em ' + g.fg);
+    }
+  }
+  assert.deepStrictEqual(problemas, []);
+  // a etiqueta (centro, tamanho da letra, folga) começa abaixo de FG_Y
+  const [yEtq, letra, , folga] = g.etq;
+  assert.ok(yEtq - letra * 0.75 - folga > g.fg, 'etiqueta começa em ' + (yEtq - letra * 0.75 - folga) + ', acima da faixa (' + g.fg + ')');
+});
+
+// ------------------------------------------------------------------ balança: duração máxima (12/12/2026)
+// E261210-2 saiu com 70 s e E261211-2 com 73 s, com o máximo de 50: a estimativa achava 44 e 51 s.
+const roteiroBalancaDe = (palavrasPorParte) => {
+  const fala = n => Array.from({ length: n }, (_, i) => 'palavra' + i).join(' ');
+  const [g, f, a, b, v] = palavrasPorParte;
+  return { formato: 'balanca', gancho_fala: fala(g), pergunta_curta: 'Foi certo?', fechamento_fala: fala(v - 4) + ' Comenta sim ou não.',
+    cenas: [{ papel: 'fato', fala: fala(f), noticia: 1 }, { papel: 'a', fala: fala(a), tela: 'x', noticia: 1 }, { papel: 'b', fala: fala(b), tela: 'y', noticia: 1 }] };
+};
+t('balança: a estimativa usa a velocidade medida das vozes e barra o texto que não cabe em 50 s', () => {
+  const max = cfgReal.duracao_max_seg;
+  assert.strictEqual(cfgReal.formato, 'balanca');
+  assert.ok(max <= 50, 'o máximo do canal é 50 s');
+  const teto = r.palavrasQueCabem(max, r.PALAVRAS_POR_SEG_BALANCA);
+  // o texto do E261210-2 (105 palavras) agora é barrado, com o número de palavras a tirar
+  const longo = roteiroBalancaDe([12, 32, 23, 24, 14]);
+  assert.ok(r.estimarDuracao(longo) > max, 'estimado: ' + r.estimarDuracao(longo));
+  const alerta = r.travas(longo, [], cfgReal).find(m => /duração estimada/.test(m));
+  assert.ok(alerta && /tire \d+/.test(alerta), alerta);
+  // o que o pedido à IA manda (até o teto de palavras) cabe
+  const certo = roteiroBalancaDe([12, 17, 17, 17, 12]);
+  assert.ok(r.palavras([certo.gancho_fala, ...certo.cenas.map(c => c.fala), certo.fechamento_fala].join(' ')) <= teto);
+  assert.ok(r.estimarDuracao(certo) <= max, 'estimado: ' + r.estimarDuracao(certo));
+  assert.ok(!r.travas(certo, [], cfgReal).some(m => /duração/.test(m)));
+  // o pedido à IA leva o teto de palavras (o {PALAVRAS} é trocado pelo número)
+  assert.ok(require('./prompts').ROTEIRO_BALANCA.includes('{PALAVRAS}'));
+});
+
+t('balança: narração acima do máximo é acelerada (até 20%) e o que ainda passa volta para a IA encurtar', () => {
+  const max = cfgReal.duracao_max_seg;
+  assert.strictEqual(vz.fatorAceleracao(45, max, 1.2, 0.3), 1, 'dentro do máximo: não mexe');
+  for (const total of [50, 52, 55, 59]) {
+    const f = vz.fatorAceleracao(total, max, 1.2, 0.3);
+    assert.ok(f > 1 && f <= 1.2, total + ' s → fator ' + f);
+    assert.ok(total / f <= max, total + ' s acelerado para ' + (total / f).toFixed(1) + ' s passa de ' + max);
+  }
+  assert.strictEqual(vz.fatorAceleracao(70, max, 1.2, 0.3), 1.2, 'nunca mais que 20% (a voz fica estranha)');
+  // o que nem acelerando cabe: o editor refaz com o texto mais curto (gravar o mesmo texto não resolve)
+  assert.strictEqual(pr.cortePercentual(48, max), 0);
+  assert.strictEqual(pr.cortePercentual(55, max), 20);
+  assert.strictEqual(pr.cortePercentual(73, max), 40, 'no máximo 40% de uma vez');
+  const rv = require('./revisor');
+  const sozinho = Object.assign({}, cfgReal, { revisor: 'sozinho' });
+  const pauta = Object.assign(pautaTeste(), { vence_em: '2099-01-01T00:00:00Z' });
+  assert.strictEqual(rv.decidirVideo(pauta, { checagem: { problemas: ['longo demais: 70.3 s'], duracao: 70.3 } }, sozinho).acao, 'refazer');
+});
+
+t('balança: um vídeo acima do máximo é barrado na checagem técnica (folga de ' + cfgReal.duracao_folga_seg + ' s)', () => {
+  const temFF = require('child_process').spawnSync('ffmpeg', ['-version']).status === 0;
+  const max = cfgReal.duracao_max_seg, folga = cfgReal.duracao_folga_seg;
+  assert.ok(Number.isFinite(folga) && folga <= 1, 'o E Você? não aceita mais 5 s além do máximo');
+  if (!temFF) { console.log('   (sem FFmpeg aqui: a parte com vídeo de verdade roda só onde ele existe)'); return; }
+  const { execFileSync } = require('child_process');
+  const vd = require('./video');
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'evoce-dur-'));
+  const fazer = (seg) => {
+    const arq = path.join(pasta, seg + '.mp4');
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=' + v.LARGURA + 'x' + v.ALTURA + ':r=1:d=' + seg,
+      '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', String(seg), '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', arq]);
+    return arq;
+  };
+  assert.deepStrictEqual(vd.conferir(fazer(max - 2), cfgReal).problemas, []);
+  const longo = vd.conferir(fazer(max + folga + 1.5), cfgReal);
+  assert.ok(longo.problemas.some(m => /longo demais/.test(m)), 'passou do máximo e não foi barrado: ' + longo.duracao + ' s');
+  // a narração acelerada cabe mesmo (atempo de verdade) e os silêncios compridos do Gemini são encurtados
+  const voz = path.join(pasta, 'voz.wav');
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono:d=3', '-f', 'lavfi', '-i', 'sine=f=300:r=24000:d=' + (max - 4),
+    '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono:d=6', '-filter_complex', '[0][1][2]concat=n=3:v=0:a=1', voz]);
+  const dur = a => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', a], { encoding: 'utf8' }));
+  const aparado = vz.apararSilencios(voz);
+  assert.ok(dur(voz) - dur(aparado) > 7, 'silêncio do começo e do fim: ' + dur(voz) + ' → ' + dur(aparado) + ' s');
+  const total = dur(voz);   // 3 + 46 + 6 = 55 s: passa de 50
+  const f = vz.fatorAceleracao(total, max, 1.2, 0.3);
+  const [rapido] = vz.acelerar([{ destino: voz, duracao: total }], f);
+  assert.ok(dur(rapido.destino) <= max, 'acelerada ainda passa: ' + dur(rapido.destino) + ' s');
+});
+
 t('agente revisor assiste o vídeo: imagem ruim → troca; ainda ruim → fica de fora; sem conseguir assistir → aprova com aviso', () => {
   const rv = require('./revisor');
   const sozinho = Object.assign({}, cfg, { revisor: 'sozinho' });
@@ -1436,6 +1618,10 @@ import('../cloudflare/largada.mjs').then(L => {
 }).then(() => {
   return testesBancoHistorias();
 }).then(() => {
+  return testeFormatoDebate();
+}).then(() => {
+  return testeCartaoBalanca();
+}).then(() => {
   console.log('\n' + n + ' testes passaram.');
 }).catch(e => { console.error(e); process.exit(1); });
 
@@ -1521,6 +1707,43 @@ function testesBalanca() {
     // pelo htmlAnimado (o caminho da filmagem) também chega à página da balança
     assert.ok(v.htmlAnimado({ tipo: 'gancho', duracao: 5, legendas: leg, dados: dados('') }).includes('bz-perg'));
   });
+  t('balança: nada fica parado mais de ' + require('./balanca').MAX_PARADO + ' s (cartão de 27 s sem dado, fato com 1 marco)', () => {
+    // as partes de verdade do E261210-2 (medidas no vídeo): fato 20 s com 1 marco; quem critica 27,3 s SEM dado
+    const bz = require('./balanca');
+    const an = require('./animacao');
+    const parte = (fala, dur) => [{ inicio: 0, fim: dur, palavras: an.palavrasComTempo(fala, 0, dur) }];
+    const casos = [
+      ['fato', 20, { marcos: [{ data: '09/12', texto: 'Envio direto ao STF', quando: 'Supremo' }], fonte: 'Agência Brasil',
+        fala: 'Delegados da Polícia Federal enviaram diretamente ao Supremo Tribunal Federal relatórios com indícios de crimes envolvendo ministros da corte. O material agora será avaliado para eventual encaminhamento à Procuradoria Geral da República.' }],
+      ['b', 27.3, { tela: 'Relatórios deviam ser só *descritivos*', fonte: 'Direção-geral da Polícia Federal',
+        fala: 'Quem critica a iniciativa aponta que os documentos deveriam ter sido refeitos de forma estritamente descritiva e sem conter qualquer tipo de contexto criminal.' }],
+      ['a', 22.5, { tela: 'Regra com horário e acompanhante', destaque: '5h-23h59', quando_valor: 'cinco', rotulo_valor: 'Horário permitido', fonte: 'Deputado relator',
+        fala: 'Quem defende afirma que a permissão vale apenas das cinco da manhã até meia noite com acompanhante. O deputado relator diz que a medida garante segurança e reforça a formação.' }],
+      ['fato', 16.3, { marcos: [{ data: '09/12', texto: 'Comissão aprova', quando: 'aprovou' }, { data: 'Plenário', texto: 'Votação pendente', quando: 'xyz' }], fonte: 'Agência Câmara',
+        fala: 'A Câmara dos Deputados aprovou um projeto que autoriza jovens de dezesseis anos a dirigirem acompanhados. A proposta ainda precisa passar pelo Plenário e pelo Senado para virar lei.' }],
+      ['gancho', 11.2, { tela: 'Liberar a CNH aos 16 é *certo*?', fala: 'Jovens de dezesseis anos poderão dirigir com acompanhante. Foi a decisão certa? Escolhe um lado e fica até o fim.' }],
+      ['fechamento', 7.1, { fala: 'Agora é com você. Liberar a CNH aos dezesseis anos é certo? Comenta sim ou não.' }],
+    ];
+    for (const [papel, dur, d] of casos) {
+      const cena = { tipo: ['gancho', 'fechamento'].includes(papel) ? papel : 'cena', duracao: dur, legendas: parte(d.fala, dur), dados: Object.assign({ papel }, d) };
+      const ag = bz.agendaBalanca(cena, papel);
+      const parado = bz.maiorParado(ag, dur);
+      assert.ok(parado <= bz.MAX_PARADO + 0.01, papel + ' de ' + dur + ' s ficou ' + parado.toFixed(1) + ' s parado');
+      if (papel === 'b') assert.ok(ag.fonte > 3 && ag.extras.length >= 4, 'lado sem dado (1 frase só): a fonte entra depois e a balança balança nos trechos vazios');
+      if (papel === 'a') assert.strictEqual(ag.batidas.length, 1, 'a 2ª frase faz a balança reagir');
+      if (papel === 'a') assert.ok(ag.valor > 2 && ag.fonte > ag.valor, 'o dado entra quando a voz diz "cinco"; a fonte, depois');
+      if (papel === 'fato') {
+        assert.ok(ag.marcos.every(t => t > 0.5), 'marco não entra antes da fala');
+        assert.ok(ag.fonte > dur / 2, 'a fonte do fato entra no fim, não aos 0,8 s');
+      }
+      // a página leva a agenda e mostra a fonte do cartão só quando chega a hora
+      const h = bz.htmlBalanca(Object.assign({}, cena, { dados: Object.assign({ formato: 'balanca', pergunta_curta: 'Foi certo?', duracaoVideo: 70 }, cena.dados) }));
+      assert.ok(h.includes('"ag":{') && h.includes('"movimentos":['), papel);
+    }
+    // a regra que tapa os buracos: 20 s sem nada viram movimentos a cada 4 s no máximo
+    assert.deepStrictEqual(bz.preencher([], 20), [4, 8, 12, 16]);
+    assert.deepStrictEqual(bz.preencher([0, 3, 6], 8), []);
+  });
   t('balança: legenda da rede sem "imagens ilustrativas" (o vídeo não tem foto)', () => {
     const p = pautaTeste();
     const ig = r.legendaRede(Object.assign({}, p, { roteiro: Object.assign({}, p.roteiro, { formato: 'balanca' }) }), 'instagram');
@@ -1530,6 +1753,80 @@ function testesBalanca() {
 
 // 04/12/2026: se a filmagem animada falha (cena que não fica pronta, Chrome que não abre), o erro VOLTA para a produção,
 // que monta com as telas paradas. Antes, a queixa do FFmpeg estourava solta e derrubava o robô (sem plano B).
+// ------------------------------------------------------------------ balança: nada em cima de nada no cartão (17/12/2026)
+// Auditoria: "Fonte: Deputado relator" em cima de "acompanhados" (E261211-2, ~38 s): o argumento tinha 3 linhas e o rótulo
+// do dado 2, e a fonte ficava presa no pé do cartão. Abre o cartão no Chrome (o mesmo da filmagem) e mede cada texto.
+// ------------------------------------------------------------------ debate sempre na balança (17/12/2026)
+// Auditoria: E261209-1 saiu no formato antigo (tela roxa quase vazia): foi feito às 01h16 de 09/12 e a balança só entrou no
+// robô às 08h00. Duas barreiras: a trava do roteiro (o editor manda reescrever) e a produção (reescreve antes de gravar).
+async function testeFormatoDebate() {
+  const pr = require('./producao');
+  const antigo = () => JSON.parse(JSON.stringify(require('../pautas/E261209-1.json')));
+  const balancaReal = require('../pautas/E261211-2.json').roteiro;
+  // 1. a trava do roteiro aponta o formato antigo; roteiro na balança, história e debate da semana não
+  assert.ok(r.travas(antigo().roteiro, [], cfgReal).some(m => /formato antigo/.test(m)));
+  assert.ok(!r.travas(balancaReal, [], cfgReal).some(m => /formato antigo/.test(m)));
+  assert.strictEqual(r.foraDoFormato(Object.assign({}, antigo().roteiro, { semana: true }), cfgReal), false);
+  assert.strictEqual(r.foraDoFormato(antigo().roteiro, Object.assign({}, cfgReal, { formato: 'classico' })), false, 'com formato: classico no config, o antigo vale');
+  // 2. a produção reescreve antes de gravar (nunca grava no formato antigo)
+  const chamadas = [];
+  const m = { salvar: p => chamadas.push('salvou ' + p.id), avisar: async t => chamadas.push('avisou'),
+    refazer: async (cfg, p) => { chamadas.push('reescreveu'); p.roteiro = JSON.parse(JSON.stringify(balancaReal)); } };
+  const p1 = antigo();
+  assert.strictEqual(await pr.garantirFormato(cfgReal, p1, m), true);
+  assert.strictEqual(p1.roteiro.formato, 'balanca');
+  assert.deepStrictEqual(chamadas, ['reescreveu', 'salvou E261209-1', 'avisou']);
+  // reescreveu e continuou no antigo: para com erro (avisa no Telegram) em vez de gravar
+  await assert.rejects(pr.garantirFormato(cfgReal, antigo(), Object.assign({}, m, { refazer: async () => {} })), /continua fora do formato/);
+  // já na balança, ou história: não mexe
+  chamadas.length = 0;
+  assert.strictEqual(await pr.garantirFormato(cfgReal, { id: 'X', roteiro: balancaReal }, m), false);
+  assert.strictEqual(await pr.garantirFormato(cfgReal, { id: 'H', tipo: 'historia', roteiro: { template: 'quem_esta_errado' } }, m), false);
+  assert.deepStrictEqual(chamadas, []);
+  n++; console.log('✅ balança: debate fora do formato é barrado no roteiro e reescrito antes de gravar (o E261209-1 não sairia mais)');
+}
+
+async function testeCartaoBalanca() {
+  let nav;
+  try { nav = await v.abrirNavegador(); } catch (e) { console.log('   (sem Chrome aqui: o cartão da balança é conferido no GitHub)'); return; }
+  const bz = require('./balanca'), an = require('./animacao');
+  const fala = 'Quem defende afirma que a permissão vale apenas das cinco da manhã até meia noite com acompanhante. O deputado relator diz que a medida garante segurança.';
+  const casos = [
+    // o caso real do E261211-2
+    { tela: 'Garante segurança com supervisão no trânsito', destaque: '5h-23h59', rotulo_valor: 'Horário permitido para os jovens acompanhados', fonte: 'Deputado relator' },
+    // o pior caso que o código deixa passar: argumento de 60 letras, valor de 12, rótulo de 70 e fonte de 50
+    { tela: 'Argumento comprido demais que ocupa três linhas inteiras no ca', destaque: 'R$ 1.234 mil', rotulo_valor: 'Rótulo do valor bem comprido explicando de onde veio esse número aqui',
+      fonte: 'Levantamento da Confederação Nacional dos Municíp' },
+    // lado sem dado
+    { tela: 'Argumento comprido demais que ocupa três linhas inteiras no ca', destaque: '', rotulo_valor: '', fonte: 'Direção-geral da Polícia Federal' },
+  ];
+  try {
+    for (const [i, x] of casos.entries()) {
+      const cena = { tipo: 'cena', duracao: 22, inicioGlobal: 20, legendas: [{ inicio: 0, fim: 22, palavras: an.palavrasComTempo(fala, 0, 22) }],
+        dados: Object.assign({ formato: 'balanca', papel: i === 2 ? 'b' : 'a', pergunta_curta: 'Liberar CNH aos 16 é certo?', duracaoVideo: 60, quando_valor: 'cinco' }, x) };
+      const p = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
+      await p.setContent(bz.htmlBalanca(cena));
+      await p.waitForFunction(() => document.body.dataset.pronto === '1', null, { timeout: 15000 });
+      await p.evaluate(() => window.setT(21));   // fim da parte: tudo já entrou
+      const caixas = await p.evaluate(() => ['.bz-card .bz-pill', '.bz-arg', '#val', '#vrot', '.bz-cfonte'].map(s => {
+        const el = document.querySelector(s); if (!el) return null;
+        // a caixa de verdade do texto (sem a animação de entrada)
+        const r = el.getBoundingClientRect(), t = getComputedStyle(el).transform;
+        const dy = t && t !== 'none' ? new DOMMatrix(t).m42 : 0;
+        return { s, top: r.top - dy, bottom: r.bottom - dy };
+      }).filter(Boolean).concat([(() => { const r = document.querySelector('#card').getBoundingClientRect(); return { s: '#card', top: r.top, bottom: r.bottom }; })()]));
+      await p.close();
+      const card = caixas.pop();
+      for (let a = 0; a < caixas.length; a++) {
+        assert.ok(caixas[a].bottom <= card.bottom - 20 + 0.5, 'caso ' + (i + 1) + ': ' + caixas[a].s + ' sai do cartão (' + Math.round(caixas[a].bottom) + ' > ' + (card.bottom - 20) + ')');
+        for (let b = a + 1; b < caixas.length; b++)
+          assert.ok(caixas[a].bottom <= caixas[b].top + 0.5, 'caso ' + (i + 1) + ': ' + caixas[a].s + ' (até ' + Math.round(caixas[a].bottom) + ') em cima de ' + caixas[b].s + ' (de ' + Math.round(caixas[b].top) + ')');
+      }
+    }
+    n++; console.log('✅ balança: no cartão de cada lado nada fica em cima de nada (argumento de 3 linhas, rótulo de 2, fonte comprida)');
+  } finally { await nav.close(); }
+}
+
 async function filmagemComDefeito() {
   const anim = require('./animacao');
   const cena = { tipo: 'gancho', duracao: 1, legendas: [], fotos: [], dados: { tela: 'x' }, inicioGlobal: 0 };

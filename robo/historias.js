@@ -115,7 +115,7 @@ pergunta: E aí, você sai do carro ou fica? Comenta.
 POR QUE É BOM: situação concreta (hora, lugar, detalhe), tensão que sobe a cada cena, duas pessoas puxando para lados
 opostos, e as duas escolhas têm um risco real. (No seu roteiro, sem nome de lugar real.)`,
   na_minha_cidade: `EXEMPLO (só o nível; NÃO copie o tema): criança biel narra, pai e garcom aparecem, cenário restaurante.
-Na minha cidade, quem não paga os dez por cento do garçom tem que lavar a louça.
+Serviço ruim, e ainda paga os dez por cento? Na minha cidade, quem não paga os dez por cento do garçom tem que lavar a louça.
 É lei. Todo restaurante tem uma pia do lado do caixa, com avental pendurado e tudo.
 Meu pai é o maior defensor dessa lei. Ele diz que garçom trabalha em pé o dia inteiro, e que dez por cento é o mínimo.
 Só que ontem, a comida do meu pai chegou fria. E o suco veio quente. E o garçom esqueceu a gente por quarenta minutos.
@@ -124,7 +124,7 @@ Ele dobrou a manga da camisa e foi lavar a louça. Quarenta e três pratos.
 Ele disse que preferia lavar prato do que pagar por um serviço que não existiu.
 fato_real: Aqui no mundo de verdade é diferente: segundo o Procon, os dez por cento não são obrigatórios.
 pergunta: E aí, isso é justo? Se o atendimento foi ruim, você paga os dez por cento, ou não paga? Comenta aí.
-POR QUE É BOM: regra absurda dita na 1ª frase; o defensor da regra é quem é testado por ela; detalhes engraçados e
+POR QUE É BOM: o dilema é a 1ª coisa que se ouve (em 2 segundos); a regra absurda vem logo em seguida; o defensor da regra é quem é testado por ela; detalhes engraçados e
 concretos (43 pratos); o fato real é sobre o MESMO tema e tem a instituição que diz.`,
   sou_obrigado: `EXEMPLO (só o nível; NÃO copie o tema): "FAROL ALTO NA ESQUERDA" / "SAI OU SEGURA?", cenário pista, sem elenco.
 Você tá na faixa da esquerda, cravado nos oitenta, que é o limite da pista. [destaque: NO LIMITE]
@@ -273,7 +273,9 @@ const INSTRUCAO_LEI = 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tu
 // O que a IA recebe: o template da vez, o catálogo, a premissa do banco (se houver) e os assuntos que já saíram
 function pedidoDaHistoria(template, usados = [], ideia = null) {
   const t = CAT.templates[template];
-  return ['TEMPLATE: ' + t.nome + ' (id ' + template + ')', 'COMO É: ' + t.como, '', EXEMPLOS[template], '',
+  return ['TEMPLATE: ' + t.nome + ' (id ' + template + ')', 'COMO É: ' + t.como,
+    ...(t.abertura ? ['ABERTURA (obrigatório, conferido pelo código): ' + t.abertura + ' A pergunta termina em até ' + (t.abertura_palavras || 6) + ' palavras.'] : []),
+    '', EXEMPLOS[template], '',
     'CATÁLOGO', 'Personagens (id: como é):', ...PERSONAGENS.map(p => '- ' + p + ': ' + CAT.personagens[p].descricao),
     'Cenários (id: o que é):', ...CENARIOS.map(x => '- ' + x + ': ' + CAT.cenarios[x]),
     'Expressões: ' + CAT.expressoes.join(', '),
@@ -301,6 +303,13 @@ function cortarNaPalavra(t, max) {
   if (t.length <= max) return t;
   const parte = t.slice(0, max + 1).replace(/\s+\S*$/, '').trim();
   return parte || t.slice(0, max);
+}
+// Abertura com o dilema primeiro (17/12/2026, auditoria item 7; puro, testável): a 1ª fala termina uma PERGUNTA em até
+// "max" palavras. Ex.: "Serviço ruim, e ainda paga os dez por cento?" passa; "Na minha cidade, se você..." não.
+function dilemaNoComeco(texto, max) {
+  const ps = String(texto || '').trim().split(/\s+/).filter(Boolean);
+  const i = ps.findIndex(p => /\?["'”»)]*$/.test(p));
+  return i >= 0 && i < max;
 }
 // ultima = última tentativa: aceita até o máximo de verdade (duracao_max_seg), sem a folga de 5 s (06/12: barrou uma de 92 s)
 function validarHistoria(k, template, cfg, { ultima = false } = {}) {
@@ -354,6 +363,13 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
   if (k.fato_real && limpa(k.fato_real.texto)) k.fato_real = { texto: limpa(k.fato_real.texto), tela: limpa(k.fato_real.tela).slice(0, 70), busca: limpa(k.fato_real.busca) || limpa(k.fato_real.texto) };
   else delete k.fato_real;
   if (template === 'na_minha_cidade' && !k.fato_real) problemas.push('o "Na minha cidade" precisa do fato_real');
+  // o dilema nos 2 primeiros segundos (regra em catalogo.json → templates.<id>.abertura); na última tentativa sai como veio
+  const tpl = CAT.templates[template] || {};
+  if (tpl.abertura && !ultima) {
+    const primeira = (k.cenas.find(x => x.tipo !== 'cartela') || {}).texto || '';
+    if (!dilemaNoComeco(primeira, tpl.abertura_palavras || 6))
+      problemas.push('a abertura tem de começar pelo dilema, em forma de pergunta de até ' + (tpl.abertura_palavras || 6) + ' palavras (veio: "' + primeira.slice(0, 60) + '"). ' + tpl.abertura);
+  }
   // "Sou obrigado?": a lei é o coração do vídeo. Sem ela inteira, volta para a IA. Nos outros templates, não existe.
   if (template === 'sou_obrigado') {
     delete k.fato_real;
@@ -620,6 +636,29 @@ async function gravarVozes(falas, cfg, pasta, motores) {
   return { vozes: await montar('kokoro'), motor: 'Kokoro' + (falhas.length ? ' (reserva: ' + falhas.join('; ').slice(0, 160) + ')' : '') };
 }
 
+// ------------------------------------------------------------------ volume (12/12/2026)
+// Auditoria: as histórias saíam com -18 a -21 LUFS e os debates com -14 a -15 (o render.py não acertava o volume).
+// Depois de pronto, o som passa pelo loudnorm do FFmpeg em 2 passadas (mede, depois aplica): -14 LUFS, pico até -1,5 dB.
+// A imagem não é refeita (só copiada); o som sai em estéreo, como o do debate.
+const VOLUME = { I: -14, TP: -1.5, LRA: 11 };
+function medirVolume(arquivo) {
+  const r = require('child_process').spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', arquivo, '-vn', '-af',
+    'loudnorm=I=' + VOLUME.I + ':TP=' + VOLUME.TP + ':LRA=' + VOLUME.LRA + ':print_format=json', '-f', 'null', '-'], { encoding: 'utf8' });
+  const m = String(r.stderr || '').match(/\{[^{}]*"input_i"[^{}]*\}/);
+  if (!m) throw new Error('não deu para medir o volume: ' + String(r.stderr || '').slice(-200));
+  return JSON.parse(m[0]);
+}
+function normalizarVolume(mp4) {
+  const m = medirVolume(mp4);
+  const tmp = mp4.replace(/\.mp4$/, '-volume.mp4');
+  const filtro = 'loudnorm=I=' + VOLUME.I + ':TP=' + VOLUME.TP + ':LRA=' + VOLUME.LRA + ':measured_I=' + m.input_i + ':measured_TP=' + m.input_tp +
+    ':measured_LRA=' + m.input_lra + ':measured_thresh=' + m.input_thresh + ':offset=' + m.target_offset + ':linear=true';
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', mp4, '-map', '0:v', '-map', '0:a', '-c:v', 'copy', '-af', filtro,
+    '-ar', '44100', '-ac', '2', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', tmp]);
+  fs.renameSync(tmp, mp4);
+  return { antes: Number(m.input_i), alvo: VOLUME.I };
+}
+
 async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   const roteiro = path.join(pasta, 'roteiro.json');
   fs.writeFileSync(roteiro, JSON.stringify(pauta.roteiro));
@@ -635,8 +674,10 @@ async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   const saida = execFileSync(py, args,
     { encoding: 'utf8', env: Object.assign({}, process.env, { HISTORIAS_CACHE: path.join(pasta, 'cache') }), maxBuffer: 20 * 1024 * 1024, timeout: 30 * 60000 });
   c.log(saida.trim().split('\n').slice(-2).join(' | '));
+  const vol = normalizarVolume(destino);
+  c.log('volume: ' + vol.antes.toFixed(1) + ' LUFS → ' + vol.alvo + ' LUFS');
   const h = cfgHist(cfg);
-  const checagem = require('./video').conferir(destino, Object.assign({}, cfg, { duracao_min_seg: h.duracao_min_seg, duracao_max_seg: h.duracao_max_seg }));
+  const checagem = require('./video').conferir(destino, Object.assign({}, cfg, { duracao_min_seg: h.duracao_min_seg, duracao_max_seg: h.duracao_max_seg, duracao_folga_seg: 5 }));
   return { mp4: destino, segs: [], frases: [], prompts: [], imagens: [], semFoto: 0, voz: motor, trilha: null,
     animado: true, falhaAnimacao: '', checagem };
 }
@@ -720,6 +761,6 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
+module.exports = { normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
-  cortarNaPalavra, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, audioDemais };
+  cortarNaPalavra, dilemaNoComeco, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, audioDemais };

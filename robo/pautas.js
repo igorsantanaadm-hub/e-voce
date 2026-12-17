@@ -248,7 +248,9 @@ async function escreverBalanca(cfg, noticias, edicao, extra) {
     titulo: S, descricao: S, pergunta: S, hashtags: { type: 'ARRAY', items: S },
   }, required: ['noticia', 'gancho_fala', 'gancho_tela', 'pergunta_curta', 'fato', 'lado_a', 'lado_b', 'voto_fala', 'titulo', 'descricao', 'pergunta', 'hashtags'] };
   const pedido = 'DEBATE DO DIA de ' + c.dataBR(edicao ? new Date(edicao.publicar_em) : new Date()) + '\n\n' + blocoNoticias(noticias) + (extra ? '\n\n' + extra : '');
-  const sistema = P.ROTEIRO_BALANCA.replace('{MIN}', cfg.duracao_min_seg || 30).replace('{MAX}', cfg.duracao_max_seg || 50);
+  const max = cfg.duracao_max_seg || 50;
+  const sistema = P.ROTEIRO_BALANCA.replace('{MIN}', cfg.duracao_min_seg || 30).replace('{MAX}', max)
+    .replace('{PALAVRAS}', r.palavrasQueCabem(max, r.PALAVRAS_POR_SEG_BALANCA));
   return arrumarRoteiroBalanca(await s.gemini(cfg, sistema, pedido, schema, 0.6, 'Roteiro'), noticias);
 }
 

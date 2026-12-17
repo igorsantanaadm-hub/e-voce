@@ -98,6 +98,26 @@
 - A Central (só lê) passa a avisar antes de faltar vídeo. Novo `robo/cotas.js` (igual no Sabia, Giro 60, VARzeiro e E Você?): conta imagens da conta dividida da Cloudflare (CF_ACCOUNT_ID) (58 neurons por imagem, 10 mil/dia), Gemini texto e voz, Groq, Tavily e Pixabay, e anota `esgotada_em` quando o serviço diz que a cota do dia/mês acabou. As vozes das histórias (modelos TTS só delas) entram na mesma linha "Voz (Gemini TTS)".
 - `producao`: vídeo montado zera `falhas_seguidas`; cada produção que falha soma. Grava sozinho no fim de cada rodada; o `git add ... dados` que já existe leva o arquivo junto. Formato: `central/docs/formatos.md` → "Vigia de riscos".
 - "conta" é um apelido (serviço + 6 letras embaralhadas da chave, ex.: `gemini-3fa9c1`), nunca a chave: chave igual em robôs diferentes = mesmo apelido = a Central mostra a cota dividida. 100 testes.
+
+## 12/12/2026 — balança acima de 50 s (auditoria, item 1)
+- E261210-2 (70 s) e E261211-2 (73 s): a estimativa usava 2,5 palavras/s, mas as 3 vozes da balança dão ~2 (medido pela troca de tela). E o Gemini às vezes devolve silêncio comprido: "quem critica" do E261210-2 ocupou 27 s para 24 palavras, e refazer o mesmo texto deu 64→73 s e 75→70 s. A trava só avisava e o editor aprovava "ficou assim".
+- Agora: estimativa da balança a 2 palavras/s; o pedido à IA leva o teto de palavras (97 para 50 s) e falas menores (fato e lados ~18 a 24, fim até 14); passou, o alerta diz quantas tirar.
+- Produção: silêncio comprido do Gemini é encurtado (`apararSilencios`, só na balança); narração acima do máximo sai até 20% mais rápida (`atempo`, não afina). Checagem com folga de 1 s (`duracao_folga_seg`; histórias seguem com 5); vídeo longo → o editor manda a IA encurtar o texto antes de refazer (fica o antigo se o novo trouxer problema de conteúdo).
+- 3 testes novos (103): estimativa, aceleração e checagem com vídeo de verdade (FFmpeg) — falham se a duração passar do máximo.
+
+## 12/12/2026 — balança sem tela parada (auditoria, item 2)
+- Tudo entrava no 1º segundo de cada parte: o cartão de quem critica do E261210-2 (sem dado) ficou ~25 s igual e "O fato" do E261211-2 ficou vazio depois dos 6 s.
+- Agora `agendaBalanca` marca antes, pela fala, quando cada coisa entra: o dado na palavra falada, a fonte do cartão sozinha depois, o marca-texto do argumento no meio da fala, a balança reagindo a cada frase, cada marco do fato na sua palavra (sem a palavra, espalhado) e aceso enquanto é falado, a fonte do fato no fim.
+- Trecho de mais de 4 s sem nada novo ganha um balanço da balança (ou um pulso na pergunta). Teste com as partes reais do E261210-2/E261211-2 falha se algo ficar parado mais de 4 s. 104 testes; quadros conferidos no Chrome.
+
+## 12/12/2026 — volume das histórias (auditoria, item 3)
+- As histórias saíam em mono, baixas e às vezes estouradas: E261205-1 −20,4 LUFS, E261207-2 −18,8, E261211-1 −15,3 com pico de +4 dBFS (o `render.py` não acerta o volume; o debate passa pelo loudnorm do `video.js`).
+- Agora `normalizarVolume` (historias.js) roda depois do `render.py`: loudnorm em 2 passadas (mede e aplica), −14 LUFS, pico até −1,5 dB, som em estéreo; a imagem só é copiada (~5 s a mais).
+- Na E261211-1 de verdade: −15,3 → −14,4 LUFS, pico +4,0 → −3,1 dBFS. Teste com história de mentira (mono, baixa, pico estourado) medida com ebur128 exige −15 a −13 e pico até −1. 105 testes.
+
+## 12/12/2026 — etiqueta do nome em cima do rosto (auditoria, item 4)
+- Era do código antigo: a E261205-1 (05/12) tinha "LU"/"RAFA" na boca e nos óculos; a correção de 09/12 (pessoas acima de FG_Y, etiqueta e legenda na faixa do pé) já resolvia. Conferido desenhando de novo a mesma E261205-1 com o código de hoje (vozes de mentira): a etiqueta fica no móvel, abaixo de todos os rostos.
+- Teste novo (só Python, sem desenhar): lê `LUGARES`, cabeças e `FG_Y` e confere que nenhum queixo (adulto, criança, "você", câmera 5% mais perto) chega à faixa da etiqueta. Código da história não mudou. 106 testes.
 ## 14/12/2026 — rodadas congelando no npm: dependências pelo cache e vigia na pauta e na história [motor]
 - Igual ao VARzeiro: as rodadas travadas (17 desde 04/12) pararam todas em `npm ci` ou `npm test`; o servidor do GitHub congela, o limite de 5 min do passo não age e não sobra log.
 - `node_modules` no cache do GitHub (`actions/cache`, chave = `package-lock.json`); `npm ci` só se o cache faltar; testes com `node robo/teste.js`; sai o `cache: npm`.
@@ -131,8 +151,32 @@
 - `balanca.js` ganhou opções só do vídeo da semana (abertura sem SIM/NÃO, rótulo "DEBATE N" na pergunta fixa, linha "Comenta 2 + SIM ou NÃO"); o debate do dia não muda. Voz: 3 pedidos (um por voz), `blocos_por_voz: 0`.
 - Envio direto pela API do YouTube (`youtube_envio.js`, `ferramentas/youtube-autorizar.js`), trava de canal "e voce" sem contar acento. +6 testes (113). Seleção com as pautas reais em 16/12: 6 debates (10 a 15/12). Falta: criar os 3 segredos do YouTube e rodar um teste no GitHub.
 
+## 17/12/2026 — opções do voto cortadas (auditoria, item 5)
+- "ENTREGAR PRO MOT", "POSTAR NA INTERN", "DINHEIRO DE VOLT" (05 e 07/12) eram de antes do limite de 24 letras (09/12), que já tinha teste no texto da IA. Faltava conferir o DESENHO.
+- `historias/teste_voto.py` desenha a tela final de cada modelo (incluindo "Sou obrigado?" e o pior caso de 24 letras) e exige o texto inteiro, em até 2 linhas, dentro do cartão; roda pelo npm test quando o Pillow existe (workflows que desenham histórias).
+- Achou uma brecha: palavra muito comprida ("DESCONSTITUCIONALIZAÇÃO") passava da borda mesmo na menor letra. Agora `caber` continua diminuindo a letra (até 30) sem nunca partir a palavra. 120 testes.
+
+## 17/12/2026 — texto sobreposto no cartão da balança (auditoria, item 6)
+- E261211-2 (~38 s): "Fonte: Deputado relator" em cima de "acompanhados". O argumento real tinha 3 linhas e o rótulo do dado 2, e a fonte ficava presa no pé do cartão (`position:absolute`). Reproduzido no Chrome com o texto real.
+- Agora o cartão é uma coluna: a fonte vem depois do rótulo, no pé só se sobrar espaço; se não couber tudo, as letras do argumento, do valor e do rótulo diminuem juntas (até 60%) antes do 1º quadro.
+- Teste no Chrome (o mesmo da filmagem; pulado se não houver): caso real, pior caso permitido (60/12/70/50 letras) e lado sem dado; falha se um texto encostar em outro ou sair do cartão (com o código antigo, falha no caso real). 121 testes.
+
+## 17/12/2026 — abertura do "Na minha cidade" com o dilema primeiro (auditoria, item 7)
+- E261207-2 e E261211-1 abriam com "Na minha cidade," e o dilema só ficava claro depois de 5 s. Agora a 1ª frase falada é o dilema em pergunta, em até 6 palavras (~2 s), e só depois vem "Na minha cidade, ...".
+- A regra mora em `catalogo.json → templates.na_minha_cidade.abertura` (texto a decidir com o Igor: é só trocar ali) e `abertura_palavras`; entra no pedido à IA e o código confere (`dilemaNoComeco`): fora da regra volta para a IA; na última tentativa sai como veio (a história tem de sair). O exemplo do prompt também abre com o dilema.
+- Teste com a E261211-1 de verdade (barrada) e a mesma com o dilema na frente (passa). 122 testes.
+
+## 17/12/2026 — debate sempre no formato balança (auditoria, item 8)
+- Causa do E261209-1 no formato antigo: a pauta foi feita às 01h16 de 09/12 e o código da balança só entrou na main às 08h00 (o diário diz 08/12). Hoje todo caminho que escreve debate (giro, repescagem, encomenda, ajuste, semana) já usa a balança.
+- Duas barreiras para não repetir: `travas` aponta "formato antigo" (o editor manda reescrever, e a reescrita sai no formato do config) e a produção (`garantirFormato`) reescreve antes de gravar; se continuar antigo, para com erro e avisa, nunca grava. Histórias e semana ficam de fora; com `formato: classico` no config, o antigo volta a valer.
+- Teste com o roteiro do E261209-1. Os testes do motor passam a dizer `formato: 'classico'` (os exemplos deles são do formato de giro). 123 testes.
 ## 17/12/2026 — história do dia sem sair desde 15/12 (reserva, fila e travamento)
 - 16/12: as 4 rodadas da história foram canceladas na fila comum `giro-dados` (o GitHub guarda só 1 rodada esperando; cada "Cliques" novo derrubava a história). 17/12: rodada manual travou 25 min em "Recuperar as dependências" (o vigia não roda no botão) e a das 11h07 falhou com o Gemini sobrecarregado (503).
 - Reserva: `historias.modelo` e `modelo_reserva` eram o MESMO (gemini-3.6-flash), então a "reserva" batia no mesmo modelo. `cfgModeloHistoria`: a reserva da história é sempre outro modelo (cai no `modelo` de todo dia). `servicos.js` não repete modelo igual. +1 teste (114).
 - `historias.yml`: fila própria (`historia-do-dia`); cache com limite de 3 min (travou → segue e instala pelo curl); "Salvar" tenta o push 4 vezes e, se o conflito for só no `dados/cotas.json`, fica a versão do GitHub.
 - Pendente (Igor): `GROQ_API_KEY` continua vazio; sem ele, se os 2 modelos do Google caírem, a história não sai.
+
+## 17/12/2026 — vídeos de teste na branch e balança recalibrada (auditoria, verificação)
+- História de teste (`historia_teste.yml`): 52,8 s, Gemini, volume −19,0 → −14 LUFS. No GitHub os testes do voto (Pillow) e do cartão (Chrome) rodaram de verdade. 124 testes.
+- Debate de teste (E261211-2, modo teste): a voz gravou 123 palavras em 81,3 s (1,5/s) mesmo com os silêncios encurtados; acelerado 20% saiu com 67,8 s. A conta de 2 palavras/s era otimista. O Igor escolheu texto mais curto: 1,6 palavra/s, teto de 77 palavras em 50 s (fato e lados ~14 a 17, fim até 12, abertura ideal 12 a 14).
+- Cuidado: a produção divide a fila `giro-dados` com o robô; o GitHub só deixa 1 rodada esperando, então um teste disparado com outra na fila derruba uma das duas. Só disparar teste com a fila vazia. As 2 primeiras tentativas do teste caíram assim (vigia e fila), sem erro do código.
