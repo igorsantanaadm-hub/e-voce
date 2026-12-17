@@ -160,6 +160,61 @@ def cena_fato(f):
         if f.get("fonte"): txt(d, (W / 2, 1150), "Fonte: " + f["fonte"], F("bold", 44), (200, 210, 240), maxw=940)
     return sc
 
+# ------------------------------------------------------------------ "Sou obrigado? É multa?" (15/12/2026)
+# Base: @organize.io. Trânsito = pista vista de CIMA, à noite, com o SEU carro (azul) e o outro (vermelho). Sem gente.
+AZUL_CARRO, VERMELHO_CARRO = (40, 110, 230), (220, 50, 50)
+def cena_pista(c, tpl, n):
+    """n = quantas cenas de pista já vieram antes: os carros mudam de lugar a cada cena (atrás, colado, do lado)."""
+    jeito = n % 3
+    def sc(img, d, t, T, gt):
+        CUR["quem"] = None
+        pista_quadro(img, d, gt * 260)                       # as faixas correm: o carro está andando
+        x0, x1 = PISTA_X; esq, dir_ = x0 + (x1 - x0) * 0.25, x0 + (x1 - x0) * 0.75
+        voce = carro_de_cima(AZUL_CARRO)
+        balanco = 6 * math.sin(gt * 3.1)
+        img.paste(voce, (int(esq - voce.width / 2 + balanco), 560), voce)
+        box_text(d, (int(esq + balanco), 600), "VOCÊ", F("black", 40), BLACK, YEL, pad=(16, 6), r=10)   # a etiqueta do seu carro
+        if jeito == 0:   # o outro chega por trás, na mesma faixa
+            y = int(1350 - 380 * ease(t / max(T, 0.1)))
+            outro = carro_de_cima(VERMELHO_CARRO, farol_alto=False); img.paste(outro, (int(esq - outro.width / 2), y), outro)
+        elif jeito == 1:  # colado e piscando o farol alto
+            pisca = int(gt * 2.5) % 2 == 0
+            outro = carro_de_cima(VERMELHO_CARRO, farol_alto=pisca); img.paste(outro, (int(esq - outro.width / 2 - balanco), 930), outro)
+        else:            # do lado, na faixa da direita
+            outro = carro_de_cima(VERMELHO_CARRO); img.paste(outro, (int(dir_ - outro.width / 2), int(820 + 40 * math.sin(gt * 1.3))), outro)
+        destaque(img, c, tpl, gt)
+    return sc
+
+def cena_lei(lei):
+    """O cartão da lei: código e artigo, o que diz, e a pena num carimbo vermelho (entra quando a voz chega nela)."""
+    def sc(img, d, t, T, gt):
+        CUR["quem"] = None
+        img.paste(grad((24, 30, 58), (8, 10, 22))); d = ImageDraw.Draw(img)
+        k = ease(t / 0.4)
+        box_text(d, (W / 2, 300), "O QUE DIZ A LEI", F("black", 62), BLACK, YEL)
+        # o cartão
+        y0 = int(400 + (1 - k) * 80)
+        d.rounded_rectangle((70, y0 + 14, W - 50, y0 + 620 + 14), 40, fill=(4, 4, 10))
+        d.rounded_rectangle((60, y0, W - 60, y0 + 620), 40, fill=(250, 250, 252), outline=WHITE, width=6)
+        d.rounded_rectangle((60, y0, W - 60, y0 + 130), 40, fill=(32, 44, 92)); d.rectangle((60, y0 + 90, W - 60, y0 + 130), fill=(32, 44, 92))
+        txt(d, (W / 2, y0 + 66), lei.get("codigo", "").upper(), fit(lei.get("codigo", "").upper(), "black", 64, 900), WHITE)
+        art = lei.get("artigo", "").upper()
+        txt(d, (W / 2, y0 + 220), art, fit(art, "black", 92, 900), (32, 44, 92))
+        f, t2 = caber(lei.get("resumo", ""), 860, 300, linhas=4, maior=68, menor=44)
+        d.multiline_text((W / 2, y0 + 430), t2, font=f, fill=INK, anchor="mm", align="center", spacing=10)
+        # a pena entra depois de ~45% da fala (é quando a voz chega nela)
+        kp = ease((t - T * 0.45) / 0.35)
+        if kp > 0 and lei.get("pena"):     # carimbo vermelho, em até 2 linhas, que "bate" na tela ("R$" nunca longe do valor)
+            fp, tp = caber(lei["pena"].upper().replace("R$ ", "R$¤"), 860, 220, linhas=2, maior=88, menor=52)
+            tp = tp.replace("¤", " ")
+            z = 1.25 - 0.25 * kp; cy = y0 + 800
+            hw, hh = 470 * z, 130 * z
+            d.rounded_rectangle((W / 2 - hw + 10, cy - hh + 12, W / 2 + hw + 10, cy + hh + 12), 26, fill=(60, 0, 8))
+            d.rounded_rectangle((W / 2 - hw, cy - hh, W / 2 + hw, cy + hh), 26, fill=RED, outline=WHITE, width=6)
+            d.multiline_text((W / 2, cy), tp, font=F("black", int(fp.size * z)), fill=WHITE, anchor="mm", align="center", spacing=8)
+        if lei.get("fonte"): txt(d, (W / 2, y0 + 1010), "Fonte: " + lei["fonte"], F("bold", 42), (190, 200, 235), maxw=940)
+    return sc
+
 # ------------------------------------------------------------------ tela final do voto (09/12/2026: no estilo do debate)
 def caber(texto, larg, alt, linhas=2, maior=120, menor=54):
     """Maior fonte em que o texto cabe INTEIRO em até `linhas` linhas (nunca corta palavra)."""
@@ -241,8 +296,8 @@ def cap_voce(destaques):
 def cap_tito(d, words, gt):
     legenda_tito(d, words, destaque_ate=1 if words and words[0].lower() in ("na", "no", "meu", "minha", "ele", "ela", "o", "a", "e", "só", "aqui") else 0, y=1600)
 
-def selo_ficcao(d):
-    box_text(d, (W - 190, 1860), "HISTÓRIA FICTÍCIA", F("bold", 30), WHITE, (0, 0, 0), pad=(14, 6), r=8)
+def selo_ficcao(d, texto="HISTÓRIA FICTÍCIA"):
+    box_text(d, (W - 40 - F("bold", 30).getlength(texto) / 2, 1860), texto, F("bold", 30), WHITE, (0, 0, 0), pad=(14, 6), r=8)
 
 def overlay_de(k):
     tpl = k["template"]
@@ -257,7 +312,7 @@ def overlay_de(k):
             txt(d, (W / 2, 330), capa, fit(capa, "black", 140, 1000), WHITE, stroke=12, sf=INK)
             if k.get("capa_caixa"):
                 cx = k["capa_caixa"].upper(); box_text(d, (W / 2, 490), cx, fit(cx, "black", 72, 900), BLACK, YEL)
-        selo_ficcao(d)
+        selo_ficcao(d, "SITUAÇÃO FICTÍCIA · LEI REAL" if tpl == "sou_obrigado" else "HISTÓRIA FICTÍCIA")
     return ov
 
 # ------------------------------------------------------------------ direção (o CÓDIGO decide o plano)
@@ -265,7 +320,7 @@ def voz_de(quem, k):
     """Quem fala este trecho. "chave" é o nome da voz no catálogo (personagem, "narrador" ou "narrador_voce"):
     o robo/historias.js grava as vozes por chave (Gemini ou Kokoro); voice/rate/pitch são da voz do Edge."""
     if quem in P: chave = quem
-    elif k["template"] == "e_se_fosse_voce": chave = "narrador_voce"
+    elif k["template"] in ("e_se_fosse_voce", "sou_obrigado"): chave = "narrador_voce"
     elif k["template"] == "na_minha_cidade" and k.get("elenco"): chave = k["elenco"][0]["personagem"]   # a criança narra
     else: chave = "narrador"
     v = P.get(chave) or CAT[chave]
@@ -293,7 +348,7 @@ def dirigir(k):
         if c.get("plano") == "objeto" and c.get("objeto") not in objetos: c["plano"] = "dupla"; c.pop("objeto", None)
     if not any(c.get("plano") == "objeto" for c in cenas):
         for i, c in enumerate(cenas):
-            if i == 0 or c["tipo"] == "cartela": continue
+            if i == 0 or c["tipo"] == "cartela" or c.get("cenario") == "pista": continue
             ob = objeto_do_texto(c.get("texto", ""))
             if ob and (c["tipo"] == "narracao" or tpl != "quem_esta_errado"):
                 c["plano"] = "objeto"; c["objeto"] = ob; break
@@ -331,7 +386,7 @@ def dirigir(k):
 
 def segmentos(k):
     dirigir(k)
-    tpl = k["template"]; segs = []; ultimo_cenario = None
+    tpl = k["template"]; segs = []; ultimo_cenario = None; n_pista = 0
     narrador = k["elenco"][0]["personagem"] if tpl == "na_minha_cidade" and k.get("elenco") else None
     for i, c in enumerate(k["cenas"]):
         ultimo_cenario = c.get("cenario") or ultimo_cenario
@@ -342,12 +397,16 @@ def segmentos(k):
             continue
         quem = c.get("quem") if c["tipo"] == "fala" else None
         falante = quem or narrador   # a criança narradora mexe a boca quando aparece
-        if c.get("plano") == "objeto": cena = cena_objeto(c, falante, tpl)
-        else: cena = cena_pessoas(c, falante, tpl, voce=(tpl == "e_se_fosse_voce" and c.get("voce", True)))
+        if c.get("cenario") == "pista": cena = cena_pista(c, tpl, n_pista); n_pista += 1
+        elif c.get("plano") == "objeto": cena = cena_objeto(c, falante, tpl)
+        else: cena = cena_pessoas(c, falante, tpl, voce=(tpl in ("e_se_fosse_voce", "sou_obrigado") and c.get("voce", True)))
         segs.append(dict(say=c["texto"], scene=cena, pad=0.1, sfx=sfx, **voz_de(quem, k)))
     f = k.get("fato_real")
     if f and f.get("texto"):
         segs.append(dict(say=f["texto"], scene=cena_fato(f), sfx=[("whoosh", 0)], **voz_de(None, k)))
+    lei = k.get("lei")
+    if lei and lei.get("texto"):
+        segs.append(dict(say=lei["texto"], scene=cena_lei(lei), sfx=[("dun", 0.05)], **voz_de(None, k)))
     pf = k["pergunta"]
     segs.append(dict(say=pf["fala"], scene=cena_voto(k), sfx=[("pop", 0.3), ("pop", 0.6), ("pop", 0.9)],
                      **(voz_de(None, k) if tpl != "quem_esta_errado" else dict(voice=CAT["narrador"]["voz"], rate=CAT["narrador"]["rate"], pitch=CAT["narrador"]["pitch"], chave="narrador"))))

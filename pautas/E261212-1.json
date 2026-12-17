@@ -1,0 +1,402 @@
+{
+  "id": "E261212-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Quem está errado na briga pela chave do carro da empresa?",
+  "template": "quem_esta_errado",
+  "criada_em": "2026-12-12T06:05:36.339Z",
+  "status": "video_aprovado",
+  "aprovada_em": "2026-12-12T06:05:36.339Z",
+  "producao_pedida": "2026-12-12T06:05:36.339Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-12T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-12T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Quem está errado na briga pela chave do carro da empresa?",
+    "capa": "A CHAVE DO CARRO",
+    "elenco": [
+      {
+        "personagem": "lu",
+        "nome": "Lu"
+      },
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "chefe",
+        "nome": "Chefe"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "fala",
+        "texto": "Você pegou a chave do carro da empresa sem me avisar, Marcos! Isso é irresponsabilidade.",
+        "quem": "lu",
+        "cenario": "escritorio",
+        "presentes": [
+          "lu",
+          "marcos"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "desconfiado"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Eu precisei levar o contrato urgente pro cliente, Lu! Você não estava na sua mesa.",
+        "quem": "marcos",
+        "cenario": "escritorio",
+        "presentes": [
+          "lu",
+          "marcos"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Não importa! A regra do escritório é clara: a chave fica comigo e precisa assinar o livro!",
+        "quem": "lu",
+        "cenario": "escritorio",
+        "presentes": [
+          "lu",
+          "marcos"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          }
+        ],
+        "plano": "objeto",
+        "objeto": "chave"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Que gritaria é essa na recepção? O cliente lá fora está ouvindo tudo!",
+        "quem": "chefe",
+        "cenario": "escritorio",
+        "presentes": [
+          "lu",
+          "marcos",
+          "chefe"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "surpreso"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "surpreso"
+          },
+          {
+            "personagem": "chefe",
+            "expressao": "bravo"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Seu Chefe, o Marcos pegou a chave da minha gaveta sem autorização nenhuma.",
+        "quem": "lu",
+        "cenario": "escritorio",
+        "presentes": [
+          "lu",
+          "marcos",
+          "chefe"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "chefe",
+            "expressao": "bravo"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Eu só agilizei o trabalho! Se esperasse ela voltar do almoço, perderíamos a venda.",
+        "quem": "marcos",
+        "cenario": "escritorio",
+        "presentes": [
+          "lu",
+          "marcos",
+          "chefe"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "chefe",
+            "expressao": "desconfiado"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Lu cuida da frota, mas Marcos tinha meta.",
+        "cenario": "escritorio",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto",
+        "destaque": "REGRAS X METAS"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Regras existem para ser seguidas, Marcos. Mas pelo menos você fechou o contrato?",
+        "quem": "chefe",
+        "cenario": "escritorio",
+        "presentes": [
+          "lu",
+          "marcos",
+          "chefe"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "neutro"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "triste"
+          },
+          {
+            "personagem": "chefe",
+            "expressao": "desconfiado"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Não fechei! O carro parou na avenida porque estava totalmente sem gasolina!",
+        "quem": "marcos",
+        "cenario": "escritorio",
+        "presentes": [
+          "lu",
+          "marcos",
+          "chefe"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "surpreso"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "chefe",
+            "expressao": "surpreso"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Só que tinha um detalhe...",
+        "cenario": "escritorio",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto",
+        "destaque": "UM DETALHE..."
+      },
+      {
+        "tipo": "fala",
+        "texto": "E sabe quem usou o carro ontem à noite e largou na reserva? O senhor, Chefe!",
+        "quem": "lu",
+        "cenario": "escritorio",
+        "presentes": [
+          "lu",
+          "marcos",
+          "chefe"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "surpreso"
+          },
+          {
+            "personagem": "chefe",
+            "expressao": "triste"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Quem está errado? Comenta, e não vale mentir.",
+        "cenario": "escritorio",
+        "presentes": [
+          "lu",
+          "marcos",
+          "chefe"
+        ],
+        "expressoes": [
+          {
+            "personagem": "lu",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "marcos",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "chefe",
+            "expressao": "triste"
+          }
+        ],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "Quem está errado? Comenta, e não vale mentir.",
+      "opcoes": [
+        "Lu",
+        "Marcos",
+        "Chefe"
+      ]
+    },
+    "descricao": "Marcos pegou a chave sem avisar para atender um cliente, mas a história tomou um rumo inesperado.",
+    "hashtags": [
+      "debates",
+      "trabalho",
+      "historias",
+      "cotidiano"
+    ],
+    "capa_caixa": "QUEM TÁ ERRADO?",
+    "template": "quem_esta_errado",
+    "gancho_fala": "Você pegou a chave do carro da empresa sem me avisar, Marcos! Isso é irresponsabilidade.",
+    "duracao_estimada": 59
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-12T06:05:36.339Z",
+      "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-12T06:09:05.116Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-12T06:09:05.118Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-12T06:09:05.120Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-12T06:09:21.354Z",
+      "acao": "agendado para 2026-12-12T15:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-12T06:09:23.439Z",
+      "acao": "youtube agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-12T06:09:23.905Z",
+      "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-12T15:01:38.802Z",
+      "acao": "publicado no instagram"
+    },
+    {
+      "ts": "2026-12-12T15:01:50.829Z",
+      "acao": "publicado no facebook"
+    }
+  ],
+  "video": {
+    "produzido_em": "2026-12-12T06:09:05.116Z",
+    "duracao": 60.666667,
+    "tamanho_mb": 3.6,
+    "file_id": "BAACAgEAAxkDAAOFaxzlAAHmxJC2ehJBzk9_1E8rusdsAAJ-CQACgUjoREaA9_lQUQJJPQQ",
+    "telegram_msg": 133,
+    "prompts": [],
+    "minutos_producao": 1.1,
+    "voz": "Gemini (gemini-3.8-flash-tts, 4 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-12T06:09:05.118Z"
+  },
+  "mensagens": [
+    133
+  ],
+  "buffer_auto": {
+    "youtube": {
+      "id": "6b1ce513bc9ba00e324d12ee",
+      "quando": "2026-12-12T15:00:00.000Z",
+      "conta": "E Você?",
+      "criado_em": "2026-12-12T06:09:23.439Z"
+    },
+    "tiktok": {
+      "id": "6b1ce513f30f22d706ac5124",
+      "quando": "2026-12-12T15:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-12T06:09:23.905Z"
+    }
+  },
+  "redes": {
+    "instagram": {
+      "id": "18148993261595496",
+      "permalink": "https://www.instagram.com/reel/Dg2k6ZczXiO/",
+      "quando": "2026-12-12T15:01:33+0000"
+    },
+    "facebook": {
+      "id": "1130336049871866",
+      "permalink": "https://www.facebook.com/reel/1130336049871866/",
+      "quando": "2026-12-12T15:01:50.829Z"
+    }
+  }
+}

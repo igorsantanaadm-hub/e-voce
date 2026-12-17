@@ -28,7 +28,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
 
       - name: Preparar o Python
         uses: actions/setup-python@v5
@@ -41,14 +40,21 @@ jobs:
           path: .kokoro
           key: kokoro-v1.0-fp32
 
+      - name: Recuperar as dependências guardadas (sem npm)
+        # 14/12/2026: o servidor do GitHub congelava nos passos que chamam o npm (ci/test) e a rodada ficava presa
+        # 30 min. node_modules vem do cache; sem cache, ferramentas/instalar.sh (curl, sem npm).
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
       - name: Instalar FFmpeg, dependências e a voz (Kokoro)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          bash ferramentas/instalar.sh || npm ci --no-audit --no-fund || npm install --no-audit --no-fund
           pip install --quiet kokoro-onnx soundfile
 
       - name: Testar as regras (se falhar, o robô não roda)
-        run: npm test
+        run: node robo/teste.js
 
       - name: Gerar e mandar as amostras
         env:

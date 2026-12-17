@@ -36,8 +36,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-      - run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: Recuperar as dependências guardadas (sem npm)
+        # 14/12/2026: o servidor do GitHub congelava nos passos que chamam o npm (ci/test) e a rodada ficava presa
+        # 30 min. node_modules vem do cache; sem cache, ferramentas/instalar.sh (curl, sem npm).
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
+      - run: bash ferramentas/instalar.sh || npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 
       - name: Conferir os segredos
         run: |

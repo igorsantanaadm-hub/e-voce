@@ -1,0 +1,357 @@
+{
+  "id": "E261213-2",
+  "criada_em": "2026-12-13T08:08:36.220Z",
+  "status": "video_aprovado",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-13T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-14T08:08:36.220Z",
+  "tema": "Proposta de redução da maioridade penal em votação no Congresso",
+  "noticias": [
+    {
+      "manchete": "Redução da maioridade penal: Entenda a proposta em votação no Congresso",
+      "veiculo": "Estadão",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNS0Q3M2ZSZy12OHFaSTVzLTUzeW82ZXhCX2NLbWdmaXRUOFpnV3h4Mi05N3ZkMkxIMWo4aHNETUl6emdJdHowVWRjcU4xZGxQbFZmak5ReW1yYmdFVV9OQTBDZzFZeHRZSUJzRjQ2S041MzA2Ump0dmRjUGUzTEtnRkNLc3cxZTRWdHAxenNOU1NqV3NBUnBtZ3g4aFpjU19XaDVQM1dkbWFBVGIzUVMzcms1LVZtV1ljclBDaEI0RzE5WExHX0EyRXJpc3hwSkJR?oc=5",
+      "assunto": "Proposta de redução da maioridade penal em votação no Congresso",
+      "editoria": "segurança",
+      "nota": 10,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "Comissão especial da Câmara dos Deputados aprovou o parecer à PEC que reduz a maioridade penal de 18 para 16 anos para todos os crimes.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "migalhas.com.br",
+              "Estadão"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A aprovação na comissão especial ocorreu por 22 votos a 7.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "migalhas.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O parecer aprovado é de autoria do deputado Mendonça Filho.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "migalhas.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "Comissão especial da Câmara dos Deputados aprovou o parecer do deputado Mendonça Filho à PEC que reduz a maioridade penal de 18 para 16 anos para todos os crimes, segundo o portal Migalhas.",
+        "ressalvas": "O texto ainda precisa passar por dois turnos de votação em cada Casa do Congresso Nacional, exigindo o apoio de três quintos dos membros.",
+        "lados": "As matérias detalham a tramitação legislativa e indicam resistência de partidos como o PT contra a proposta, sem registrar contra-argumentos detalhados nas poucas informações disponíveis.",
+        "lado_a": {
+          "quem": "deputados favoráveis e membros da comissão especial",
+          "argumento": "Aprovação de medida para responsabilização criminal a partir dos 16 anos para todos os crimes.",
+          "dado": "22 votos a 7 na comissão especial",
+          "fontes": [
+            1
+          ]
+        },
+        "lado_b": {
+          "quem": "bancada do PT",
+          "argumento": "Tentativa de evitar a votação e oposição à redução da maioridade penal.",
+          "dado": "",
+          "fontes": [
+            4,
+            5
+          ]
+        },
+        "data_do_fato": "08/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está confirmado por matéria detalhada e o tema é recente.",
+        "ajustes": [
+          "rebaixei \"A aprovação na comissão especial ocorreu por 22 vo…\" (só 1 veículo independente, sem fonte oficial)",
+          "rebaixei \"O parecer aprovado é de autoria do deputado Mendon…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Redução da maioridade penal: entenda o que está em jogo - Migalhas",
+          "url": "https://www.migalhas.com.br/quentes/470128/reducao-da-maioridade-penal-entenda-o-que-esta-em-jogo",
+          "dominio": "migalhas.com.br",
+          "data": "Wed, 09 Dec 2026 12:23:00 GMT",
+          "trecho": "Redução da maioridade penal: entenda o que está em jogo Essa diferenciação, incorporada à legislação penal brasileira em 1940 e elevada à condição de norma constitucional em 1988, voltou ao centro das discussões no Congresso Nacional. Nesta terça-feira, 8, comissão especial da Câmara dos Deputados aprovou, por 22 votos a 7, o parecer do deputado Mendonça Filho à PEC 32/15, que reduz a maioridade penal de 18 para 16 anos para todos os crimes. [...] O substitutivo aprovado pela comissão especial reúne disposições de três propostas de emenda à Constituição: as PECs 32/15, 8/26 e 9/26. Diferentemente de iniciativas anteriores, que restringiam a redução da maioridade penal a determinadas infrações, o texto aprovado estabelece a imputabilidade a partir dos 16 anos para todos os crimes. [...] A aprovação pela comissão especial, contudo, não altera imediatamente a legislação vigente. Nos termos ",
+          "completo": "Redução da maioridade penal: entenda o que está em jogo Proposta de redução para 16 anos reacende debate sobre os limites constitucionais da responsabilização criminal de adolescentes. Da Redação quarta-feira, 9 de dezembro de 2026 Atualizado às 09:26 Aos 16 anos, um brasileiro pode votar, trabalhar, casar-se mediante autorização legal e, em determinadas circunstâncias, adquirir plena capacidade civil por meio da emancipação. Caso pratique uma conduta definida como crime, contudo, estará sujeito a um regime de responsabilização distinto daquele aplicado aos adultos. Essa diferenciação, incorporada à legislação penal brasileira em 1940 e elevada à condição de norma constitucional em 1988, voltou ao centro das discussões no Congresso Nacional. Nesta terça-feira, 8, comissão especial da Câmara dos Deputados aprovou, por 22 votos a 7, o parecer do deputado Mendonça Filho à PEC 32/15, que reduz a maioridade penal de 18 para 16 anos para todos os crimes. A proposta reacende um debate que atravessa décadas no país e envolve questões que extrapolam a política criminal: a proteção constitucional de crianças e adolescentes, a proporcionalidade das sanções, os direitos das vítimas, a efetividade das medidas socioeducativas e a capacidade do Estado de implementar um novo modelo de responsabilização. Afinal, por que a legislação brasileira estabeleceu os 18 anos como marco da imputabilidade penal? Como os adolescentes respondem atualmente por seus atos? A Constituição permite a alteração dessa idade? E o que revelam os dados oficiais sobre o sistema socioeducativo brasileiro? Neste especial, Migalhas reúne os principais aspectos jurídicos, históricos e sociais que permeiam a discussão. (Imagem: Ronny Santos/Folhapress) O que está em discussão no Congresso? O substitutivo aprovado pela comissão especial reúne disposições de três propostas de emenda à Constituição: as PECs 32/15, 8/26 e 9/26. Diferentemente de iniciativas anteriores, que restringiam a redução da maioridade penal a determinadas infrações, o texto aprovado estabelece a imputabilidade a partir dos 16 anos para todos os crimes. Conforme a proposta, jovens de 16 e 17 anos condenados à prisão deverão cumprir pena em estabelecimentos distintos daqueles destinados aos adultos. As penas poderão ser inferiores às aplicadas aos maiores de 18 anos, enquanto os critérios de reincidência e prescrição penal serão os mesmos. A implementação exigirá adaptações na infraestrutura da União, dos Estados e do Distrito Federal. O relatório também prevê o reforço financeiro do Fundo Nacional de Segurança Pública e do Funpen - Fundo Penitenciário Nacional, com recursos adicionais estimados em R$ 9,6 bilhões até 2029. O texto prevê, ainda, a edição de legislação que discipline as particularidades do novo regime de responsabilização, em até seis meses após a eventual promulgação da emenda constitucional. A aprovação pela comissão especial, contudo, não altera imediatamente a legislação vigente. Nos termos do art. 60 da Constituição Federal, uma PEC deve ser aprovada em dois turnos de votação em cada Casa do Congresso Nacional, com o apoio de três quintos de seus respectivos membros. São necessários, portanto, pelo menos 308 votos na Câmara dos Deputados e 49 no Senado Federal, em cada turno. Diferentemente dos projetos de lei, as emendas constitucionais não estão sujeitas à sanção ou ao veto presidencial. Por que a maioridade penal é de 18 anos no Brasil? A definição de uma idade mínima para a responsabilização penal sofreu diversas alterações ao longo da história brasileira. O Código Criminal do Império, de 1830, estabelecia que os menores de 14 anos não seriam considerados criminosos. A legislação, entretanto, admitia que fossem recolhidos a casas de correção caso ficasse demonstrado que haviam agido com discernimento, observado o limite de idade então previsto. Com a Proclamação da República, o Código Penal de 1890 modificou esse critério. Os menores de nove anos eram considerados inimputáveis, enquanto a responsabilização daqueles com mais de nove e menos de 14 anos dependia da avaliação de sua capacidade de discernimento. A lei 4.242/21 representou uma mudança nessa sistemática, afastando a submissão dos menores de 14 anos a processos penais. Posteriormente, o decreto 17.943-A/27 instituiu o primeiro Código de Menores brasileiro, consolidando um tratamento jurídico específico para essa parcela da população. Foi com o Código Penal de 1940, instituído pelo decreto-lei 2.848, de 7 de dezembro daquele ano, que se estabeleceu a inimputabilidade penal dos menores de 18 anos. O dispositivo constava originalmente do art. 23 do Código e foi mantido na reforma da Parte Geral, promovida pela lei 7.209/84, passando a integrar o atual art. 27. A exposição de motivos da reforma de 1984 evidencia que a manutenção desse limite foi uma escolha de política criminal. À época, o legislador considerou que o enfrentamento da criminalidade juvenil exigia tratamento diferenciado, voltado à formação e",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Redução da maioridade penal: Entenda a proposta em votação no Congresso",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNS0Q3M2ZSZy12OHFaSTVzLTUzeW82ZXhCX2NLbWdmaXRUOFpnV3h4Mi05N3ZkMkxIMWo4aHNETUl6emdJdHowVWRjcU4xZGxQbFZmak5ReW1yYmdFVV9OQTBDZzFZeHRZSUJzRjQ2S041MzA2Ump0dmRjUGUzTEtnRkNLc3cxZTRWdHAxenNOU1NqV3NBUnBtZ3g4aFpjU19XaDVQM1dkbWFBVGIzUVMzcms1LVZtV1ljclBDaEI0RzE5WExHX0EyRXJpc3hwSkJR?oc=5",
+          "dominio": "estadao.com.br",
+          "data": "2026-12-12",
+          "trecho": "Redução da maioridade penal: Entenda a proposta em votação no Congresso",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 3,
+          "titulo": "Ministros avaliam que debate sobre maioridade penal deve chegar ao STF",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOcVRIUFpZeFFBbDRrcVV6MWlDMjFWUHdfcENnbnM5c0EzSk45ZF9iaEVSM0hHNFlaRHMtUlJnaW5mRlE1aVNtWkFabHo0MEpvVlpia3ppYURuUlE3MllvbEt2dVNpZjI1Yk1kTXdqYXhjNE4zYklkUWVhX3RNZktSWmpuY2FnSUxGeE5ncVpwRXNta0dHOTBqUThiQnJQU1o2UVhlekdRSmhKeHg0b3Y2MDJFeWdPTE82c3NqTjA0VHk5TUnSAdIBQVVfeXFMUG5pbGVfVWRRdm84VkRsRWRPbGJnRzJRTGJjNFVBVDczRUxqX0VZNWNtNEc1WXVzeU1MSE5pSHVrWlN4TXptUjRfRzVyWkJoeE9HN0hpcjJvbWJlekZUdXFMSnlFcXR3a0JCdXZiM09nS0NvTHlXeHhCUXo2NHQ3TnYzTEJBVzc2a01fSi15V29aN0hYaVFBYzREZ0FTeWhqS09fWnByTFNndm5hdlF5SGozOHpKaHVsR3RRUG5WYjFzdGxaWWwxeDd5R3NEYl8wME9B?oc=5",
+          "dominio": "g1.globo.com",
+          "data": "2026-12-13",
+          "trecho": "Ministros avaliam que debate sobre maioridade penal deve chegar ao STF",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Governo evita pautar redução da maioridade penal; PT se mantém contra",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPUUxxaVNZYUpqRk1VakxUR2NjSDQ3ZlkxakNWNEo2bmU2MGZ4eGJ0czQycUFxYW43eU5wWElWd2ptTWFIc29pUkk5bWJQZ1lPMW1FanNEcTFHQ0duOERyaHFtQnNEVlZDZ3dUZGszbEdIYUxBNDQ3WnI1Mld6T0FyaTNmaVRVeW9ZYlIzdnpNZXNJaUJUUlkzanR4SjdFdnhsNDdGMkVveXlPRzlfOUltOW9uVkNIWnlWbjZ0NHg2TXVnQ0RDUkc4NA?oc=5",
+          "dominio": "cnnbrasil.com.br",
+          "data": "2026-12-12",
+          "trecho": "Governo evita pautar redução da maioridade penal; PT se mantém contra",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Bancada do PT tentará evitar votação da redução da maioridade penal na Câmara",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQTA4UlVDay1jWkhGamxJaHpjWThTMGt6YzJGZ0hqSWgydDBESk9pUDRja1dnQTUwWlNid05QN3JGS1M3aE1FME5tb3RUbVplY0hURmdmS1JPQ28xcHdOaW9MVjN6Ulp4eVVCSlg1czhmOEdLWDIzZHQxSW02V1A0b3VzMW9mVVItd0RFV2xuQ2Z3STloazV4eWs0bEdKWnJmakJNN3E3Sksxd00?oc=5",
+          "dominio": "portalcorreio.com.br",
+          "data": "2026-12-13",
+          "trecho": "Bancada do PT tentará evitar votação da redução da maioridade penal na Câmara",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "A maioridade penal pode cair para dezesseis anos. Foi a decisão certa?",
+    "gancho_tela": "Maioridade penal pode cair para *dezesseis* anos?",
+    "pergunta_curta": "Maioridade penal para 16 anos?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "segurança",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "Uma comissão especial da Câmara aprovou a proposta que reduz a maioridade penal para dezesseis anos em todos os crimes. O texto ainda precisa passar por dois turnos de votação no Congresso.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Migalhas",
+        "marcos": [
+          {
+            "data": "08/12/2026",
+            "texto": "Comissão aprova PEC",
+            "quando": "comissão"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "segurança",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta a necessidade de maior responsabilização criminal para adolescentes a partir de dezesseis anos. Segundo o resultado oficial, o placar na comissão foi de vinte e dois votos a sete.",
+        "tela": "Maior responsabilização criminal a partir dos dezesseis anos",
+        "destaque": "22 a 7",
+        "rotulo_valor": "votos na comissão especial da Câmara",
+        "quando_valor": "vinte",
+        "fonte_tela": "Comissão especial"
+      },
+      {
+        "noticia": 1,
+        "editoria": "segurança",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta forte resistência à proposta e tenta evitar a votação no plenário. Segundo parlamentares contrários, a medida enfrenta oposição da bancada e exige ampla discussão no Congresso.",
+        "tela": "Oposição à redução da maioridade penal",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Bancada do PT"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Maioridade penal para dezesseis anos é justa? Comenta sim ou não.",
+    "fechamento_tela": "Maioridade penal para 16 anos?",
+    "serie": "Debate do dia",
+    "titulo": "Redução da maioridade penal para 16 anos | E Você?",
+    "descricao": "Comissão da Câmara aprova texto que reduz a maioridade penal. O debate sobre segurança pública divide o Brasil.",
+    "pergunta": "Reduzir a maioridade penal para 16 anos é uma boa ideia? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "maioridade",
+      "penal",
+      "camara",
+      "seguranca"
+    ]
+  },
+  "duracao_estimada": 50,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-13T08:08:36.220Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-13T08:10:25.971Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-13T08:10:30.543Z",
+      "acao": "revisor: aprovar depois de 1 correção(ões)"
+    },
+    {
+      "ts": "2026-12-13T08:10:34.287Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-13T08:10:34.288Z",
+      "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-13T13:46:15.899Z",
+      "acao": "revisor: refazer vídeo (longo demais: 59.5 s)"
+    },
+    {
+      "ts": "2026-12-13T13:49:59.292Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-13T13:49:59.295Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-13T13:49:59.297Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-13T13:50:15.182Z",
+      "acao": "agendado para 2026-12-13T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-13T13:50:19.234Z",
+      "acao": "youtube agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-13T13:50:19.853Z",
+      "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-13T22:01:42.907Z",
+      "acao": "publicado no instagram"
+    },
+    {
+      "ts": "2026-12-13T22:01:51.035Z",
+      "acao": "publicado no facebook"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 1,
+    "passos": [
+      "ajustar (5 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-13T08:10:30.543Z"
+  },
+  "versao": 2,
+  "telegram_msg": 151,
+  "mensagens": [
+    151,
+    156
+  ],
+  "aprovada_em": "2026-12-13T08:10:34.287Z",
+  "producao_pedida": "2026-12-13T13:46:15.899Z",
+  "revisor_video": {
+    "refeitos": 1,
+    "motivos": [
+      "longo demais: 59.5 s"
+    ],
+    "trocas": [],
+    "sem_imagem": []
+  },
+  "video": {
+    "produzido_em": "2026-12-13T13:49:59.291Z",
+    "duracao": 74.333333,
+    "tamanho_mb": 6.9,
+    "file_id": "BAACAgEAAxkDAAOcax6ihngBmMFw27U2CAnu93xuTiIAAmsIAAJpRvlE2myu6uFuemc9BA",
+    "telegram_msg": 156,
+    "prompts": [],
+    "minutos_producao": 2.9,
+    "voz": "Gemini (Kore, Charon, Aoede)",
+    "trilha": {
+      "arquivo": "propria-documentario.mp3",
+      "id": "propria-documentario",
+      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [
+      "longo demais: 74.3 s"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-13T13:49:59.295Z"
+  },
+  "buffer_auto": {
+    "youtube": {
+      "id": "6b1ea29b4e5641fbccc6ae83",
+      "quando": "2026-12-13T22:00:00.000Z",
+      "conta": "E Você?",
+      "criado_em": "2026-12-13T13:50:19.234Z"
+    },
+    "tiktok": {
+      "id": "6b1ea29bbee0e9daaee41a2a",
+      "quando": "2026-12-13T22:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-13T13:50:19.853Z"
+    }
+  },
+  "redes": {
+    "instagram": {
+      "id": "18100835069299929",
+      "permalink": "https://www.instagram.com/reel/Dg55x2fNqd0/",
+      "quando": "2026-12-13T22:01:36+0000"
+    },
+    "facebook": {
+      "id": "1478351801054085",
+      "permalink": "https://www.facebook.com/reel/1478351801054085/",
+      "quando": "2026-12-13T22:01:51.035Z"
+    }
+  }
+}

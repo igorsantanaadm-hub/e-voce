@@ -118,3 +118,35 @@
 ## 12/12/2026 — etiqueta do nome em cima do rosto (auditoria, item 4)
 - Era do código antigo: a E261205-1 (05/12) tinha "LU"/"RAFA" na boca e nos óculos; a correção de 09/12 (pessoas acima de FG_Y, etiqueta e legenda na faixa do pé) já resolvia. Conferido desenhando de novo a mesma E261205-1 com o código de hoje (vozes de mentira): a etiqueta fica no móvel, abaixo de todos os rostos.
 - Teste novo (só Python, sem desenhar): lê `LUGARES`, cabeças e `FG_Y` e confere que nenhum queixo (adulto, criança, "você", câmera 5% mais perto) chega à faixa da etiqueta. Código da história não mudou. 106 testes.
+## 14/12/2026 — rodadas congelando no npm: dependências pelo cache e vigia na pauta e na história [motor]
+- Igual ao VARzeiro: as rodadas travadas (17 desde 04/12) pararam todas em `npm ci` ou `npm test`; o servidor do GitHub congela, o limite de 5 min do passo não age e não sobra log.
+- `node_modules` no cache do GitHub (`actions/cache`, chave = `package-lock.json`); `npm ci` só se o cache faltar; testes com `node robo/teste.js`; sai o `cache: npm`.
+- Vigia (job `vigia`, só a API do GitHub) no `pautas.yml` e no `historias.yml`: se em 6 min o passo principal não começou, chama outra rodada (`repository_dispatch` largada / historia, no máximo 2 extras) e derruba a travada. O `historias.yml` passou a atender `repository_dispatch: historia`. Não roda no botão manual. +2 testes (102).
+- Complemento (14/12): sem cache, o `npm ci` também travava (1ª rodada do teste no E Você?), e aí o cache nunca era gravado. Agora quem instala é `ferramentas/instalar.sh` (curl + tar, confere o sha512 do package-lock.json); o npm só entra se o instalador falhar.
+## 14/12/2026 — vigia também na produção e nos cliques [motor]
+- Em 14/12 a produção refeita do giro travou (máquina do GitHub perdeu contato) e o vídeo só saiu com "Re-run" à mão; o robô não chamava outra porque via a travada "rodando".
+- `producao.yml`: job `vigia` (6 min sem "Produzir o vídeo" → chama a mesma produção, mesma pauta e mesmo `teste`, com a entrada nova `tentativa`, e derruba a travada; no máximo 2 extras). `cliques.yml`: o mesmo, repetindo o tipo de chamado da Cloudflare (`telegram`/`agendada`; no horário ou no botão, `telegram`). +1 teste.
+
+## 15/12/2026 — banco de ideias das histórias
+- `historias/banco.yml` (novo): premissas escritas com antecedência, uma lista por template. No dia do template, `historias.js` pega a 1ª que ainda não saiu e manda a IA desenvolver (bloco "IDEIA DO DONO DO CANAL" no pedido); lista vazia = a IA inventa, como antes.
+- O uso fica em `dados/historias.jsonl` (campo `ideia_banco`). Conferência do código, editor e checagem do fato real não mudaram.
+- Banco inicial: 8 ideias por template, dilemas do dia a dia (melhores na análise de 10/12). +1 teste (104).
+- O banco se alimenta sozinho (`reabastecerBanco` em `historias.js`): formato com menos de `historias.banco_minimo` (3) ganha `banco_lote` (8) premissas novas em `dados/historias_banco_auto.yml`, com as histórias de mais visualizações como exemplo; o código confere antes de guardar. Falhou? A história segue. `historias/banco.yml` nunca é reescrito e sai primeiro. +1 teste (105).
+
+## 15/12/2026 — 4º formato das histórias: "Sou obrigado? É multa?"
+- Base: @organize.io (reel do farol alto: ~460x a mediana do perfil, 6,5 comentários a cada 100 curtidas). Situação comum que dá briga, em 2ª pessoa, com a dúvida na 1ª cena; a resposta é uma LEI federal no campo `lei` (código, artigo, resumo, pena, fala).
+- A lei é checada em fonte oficial/veículo reconhecido (`checarLei`) ANTES de aprovar; não confirmou = volta para a IA escolher outra situação (não sai sem lei). Legenda com a fonte e "a lei citada é real; não é orientação jurídica"; selo "SITUAÇÃO FICTÍCIA · LEI REAL".
+- Desenho novo: cenário `pista` (vista de cima, faixas correndo, carro azul = você, vermelho = o outro, farol alto piscando) e o cartão da lei (`cena_lei`) com a pena num carimbo vermelho. Fora do trânsito usa os cenários de sempre com o boneco "você".
+- Entrou no rodízio (`config.yml → historias → templates`): cada formato sai 1 vez a cada 4 dias. 8 ideias em `historias/banco.yml`. +1 teste (106).
+
+## 16/12/2026 — "Sou obrigado?": a história do Pix não saía (2 erros no Telegram)
+- Premissa do Pix por engano (Código Penal, art. 169): a pena ("detenção de 1 mês a 1 ano, ou multa") não cabia em 6 palavras; a IA, corrigindo do zero, piorou até mandar 1 cena sem artigo e sem pena. Agora a pena conta letras (até 42, o carimbo de 2 linhas), com exemplos de crime no pedido.
+- A correção leva a versão barrada ("mude só o que foi apontado"), menos quando pede OUTRA situação. O formato do Gemini trava 5 a 14 cenas e, no `sou_obrigado`, a lei inteira (`schemaDaHistoria`).
+- RECITATION (o Gemini bloqueia texto copiado, como o artigo da lei) derrubava o robô: agora tenta o modelo reserva e, se falhar, conta como tentativa barrada ("use as suas palavras"). Cota e chave seguem derrubando. +1 teste (107).
+- Atenção: `GROQ_API_KEY` está vazio no Actions, então hoje não há reserva Groq.
+
+## 16/12/2026 — debates da semana: vídeo longo no YouTube (plano de vídeos longos)
+- Formato escolhido pelo Igor: "Debates da semana". `robo/semana.js` + `semana.yml` (domingo 12h27): os debates que foram ao ar na semana (só formato balança; histórias fora; sem pesquisa nova), 1 capítulo por debate com as telas do dia e a fala mais longa da IA (fato, cada lado, pergunta "Comenta: debate N, sim ou não"). Veio do resumo da semana do VARzeiro, com as lições dos 2 testes (corte por "cena N", roteiro curto pedido de novo, nada de frase de enchimento).
+- Revisor: equilíbrio dos lados conferido em CADA debate; grave reescreve 1 vez e depois corta o debate inteiro (mínimo 3); sobrou problema, não sobe sozinho. `horizontal.js` agrupa as partes de cada debate num capítulo (painel e lista do YouTube), com as cores do canal; capa sem foto (SIM e NÃO).
+- `balanca.js` ganhou opções só do vídeo da semana (abertura sem SIM/NÃO, rótulo "DEBATE N" na pergunta fixa, linha "Comenta 2 + SIM ou NÃO"); o debate do dia não muda. Voz: 3 pedidos (um por voz), `blocos_por_voz: 0`.
+- Envio direto pela API do YouTube (`youtube_envio.js`, `ferramentas/youtube-autorizar.js`), trava de canal "e voce" sem contar acento. +6 testes (113). Seleção com as pautas reais em 16/12: 6 debates (10 a 15/12). Falta: criar os 3 segredos do YouTube e rodar um teste no GitHub.

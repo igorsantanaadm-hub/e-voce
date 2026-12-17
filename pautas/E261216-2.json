@@ -1,0 +1,154 @@
+{
+  "id": "E261216-2",
+  "criada_em": "2026-12-17T01:12:43.013Z",
+  "status": "descartada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-17T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-18T01:12:43.013Z",
+  "tema": "Impacto do fim da escala 6x1 no horário de supermercados",
+  "noticias": [],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "Supermercados ajustam horários com o fim da escala seis por um. Foi a decisão certa? Escolhe um lado e fica até o fim.",
+    "gancho_tela": "Fim da escala *6x1* foi *certo*?",
+    "pergunta_curta": "Fim da escala 6x1 foi certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "Redes varejistas ajustam horários nesta quarta-feira, dezesseis de dezembro de dois mil e vinte e seis. A mudança ocorre com a transição oficial para a jornada cinco por dois.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Agência Brasil",
+        "marcos": [
+          {
+            "data": "16/12",
+            "texto": "Fim da escala 6x1",
+            "quando": "quarta-feira"
+          },
+          {
+            "data": "17/12",
+            "texto": "Ajuste no varejo",
+            "quando": "mudança"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende diz que a medida traz mais tempo de descanso. São dois dias de descanso remunerado sem redução salarial, segundo relatam trabalhadores.",
+        "tela": "Mais tempo de descanso com duas folgas",
+        "destaque": "2 dias",
+        "rotulo_valor": "de descanso remunerado sem redução salarial",
+        "quando_valor": "dois",
+        "fonte_tela": "Trabalhadores"
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta insatisfação com o acréscimo de horas trabalhadas. Segundo a categoria, são uma hora e vinte e quatro minutos a mais na jornada diária.",
+        "tela": "Acréscimo de horas na jornada diária",
+        "destaque": "1h24min",
+        "rotulo_valor": "a mais na jornada e folgas por comissão",
+        "quando_valor": "uma",
+        "fonte_tela": "Trabalhadores"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. O fim da escala seis por um foi certo? Comenta sim ou não.",
+    "fechamento_tela": "Fim da escala 6x1 foi certo?",
+    "serie": "Debate do dia",
+    "titulo": "Fim da escala 6x1 e nova jornada | E Você?",
+    "descricao": "Supermercados ajustam horários com o fim da escala seis por um e a adoção da jornada cinco por dois.",
+    "pergunta": "O fim da escala 6x1 afeta a rotina do varejo? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "escala6x1",
+      "trabalho",
+      "varejo",
+      "economia"
+    ]
+  },
+  "duracao_estimada": 49,
+  "alertas": [
+    "abertura longa (23 palavras; o ideal é até 17)",
+    "opinião/adjetivo: abertura: \"Foi a decisão certa? Escolhe um lado e fica até o fim.\""
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-17T01:12:43.013Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-17T01:14:50.381Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-17T01:15:07.840Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-17T01:15:12.757Z",
+      "acao": "revisor: cortou Impacto do fim da escala 6x1 no horário de supermercados"
+    },
+    {
+      "ts": "2026-12-17T01:15:12.757Z",
+      "acao": "revisor: descartar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-17T01:15:12.758Z",
+      "acao": "descartada pelo editor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: pergunta: Mude a pergunta para focar no tema central da divisão, pois perguntar se afeta a rotina do varejo não divide o público."
+    ],
+    "decisao": "descartar",
+    "motivos": [
+      "opinião/adjetivo: abertura: \"Foi a decisão certa? Escolhe um lado e fica até o fim.\"",
+      "depois do corte sobraram só 0 notícia(s)"
+    ],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (7 problemas)",
+      "ajustar (2 problemas)",
+      "cortar (1 problema)",
+      "descartar"
+    ],
+    "em": "2026-12-17T01:15:12.757Z"
+  },
+  "versao": 3,
+  "cortadas": [
+    {
+      "n": 1,
+      "assunto": "Impacto do fim da escala 6x1 no horário de supermercados",
+      "manchete": "Fim da escala 6x1: supermercados cortam horários para reduzir custos",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNOUt3SmZvQm80bE42ZXZ5WXhaVmM4ZTduRlozclFVeHlEU19wQkNOOUY0Z0xzQ3BWdHYxNEhTZnMwb2ZPMWp1TThLMS0tcndpa0ItalFHaHZJaGFveU5fdmw4OUxMbF9VVEJnMERLaVpZUXUzWmRYZDBOR2JuOFZZa255bHhhaXlDZzBaVWFYdVR1eWhmZEhwZVN1SkxibHE2b3laT3htZUNudjVJOWZVeHoyZHJHR25RMGFmVHZ3?oc=5",
+      "veiculo": "Gazeta do Povo",
+      "editoria": "trabalho",
+      "motivos": [
+        "opinião/adjetivo: abertura: \"Foi a decisão certa? Escolhe um lado e fica até o fim.\""
+      ]
+    }
+  ],
+  "cortes": 1
+}

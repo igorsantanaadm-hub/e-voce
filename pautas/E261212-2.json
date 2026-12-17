@@ -1,0 +1,180 @@
+{
+  "id": "E261212-2",
+  "criada_em": "2026-12-12T10:51:30.109Z",
+  "status": "descartada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-12T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-13T10:51:30.109Z",
+  "tema": "Impacto da reforma tributária nos preços de serviços e inflação",
+  "noticias": [],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "As regras de aposentadoria do INSS vão mudar. Foi a decisão certa? Escolhe um lado.",
+    "gancho_tela": "Aposentadoria do INSS mais *rigorosa*?",
+    "pergunta_curta": "Aposentadoria mais rigorosa?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "A partir de primeiro de janeiro de dois mil e vinte e sete, as regras de transição para aposentadoria do INSS ficarão mais rigorosas. A mudança traz aumento na idade mínima.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Matérias jornalísticas",
+        "marcos": [
+          {
+            "data": "01/01",
+            "texto": "Regras mais rigorosas",
+            "quando": "partir"
+          },
+          {
+            "data": "2027",
+            "texto": "Nova pontuação",
+            "quando": "vinte"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende o governo aponta que a medida serve para conter o crescimento das despesas e reequilibrar contas. A projeção é de um impacto fiscal positivo de um vírgula zero sete trilhão de reais.",
+        "tela": "Conter despesas e reequilibrar contas públicas",
+        "destaque": "R$ 1,07 tri",
+        "rotulo_valor": "Impacto fiscal positivo em dez anos",
+        "quando_valor": "um",
+        "fonte_tela": "Governo federal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica a oposição aponta que o endurecimento das regras afeta diretamente os trabalhadores. O argumento central é que há um excesso de rigor nas condições de acesso aos benefícios previdenciários.",
+        "tela": "Critica o endurecimento do acesso aos benefícios",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Oposição"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. As novas regras da aposentadoria são justas? Comenta sim ou não.",
+    "fechamento_tela": "Aposentadoria mais rigorosa?",
+    "serie": "Debate do dia",
+    "titulo": "Aposentadoria do INSS mais rigorosa em 2027? | E Você?",
+    "descricao": "As regras de transição da aposentadoria do INSS mudam em 2027. Qual é a sua avaliação sobre a medida?",
+    "pergunta": "As regras mais rigorosas da aposentadoria são justas? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "inss",
+      "aposentadoria",
+      "trabalho",
+      "governo"
+    ]
+  },
+  "duracao_estimada": 52,
+  "alertas": [
+    "duração estimada de 52 s, fora da faixa de 30 a 50 s"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-12T10:51:30.109Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-12T10:56:04.905Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-12T10:56:20.325Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-12T10:56:25.285Z",
+      "acao": "revisor: cortou Impacto da reforma tributária nos preços de serviços e inflação"
+    },
+    {
+      "ts": "2026-12-12T10:57:10.909Z",
+      "acao": "ajuste: Algumas notícias foram CORTADAS pelo editor e não existem mais. Monte o giro só com as notícias da lista, com abertura n"
+    },
+    {
+      "ts": "2026-12-12T10:57:26.207Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-12T10:57:31.286Z",
+      "acao": "revisor: cortou Novas regras de transição para aposentadoria do INSS"
+    },
+    {
+      "ts": "2026-12-12T10:57:31.286Z",
+      "acao": "revisor: descartar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-12T10:57:31.304Z",
+      "acao": "descartada pelo editor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: Na abertura, troque 'Escolhe um lado' por uma formulação neutra para não induzir a participação.",
+      "revisor: pergunta: Na pergunta, remova o apelo 'Comenta SIM ou NÃO' para manter a imparcialidade."
+    ],
+    "decisao": "descartar",
+    "motivos": [
+      "revisor: abertura: Na abertura, troque 'Escolhe um lado' por uma formulação neutra para não induzir a participação.",
+      "depois do corte sobraram só 0 notícia(s)"
+    ],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (5 problemas)",
+      "ajustar (2 problemas)",
+      "cortar (2 problemas)",
+      "ajustar (4 problemas)",
+      "cortar (1 problema)",
+      "descartar"
+    ],
+    "em": "2026-12-12T10:57:31.286Z"
+  },
+  "versao": 5,
+  "cortadas": [
+    {
+      "n": 2,
+      "assunto": "Impacto da reforma tributária nos preços de serviços e inflação",
+      "manchete": "Reforma tributária pode encarecer serviços e pressionar inflação de 2027, diz economista",
+      "link": "https://g1.globo.com/economia/noticia/2026/12/12/reforma-tributaria-pode-encarecer-servicos-e-pressionar-inflacao-de-2027-diz-economista.ghtml",
+      "veiculo": "g1 Economia",
+      "editoria": "economia",
+      "motivos": [
+        "opinião/adjetivo: abertura: \"A reforma tributária pode encarecer serviços. Foi a decisão certa? Escolhe um lado.\"",
+        "revisor: abertura: A frase \"Escolhe um lado.\" está errada no português do Brasil, o correto é \"Escolha um lado.\", e induz o público a tomar partido."
+      ]
+    },
+    {
+      "n": 1,
+      "assunto": "Novas regras de transição para aposentadoria do INSS",
+      "manchete": "Aposentadoria em 2027: o que muda nas regras de transição do INSS a partir de janeiro",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRUZJOUdlSFNBUmhaR2k2dWV5aDB5NXdnQ1VJbC1IRHI1Qm5ULTlpSUs1ZnBQVDAyd0I5YkxZM3pLTjE4a3AxOFpYZXhRdFpmQmNQcExQb1NYWGhXZVFqVEtyRFhKbUlxMVFxZExwWGtVcmRCWHNGM3o2eGNPOFhUZkZQQkJrUk1sRXBsdF9JMGRtSWhUTFpnSHFhSkpfUi0zRWx3V3JUV0dfYzJHbjEzcG1pdnFTaWpYTWNXR3NnWDFoV2VU?oc=5",
+      "veiculo": "Exame",
+      "editoria": "trabalho",
+      "motivos": [
+        "revisor: abertura: Na abertura, troque 'Escolhe um lado' por uma formulação neutra para não induzir a participação."
+      ]
+    }
+  ],
+  "cortes": 2
+}

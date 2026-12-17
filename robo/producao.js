@@ -57,10 +57,11 @@ function montarSegmentos(frases) {
 // Quantas fotos cada notícia ganha: uma a cada ~5 s de fala, de 1 a 3 (puro, testável).
 // Devolve, para cada segmento (legenda), o número da foto dentro da cena (0, 1, 2) e o grupo de zoom.
 const SEGUNDOS_POR_FOTO = 5;
-function planoDeFotos(segs) {
+// maxFotos: 3 no debate do dia; o vídeo longo da semana pode passar mais (16/12/2026; no formato balança não há foto)
+function planoDeFotos(segs, maxFotos = 3) {
   const durCena = new Map();
   for (const s of segs) if (s.tipo === 'cena') durCena.set(s.cena, (durCena.get(s.cena) || 0) + s.duracao);
-  const nFotos = new Map([...durCena].map(([cena, d]) => [cena, Math.max(1, Math.min(3, Math.round(d / SEGUNDOS_POR_FOTO)))]));
+  const nFotos = new Map([...durCena].map(([cena, d]) => [cena, Math.max(1, Math.min(maxFotos, Math.round(d / SEGUNDOS_POR_FOTO)))]));
   const andado = new Map();
   for (const s of segs) {
     if (s.tipo !== 'cena') { s.foto = 0; s.zoomGrupo = String(s.cena); continue; }
@@ -112,6 +113,27 @@ async function imagemDaCena(cena, n, termo, destino, usadas) {
   return fotosBanco.buscarFoto(termo, destino, usadas, cena.editoria);
 }
 
+// Grupos de blocos para a narração em partes (puro, testável): [[0,1,2],[3,4,5],[6]] para 7 blocos de 3 em 3
+function gruposDeBlocos(total, porVez) {
+  const grupos = [];
+  for (let i = 0; i < total; i += porVez) grupos.push(Array.from({ length: Math.min(porVez, total - i) }, (_, j) => i + j));
+  return grupos;
+}
+
+// Narração de vídeo longo (debates da semana, 16/12/2026): grava de "porVez" em "porVez" blocos, cada grupo numa subpasta
+// (os arquivos têm o mesmo nome). Cuidado: no formato balança cada grupo gasta até 3 pedidos de voz (narradora e os 2 lados).
+async function narrarEmPartes(blocos, cfg, pasta, porVez) {
+  const audios = [], motores = new Set();
+  for (const [g, idx] of gruposDeBlocos(blocos.length, porVez).entries()) {
+    const sub = path.join(pasta, 'voz-parte' + g);
+    fs.mkdirSync(sub, { recursive: true });
+    const n = await voz.gerar(idx.map(i => blocos[i]), cfg, sub);
+    audios.push(...n.audios);
+    motores.add(n.motor);
+  }
+  return { audios, motor: [...motores].join(' + ') };
+}
+
 // ------------------------------------------------------------------ vídeo longo demais (12/12/2026)
 // Quanto encurtar a fala (puro, testável): a parte que passou do máximo, mais 10% de margem, entre 10% e 40%
 function cortePercentual(duracao, maxSeg) {
@@ -147,9 +169,11 @@ async function produzir(pauta, pasta, opcoes = {}) {
 
   // 1. narração: uma gravação por bloco (define a duração de tudo)
   c.log('1/4 narração: ' + blocos.length + ' blocos');
-  const narr = await voz.gerar(blocos, c.lerConfig(), pasta);
-  // duração máxima (12/12/2026): a narração passou do máximo do config.yml? acelera de leve (até 20%) para caber
-  const maxSeg = c.lerConfig().duracao_max_seg;
+  // opcoes.blocosPorVoz (debates da semana): grava em partes; sem ele, como sempre (uma gravação por voz)
+  const narr = opcoes.blocosPorVoz ? await narrarEmPartes(blocos, c.lerConfig(), pasta, opcoes.blocosPorVoz) : await voz.gerar(blocos, c.lerConfig(), pasta);
+  // duração máxima (12/12/2026): a narração passou do máximo do config.yml? acelera de leve (até 20%) para caber.
+  // Não vale para o debate da semana (vídeo longo de propósito, com limites próprios em robo/semana.js).
+  const maxSeg = (k.semana || opcoes.blocosPorVoz) ? 0 : c.lerConfig().duracao_max_seg;
   const totalVoz = narr.audios.reduce((s, a) => s + a.duracao, 0);
   const fator = maxSeg ? voz.fatorAceleracao(totalVoz, maxSeg, 1.2, 0.3) : 1;
   if (fator > 1) {
@@ -163,7 +187,7 @@ async function produzir(pauta, pasta, opcoes = {}) {
     b.frases.forEach((f, j) => { f.duracao = durs[j]; frases.push(f); });
   });
   const segs = montarSegmentos(frases);
-  const nFotos = planoDeFotos(segs);
+  const nFotos = planoDeFotos(segs, opcoes.maxFotos || 3);
   calcularZoom(segs);
 
   // 2. fotos ilustrativas: de 1 a 3 por notícia, conforme a duração (a abertura usa a 1ª da primeira notícia).
@@ -225,7 +249,11 @@ async function produzir(pauta, pasta, opcoes = {}) {
   };
   // formato balança: o que cada parte mostra (papel, marcos, cartão de cada lado, a pergunta fixa e o tempo do vídeo inteiro)
   const duracaoVideo = segs.reduce((s, x) => s + x.duracao, 0);
-  const dadosBalanca = cena => ({ formato: 'balanca', pergunta_curta: k.pergunta_curta || '', duracaoVideo,
+  // Debates da semana (robo/semana.js, 16/12/2026): vários debates no mesmo vídeo, então cada parte leva a pergunta do SEU
+  // debate (cena.pergunta_curta) e o rótulo do topo ("DEBATE 2"); "sobre", "comenta" e "sem_botoes" mudam a abertura e o fim.
+  const dadosBalanca = cena => ({ formato: 'balanca', pergunta_curta: (cena && cena.pergunta_curta) || k.pergunta_curta || '', duracaoVideo,
+    fixa_rotulo: (cena && cena.fixa_rotulo) || k.fixa_rotulo || '', sobre: k.sobre || '', sem_botoes: !cena && !!k.sem_botoes,
+    comenta: (cena && cena.comenta) || (!cena ? k.comenta || '' : ''),
     papel: cena ? cena.papel : '', marcos: cena ? cena.marcos || [] : [], rotulo_valor: cena ? cena.rotulo_valor || '' : '',
     quando_valor: cena ? cena.quando_valor || '' : '',
     // o fato mostra os veículos que confirmaram; cada lado mostra quem disse o dado do cartão
@@ -426,4 +454,4 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { cortePercentual, encurtarRoteiro, planoDeFotos, SEGUNDOS_POR_FOTO, montarFrases, montarBlocos, montarSegmentos, calcularZoom, produzir, precisaVideo, filaDeProducao, BOTOES_VIDEO };
+module.exports = { cortePercentual, encurtarRoteiro, planoDeFotos, SEGUNDOS_POR_FOTO, gruposDeBlocos, narrarEmPartes, montarFrases, montarBlocos, montarSegmentos, calcularZoom, produzir, precisaVideo, filaDeProducao, BOTOES_VIDEO };

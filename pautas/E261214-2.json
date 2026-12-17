@@ -1,0 +1,345 @@
+{
+  "id": "E261214-2",
+  "criada_em": "2026-12-14T08:44:00.493Z",
+  "status": "video_aprovado",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-14T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-15T08:44:00.493Z",
+  "tema": "Ajuste fiscal visa restringir concessões de benefícios sociais por decisão judicial",
+  "noticias": [
+    {
+      "manchete": "Ajuste fiscal mira concessões de benefícios sociais por decisão judicial; entenda",
+      "veiculo": "g1 Política",
+      "link": "https://g1.globo.com/economia/noticia/2026/12/13/ajuste-fiscal-mira-concessoes-de-beneficios-sociais-por-decisao-judicial-entenda.ghtml",
+      "assunto": "Ajuste fiscal visa restringir concessões de benefícios sociais por decisão judicial",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O ajuste fiscal aprovado pelo Congresso propõe mudanças para reduzir a judicialização da concessão de benefícios sociais e previdenciários.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              3
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "g1",
+              "osul.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "Nos 11 primeiros meses de 2026, 22,6% dos novos BPCs resultaram de decisão judicial.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "g1"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "As novas regras determinam que a concessão de benefícios começará a partir da data do requerimento administrativo, sem retroatividade.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "g1"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "O ajuste fiscal aprovado pelo Congresso traz novas regras para restringir e alterar os procedimentos de concessão de benefícios sociais e previdenciários pela via judicial.",
+        "ressalvas": "A matéria detalha que as alterações estão previstas na Emenda Constitucional do ajuste fiscal após análise do Congresso Nacional.",
+        "lados": "O governo defende que as mudanças reduzem a alta judicialização e evitam divergências de critérios, enquanto especialistas e entidades apontam riscos de restrição de direitos e ofensa à autonomia dos juízes.",
+        "lado_a": {
+          "quem": "técnicos do governo e equipe econômica",
+          "argumento": "A medida reduz a judicialização e alinha os critérios entre o Executivo e o Judiciário.",
+          "dado": "Nos 11 primeiros meses de 2026, 22,6% dos novos BPCs foram concedidos por decisão judicial.",
+          "fontes": [
+            1
+          ]
+        },
+        "lado_b": {
+          "quem": "Instituto Brasileiro de Direito Previdenciário (IBDP) e OAB",
+          "argumento": "A proposta restringe o acesso à Justiça e compromete a autonomia dos juízes.",
+          "dado": "",
+          "fontes": [
+            1
+          ]
+        },
+        "data_do_fato": "13/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato é recente, amplamente amparado pelas matérias fornecidas e cumpre todos os critérios de checagem.",
+        "ajustes": [
+          "rebaixei \"Nos 11 primeiros meses de 2026, 22,6% dos novos BP…\" (só 1 veículo independente, sem fonte oficial)",
+          "rebaixei \"As novas regras determinam que a concessão de bene…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Ajuste fiscal mira concessões de benefícios sociais por decisão judicial; entenda | G1",
+          "url": "https://g1.globo.com/economia/noticia/2026/12/13/ajuste-fiscal-mira-concessoes-de-beneficios-sociais-por-decisao-judicial-entenda.ghtml",
+          "dominio": "g1.globo.com",
+          "data": "Sun, 13 Dec 2026 03:00:00 GMT",
+          "trecho": "Na última segunda-feira (7), a equipe econômica propôs mudanças para reduzir a judicialização da concessão de benefícios sociais e previdenciários. E, depois de passar pela análise do Congresso Nacional, as alterações estão agora previstas na Emenda Constitucional do ajuste fiscal. Representante do Instituto Brasileiro de Direito Previdenciário (IBDP) e o Conselho Federal da Ordem dos Advogados do Brasil fizeram críticas ao texto (detalhes abaixo). [...] - a concessão de benefícios assistenciais e previdenciários começará a partir da data do \"requerimento administrativo\". Isso significa que não haverá concessão retroativa do benefício e o segurado só poderá procurar a Justiça após passar pelo processo administrativo do INSS; - as avaliações periciais, médicas ou biopsicossociais feitas pela Justiça terão que adotar os mesmos critérios de análise do INSS; [...] - quando a decisão judicial",
+          "completo": "Fachada do prédio do INSS, em Brasília — Foto: INSS/Divulgação Adicione o g1 como Fonte Preferida no Google Adicionar Mais de um em cada cinco novos Benefícios de Prestação Continuada (BPC) concedidos em 2026 resultou de decisão judicial. Em 2025, as concessões do benefício por determinação da Justiça representaram 35,5% do total. Nos 11 primeiros meses deste ano, o percentual caiu para 22,6%, segundo dados do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS). Apesar da redução, o governo ainda considera elevado o volume de benefícios concedidos pela via judicial. Na última segunda-feira (7), a equipe econômica propôs mudanças para reduzir a judicialização da concessão de benefícios sociais e previdenciários. E, depois de passar pela análise do Congresso Nacional, as alterações estão agora previstas na Emenda Constitucional do ajuste fiscal. Representante do Instituto Brasileiro de Direito Previdenciário (IBDP) e o Conselho Federal da Ordem dos Advogados do Brasil fizeram críticas ao texto (detalhes abaixo) . ⏩ O BPC, no valor de um salário mínimo por mês, é pago a pessoas com 65 anos ou mais ou com algum tipo de deficiência. Além disso, o benefício é destinado a quem vive em situação de vulnerabilidade social e não tem meios de prover a própria manutenção, nem sua família (veja aqui) . ⏩ Em 2025, os pagamentos do BPC totalizaram R$ 120,6 bilhões. Em 2026, a previsão de despesas com o benefício é de R$ 133,7 bilhões, um crescimento de 10,8%. Até novembro, foram concedidos 1,09 milhão de novos benefícios, dos quais 246,9 mil por decisão judicial. Segundo as novas regras: - a concessão de benefícios assistenciais e previdenciários começará a partir da data do \"requerimento administrativo\". Isso significa que não haverá concessão retroativa do benefício e o segurado só poderá procurar a Justiça após passar pelo processo administrativo do INSS; - as avaliações periciais, médicas ou biopsicossociais feitas pela Justiça terão que adotar os mesmos critérios de análise do INSS; - quando a decisão judicial refutar as conclusões do laudo do INSS, ela precisará estar fundamentada com \"razões técnicas ou científicas que justifiquem a divergência\"; - se, durante o processo na Justiça, um documento novo, que não constava da análise do INSS, for apresentado, a ação ficará suspensa por até 60 dias. E o INSS terá que reanalisar o caso. LEIA TAMBÉM: Critérios de elegibilidade Segundo técnicos do governo ouvidos pelo g1 , a judicialização do BPC é elevada e a razão para isso é a diferença entre os critérios utilizados pelo Executivo e pelo Poder Judiciário para conceder o benefício. Uma das divergências está na avaliação da deficiência. Enquanto o Executivo utiliza um modelo biopsicossocial, que considera tanto as condições de saúde quanto as barreiras enfrentadas pela pessoa, o Judiciário costuma recorrer a perícias baseadas no modelo biomédico, centrado nas condições clínicas do solicitante. Outro ponto de divergência é o critério de renda, utilizado para verificar se o solicitante está em situação de vulnerabilidade social. De acordo com esses mesmos técnicos, o Judiciário tende a fazer uma análise mais individualizada das condições socioeconômicas de cada pessoa. Já na esfera administrativa, o reconhecimento de determinadas despesas depende da comprovação de gastos que não são cobertos pelo Sistema Único de Saúde (SUS) ou pelo Sistema Único de Assistência Social (Suas). Acesso à Justiça e a autonomia dos juízes Alexandre Triches, do Instituto Brasileiro de Direito Previdenciário (IBDP), aponta o risco de restrição à Justiça e questiona a unificação das regras para perícias médicas e biopsicossociais. Para ele, a medida pode limitar a autonomia dos juízes para avaliar as provas e considerar as particularidades de cada segurado. \"A independência judicial e a possibilidade de formação do convencimento a partir do conjunto probatório são pressupostos inafastáveis do acesso à justiça\", disse. \"A proposta corre o risco de produzir justamente o efeito contrário ao pretendido: em vez de conferir maior eficiência ao sistema, poderá aprofundar seus problemas estruturais, ampliar a demora na prestação jurisdicional e comprometer ainda mais a efetividade dos direitos previdenciários\", complementou. PEC das contas públicas é promulgada PEC das contas públicas é promulgada O conselho defende que as famílias possam comprovar sua situação de vulnerabilidade por outros meios de prova, com amplo acesso à Justiça, para ter acesso ao BPC. A ação pede também que se preserve \"a autonomia das perícias judiciais e que a reanálise administrativa de novos documentos não impeça o juiz de decidir pedidos urgentes\".",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "BPC: Ajuste fiscal muda regras para concessão por decisão judicial",
+          "url": "https://avozdocampo.com/economia/bpc-ajuste-fiscal-muda-regras-para-concessao-por-decisao-judicial",
+          "dominio": "avozdocampo.com",
+          "data": "Sun, 13 Dec 2026 08:00:00 GMT",
+          "trecho": "Com o ajuste fiscal, a concessão do BPC por via judicial terá critérios unificados aos do INSS para reduzir gastos e evitar divergências em laudos",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Ajuste fiscal mira concessão de benefícios sociais por decisões da Justiça",
+          "url": "https://www.osul.com.br/ajuste-fiscal-mira-concessao-de-beneficios-sociais-por-decisoes-da-justica",
+          "dominio": "osul.com.br",
+          "data": "Sun, 13 Dec 2026 18:00:00 GMT",
+          "trecho": "As novas regras do ajuste fiscal aprovado pelo Congresso Nacional alteram os procedimentos para a concessão judicial de benefícios assistenciais e",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "O Congresso aprovou novas regras para benefícios sociais na Justiça. Foi a decisão certa?",
+    "gancho_tela": "Novas regras para *benefícios* na Justiça?",
+    "pergunta_curta": "Mudança em benefícios é certa?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O Congresso aprovou novas regras para restringir a concessão de benefícios sociais pela via judicial. A medida foi incluída no texto do ajuste fiscal.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Agência Brasil",
+        "marcos": [
+          {
+            "data": "13/12/2026",
+            "texto": "Ajuste fiscal aprovado",
+            "quando": "Congresso"
+          },
+          {
+            "data": "14/12/2026",
+            "texto": "Novas regras sociais",
+            "quando": "regras"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende afirma que a medida reduz a alta judicialização e alinha os critérios entre órgãos. Segundo o governo, vinte e dois vírgula seis por cento dos novos BPCs vieram da Justiça.",
+        "tela": "Reduz judicialização e alinha os critérios",
+        "destaque": "22,6%",
+        "rotulo_valor": "dos novos BPCs concedidos por decisão judicial",
+        "quando_valor": "vinte",
+        "fonte_tela": "Governo federal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que a proposta restringe o acesso à Justiça e compromete a autonomia dos juízes. Segundo especialistas, a mudança pode gerar prejuízos para cidadãos vulneráveis.",
+        "tela": "Restringe o acesso e afeta a autonomia",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "IBDP e OAB"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. As novas regras nos benefícios foram certas? Comenta sim ou não.",
+    "fechamento_tela": "Mudança em benefícios é certa?",
+    "serie": "Debate do dia",
+    "titulo": "Novas regras em benefícios sociais na Justiça | E Você?",
+    "descricao": "O Congresso aprovou novas regras para concessão de benefícios sociais pela via judicial. Entenda os dois lados da medida.",
+    "pergunta": "As novas regras para benefícios sociais foram certas? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "beneficiossociais",
+      "ajustefiscal",
+      "previdencia"
+    ]
+  },
+  "duracao_estimada": 46,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-14T08:44:00.493Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-14T08:47:24.600Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- detalhe "
+    },
+    {
+      "ts": "2026-12-14T08:47:39.544Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-14T08:47:44.092Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-14T08:47:44.633Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-14T08:47:44.633Z",
+      "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-14T08:53:01.697Z",
+      "acao": "revisor: refazer vídeo (longo demais: 104.8 s)"
+    },
+    {
+      "ts": "2026-12-14T08:57:13.686Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-14T08:57:13.689Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-14T08:57:13.690Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-14T08:57:32.430Z",
+      "acao": "agendado para 2026-12-14T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-14T08:57:35.678Z",
+      "acao": "youtube agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-14T08:57:36.204Z",
+      "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-15T02:34:04.171Z",
+      "acao": "publicado no instagram"
+    },
+    {
+      "ts": "2026-12-15T02:34:16.380Z",
+      "acao": "publicado no facebook"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (1 problema)",
+      "ajustar (4 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-14T08:47:44.092Z"
+  },
+  "versao": 3,
+  "telegram_msg": 165,
+  "mensagens": [
+    165,
+    169
+  ],
+  "aprovada_em": "2026-12-14T08:47:44.633Z",
+  "producao_pedida": "2026-12-14T08:53:01.697Z",
+  "revisor_video": {
+    "refeitos": 1,
+    "motivos": [
+      "longo demais: 104.8 s"
+    ],
+    "trocas": [],
+    "sem_imagem": []
+  },
+  "video": {
+    "produzido_em": "2026-12-14T08:57:13.686Z",
+    "duracao": 75.958333,
+    "tamanho_mb": 7.1,
+    "file_id": "BAACAgEAAxkDAAOpax-vaVLIYAL03_9WmkNMHMrnFCkAAqkIAAJc-gABRUvNts_ozqTdPQQ",
+    "telegram_msg": 169,
+    "prompts": [],
+    "minutos_producao": 2.8,
+    "voz": "Gemini (Kore, Charon, Aoede)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "id": "propria-pulso",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [
+      "longo demais: 76.0 s"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-14T08:57:13.689Z"
+  },
+  "buffer_auto": {
+    "youtube": {
+      "id": "6b1faf7f5f81751efe5cd20a",
+      "quando": "2026-12-14T22:00:00.000Z",
+      "conta": "E Você?",
+      "criado_em": "2026-12-14T08:57:35.678Z"
+    },
+    "tiktok": {
+      "id": "6b1faf80bee0e9daae330d2d",
+      "quando": "2026-12-14T22:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-14T08:57:36.204Z"
+    }
+  },
+  "redes": {
+    "instagram": {
+      "id": "18105104297409418",
+      "permalink": "https://www.instagram.com/reel/Dg89vvfwtEO/",
+      "quando": "2026-12-15T02:33:56+0000"
+    },
+    "facebook": {
+      "id": "2501792700623487",
+      "permalink": "https://www.facebook.com/reel/2501792700623487/",
+      "quando": "2026-12-15T02:34:16.380Z"
+    }
+  }
+}

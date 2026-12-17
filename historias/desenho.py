@@ -308,9 +308,56 @@ def mercado(d):
     d.rounded_rectangle((200, 1450, 1420, 1600), 20, fill=(60, 60, 70), outline=INK, width=12)   # caixa
     d.text((810, 1525), "CAIXA 3", font=F("black", 70), fill=(255, 255, 255), anchor="mm")
 
+# ---------------- pista vista de CIMA (15/12/2026, template "Sou obrigado? É multa?") ----------------
+# Base: @organize.io (rua escura vista de cima, carrinhos coloridos). Aqui não aparece gente: só a pista e os carros.
+# O asfalto e as faixas são desenhados a cada quadro em render.py (as faixas correm para dar a sensação de movimento);
+# esta função é só a versão parada, para quando o cenário aparece desfocado (plano "objeto", cartela, cartão da lei).
+ASFALTO, ACOSTAMENTO = (30, 33, 44), (22, 24, 32)
+PISTA_X = (250, 830)        # bordas da pista na TELA (1080 de largura): 2 faixas de 290 px
+def pista_quadro(img, d, deslocamento=0.0):
+    """Desenha a pista direto na tela (1080x1920). deslocamento = quantos px as faixas já andaram."""
+    x0, x1 = PISTA_X; meio = (x0 + x1) / 2
+    d.rectangle((0, 0, W, H), fill=ACOSTAMENTO)
+    d.rectangle((x0, 0, x1, H), fill=ASFALTO)
+    for x in (x0 + 10, x1 - 10): d.line((x, 0, x, H), fill=(235, 235, 240), width=8)            # linhas da borda
+    passo = 220; dy = deslocamento % passo
+    for y in range(-passo, H + passo, passo):                                                  # faixa tracejada do meio
+        d.rectangle((meio - 6, y + dy, meio + 6, y + dy + 120), fill=(235, 235, 240))
+    for y in range(-400, H + 400, 400):                                                        # postes/árvores no acostamento
+        yy = (y + deslocamento * 1.0) % (H + 400) - 200
+        for x in (110, W - 110):
+            d.ellipse((x - 60, yy - 60, x + 60, yy + 60), fill=(34, 60, 44), outline=(20, 40, 28), width=6)
+
+@lru_cache(maxsize=8)
+def carro_de_cima(cor, farol_alto=False):
+    """Carrinho visto de cima (180x330), virado para CIMA da tela. RGBA."""
+    k = SS; w, h = 180, 330
+    img = Image.new("RGBA", ((w + 80) * k, (h + 160) * k), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
+    ox, oy = 40 * k, 120 * k
+    if farol_alto:   # dois fachos amarelos para a frente
+        for fx in (45, 135):
+            d.polygon([(ox + (fx - 18) * k, oy + 10 * k), (ox + (fx + 18) * k, oy + 10 * k), (ox + (fx + 40) * k, oy - 115 * k), (ox + (fx - 40) * k, oy - 115 * k)], fill=(255, 235, 120, 190))
+    d.rounded_rectangle((ox, oy, ox + w * k, oy + h * k), 46 * k, fill=cor, outline=INK, width=8 * k)
+    escuro = tuple(max(0, c - 70) for c in cor)
+    d.rounded_rectangle((ox + 26 * k, oy + 62 * k, ox + (w - 26) * k, oy + 120 * k), 18 * k, fill=(120, 170, 220), outline=INK, width=5 * k)   # para-brisa
+    d.rounded_rectangle((ox + 30 * k, oy + 128 * k, ox + (w - 30) * k, oy + 245 * k), 16 * k, fill=escuro)                                      # teto
+    d.rounded_rectangle((ox + 32 * k, oy + 252 * k, ox + (w - 32) * k, oy + 292 * k), 14 * k, fill=(100, 140, 180), outline=INK, width=4 * k)  # vidro de trás
+    for fx in (34, w - 34):   # faróis (frente) e lanternas (trás)
+        d.ellipse((ox + (fx - 16) * k, oy + 8 * k, ox + (fx + 16) * k, oy + 30 * k), fill=(255, 245, 190))
+        d.rectangle((ox + (fx - 18) * k, oy + (h - 16) * k, ox + (fx + 18) * k, oy + (h - 4) * k), fill=(230, 40, 40))
+    return _down(img, (w + 80, h + 160))
+
+@_bg
+def pista(d):
+    """A mesma pista, parada, no tamanho do mundo (1620x2880 = tela x 1,5)."""
+    k = WW / W; x0, x1 = PISTA_X[0] * k, PISTA_X[1] * k; meio = (x0 + x1) / 2
+    d.rectangle((0, 0, WW, WH), fill=ACOSTAMENTO); d.rectangle((x0, 0, x1, WH), fill=ASFALTO)
+    for x in (x0 + 15, x1 - 15): d.line((x, 0, x, WH), fill=(235, 235, 240), width=12)
+    for y in range(0, WH, 330): d.rectangle((meio - 9, y, meio + 9, y + 180), fill=(235, 235, 240))
+
 # nome do cenário (o que a IA escolhe) → função que desenha
 CENARIOS = {"cozinha": cozinha, "sala": sala, "restaurante": restaurante, "escritorio": escritorio,
-            "onibus": onibus, "rua": rua, "rua_chuva": marginal, "escola": escola, "mercado": mercado}
+            "onibus": onibus, "rua": rua, "rua_chuva": marginal, "escola": escola, "mercado": mercado, "pista": pista}
 
 
 # ---------------- primeiro plano (09/12/2026) ----------------
@@ -324,6 +371,7 @@ _PP = {  # cenário → (cor do móvel, cor da borda de cima, tipo)
     "escritorio": ((120, 125, 140), (230, 230, 235), "mesa"), "rua": ((170, 95, 75), (200, 200, 200), "muro"),
     "rua_chuva": ((45, 45, 55), (90, 90, 105), "carro"), "escola": ((210, 160, 100), (230, 185, 125), "mesa"),
     "mercado": ((60, 60, 70), (150, 150, 160), "balcao"),
+    "pista": ((22, 24, 32), (22, 24, 32), "nada"),
 }
 
 @lru_cache(maxsize=32)
@@ -333,6 +381,8 @@ def primeiro_plano(cenario):
     img = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(img)
     y = FG_Y * SS; k = SS
     escuro = tuple(max(0, c - 35) for c in cor)
+    if tipo == "nada":       # pista vista de cima: não tem móvel na frente
+        return _down(img, (W, H))
     if tipo == "banco":      # encosto do banco da frente, com a alça de segurar
         d.rounded_rectangle((-40 * k, y, (W + 40) * k, (H + 200) * k), 120 * k, fill=cor, outline=INK, width=9 * k)
         d.rounded_rectangle((60 * k, y + 40 * k, (W - 60) * k, y + 90 * k), 25 * k, fill=borda)

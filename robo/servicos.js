@@ -50,7 +50,8 @@ async function geminiSo(cfg, sistema, pedido, schema, rotulo, anexos) {
         const j = await resp.json();
         const cand = (j.candidates || [])[0];
         const texto = cand && cand.content ? (cand.content.parts || []).map(p => p.text || '').join('') : '';
-        if (!texto) throw new Error(rotulo + ': resposta vazia (' + ((cand && cand.finishReason) || '?') + ')');
+        // 16/12/2026: resposta vazia (RECITATION, SAFETY...) não derruba na hora: tenta o modelo reserva com o mesmo pedido
+        if (!texto) { ultimo = 'resposta vazia (' + ((cand && cand.finishReason) || (j.promptFeedback || {}).blockReason || '?') + ') em ' + modelo; break; }
         if (modelo !== cfg.modelo) USO.reserva = (USO.reserva || 0) + 1;
         try { return JSON.parse(texto); } catch (e) {
           const m = texto.match(/\{[\s\S]*\}/); if (m) return JSON.parse(m[0]);

@@ -1,0 +1,244 @@
+{
+  "id": "E261214-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "O presente de aniversário do tamanho errado",
+  "template": "na_minha_cidade",
+  "criada_em": "2026-12-14T03:57:37.803Z",
+  "status": "video_aprovado",
+  "aprovada_em": "2026-12-14T03:57:37.803Z",
+  "producao_pedida": "2026-12-14T03:57:37.803Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-14T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-14T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "O presente de aniversário do tamanho errado",
+    "capa": "REGRA DO PRESENTE",
+    "elenco": [
+      {
+        "personagem": "biel",
+        "nome": "Biel"
+      },
+      {
+        "personagem": "rafa",
+        "nome": "Rafa"
+      },
+      {
+        "personagem": "pai",
+        "nome": "Pai"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Na minha cidade, se você dá um presente de roupa do tamanho errado, você tem que usar a peça apertada até fazer a troca.",
+        "cenario": "sala",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Meu pai sempre defendeu essa lei. Ele fala que comprar presente sem saber o tamanho certo é falta de consideração.",
+        "cenario": "sala",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Só que no aniversário do meu irmão Rafa, meu pai comprou uma camiseta tamanho P bem pequena pra ele.",
+        "cenario": "sala",
+        "presentes": [
+          "rafa",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Pai, essa camisa não entra nem no meu braço!",
+        "quem": "rafa",
+        "cenario": "sala",
+        "presentes": [
+          "rafa",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Meu pai olhou pra etiqueta, olhou pro Rafa, e viu que não tinha como fugir da regra da cidade.",
+        "cenario": "sala",
+        "presentes": [
+          "biel",
+          "pai",
+          "rafa"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Ele teve que vestir a camiseta P super apertada e passar o domingo inteiro parecendo um boneco de posto.",
+        "cenario": "sala",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Pelo menos eu aprendo a olhar a etiqueta da próxima vez!",
+        "quem": "pai",
+        "cenario": "sala",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Aqui no mundo de verdade é diferente: segundo o Procon, as lojas físicas não são obrigadas a trocar presentes só por causa do tamanho.",
+        "cenario": "rua",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "E aí, isso é justo? Se o presente não servir, a loja devia ser obrigada a trocar ou a culpa é de quem comprou? Comenta aí.",
+        "cenario": "sala",
+        "presentes": [
+          "biel",
+          "pai",
+          "rafa"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, isso é justo? Se o presente não servir, a loja devia ser obrigada a trocar ou a culpa é de quem comprou? Comenta aí.",
+      "opcoes": [
+        "LOJA DEVE TROCAR",
+        "QUEM COMPROU ERROU"
+      ]
+    },
+    "descricao": "Na cidade do Biel, errar o tamanho do presente tem punição severa! O que você acha das regras de troca de presentes?",
+    "hashtags": [
+      "presentes",
+      "compras",
+      "direitodoconsumidor",
+      "debate"
+    ],
+    "capa_caixa": "LOJA DEVE TROCAR?",
+    "fato_real": {
+      "texto": "segundo o Procon, as lojas físicas não são obrigadas a trocar produtos sem defeito apenas por motivos como gosto pessoal, cor, tamanho ou modelo.",
+      "tela": "Loja física não é obrigada a trocar tamanho",
+      "fonte": "rs.gov.br",
+      "url": "https://novohamburgo.rs.gov.br/noticia/procon-novo-hamburgo-orienta-consumidores-troca-devolucao-presentes"
+    },
+    "template": "na_minha_cidade",
+    "gancho_fala": "Na minha cidade, se você dá um presente de roupa do tamanho errado, você tem que usar a peça apertada até fazer a troca.",
+    "duracao_estimada": 78
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-14T03:57:37.803Z",
+      "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-14T04:03:09.664Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-14T04:03:09.667Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-14T04:03:09.668Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-14T04:03:29.137Z",
+      "acao": "agendado para 2026-12-14T15:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-14T04:03:32.927Z",
+      "acao": "youtube agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-14T04:03:33.484Z",
+      "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-14T15:02:05.936Z",
+      "acao": "publicado no instagram"
+    },
+    {
+      "ts": "2026-12-14T15:02:14.546Z",
+      "acao": "publicado no facebook"
+    }
+  ],
+  "video": {
+    "produzido_em": "2026-12-14T04:03:09.664Z",
+    "duracao": 75.533333,
+    "tamanho_mb": 4,
+    "file_id": "BAACAgEAAxkDAAOiax9qfQQ2KuYP6d-tbZpCwVC892sAAg0JAAJpRvlESNvuVY7ZIrQ9BA",
+    "telegram_msg": 162,
+    "prompts": [],
+    "minutos_producao": 1,
+    "voz": "Gemini (gemini-3.8-flash-tts, 3 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-14T04:03:09.667Z"
+  },
+  "mensagens": [
+    162
+  ],
+  "buffer_auto": {
+    "youtube": {
+      "id": "6b1f6a945f81751efe48d68a",
+      "quando": "2026-12-14T15:00:00.000Z",
+      "conta": "E Você?",
+      "criado_em": "2026-12-14T04:03:32.927Z"
+    },
+    "tiktok": {
+      "id": "6b1f6a95409ff95798ad4330",
+      "quando": "2026-12-14T15:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-14T04:03:33.484Z"
+    }
+  },
+  "redes": {
+    "instagram": {
+      "id": "18172072828539973",
+      "permalink": "https://www.instagram.com/reel/Dg7ugxFOef3/",
+      "quando": "2026-12-14T15:01:59+0000"
+    },
+    "facebook": {
+      "id": "2256039335329558",
+      "permalink": "https://www.facebook.com/reel/2256039335329558/",
+      "quando": "2026-12-14T15:02:14.546Z"
+    }
+  }
+}
