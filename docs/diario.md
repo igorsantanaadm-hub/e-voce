@@ -155,3 +155,8 @@
 - "ENTREGAR PRO MOT", "POSTAR NA INTERN", "DINHEIRO DE VOLT" (05 e 07/12) eram de antes do limite de 24 letras (09/12), que já tinha teste no texto da IA. Faltava conferir o DESENHO.
 - `historias/teste_voto.py` desenha a tela final de cada modelo (incluindo "Sou obrigado?" e o pior caso de 24 letras) e exige o texto inteiro, em até 2 linhas, dentro do cartão; roda pelo npm test quando o Pillow existe (workflows que desenham histórias).
 - Achou uma brecha: palavra muito comprida ("DESCONSTITUCIONALIZAÇÃO") passava da borda mesmo na menor letra. Agora `caber` continua diminuindo a letra (até 30) sem nunca partir a palavra. 120 testes.
+
+## 17/12/2026 — texto sobreposto no cartão da balança (auditoria, item 6)
+- E261211-2 (~38 s): "Fonte: Deputado relator" em cima de "acompanhados". O argumento real tinha 3 linhas e o rótulo do dado 2, e a fonte ficava presa no pé do cartão (`position:absolute`). Reproduzido no Chrome com o texto real.
+- Agora o cartão é uma coluna: a fonte vem depois do rótulo, no pé só se sobrar espaço; se não couber tudo, as letras do argumento, do valor e do rótulo diminuem juntas (até 60%) antes do 1º quadro.
+- Teste no Chrome (o mesmo da filmagem; pulado se não houver): caso real, pior caso permitido (60/12/70/50 letras) e lado sem dado; falha se um texto encostar em outro ou sair do cartão (com o código antigo, falha no caso real). 121 testes.

@@ -49,14 +49,17 @@ const CSS = `
 .bz-marco span{display:block;font-size:46px;font-weight:700;margin-top:8px;line-height:1.1}
 .bz-fonte{position:absolute;left:60px;right:60px;top:1120px;font-size:30px;font-weight:700;color:#CDBFE6;opacity:0}
 .bz-outro{position:absolute;top:370px;width:26px;height:700px;opacity:.85}
-.bz-card{position:absolute;left:46px;right:46px;top:370px;height:700px;border-radius:26px;padding:40px 44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.bz-card{position:absolute;left:46px;right:46px;top:370px;height:700px;border-radius:26px;padding:40px 44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;align-items:flex-start}
 .bz-listras{position:absolute;inset:0;opacity:.10;background-image:repeating-linear-gradient(-50deg,#fff 0 3px,transparent 3px 44px)}
 .bz-card .bz-pill{position:relative;left:0;top:0;opacity:1;background:#fff}
 .bz-arg{position:relative;margin-top:26px;font-size:84px;font-weight:900;line-height:1.02;letter-spacing:-.01em}
 .bz-valor{position:relative;margin-top:34px;font-size:180px;font-weight:900;line-height:.9;letter-spacing:-.03em;white-space:nowrap;
   font-variant-numeric:lining-nums tabular-nums;text-shadow:0 10px 0 rgba(0,0,0,.15);transform-origin:0 50%;opacity:0}
 .bz-vrot{position:relative;margin-top:16px;font-size:40px;font-weight:700;line-height:1.15;max-width:900px;opacity:0}
-.bz-cfonte{position:absolute;left:44px;right:44px;bottom:30px;font-size:27px;font-weight:700;color:rgba(255,255,255,.9);opacity:0}
+/* 17/12/2026 (auditoria item 6): a fonte ficava presa no pé do cartão e o rótulo do dado descia em cima dela quando o
+   argumento tinha 3 linhas. Agora ela vem DEPOIS do rótulo (no fluxo do cartão), empurrada para baixo só se sobrar espaço. */
+.bz-cfonte{position:relative;margin-top:auto;padding-top:14px;font-size:27px;font-weight:700;color:rgba(255,255,255,.9);opacity:0}
 .bz-bal{position:absolute;left:0;top:1090px}
 .bz-chamada{position:absolute;left:60px;right:60px;top:420px;text-align:center;font-size:108px;font-weight:900;line-height:1.02;opacity:0}
 .bz-comenta{position:absolute;left:0;right:0;top:930px;text-align:center;font-size:62px;font-weight:900;opacity:0}
@@ -286,7 +289,12 @@ window.setT=function(t){
   legenda(t);
 };
 window.addEventListener('load',()=>{
-  const pronto=()=>{ window.setT(C.parado?Math.max(0,C.duracao-.05):0); document.body.dataset.pronto='1'; };
+  // cartão que não cabe (argumento e rótulo compridos): as letras do argumento, do valor e do rótulo diminuem juntas
+  // (até 60%) até tudo caber, sem nada em cima de nada (17/12/2026, auditoria item 6)
+  const caber=()=>{ const card=$('#card'); if(!card) return; const els=['.bz-arg','.bz-valor','.bz-vrot'].map(s=>$(s)).filter(Boolean);
+    const base=els.map(e=>parseFloat(getComputedStyle(e).fontSize)); let k=1;
+    while(card.scrollHeight>card.clientHeight+1&&k>0.6){ k-=0.04; els.forEach((e,i)=>e.style.fontSize=(base[i]*k).toFixed(1)+'px'); } };
+  const pronto=()=>{ caber(); window.setT(C.parado?Math.max(0,C.duracao-.05):0); document.body.dataset.pronto='1'; };
   const espera=Promise.all(['900 80px Archivo','800 60px Archivo','700 30px Archivo'].map(f=>document.fonts.load(f).catch(()=>null)));
   Promise.race([espera.then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,8000))]).then(pronto,pronto);
 });`;

@@ -1585,6 +1585,8 @@ import('../cloudflare/largada.mjs').then(L => {
 }).then(() => {
   return testesBancoHistorias();
 }).then(() => {
+  return testeCartaoBalanca();
+}).then(() => {
   console.log('\n' + n + ' testes passaram.');
 }).catch(e => { console.error(e); process.exit(1); });
 
@@ -1716,6 +1718,50 @@ function testesBalanca() {
 
 // 04/12/2026: se a filmagem animada falha (cena que não fica pronta, Chrome que não abre), o erro VOLTA para a produção,
 // que monta com as telas paradas. Antes, a queixa do FFmpeg estourava solta e derrubava o robô (sem plano B).
+// ------------------------------------------------------------------ balança: nada em cima de nada no cartão (17/12/2026)
+// Auditoria: "Fonte: Deputado relator" em cima de "acompanhados" (E261211-2, ~38 s): o argumento tinha 3 linhas e o rótulo
+// do dado 2, e a fonte ficava presa no pé do cartão. Abre o cartão no Chrome (o mesmo da filmagem) e mede cada texto.
+async function testeCartaoBalanca() {
+  let nav;
+  try { nav = await v.abrirNavegador(); } catch (e) { console.log('   (sem Chrome aqui: o cartão da balança é conferido no GitHub)'); return; }
+  const bz = require('./balanca'), an = require('./animacao');
+  const fala = 'Quem defende afirma que a permissão vale apenas das cinco da manhã até meia noite com acompanhante. O deputado relator diz que a medida garante segurança.';
+  const casos = [
+    // o caso real do E261211-2
+    { tela: 'Garante segurança com supervisão no trânsito', destaque: '5h-23h59', rotulo_valor: 'Horário permitido para os jovens acompanhados', fonte: 'Deputado relator' },
+    // o pior caso que o código deixa passar: argumento de 60 letras, valor de 12, rótulo de 70 e fonte de 50
+    { tela: 'Argumento comprido demais que ocupa três linhas inteiras no ca', destaque: 'R$ 1.234 mil', rotulo_valor: 'Rótulo do valor bem comprido explicando de onde veio esse número aqui',
+      fonte: 'Levantamento da Confederação Nacional dos Municíp' },
+    // lado sem dado
+    { tela: 'Argumento comprido demais que ocupa três linhas inteiras no ca', destaque: '', rotulo_valor: '', fonte: 'Direção-geral da Polícia Federal' },
+  ];
+  try {
+    for (const [i, x] of casos.entries()) {
+      const cena = { tipo: 'cena', duracao: 22, inicioGlobal: 20, legendas: [{ inicio: 0, fim: 22, palavras: an.palavrasComTempo(fala, 0, 22) }],
+        dados: Object.assign({ formato: 'balanca', papel: i === 2 ? 'b' : 'a', pergunta_curta: 'Liberar CNH aos 16 é certo?', duracaoVideo: 60, quando_valor: 'cinco' }, x) };
+      const p = await nav.newPage({ viewport: { width: 1080, height: 1920 } });
+      await p.setContent(bz.htmlBalanca(cena));
+      await p.waitForFunction(() => document.body.dataset.pronto === '1', null, { timeout: 15000 });
+      await p.evaluate(() => window.setT(21));   // fim da parte: tudo já entrou
+      const caixas = await p.evaluate(() => ['.bz-card .bz-pill', '.bz-arg', '#val', '#vrot', '.bz-cfonte'].map(s => {
+        const el = document.querySelector(s); if (!el) return null;
+        // a caixa de verdade do texto (sem a animação de entrada)
+        const r = el.getBoundingClientRect(), t = getComputedStyle(el).transform;
+        const dy = t && t !== 'none' ? new DOMMatrix(t).m42 : 0;
+        return { s, top: r.top - dy, bottom: r.bottom - dy };
+      }).filter(Boolean).concat([(() => { const r = document.querySelector('#card').getBoundingClientRect(); return { s: '#card', top: r.top, bottom: r.bottom }; })()]));
+      await p.close();
+      const card = caixas.pop();
+      for (let a = 0; a < caixas.length; a++) {
+        assert.ok(caixas[a].bottom <= card.bottom - 20 + 0.5, 'caso ' + (i + 1) + ': ' + caixas[a].s + ' sai do cartão (' + Math.round(caixas[a].bottom) + ' > ' + (card.bottom - 20) + ')');
+        for (let b = a + 1; b < caixas.length; b++)
+          assert.ok(caixas[a].bottom <= caixas[b].top + 0.5, 'caso ' + (i + 1) + ': ' + caixas[a].s + ' (até ' + Math.round(caixas[a].bottom) + ') em cima de ' + caixas[b].s + ' (de ' + Math.round(caixas[b].top) + ')');
+      }
+    }
+    n++; console.log('✅ balança: no cartão de cada lado nada fica em cima de nada (argumento de 3 linhas, rótulo de 2, fonte comprida)');
+  } finally { await nav.close(); }
+}
+
 async function filmagemComDefeito() {
   const anim = require('./animacao');
   const cena = { tipo: 'gancho', duracao: 1, legendas: [], fotos: [], dados: { tela: 'x' }, inicioGlobal: 0 };
