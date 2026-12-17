@@ -1,0 +1,145 @@
+{
+  "id": "E261217-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Caiu Pix por engano na conta: é obrigado a devolver ou pode ficar?",
+  "template": "sou_obrigado",
+  "criada_em": "2026-12-17T17:36:44.018Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-17T17:36:44.018Z",
+  "producao_pedida": "2026-12-17T17:36:44.018Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-18T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-18T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Caiu Pix por engano na conta: é obrigado a devolver ou pode ficar?",
+    "capa": "PIX POR ENGANO",
+    "elenco": [
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "lu",
+        "nome": "Lu"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Você olha o celular e descobre que caiu um Pix de oitocentos reais na sua conta, vindo de um desconhecido. Você é obrigado a devolver?",
+        "cenario": "sala",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Logo depois, a sua vizinha Lu avisa que a transferência foi feita errada e pede o reembolso urgente. Só que a sua conta tá no vermelho.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Quem errou a chave Pix que lute para resolver. Quem mandou não prestar atenção?",
+        "quem": "lu",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Mas esse dinheiro não é meu. Se eu gastar tudo agora, posso me complicar feio.",
+        "quem": "marcos",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Muitas pessoas acham que o erro é de quem enviou, enquanto outras afirmam que ficar com o Pix dá até cadeia.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Pelo Código Penal, receber dinheiro por engano e não devolver para o dono é crime de apropriação indébita. A pena é de um mês a um ano de detenção, ou multa. A exceção ocorre se o dinheiro for comprovadamente seu por direito.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "E você, devolve na hora ou espera o banco? Comenta.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E você, devolve na hora ou espera o banco? Comenta.",
+      "opcoes": [
+        "DEVOLVE NA HORA",
+        "ESPERA O BANCO"
+      ]
+    },
+    "descricao": "Descubra o que a lei brasileira diz sobre receber uma transferência via Pix por engano na sua conta bancária.",
+    "hashtags": [
+      "pix",
+      "direitodoconsumidor",
+      "leis",
+      "financas"
+    ],
+    "lei": {
+      "codigo": "Código Penal",
+      "artigo": "Art. 169",
+      "resumo": "Ficar com valor recebido por erro é apropriação indébita",
+      "pena": "Detenção de 1 mês a 1 ano, ou multa",
+      "texto": "Pelo Código Penal, quem recebe dinheiro ou bem por erro alheio e não devolve comete crime de apropriação indébita. A pena é de um mês a um ano de detenção, ou multa. A exceção ocorre quando o valor for comprovadamente devido.",
+      "busca": "Codigo Penal artigo 169 apropriacao indebita erro",
+      "fonte": "Correio Braziliense",
+      "url": "https://www.correiobraziliense.com.br/cbradar/morador-recebe-pix-de-r-4-mil-por-engano-gasta-o-dinheiro-achando-ser-presente-e-acaba-indiciado-pela-policia-por-apropriacao-indebita"
+    },
+    "capa_caixa": "DEVOLVE OU FICA?",
+    "template": "sou_obrigado",
+    "gancho_fala": "Você olha o celular e descobre que caiu um Pix de oitocentos reais na sua conta, vindo de um desconhecido. Você é obrigado a devolver?",
+    "duracao_estimada": 71
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-17T17:36:44.018Z",
+      "acao": "história escrita pela IA (sou_obrigado) e aprovada pelo editor"
+    }
+  ]
+}
