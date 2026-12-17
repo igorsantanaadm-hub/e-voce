@@ -32,7 +32,7 @@ async function geminiSo(cfg, sistema, pedido, schema, rotulo, anexos) {
       : { file_data: { mime_type: a.mime, file_uri: a.uri } }).concat([{ text: pedido }]) }],
     generationConfig: { responseMimeType: 'application/json', responseSchema: schema },
   };
-  const modelos = [cfg.modelo, cfg.modelo_reserva].filter(Boolean);
+  const modelos = [...new Set([cfg.modelo, cfg.modelo_reserva].filter(Boolean))];   // 17/12/2026: reserva igual ao principal não conta 2 vezes
   let ultimo = '';
   for (const modelo of modelos) {
     for (let t = 1; t <= 3; t++) {
