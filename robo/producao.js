@@ -160,6 +160,24 @@ async function encurtarRoteiro(cfg, pauta, duracao) {
   }
 }
 
+// ------------------------------------------------------------------ formato do debate (17/12/2026, auditoria item 8)
+// Última barreira: debate que chega à produção fora do formato do config.yml (ex.: E261209-1, feito antes de a balança
+// entrar no robô) é reescrito no formato certo antes de gravar. Não conseguiu: para com erro (avisa no Telegram) em vez
+// de sair no formato antigo. Histórias não passam por aqui (tipo "historia"); o debate da semana já nasce na balança.
+// m = peças trocáveis no teste (reescrever, salvar, avisar); no robô, as de verdade.
+async function garantirFormato(cfg, pauta, m = {}) {
+  const refazer = m.refazer || ((...a) => require('./pautas').refazerRoteiro(...a));
+  const salvar = m.salvar || (p => c.salvarJson(path.join(c.ARQ.pautas, p.id + '.json'), p));
+  const avisar = m.avisar || (t => c.telegram(t));
+  if (pauta.tipo === 'historia' || !r.foraDoFormato(pauta.roteiro, cfg)) return false;
+  c.log('roteiro de ' + pauta.id + ' fora do formato ' + cfg.formato + ': reescrevendo antes de gravar');
+  await refazer(cfg, pauta, 'Reescreva o roteiro inteiro no formato ' + cfg.formato + ', com os mesmos fatos e fontes.');
+  if (r.foraDoFormato(pauta.roteiro, cfg)) throw new Error('o roteiro de ' + pauta.id + ' continua fora do formato ' + cfg.formato + ' depois de reescrito: não vai sair no formato antigo');
+  salvar(pauta);
+  await avisar('🤖 ' + pauta.id + ': o roteiro estava no formato antigo e foi reescrito no formato ' + cfg.formato + ' antes de gravar.');
+  return true;
+}
+
 // ------------------------------------------------------------------ principal
 async function produzir(pauta, pasta, opcoes = {}) {
   // história desenhada (05/12/2026): o vídeo sai do historias/render.py (desenho próprio + voz do Edge)
@@ -344,6 +362,7 @@ async function principal() {
     const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'video-'));
     c.log('produzindo ' + pauta.id + ' — ' + pauta.tema);
     const inicio = Date.now();
+    await garantirFormato(c.lerConfig(), pauta);
     const res = await produzir(pauta, pasta);
     require('./cotas').producao(true);   // vídeo montado: zera as falhas seguidas em dados/cotas.json (a Central lê)
     const minutos = ((Date.now() - inicio) / 60000).toFixed(1);
@@ -454,4 +473,4 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { cortePercentual, encurtarRoteiro, planoDeFotos, SEGUNDOS_POR_FOTO, gruposDeBlocos, narrarEmPartes, montarFrases, montarBlocos, montarSegmentos, calcularZoom, produzir, precisaVideo, filaDeProducao, BOTOES_VIDEO };
+module.exports = { garantirFormato, cortePercentual, encurtarRoteiro, planoDeFotos, SEGUNDOS_POR_FOTO, gruposDeBlocos, narrarEmPartes, montarFrases, montarBlocos, montarSegmentos, calcularZoom, produzir, precisaVideo, filaDeProducao, BOTOES_VIDEO };

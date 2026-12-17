@@ -239,6 +239,11 @@ function nomeDoCanal(k) {
 }
 const falas = r => [r.gancho_fala].concat((r.cenas || []).map(c => c.fala), [r.fechamento_fala]).filter(Boolean);
 const telas = r => [r.gancho_tela, r.titulo].concat((r.cenas || []).map(c => c.tela)).filter(Boolean);
+// Roteiro de debate fora do formato do config.yml (puro, testável). Histórias e o debate da semana têm formato próprio.
+function foraDoFormato(roteiro, cfg) {
+  if (!roteiro || roteiro.semana || !cfg || cfg.formato !== 'balanca') return false;
+  return roteiro.formato !== 'balanca';
+}
 function estimarDuracao(roteiro) {
   const porSeg = roteiro && roteiro.formato === 'balanca' ? PALAVRAS_POR_SEG_BALANCA : PALAVRAS_POR_SEG;
   return Math.round(palavras(falas(roteiro).join(' ')) / porSeg + 1.5);
@@ -262,6 +267,9 @@ function travas(roteiro, noticias, cfg) {
   const alertas = [];
   const dur = estimarDuracao(roteiro);
   const balanca = roteiro.formato === 'balanca';
+  // 17/12/2026 (auditoria item 8): o debate E261209-1 saiu no formato antigo (feito horas antes de a balança entrar no
+  // robô). Roteiro de debate fora do formato do config.yml vira problema: na correção do editor ele é reescrito no formato certo.
+  if (foraDoFormato(roteiro, cfg)) alertas.push('formato antigo: o roteiro tem de ser reescrito no formato ' + cfg.formato + ' (config.yml)');
   if (dur < cfg.duracao_min_seg || dur > cfg.duracao_max_seg) {
     // longo demais: diz à IA quantas palavras tirar (sem o número, ela encurtava pouco)
     const teto = palavrasQueCabem(cfg.duracao_max_seg, balanca ? PALAVRAS_POR_SEG_BALANCA : PALAVRAS_POR_SEG);
@@ -400,7 +408,7 @@ function legendaRede(pauta, rede) {
 module.exports = {
   norm, palavras, host, limpa, naoConta, ehOficial, ehReconhecido, RECONHECIDOS, grupoSite, nomeVeiculo, emPortugues, chaves, mesmoAssunto, relevantes,
   dec, lerRss, naoENoticia, intercalar, STATUS, aplicarRegras, fontesUsadas, escolherNoticias,
-  PALAVRAS_POR_SEG, PALAVRAS_POR_SEG_BALANCA, palavrasQueCabem, FECHAMENTO_FALA, FECHAMENTO_TELA, SERIES, serieDaEdicao, nomeDoCanal, estimarDuracao, numeros, travas,
+  PALAVRAS_POR_SEG, PALAVRAS_POR_SEG_BALANCA, palavrasQueCabem, FECHAMENTO_FALA, FECHAMENTO_TELA, SERIES, serieDaEdicao, nomeDoCanal, foraDoFormato, estimarDuracao, numeros, travas,
   ladoQueFalta, travasBalanca,
   legendaRede, hashtagsFinais, fontesDoGiro, fontesParaMostrar, AVISO_IA, AVISO_IA_META,
 };

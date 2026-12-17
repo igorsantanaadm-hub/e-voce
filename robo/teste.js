@@ -23,7 +23,8 @@ require('./cotas').CONFIG.ligado = false;   // os testes nunca mexem no dados/co
 const cfgReal = c.lerConfig();
 const cfg = { ...cfgReal, edicoes: [{ nome: 'manhã', publica: '07:30' }, { nome: 'noite', publica: '18:30' }],
   validade_horas: 9, youtube_categoria: '25', duracao_min_seg: 30, duracao_max_seg: 75,
-  noticias_por_giro: 5, noticias_minimo: 3, cenas_por_noticia: 1 };
+  noticias_por_giro: 5, noticias_minimo: 3, cenas_por_noticia: 1,
+  formato: 'classico' };   // 17/12/2026: os roteiros de exemplo do motor são do formato de giro (a trava do formato não vale aqui)
 
 // ------------------------------------------------------------------ um giro de exemplo (3 notícias)
 const fonte = (n, dominio, titulo, trecho) => ({ n, dominio, url: 'https://' + dominio + '/materia-' + n, titulo, trecho, completo: '' });
@@ -1610,6 +1611,8 @@ import('../cloudflare/largada.mjs').then(L => {
 }).then(() => {
   return testesBancoHistorias();
 }).then(() => {
+  return testeFormatoDebate();
+}).then(() => {
   return testeCartaoBalanca();
 }).then(() => {
   console.log('\n' + n + ' testes passaram.');
@@ -1746,6 +1749,36 @@ function testesBalanca() {
 // ------------------------------------------------------------------ balança: nada em cima de nada no cartão (17/12/2026)
 // Auditoria: "Fonte: Deputado relator" em cima de "acompanhados" (E261211-2, ~38 s): o argumento tinha 3 linhas e o rótulo
 // do dado 2, e a fonte ficava presa no pé do cartão. Abre o cartão no Chrome (o mesmo da filmagem) e mede cada texto.
+// ------------------------------------------------------------------ debate sempre na balança (17/12/2026)
+// Auditoria: E261209-1 saiu no formato antigo (tela roxa quase vazia): foi feito às 01h16 de 09/12 e a balança só entrou no
+// robô às 08h00. Duas barreiras: a trava do roteiro (o editor manda reescrever) e a produção (reescreve antes de gravar).
+async function testeFormatoDebate() {
+  const pr = require('./producao');
+  const antigo = () => JSON.parse(JSON.stringify(require('../pautas/E261209-1.json')));
+  const balancaReal = require('../pautas/E261211-2.json').roteiro;
+  // 1. a trava do roteiro aponta o formato antigo; roteiro na balança, história e debate da semana não
+  assert.ok(r.travas(antigo().roteiro, [], cfgReal).some(m => /formato antigo/.test(m)));
+  assert.ok(!r.travas(balancaReal, [], cfgReal).some(m => /formato antigo/.test(m)));
+  assert.strictEqual(r.foraDoFormato(Object.assign({}, antigo().roteiro, { semana: true }), cfgReal), false);
+  assert.strictEqual(r.foraDoFormato(antigo().roteiro, Object.assign({}, cfgReal, { formato: 'classico' })), false, 'com formato: classico no config, o antigo vale');
+  // 2. a produção reescreve antes de gravar (nunca grava no formato antigo)
+  const chamadas = [];
+  const m = { salvar: p => chamadas.push('salvou ' + p.id), avisar: async t => chamadas.push('avisou'),
+    refazer: async (cfg, p) => { chamadas.push('reescreveu'); p.roteiro = JSON.parse(JSON.stringify(balancaReal)); } };
+  const p1 = antigo();
+  assert.strictEqual(await pr.garantirFormato(cfgReal, p1, m), true);
+  assert.strictEqual(p1.roteiro.formato, 'balanca');
+  assert.deepStrictEqual(chamadas, ['reescreveu', 'salvou E261209-1', 'avisou']);
+  // reescreveu e continuou no antigo: para com erro (avisa no Telegram) em vez de gravar
+  await assert.rejects(pr.garantirFormato(cfgReal, antigo(), Object.assign({}, m, { refazer: async () => {} })), /continua fora do formato/);
+  // já na balança, ou história: não mexe
+  chamadas.length = 0;
+  assert.strictEqual(await pr.garantirFormato(cfgReal, { id: 'X', roteiro: balancaReal }, m), false);
+  assert.strictEqual(await pr.garantirFormato(cfgReal, { id: 'H', tipo: 'historia', roteiro: { template: 'quem_esta_errado' } }, m), false);
+  assert.deepStrictEqual(chamadas, []);
+  n++; console.log('✅ balança: debate fora do formato é barrado no roteiro e reescrito antes de gravar (o E261209-1 não sairia mais)');
+}
+
 async function testeCartaoBalanca() {
   let nav;
   try { nav = await v.abrirNavegador(); } catch (e) { console.log('   (sem Chrome aqui: o cartão da balança é conferido no GitHub)'); return; }

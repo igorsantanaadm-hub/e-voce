@@ -165,3 +165,8 @@
 - E261207-2 e E261211-1 abriam com "Na minha cidade," e o dilema só ficava claro depois de 5 s. Agora a 1ª frase falada é o dilema em pergunta, em até 6 palavras (~2 s), e só depois vem "Na minha cidade, ...".
 - A regra mora em `catalogo.json → templates.na_minha_cidade.abertura` (texto a decidir com o Igor: é só trocar ali) e `abertura_palavras`; entra no pedido à IA e o código confere (`dilemaNoComeco`): fora da regra volta para a IA; na última tentativa sai como veio (a história tem de sair). O exemplo do prompt também abre com o dilema.
 - Teste com a E261211-1 de verdade (barrada) e a mesma com o dilema na frente (passa). 122 testes.
+
+## 17/12/2026 — debate sempre no formato balança (auditoria, item 8)
+- Causa do E261209-1 no formato antigo: a pauta foi feita às 01h16 de 09/12 e o código da balança só entrou na main às 08h00 (o diário diz 08/12). Hoje todo caminho que escreve debate (giro, repescagem, encomenda, ajuste, semana) já usa a balança.
+- Duas barreiras para não repetir: `travas` aponta "formato antigo" (o editor manda reescrever, e a reescrita sai no formato do config) e a produção (`garantirFormato`) reescreve antes de gravar; se continuar antigo, para com erro e avisa, nunca grava. Histórias e semana ficam de fora; com `formato: classico` no config, o antigo volta a valer.
+- Teste com o roteiro do E261209-1. Os testes do motor passam a dizer `formato: 'classico'` (os exemplos deles são do formato de giro). 123 testes.
