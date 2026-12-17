@@ -1,0 +1,273 @@
+{
+  "id": "E261217-2",
+  "criada_em": "2026-12-17T23:54:56.174Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-18T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-18T23:54:56.174Z",
+  "tema": "Governo recua e nao enviara projeto dos supersalarios ao Congresso",
+  "noticias": [
+    {
+      "manchete": "Governo recua e não enviará projeto dos supersalários ao Congresso agora, diz Durigan",
+      "veiculo": "Times Brasil | CNBC",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOa21lZGRnSFdGeExWMHdab1hXZF91RE5Kc2trVC1zYTVWTkdtWG4zVWE4QWdYcHhXRnNobGJjdkd1Z1pBdlZ5QXJsV2t0SVpUam5xanJPa3BERHZTREEyczFpSWxqN1RidGZiS3Q2d1pjY0lqQmV5NDEwVTlhRF9hWFljanQ5WGZCYl9Qa0tpNHMwTTI0OS1vZUVNTTZzMXB2OTVVUlBoMXJaMTRuU0Ewc01FRHRUMHBoMjJn?oc=5",
+      "assunto": "Governo recua e nao enviara projeto dos supersalarios ao Congresso",
+      "editoria": "política",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O governo decidiu não enviar agora ao Congresso o projeto de lei para limitar os supersalários no funcionalismo público, afirmou Dario Durigan.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              4
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "timesbrasil.com.br",
+              "tribunadoagreste.com.br",
+              "Valor"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A decisão ocorreu após falta de consenso entre os poderes.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              6
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "Exame"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "O governo recuou e decidiu não enviar agora ao Congresso o projeto de lei que limita os supersalários no funcionalismo público, segundo afirmou o ministro Dario Durigan nesta quinta-feira (17).",
+        "ressalvas": "A matéria não especifica uma nova data para o envio do projeto, indicando apenas que não ocorrerá no momento atual.",
+        "lados": "O governo optou por adiar o envio do projeto devido à falta de consenso entre os poderes e à sobrecarga de pautas de fim de ano no Congresso, enquanto críticos apontam que a medida enfrenta forte resistência nas carreiras do Legislativo e do Judiciário.",
+        "lado_a": {
+          "quem": "A equipe técnica do governo e lideranças",
+          "argumento": "O adiamento busca construir consenso político e viabilizar o debate adequado.",
+          "dado": "Apenas 0,1% dos servidores ativos do Executivo federal recebem acima do teto constitucional.",
+          "fontes": [
+            6
+          ]
+        },
+        "lado_b": {
+          "quem": "Os críticos e integrantes de outros poderes",
+          "argumento": "Falta consenso sobre as restrições propostas, especialmente para o Judiciário.",
+          "dado": "",
+          "fontes": [
+            6
+          ]
+        },
+        "data_do_fato": "17/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está recente, confirmado por múltiplas fontes e sem contradições.",
+        "ajustes": [
+          "rebaixei \"A decisão ocorreu após falta de consenso entre os …\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Governo recua e não enviará projeto dos supersalários ao Congresso agora, diz Durigan",
+          "url": "https://timesbrasil.com.br/brasil/governo-recua-e-nao-enviara-projeto-dos-supersalarios-ao-congresso-agora-diz-durigan",
+          "dominio": "timesbrasil.com.br",
+          "data": "Thu, 17 Dec 2026 19:00:00 GMT",
+          "trecho": "O governo decidiu não enviar agora ao Congresso o projeto de lei para limitar os supersalários no funcionalismo público, afirmou nesta quinta-feira (17) o.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Governo recua e não enviará projeto sobre supersalários ao Congresso",
+          "url": "https://www.tribunadoagreste.com.br/politica/2026/12/17/1047739-governo-recua-e-nao-enviara-projeto-sobre-supersalarios-ao-congresso",
+          "dominio": "tribunadoagreste.com.br",
+          "data": "Thu, 17 Dec 2026 17:00:00 GMT",
+          "trecho": "O ministro da Fazenda, Dario Durigan, afirmou nesta quinta-feira, 17, que o governo decidiu não enviar o projeto de lei para limitar os supersalários no",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Governo Lula recua e adia projeto que limita supersalários; chance de aprovação no Congresso praticamente desaparece",
+          "url": "https://brasilforadacaverna.com.br/governo-lula-recua-e-adia-projeto-que-limita-supersalarios-chance-de-aprovacao-no-congresso-praticamente-desaparece",
+          "dominio": "brasilforadacaverna.com.br",
+          "data": "Tue, 15 Dec 2026 23:00:00 GMT",
+          "trecho": "O governo do presidente Luiz Inácio Lula da Silva recuou da decisão de enviar ao Congresso Nacional, nesta segunda-feira (14), o projeto de lei que",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Governo não enviará neste ano ao Congresso projeto sobre supersalários, diz Durigan",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQbGRsRjdnYmZOcF9majJCLUFVSGFEb080aVJEcHdsN2liZW5KODdsR2VFbnhaRXJxZmgtRV9odnFUOHlqMUNjZkNoM0Y1eVV1eWU1dHJqWW9SbmR5VDUzLXIxcEJvNXRRd2M2cXh5ZDFBMFJoMWxBNWdROWNxaUw1V25HN1A2S1R5dFhoa0pxQjZxUi0xeXF5dU1TcUhnak5LN3dlOUpZaEpjNUswQjVmeEN2YUxVWDd5UEczcS1sem52QkNPSXluMXNVMzh1bXZITkVPU9IB4wFBVV95cUxQRnFSM1Q0QV9PaWxqU1dkTFA5LTBDd1diT2x2aWd5NWVNeGlmbm9fa043elJuTXFkejJjQ0xjS2QxLWVRMy15U0tfMU53c0ZPSVRBTHQtVmFDY1hFTHpDVHdzRkNtSVVfOWRpRlBKUEtDN3F3Nmp4ZXAxUVpvanlUakthQldVaTZGeW5td0QzQk92dWhQMUpwU21OMzh2c0tUMWhoWFJWbmpuZUhBZ1lVUHpjOWRBblR6b1ZTWVlsdzhiU0ZuaGd0X3F0TEhCc05icl9uOUx6aG5PZTE3Tm4zNjZGZw?oc=5",
+          "dominio": "valor.globo.com",
+          "data": "2026-12-17",
+          "trecho": "Governo não enviará neste ano ao Congresso projeto sobre supersalários, diz Durigan",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Governo adia envio de projeto sobre supersalários ao Congresso",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQeXNOYmh0VURkZVJMWW1LbXdWdmJicFFzOUQ0aGhoc0NvYmNKN05wQ0piVTFqc0Z2T2w3QlJNaWhDRE9ORmUyTG1VR0JKeWI4Vm96SVVwalZUSXVwSmxjbG1nVGxNaklDbEZXaVExSE4wdk9objRZYVFGaVZKVzh6LTd4cW5YMWpFUWRGVlBUUEdyM2FSYXMwREROOGdtcG8?oc=5",
+          "dominio": "brasil247.com",
+          "data": "2026-12-17",
+          "trecho": "Governo adia envio de projeto sobre supersalários ao Congresso",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 6,
+          "titulo": "Governo Lula recua e adia projeto para limitar supersalários no funcionalismo | Exame",
+          "url": "https://exame.com/brasil/governo-lula-recua-e-adia-projeto-para-limitar-supersalarios-no-funcionalismo",
+          "dominio": "exame.com",
+          "data": "Tue, 15 Dec 2026 09:00:00 GMT",
+          "trecho": "Congresso Nacional, em Brasília (Leonardo Sá/Agência Senado) Repórter especial em Brasília Publicado em 15 de dezembro de 2026 às 06h00. Governo Lula adia projeto que limitaria supersalários e penduricalhos no funcionalismo público. A decisão ocorreu após falta de consenso entre os poderes e com o presidente em exercício, Geraldo Alckmin. A matéria perde chance de ser votada este ano. [...] O governo Lula recuou e decidiu adiar o envio do projeto de lei que limita supersalários e penduricalhos na administração pública, o que praticamente elimina as chances de o Congresso aprovar a matéria ainda neste ano. [...] O presidente Luiz Inácio Lula da Silva prometeu, em live no último sábado, 12, enviar o texto ao Congresso no início desta semana, mas embarcou para os Estados Unidos no domingo, onde participa da reunião de cúpula do G20 e permanece até a noite de terça-feira, 15. O presidente em",
+          "completo": "Congresso Nacional, em Brasília (Leonardo Sá/Agência Senado) Repórter especial em Brasília Publicado em 15 de dezembro de 2026 às 06h00. Governo Lula adia projeto que limitaria supersalários e penduricalhos no funcionalismo público. A decisão ocorreu após falta de consenso entre os poderes e com o presidente em exercício, Geraldo Alckmin. A matéria perde chance de ser votada este ano. O governo Lula recuou e decidiu adiar o envio do projeto de lei que limita supersalários e penduricalhos na administração pública, o que praticamente elimina as chances de o Congresso aprovar a matéria ainda neste ano. O presidente Luiz Inácio Lula da Silva prometeu, em live no último sábado, 12, enviar o texto ao Congresso no início desta semana, mas embarcou para os Estados Unidos no domingo, onde participa da reunião de cúpula do G20 e permanece até a noite de terça-feira, 15. O presidente em exercício, Geraldo Alckmin, porém, decidiu adiar o envio do projeto diante da falta de consenso sobre seus principais pontos. A decisão ocorreu após Alckmin se reunir, na noite desta segunda-feira, 14, com os presidentes do Senado, Davi Alcolumbre (União Brasil-AP), e da Câmara, Hugo Motta (Republicanos-PB), além de lideranças do governo no Congresso. O encontro, no Palácio do Planalto, buscou definir as prioridades do governo na última semana de trabalhos legislativos antes do recesso parlamentar. \"O presidente Alckmin está realizando uma série de conversas com todos os poderes e, concluída essa fase, deve conversar com o presidente Lula para decidir o encaminhamento do projeto ou o melhor momento para isso. Ele vai concluir essa rodada de conversas para ouvir as opiniões de todos os envolvidos mais diretamente no projeto, não só sobre o conteúdo, mas sobre o melhor momento da tramitação\", afirmou o líder do governo na Câmara, Paulo Pimenta (PT-RS), logo após o encontro. O senador Randolfe Rodrigues (PT-AP), líder do governo no Congresso, afirmou que Alckmin já conversou sobre o tema com o presidente do Supremo Tribunal Federal (STF), Edson Fachin, além de Motta e Alcolumbre. \"Temos essa circunstância de final de ano, uma pauta muito cheia, pesada, para esta semana. Ainda temos até quinta-feira que votar a Lei de Diretrizes Orçamentárias (LDO) e votar a Lei Orçamentária Anual (LOA)\", disse Randolfe. A proposta do governo Lula de limitar os chamados penduricalhos — pagamentos indenizatórios ou de reembolso que, na prática, elevam os rendimentos de categorias do Legislativo e do Judiciário acima do teto constitucional — é antiga e já foi engavetada. A EXAME apurou que ainda não há consenso sobre quais restrições seriam aceitáveis, sobretudo para o Judiciário. Os ministérios da Fazenda, do Planejamento e Orçamento e da Gestão e da Inovação em Serviços Públicos já elaboraram uma série de alternativas para limitar esses pagamentos. O diagnóstico da pasta da Gestão é que o Executivo já resolveu o problema: atualmente, apenas 0,1% dos servidores ativos e pensionistas do governo federal recebem valores iguais ou superiores ao teto constitucional, correspondente ao subsídio dos ministros do STF, hoje de R$ 46.366,19 mensais. Os problemas estão sobretudo nas carreiras do Legislativo e do Judiciário. A equipe técnica do governo defende a adoção de dois limites: um individual, por benefício indenizatório, e outro global, que contemple a soma dos salários e dos penduricalhos. Ainda não há consenso, porém, sobre os valores e percentuais a se adotar. Na reunião desta segunda-feira, houve acordo para votar o Projeto de Lei de Diretrizes Orçamentárias (PLDO) e o Projeto de Lei Orçamentária Anual (PLOA), que devem ser apreciados na quinta-feira, 17, além de ao menos mais quatro projetos. Segundo Randolfe, o governo também negocia com os presidentes das Casas quais vetos presidenciais serão apreciados na sessão conjunta do Congresso. O Executivo quer evitar, por exemplo, a derrubada de vetos com impacto orçamentário, como os que barraram reajustes salariais futuros para categorias do Legislativo, do Judiciário e do Tribunal de Contas da União (TCU). Ainda de acordo com Randolfe, já há consenso para votar o Marco Legal da Inteligência Artificial (PL 2338/2023), que regulamenta o desenvolvimento e o uso de ferramentas de IA no Brasil. O texto prevê o direito à revisão humana de decisões relevantes e a transparência no uso de conteúdo produzido por inteligência artificial. Também está na lista de prioridades o PL dos Catadores (PLP 321/2013), que eleva o crédito presumido do IBS e da CBS na compra de resíduos sólidos de catadores. O texto tramita na Câmara e, se aprovado, ainda precisará do aval do Senado antes de ir à sanção presidencial. Outros dois projetos que devem ser votados nesta semana são o PL 5742/2026, que concede benefícios tributários para a realização da Copa do Mundo Feminina de 2027 e tramita na Câmara, e o PL 4133/2023, que estabelece diretrizes para o fomento à política industrial, tecnológica, de inovação e de comércio exterior e tramit",
+          "manchete": false
+        },
+        {
+          "n": 7,
+          "titulo": "Governo recua e pode deixar projeto de combate aos supersalários para 2027",
+          "url": "https://cbn.globo.com/politica/noticia/2026/12/14/governo-recua-e-pode-deixar-projeto-de-combate-aos-supersalarios-para-2027.ghtml",
+          "dominio": "cbn.globo.com",
+          "data": "Tue, 15 Dec 2026 23:00:00 GMT",
+          "trecho": "Após divergências em relação ao texto, o governo desistiu de enviar um projeto de combate aos supersalários nesta segunda-feira e já cogita voltar a tratar",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "O governo adiou o projeto dos supersalários. Foi a decisão certa? Escolha um lado.",
+    "gancho_tela": "Adiamento dos *supersalários* foi certo?",
+    "pergunta_curta": "Supersalários foi certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O governo não enviou o projeto dos supersalários ao Congresso. A discussão foi adiada.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Ministério da Fazenda",
+        "marcos": [
+          {
+            "data": "17/12",
+            "texto": "Projeto adiado",
+            "quando": "governo"
+          },
+          {
+            "data": "2026",
+            "texto": "Sem nova data",
+            "quando": "adiada"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende afirma que o adiamento busca consenso, segundo dados de zero vírgula um por cento.",
+        "tela": "Busca construir consenso político",
+        "destaque": "0,1%",
+        "rotulo_valor": "servidores do Executivo acima do teto",
+        "quando_valor": "zero",
+        "fonte_tela": "Equipe técnica"
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta falta de acordo, com foco na resistência registrada no Judiciário.",
+        "tela": "Falta acordo sobre restrições propostas",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Críticos"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Adiamento dos supersalários foi certo? Comenta sim ou não.",
+    "fechamento_tela": "Supersalários foi certo?",
+    "serie": "Debate do dia",
+    "titulo": "Adiamento dos supersalários foi certo? | E Você?",
+    "descricao": "O governo adiou o envio do projeto de lei que limita os supersalários no funcionalismo público.",
+    "pergunta": "O adiamento do projeto dos supersalários foi correto? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "supersalarios",
+      "governo",
+      "congresso"
+    ]
+  },
+  "duracao_estimada": 45,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-17T23:54:56.174Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-17T23:56:45.148Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-17T23:56:49.715Z",
+      "acao": "revisor: aprovar depois de 1 correção(ões)"
+    },
+    {
+      "ts": "2026-12-17T23:56:50.259Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-17T23:56:50.260Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 1,
+    "passos": [
+      "ajustar (3 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-17T23:56:49.715Z"
+  },
+  "versao": 2,
+  "telegram_msg": 222,
+  "mensagens": [
+    222
+  ],
+  "aprovada_em": "2026-12-17T23:56:50.259Z",
+  "producao_pedida": "2026-12-17T23:56:50.259Z"
+}
