@@ -1,0 +1,260 @@
+{
+  "id": "E261216-3",
+  "criada_em": "2026-12-17T02:02:59.924Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-17T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-18T02:02:59.924Z",
+  "tema": "Câmara aprova projeto que proíbe bancos de negarem crédito a políticos",
+  "noticias": [
+    {
+      "manchete": "A toque de caixa, Câmara aprova projeto que pune bancos e beneficia políticos investigados; proposta vai à sanção de Lula",
+      "veiculo": "Blog do Didi Galvão",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPejVjaGgxOG9sVl9jc0YzWW1YNmE0aU9RaEVXVGhSZi12M0VEQUJaWkNhY2FwdmFDbEZpSTM3ZFJBVnVDU1BRWDNrelM0RU5Bb2ZZNnMxZjItLUN5bGdBTFBBekVwa1RKbjExbmh0aEZsUGZvNk1rS1hhQ1k0VFluS3Q0WWh2cWdXR2Z5cHRpdHh0ZGRXRU5ZSUhDd2ZHLXFDczNMZGR3UjJRUjQ0MDFLRnR1RW1DMGxHY0Z4a1phWDlHOHFlVk5hR2NKMXZENGxtbFdkeUk4RUNSVC1IcUhn?oc=5",
+      "assunto": "Câmara aprova projeto que proíbe bancos de negarem crédito a políticos",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "A Câmara aprovou projeto que proíbe bancos de negarem conta ou crédito a pessoas politicamente expostas.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "veronoticias.com",
+              "Correio Braziliense",
+              "didigalvao.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A proposta segue para sanção do presidente Lula.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              3
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "didigalvao.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "A medida atinge políticos e autoridades investigadas e seus familiares.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              2,
+              3
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Correio Braziliense",
+              "didigalvao.com.br"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "A Câmara dos Deputados aprovou um projeto que proíbe instituições financeiras de recusarem a abertura de contas e a concessão de crédito a pessoas politicamente expostas, incluindo autoridades investigadas e seus familiares.",
+        "ressalvas": "A proposta ainda depende de sanção presidencial.",
+        "lados": "O setor bancário critica a medida por obrigar a concessão de crédito e contas a investigados, enquanto os defensores argumentam pela necessidade de evitar restrições indevidas a pessoas politicamente expostas.",
+        "lado_a": {
+          "quem": "os defensores da proposta",
+          "argumento": "Evita restrições indevidas a pessoas politicamente expostas",
+          "dado": "",
+          "fontes": [
+            1
+          ]
+        },
+        "lado_b": {
+          "quem": "Febraban",
+          "argumento": "Critica a obrigatoriedade de abertura de contas e empréstimos para investigados",
+          "dado": "",
+          "fontes": [
+            2
+          ]
+        },
+        "data_do_fato": "16/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central é recente e está confirmado pelas fontes apresentadas.",
+        "ajustes": [
+          "rebaixei \"A proposta segue para sanção do presidente Lula.…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Câmara aprova restrição à recusa de conta e crédito a políticos",
+          "url": "https://veronoticias.com/politica/camara-aprova-restricao-a-recusa-de-conta-e-credito-a-politicos",
+          "dominio": "veronoticias.com",
+          "data": "Wed, 16 Dec 2026 23:00:00 GMT",
+          "trecho": "A Câmara aprovou nesta quarta-feira (16) um projeto que proíbe bancos de negar conta ou crédito apenas por o cliente ser uma pessoa politicamente exposta.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Câmara aprova PL que pune bancos; Febraban critica medida",
+          "url": "https://www.correiobraziliense.com.br/economia/2026/12/7555769-camara-aprova-pl-que-pune-bancos-febraban-critica-medida.html",
+          "dominio": "correiobraziliense.com.br",
+          "data": "Thu, 17 Dec 2026 00:00:00 GMT",
+          "trecho": "Matéria que obriga instituições financeiras a abrir conta e a ceder empréstimos para políticos e autoridades investigadas na Justiça e até seus familiares,",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "A toque de caixa, Câmara aprova projeto que pune bancos e beneficia políticos investigados; proposta vai à sanção de Lula",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPejVjaGgxOG9sVl9jc0YzWW1YNmE0aU9RaEVXVGhSZi12M0VEQUJaWkNhY2FwdmFDbEZpSTM3ZFJBVnVDU1BRWDNrelM0RU5Bb2ZZNnMxZjItLUN5bGdBTFBBekVwa1RKbjExbmh0aEZsUGZvNk1rS1hhQ1k0VFluS3Q0WWh2cWdXR2Z5cHRpdHh0ZGRXRU5ZSUhDd2ZHLXFDczNMZGR3UjJRUjQ0MDFLRnR1RW1DMGxHY0Z4a1phWDlHOHFlVk5hR2NKMXZENGxtbFdkeUk4RUNSVC1IcUhn?oc=5",
+          "dominio": "didigalvao.com.br",
+          "data": "2026-12-17",
+          "trecho": "A toque de caixa, Câmara aprova projeto que pune bancos e beneficia políticos investigados; proposta vai à sanção de Lula",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "A Câmara aprovou projeto que proíbe bancos de negarem crédito a políticos. Foi correto? Escolha um lado e comente.",
+    "gancho_tela": "Bancos devem dar crédito a *investigados*?",
+    "pergunta_curta": "Crédito a investigados é certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "A Câmara aprovou um texto que proíbe bancos de recusarem contas ou crédito a autoridades e pessoas politicamente expostas. A proposta ainda depende de sanção presidencial.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Câmara dos Deputados",
+        "marcos": [
+          {
+            "data": "16/12",
+            "texto": "Projeto aprovado na Câmara",
+            "quando": "aprovou"
+          },
+          {
+            "data": "Futuro",
+            "texto": "Depende de sanção",
+            "quando": "depende"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende a medida argumenta que a regra evita restrições indevidas a pessoas politicamente expostas, segundo defensores da proposta.",
+        "tela": "Evita restrições indevidas a pessoas politicamente expostas",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Defensores"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que a Federação Brasileira de Bancos critica a obrigatoriedade de concessão de contas e empréstimos a investigados e seus familiares.",
+        "tela": "Critica obrigatoriedade de crédito para investigados",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Febraban"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Bancos devem dar crédito a investigados? Comenta sim ou não.",
+    "fechamento_tela": "Crédito a investigados é certo?",
+    "serie": "Debate do dia",
+    "titulo": "Crédito para políticos investigados nos bancos | E Você?",
+    "descricao": "A Câmara aprovou projeto que proíbe bancos de recusarem crédito a pessoas politicamente expostas. Entenda os argumentos de cada lado.",
+    "pergunta": "Bancos devem ser obrigados a dar crédito a políticos investigados? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "bancos",
+      "politica",
+      "economia"
+    ]
+  },
+  "duracao_estimada": 42,
+  "alertas": [
+    "abertura longa (19 palavras; o ideal é até 17)"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-17T02:02:59.924Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-17T02:05:15.395Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-17T02:05:31.085Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-17T02:05:35.862Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-17T02:05:36.515Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-17T02:05:36.515Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 1,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: Trocar \"políticos\" por \"pessoas politicamente expostas e investigadas\" para refletir com precisão o fato checado."
+    ],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): abertura longa (19 palavras; o ideal é até 17)",
+      "ficou assim (forma, não conteúdo): revisor: abertura: Trocar \"políticos\" por \"pessoas politicamente expostas e investigadas\" para refletir com precisão o fato checado."
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (5 problemas)",
+      "ajustar (3 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-17T02:05:35.862Z"
+  },
+  "versao": 3,
+  "telegram_msg": 204,
+  "mensagens": [
+    204
+  ],
+  "aprovada_em": "2026-12-17T02:05:36.515Z",
+  "producao_pedida": "2026-12-17T02:05:36.515Z"
+}
