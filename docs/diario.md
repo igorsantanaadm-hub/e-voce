@@ -130,3 +130,9 @@
 - Revisor: equilíbrio dos lados conferido em CADA debate; grave reescreve 1 vez e depois corta o debate inteiro (mínimo 3); sobrou problema, não sobe sozinho. `horizontal.js` agrupa as partes de cada debate num capítulo (painel e lista do YouTube), com as cores do canal; capa sem foto (SIM e NÃO).
 - `balanca.js` ganhou opções só do vídeo da semana (abertura sem SIM/NÃO, rótulo "DEBATE N" na pergunta fixa, linha "Comenta 2 + SIM ou NÃO"); o debate do dia não muda. Voz: 3 pedidos (um por voz), `blocos_por_voz: 0`.
 - Envio direto pela API do YouTube (`youtube_envio.js`, `ferramentas/youtube-autorizar.js`), trava de canal "e voce" sem contar acento. +6 testes (113). Seleção com as pautas reais em 16/12: 6 debates (10 a 15/12). Falta: criar os 3 segredos do YouTube e rodar um teste no GitHub.
+
+## 17/12/2026 — história do dia sem sair desde 15/12 (reserva, fila e travamento)
+- 16/12: as 4 rodadas da história foram canceladas na fila comum `giro-dados` (o GitHub guarda só 1 rodada esperando; cada "Cliques" novo derrubava a história). 17/12: rodada manual travou 25 min em "Recuperar as dependências" (o vigia não roda no botão) e a das 11h07 falhou com o Gemini sobrecarregado (503).
+- Reserva: `historias.modelo` e `modelo_reserva` eram o MESMO (gemini-3.6-flash), então a "reserva" batia no mesmo modelo. `cfgModeloHistoria`: a reserva da história é sempre outro modelo (cai no `modelo` de todo dia). `servicos.js` não repete modelo igual. +1 teste (114).
+- `historias.yml`: fila própria (`historia-do-dia`); cache com limite de 3 min (travou → segue e instala pelo curl); "Salvar" tenta o push 4 vezes e, se o conflito for só no `dados/cotas.json`, fica a versão do GitHub.
+- Pendente (Igor): `GROQ_API_KEY` continua vazio; sem ele, se os 2 modelos do Google caírem, a história não sai.
