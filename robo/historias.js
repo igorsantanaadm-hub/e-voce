@@ -239,7 +239,7 @@ async function reabastecerBanco(cfg, registros = [], { metricas = c.lerJsonl(pat
   const schema = { type: 'OBJECT', properties: { ideias: { type: 'ARRAY', items: { type: 'OBJECT', properties: {
     template: { type: 'STRING', enum: Object.keys(cotas) }, ideia: { type: 'STRING' } }, required: ['template', 'ideia'] } } }, required: ['ideias'] };
   const chamar = gemini || require('./servicos').gemini;
-  const resp = await chamar(h.modelo ? Object.assign({}, cfg, { modelo: h.modelo }) : cfg, SISTEMA_BANCO, pedido, schema, 0.9, 'Banco de histórias');
+  const resp = await chamar(cfgModeloHistoria(cfg, h.modelo), SISTEMA_BANCO, pedido, schema, 0.9, 'Banco de histórias');
   const novas = filtrarIdeias(resp.ideias, { cotas, jaExistem, proibidas: cfg.palavras_proibidas || [] });
 
   // grava o arquivo do robô: só o que ainda não saiu + as novas
@@ -409,11 +409,20 @@ function pedidoDeCorrecao(correcao, anterior) {
     (temCenas ? '\n\nVERSÃO ANTERIOR (mantenha tudo o que está bom, inclusive todas as cenas; mude só o necessário para corrigir os itens acima):\n' +
       JSON.stringify(anterior) : '\n\nEscreva a história COMPLETA de novo, com todas as cenas.');
 }
+// 17/12/2026: historias.modelo (o mais forte) era IGUAL ao modelo_reserva; com o Google sobrecarregado (503) a "reserva"
+// batia no mesmo modelo e a história do dia não saiu. Agora a reserva é sempre um modelo DIFERENTE: o modelo_reserva,
+// ou, se for o mesmo da história, o modelo de todo dia ("modelo" do config.yml). Puro, testável.
+function cfgModeloHistoria(cfg, modelo) {
+  if (!modelo) return cfg;
+  const reserva = cfg.modelo_reserva && cfg.modelo_reserva !== modelo ? cfg.modelo_reserva
+    : (cfg.modelo && cfg.modelo !== modelo ? cfg.modelo : '');
+  return Object.assign({}, cfg, { modelo, modelo_reserva: reserva });
+}
 async function escreverHistoria(cfg, template, usados, correcao, ideia = null, anterior = null) {
   const s = require('./servicos');
   const pedido = pedidoDaHistoria(template, usados, ideia) + pedidoDeCorrecao(correcao, anterior);
   const modelo = cfgHist(cfg).modelo;
-  return s.gemini(modelo ? Object.assign({}, cfg, { modelo }) : cfg, P.HISTORIA, pedido, schemaDaHistoria(template), 1, 'História (' + template + ')');
+  return s.gemini(cfgModeloHistoria(cfg, modelo), P.HISTORIA, pedido, schemaDaHistoria(template), 1, 'História (' + template + ')');
 }
 async function revisarHistoria(cfg, k) {
   const s = require('./servicos');
@@ -752,6 +761,6 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { normalizarVolume, medirVolume, VOLUME, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
+module.exports = { normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
   cortarNaPalavra, dilemaNoComeco, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, audioDemais };

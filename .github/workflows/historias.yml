@@ -20,8 +20,11 @@ permissions:
   contents: write         # para salvar a pauta e o registro das histórias
   actions: write          # para chamar a produção do vídeo
 
+# 17/12/2026: fila PRÓPRIA. Na fila comum (giro-dados) o GitHub só guarda 1 rodada esperando: cada "Cliques do Telegram"
+# que chegava cancelava a história que estava na espera (16/12: as 4 tentativas canceladas assim). O "Salvar" já faz
+# git pull --rebase antes do push, e agora tenta de novo se outro robô gravou no mesmo instante.
 concurrency:
-  group: giro-dados
+  group: historia-do-dia
   cancel-in-progress: false
 
 jobs:
@@ -51,11 +54,16 @@ jobs:
       - name: Recuperar as dependências guardadas (sem npm)
         # 14/12/2026: o servidor do GitHub congelava nos passos que chamam o npm (ci/test) e a rodada ficava presa
         # 30 min. node_modules vem do cache; sem cache, ferramentas/instalar.sh (curl, sem npm).
+        # 17/12/2026: este passo congelou 25 min (rodada manual, sem vigia) e a história do dia não saiu.
+        # Com limite de 3 min: se travar, segue sem cache e o passo de baixo instala pelo curl.
+        timeout-minutes: 3
+        continue-on-error: true
         uses: actions/cache@v4
         with:
           path: node_modules
           key: node-modules-${{ runner.os }}-node22-${{ hashFiles('package-lock.json') }}
       - name: Instalar dependências
+        timeout-minutes: 6
         run: bash ferramentas/instalar.sh || npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 
       - name: Testar as regras (se falhar, o robô não roda)
@@ -71,7 +79,23 @@ jobs:
           git config user.name "robo-evoce"
           git config user.email "robo-evoce@users.noreply.github.com"
           git add pautas dados 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "história: $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)" && git pull --rebase --autostash && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "história: $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)"
+          # outro robô pode ter gravado no mesmo instante (fila própria desde 17/12): tenta até 4 vezes
+          # Conflito só no dados/cotas.json (contador de cota que todos gravam): fica a versão do GitHub e a
+          # história segue; perder alguns números do contador não atrapalha. Outro conflito: desiste e avisa.
+          for t in 1 2 3 4; do
+            if ! git pull --rebase --autostash; then
+              if [ "$(git diff --name-only --diff-filter=U)" = "dados/cotas.json" ]; then
+                git checkout --ours dados/cotas.json && git add dados/cotas.json && GIT_EDITOR=true git rebase --continue || { git rebase --abort; exit 1; }
+              else
+                git rebase --abort; exit 1
+              fi
+            fi
+            git push && exit 0
+            echo "push recusado (tentativa $t); esperando e tentando de novo"; sleep $((t * 10))
+          done
+          exit 1
 
       - name: Chamar a produção do vídeo
         run: node robo/historias.js --produzir

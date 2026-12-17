@@ -170,3 +170,8 @@
 - Causa do E261209-1 no formato antigo: a pauta foi feita às 01h16 de 09/12 e o código da balança só entrou na main às 08h00 (o diário diz 08/12). Hoje todo caminho que escreve debate (giro, repescagem, encomenda, ajuste, semana) já usa a balança.
 - Duas barreiras para não repetir: `travas` aponta "formato antigo" (o editor manda reescrever, e a reescrita sai no formato do config) e a produção (`garantirFormato`) reescreve antes de gravar; se continuar antigo, para com erro e avisa, nunca grava. Histórias e semana ficam de fora; com `formato: classico` no config, o antigo volta a valer.
 - Teste com o roteiro do E261209-1. Os testes do motor passam a dizer `formato: 'classico'` (os exemplos deles são do formato de giro). 123 testes.
+## 17/12/2026 — história do dia sem sair desde 15/12 (reserva, fila e travamento)
+- 16/12: as 4 rodadas da história foram canceladas na fila comum `giro-dados` (o GitHub guarda só 1 rodada esperando; cada "Cliques" novo derrubava a história). 17/12: rodada manual travou 25 min em "Recuperar as dependências" (o vigia não roda no botão) e a das 11h07 falhou com o Gemini sobrecarregado (503).
+- Reserva: `historias.modelo` e `modelo_reserva` eram o MESMO (gemini-3.6-flash), então a "reserva" batia no mesmo modelo. `cfgModeloHistoria`: a reserva da história é sempre outro modelo (cai no `modelo` de todo dia). `servicos.js` não repete modelo igual. +1 teste (114).
+- `historias.yml`: fila própria (`historia-do-dia`); cache com limite de 3 min (travou → segue e instala pelo curl); "Salvar" tenta o push 4 vezes e, se o conflito for só no `dados/cotas.json`, fica a versão do GitHub.
+- Pendente (Igor): `GROQ_API_KEY` continua vazio; sem ele, se os 2 modelos do Google caírem, a história não sai.

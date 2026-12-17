@@ -1207,6 +1207,13 @@ t('histórias: rodízio dos templates (nunca usado primeiro; depois o que está 
     { template: 'quem_esta_errado' }]), 'e_se_fosse_voce');
   assert.strictEqual(hs.escolherTemplate({ historias: { templates: ['na_minha_cidade', 'nao_existe'] } }, []), 'na_minha_cidade');
 });
+t('histórias: o modelo reserva é sempre DIFERENTE do modelo da história (503 de 17/12)', () => {
+  const base = { modelo: 'gemini-3.5-flash-lite', modelo_reserva: 'gemini-3.6-flash' };
+  assert.deepStrictEqual(hs.cfgModeloHistoria(base, 'gemini-3.6-flash'),
+    { modelo: 'gemini-3.6-flash', modelo_reserva: 'gemini-3.5-flash-lite' });   // reserva igual → usa o modelo de todo dia
+  assert.strictEqual(hs.cfgModeloHistoria(base, 'outro').modelo_reserva, 'gemini-3.6-flash');   // reserva diferente → fica
+  assert.strictEqual(hs.cfgModeloHistoria(base, ''), base);   // sem modelo próprio → config como está
+});
 t('histórias: banco de ideias lê, usa os nomes dos templates, não repete e entra no pedido da IA', () => {
   const banco = hs.lerBanco();
   assert.ok(Object.keys(banco).length, 'historias/banco.yml vazio ou com erro de formato');
