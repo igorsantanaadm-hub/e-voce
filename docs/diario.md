@@ -175,3 +175,8 @@
 - Reserva: `historias.modelo` e `modelo_reserva` eram o MESMO (gemini-3.6-flash), então a "reserva" batia no mesmo modelo. `cfgModeloHistoria`: a reserva da história é sempre outro modelo (cai no `modelo` de todo dia). `servicos.js` não repete modelo igual. +1 teste (114).
 - `historias.yml`: fila própria (`historia-do-dia`); cache com limite de 3 min (travou → segue e instala pelo curl); "Salvar" tenta o push 4 vezes e, se o conflito for só no `dados/cotas.json`, fica a versão do GitHub.
 - Pendente (Igor): `GROQ_API_KEY` continua vazio; sem ele, se os 2 modelos do Google caírem, a história não sai.
+
+## 17/12/2026 — vídeos de teste na branch e balança recalibrada (auditoria, verificação)
+- História de teste (`historia_teste.yml`): 52,8 s, Gemini, volume −19,0 → −14 LUFS. No GitHub os testes do voto (Pillow) e do cartão (Chrome) rodaram de verdade. 124 testes.
+- Debate de teste (E261211-2, modo teste): a voz gravou 123 palavras em 81,3 s (1,5/s) mesmo com os silêncios encurtados; acelerado 20% saiu com 67,8 s. A conta de 2 palavras/s era otimista. O Igor escolheu texto mais curto: 1,6 palavra/s, teto de 77 palavras em 50 s (fato e lados ~14 a 17, fim até 12, abertura ideal 12 a 14).
+- Cuidado: a produção divide a fila `giro-dados` com o robô; o GitHub só deixa 1 rodada esperando, então um teste disparado com outra na fila derruba uma das duas. Só disparar teste com a fila vazia. As 2 primeiras tentativas do teste caíram assim (vigia e fila), sem erro do código.

@@ -218,8 +218,10 @@ function escolherNoticias(aprovadas, quantas, maxPorEditoria = 2) {
 // Fala em português: uns 2,5 palavras por segundo. Mais 1,5 s de respiro no fim.
 const PALAVRAS_POR_SEG = 2.5;
 // Formato balança (12/12/2026): medido nos vídeos de 10 e 11/12, as 3 vozes do Gemini com as trocas de voz e as pausas
-// dão uns 2 palavras por segundo (a estimativa de 2,5 dizia 44 s e o vídeo saiu com 70 s).
-const PALAVRAS_POR_SEG_BALANCA = 2.0;
+// dão bem menos que 2,5 palavras por segundo (a estimativa dizia 44 s e o vídeo saiu com 70 s).
+// 17/12/2026: no teste na branch, as vozes gravaram 123 palavras em 81 s (1,5/s) mesmo com os silêncios encurtados;
+// o Igor escolheu texto mais curto (e não voz mais rápida): a conta passa a 1,6 palavra/s (teto de 77 palavras em 50 s).
+const PALAVRAS_POR_SEG_BALANCA = 1.6;
 // Quantas palavras faladas cabem no máximo de segundos (puro, testável): é o teto que vai no pedido à IA
 const palavrasQueCabem = (maxSeg, porSeg) => Math.floor((maxSeg - 1.5) * porSeg);
 const FECHAMENTO_FALA = 'Discorda? Comenta aqui. E segue o E Você? para o próximo debate.';

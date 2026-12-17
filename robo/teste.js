@@ -976,7 +976,7 @@ t('balança: a estimativa usa a velocidade medida das vozes e barra o texto que 
   const alerta = r.travas(longo, [], cfgReal).find(m => /duração estimada/.test(m));
   assert.ok(alerta && /tire \d+/.test(alerta), alerta);
   // o que o pedido à IA manda (até o teto de palavras) cabe
-  const certo = roteiroBalancaDe([14, 22, 22, 22, 14]);
+  const certo = roteiroBalancaDe([12, 17, 17, 17, 12]);
   assert.ok(r.palavras([certo.gancho_fala, ...certo.cenas.map(c => c.fala), certo.fechamento_fala].join(' ')) <= teto);
   assert.ok(r.estimarDuracao(certo) <= max, 'estimado: ' + r.estimarDuracao(certo));
   assert.ok(!r.travas(certo, [], cfgReal).some(m => /duração/.test(m)));
