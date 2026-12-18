@@ -1,0 +1,152 @@
+{
+  "id": "E261218-2",
+  "criada_em": "2026-12-18T23:01:48.557Z",
+  "status": "descartada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-19T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-19T23:01:48.557Z",
+  "tema": "Votação no Congresso das regras para uso e desenvolvimento da IA",
+  "noticias": [],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "Câmara e Senado votam o marco da inteligência artificial. Qual seu lado? Escolha um lado.",
+    "gancho_tela": "Votação do marco da *IA*: qual lado?",
+    "pergunta_curta": "Marco da IA: votação certa?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "Câmara e Senado votam o marco legal da inteligência artificial nesta segunda-feira. A votação ocorre sem consenso total.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Congresso Nacional",
+        "marcos": [
+          {
+            "data": "18/12",
+            "texto": "Convocação votação",
+            "quando": "segunda-feira"
+          },
+          {
+            "data": "21/12",
+            "texto": "Votação prevista",
+            "quando": "ocorre"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta a urgência de dar celeridade à votação marcada para vinte e um de dezembro.",
+        "tela": "Dar celeridade ao marco legal da IA",
+        "destaque": "21/12",
+        "rotulo_valor": "vinte e um de dezembro",
+        "quando_valor": "vinte",
+        "fonte_tela": "Lideranças"
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que falta um consenso amplo em torno do projeto de lei em discussão.",
+        "tela": "Falta de consenso amplo no projeto",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Críticos"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. O marco da IA deve ser votado? Comenta sim ou não.",
+    "fechamento_tela": "Marco da IA: votação certa?",
+    "serie": "Debate do dia",
+    "titulo": "Marco da inteligência artificial votado no Congresso | E Você?",
+    "descricao": "Câmara e Senado votam o marco da inteligência artificial. Entenda o debate sobre a votação.",
+    "pergunta": "A votação do marco da inteligência artificial deve ocorrer agora? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "inteligenciartificial",
+      "congressonacional",
+      "tecnologia"
+    ]
+  },
+  "duracao_estimada": 52,
+  "alertas": [
+    "duração estimada de 52 s, fora da faixa de 30 a 50 s (são 81 palavras faladas; o máximo é 77: tire 4, dividindo entre as partes)"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-18T23:01:48.557Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-18T23:19:21.040Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-18T23:19:35.982Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- detalhe "
+    },
+    {
+      "ts": "2026-12-18T23:19:40.517Z",
+      "acao": "revisor: cortou Votação no Congresso das regras para uso e desenvolvimento da IA"
+    },
+    {
+      "ts": "2026-12-18T23:19:40.517Z",
+      "acao": "revisor: descartar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-18T23:19:40.518Z",
+      "acao": "descartada pelo editor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: Abertura: Remova a frase \"Escolha um lado.\" pois ela induz a tomada de posição do público."
+    ],
+    "decisao": "descartar",
+    "motivos": [
+      "revisor: abertura: Abertura: Remova a frase \"Escolha um lado.\" pois ela induz a tomada de posição do público.",
+      "depois do corte sobraram só 0 notícia(s)"
+    ],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (3 problemas)",
+      "ajustar (4 problemas)",
+      "cortar (1 problema)",
+      "descartar"
+    ],
+    "em": "2026-12-18T23:19:40.517Z"
+  },
+  "versao": 3,
+  "cortadas": [
+    {
+      "n": 1,
+      "assunto": "Votação no Congresso das regras para uso e desenvolvimento da IA",
+      "manchete": "Câmara e Senado votam marco da inteligência artificial na segunda-feira (21)",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYUY4VjRfM0pNeVZIMXAxeTl1UDBuS0owakZMTHI0WnktdVQwaEZDSktmci1jSUtBSHZlWlpqb2RNdllTUEJ4b3lQdTFZd2lTVEd3VkxxNHdCRExGNU1aOUVzRHMyT09rRXlreW5ISTNkUFJwSzVFd2JOMk9wTk0wRkhoUEpsQlY1NzdobkJUTjdIT1dCWHB4dGJxeFZBSnNnMVpickJfX1dmZjRFaVMw?oc=5",
+      "veiculo": "vermelho.org.br",
+      "editoria": "política",
+      "motivos": [
+        "revisor: abertura: Abertura: Remova a frase \"Escolha um lado.\" pois ela induz a tomada de posição do público."
+      ]
+    }
+  ],
+  "cortes": 1
+}
