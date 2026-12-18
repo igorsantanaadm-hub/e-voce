@@ -1,0 +1,143 @@
+{
+  "id": "E261218-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "E se o caixa te der troco a mais na fila gigante do mercado?",
+  "template": "e_se_fosse_voce",
+  "criada_em": "2026-12-18T17:51:02.190Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-18T17:51:02.190Z",
+  "producao_pedida": "2026-12-18T17:51:02.190Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-19T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-19T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "E se o caixa te der troco a mais na fila gigante do mercado?",
+    "capa": "TROCO A MAIS",
+    "elenco": [
+      {
+        "personagem": "garcom",
+        "nome": "Caixa"
+      },
+      {
+        "personagem": "lu",
+        "nome": "Lu"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Sábado à tarde, mercado lotado e a fila do caixa tá virando a esquina. Você só quer pagar e ir pra casa.",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você entrega uma nota de cinquenta reais pra pagar uma compra de vinte. O caixa, cansado, se confunde.",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Em vez de trinta reais de troco, ele te devolve oitenta. Uma nota de cinquenta inteira a mais.",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você percebe o erro na hora. Mas a cliente da fila de trás tá bufando de impaciência e empurrando o carrinho.",
+        "cenario": "mercado",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Vai demorar muito aí? Tem gente com pressa, moço!",
+        "quem": "lu",
+        "cenario": "mercado",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Se você parar pra avisar, o caixa vai ter que reabrir a gaveta, conferir tudo e travar a fila inteira.",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Mas se você for embora sem falar nada, essa diferença de cinquenta reais vai sair do salário do próprio funcionário.",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "A fila tá te encarando pra andar logo e o caixa já tá pegando as compras do próximo cliente.",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, você devolve o troco na hora ou vai embora pra não travar a fila? Comenta.",
+      "opcoes": [
+        "DEVOLVE O TROCO",
+        "VAI EMBORA"
+      ]
+    },
+    "descricao": "Você recebeu cinquenta reais a mais de troco no mercado e a fila atrás tá gigante. O que você faz nessa situação?",
+    "hashtags": [
+      "mercado",
+      "dilema",
+      "troco",
+      "estoriadevida"
+    ],
+    "capa_caixa": "DEVOLVE OU VAI?",
+    "template": "e_se_fosse_voce",
+    "gancho_fala": "Sábado à tarde, mercado lotado e a fila do caixa tá virando a esquina. Você só quer pagar e ir pra casa.",
+    "duracao_estimada": 58
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-18T17:51:02.190Z",
+      "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    }
+  ]
+}
