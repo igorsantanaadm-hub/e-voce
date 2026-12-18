@@ -180,3 +180,9 @@
 - História de teste (`historia_teste.yml`): 52,8 s, Gemini, volume −19,0 → −14 LUFS. No GitHub os testes do voto (Pillow) e do cartão (Chrome) rodaram de verdade. 124 testes.
 - Debate de teste (E261211-2, modo teste): a voz gravou 123 palavras em 81,3 s (1,5/s) mesmo com os silêncios encurtados; acelerado 20% saiu com 67,8 s. A conta de 2 palavras/s era otimista. O Igor escolheu texto mais curto: 1,6 palavra/s, teto de 77 palavras em 50 s (fato e lados ~14 a 17, fim até 12, abertura ideal 12 a 14).
 - Cuidado: a produção divide a fila `giro-dados` com o robô; o GitHub só deixa 1 rodada esperando, então um teste disparado com outra na fila derruba uma das duas. Só disparar teste com a fila vazia. As 2 primeiras tentativas do teste caíram assim (vigia e fila), sem erro do código.
+
+## 17/12/2026 — [motor] cliques parados: nome da conta da Cloudflare mudou
+- Por volta das 19h os "Cliques do Telegram" dos 4 robôs falharam juntos com `recepção da Cloudflare (/fila): fetch failed` (o código já tenta 3 vezes).
+- Causa: o Igor trocou o nome da conta na Cloudflare (para o nome dele não aparecer no navegador). Esse nome faz parte do endereço `*.workers.dev`, e os robôs e o webhook do Telegram continuavam no endereço antigo, que deixou de existir.
+- Conserto: "Instalar a recepção (Cloudflare)" rodado nos 4 robôs; o `cloudflare/endereco.txt` passou para o endereço novo e o webhook foi religado sem apagar os cliques pendentes. Cliques testados logo depois: verdes nos 4.
+- Regra: mudou o nome da conta (subdomínio) da Cloudflare → rodar "Instalar a recepção" em cada robô na hora.
