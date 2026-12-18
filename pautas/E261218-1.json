@@ -5,7 +5,7 @@
   "tema": "E se o caixa te der troco a mais na fila gigante do mercado?",
   "template": "e_se_fosse_voce",
   "criada_em": "2026-12-18T17:51:02.190Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-18T17:51:02.190Z",
   "producao_pedida": "2026-12-18T17:51:02.190Z",
   "edicao": {
@@ -138,6 +138,36 @@
     {
       "ts": "2026-12-18T17:51:02.190Z",
       "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-18T17:57:25.035Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-18T17:57:25.037Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-18T17:57:25.038Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-18T17:57:25.034Z",
+    "duracao": 56.8,
+    "tamanho_mb": 3.4,
+    "file_id": "BAACAgEAAxkDAAPsayV0BM4pa9Xu5IIROhZn8L-UYYMAAqoIAAKLgDFFy-iYPI9nVBI9BA",
+    "telegram_msg": 236,
+    "prompts": [],
+    "minutos_producao": 1.6,
+    "voz": "Gemini (gemini-2.5-flash-preview-tts, 2 vozes) — reserva: gemini-3.8-flash-tts: voz de lu com 27 s para o texto: falou além do texto (leu a instrução?); gemini-3.8-flash-lite-tts: voz de lu com 25 s para o texto: falou",
+    "trilha": null,
+    "problemas": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-18T17:57:25.037Z"
+  },
+  "mensagens": [
+    236
+  ],
+  "revisor_agendar": "2026-12-18T17:57:25.038Z"
 }
