@@ -1,0 +1,157 @@
+{
+  "id": "E261218-3",
+  "criada_em": "2026-12-18T23:20:12.069Z",
+  "status": "descartada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-19T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-19T23:20:12.069Z",
+  "tema": "Manutenção do cronograma de início da reforma tributária",
+  "noticias": [],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "A reforma tributária começa em janeiro de dois mil e vinte e sete. Foi certa? Escolhe um lado.",
+    "gancho_tela": "Reforma tributária em *2027*?",
+    "pergunta_curta": "Reforma tributária em 2027?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O Supremo Tribunal Federal manteve a reforma para janeiro de dois mil e vinte e sete. A decisão rejeitou pedidos de entidades.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Supremo Tribunal Federal",
+        "marcos": [
+          {
+            "data": "18/12",
+            "texto": "STF mantém cronograma",
+            "quando": "Supremo"
+          },
+          {
+            "data": "2027",
+            "texto": "Início da reforma",
+            "quando": "janeiro"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta a manutenção do cronograma oficial de implementação da reforma tributária.",
+        "tela": "Mantém o cronograma de implementação",
+        "destaque": "2027",
+        "rotulo_valor": "Início da reforma",
+        "quando_valor": "dois",
+        "fonte_tela": "Supremo Tribunal Federal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que entidades e confederações pediam o adiamento do cronograma.",
+        "tela": "Pediam o adiamento da reforma",
+        "destaque": "18/12",
+        "rotulo_valor": "Data da decisão",
+        "quando_valor": "dezoito",
+        "fonte_tela": "Entidades setoriais"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. A reforma foi certa? Comenta sim ou não.",
+    "fechamento_tela": "Reforma tributária em 2027?",
+    "serie": "Debate do dia",
+    "titulo": "Reforma tributária em dois mil e vinte e sete? | E Você?",
+    "descricao": "O STF manteve o início da reforma tributária para janeiro de dois mil e vinte e sete. Entenda os lados.",
+    "pergunta": "A reforma tributária deve começar em 2027? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "reformatributaria",
+      "stf",
+      "economia"
+    ]
+  },
+  "duracao_estimada": 50,
+  "alertas": [
+    "quem critica: o número 12 do cartão não aparece nas matérias: confira",
+    "opinião/adjetivo: abertura: A reforma tributária começa em janeiro de dois mil e vinte e sete. Foi certa? Escolhe um lado."
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-18T23:20:12.069Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-18T23:23:44.918Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-18T23:24:03.436Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-18T23:24:10.660Z",
+      "acao": "revisor: cortou Manutenção do cronograma de início da reforma tributária"
+    },
+    {
+      "ts": "2026-12-18T23:24:10.660Z",
+      "acao": "revisor: descartar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-18T23:24:10.661Z",
+      "acao": "descartada pelo editor"
+    }
+  ],
+  "descartes_edicao": 1,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: A frase induz a resposta e exige pressa do público, devendo apresentar o fato mais forte."
+    ],
+    "decisao": "descartar",
+    "motivos": [
+      "quem critica: o número 12 do cartão não aparece nas matérias: confira",
+      "opinião/adjetivo: abertura: A reforma tributária começa em janeiro de dois mil e vinte e sete. Foi certa? Escolhe um lado.",
+      "revisor: abertura: A frase induz a resposta e exige pressa do público, devendo apresentar o fato mais forte.",
+      "depois do corte sobraram só 0 notícia(s)"
+    ],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (6 problemas)",
+      "ajustar (4 problemas)",
+      "cortar (3 problemas)",
+      "descartar"
+    ],
+    "em": "2026-12-18T23:24:10.660Z"
+  },
+  "versao": 3,
+  "cortadas": [
+    {
+      "n": 1,
+      "assunto": "Manutenção do cronograma de início da reforma tributária",
+      "manchete": "STF mantém início da reforma tributária em janeiro de 2027",
+      "link": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/stf-mantem-inicio-da-reforma-tributaria-em-janeiro-de-2027",
+      "veiculo": "Agência Brasil",
+      "editoria": "economia",
+      "motivos": [
+        "quem critica: o número 12 do cartão não aparece nas matérias: confira",
+        "opinião/adjetivo: abertura: A reforma tributária começa em janeiro de dois mil e vinte e sete. Foi certa? Escolhe um lado.",
+        "revisor: abertura: A frase induz a resposta e exige pressa do público, devendo apresentar o fato mais forte."
+      ]
+    }
+  ],
+  "cortes": 1
+}
