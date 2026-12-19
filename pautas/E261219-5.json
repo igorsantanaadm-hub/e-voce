@@ -1,0 +1,389 @@
+{
+  "id": "E261219-5",
+  "criada_em": "2026-12-19T23:10:21.289Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-20T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-20T23:10:21.289Z",
+  "tema": "Aprovação de proposta para barrar pautas-bomba no Congresso",
+  "noticias": [
+    {
+      "manchete": "STF aprova proposta que barra 'pautas-bomba' do Congresso",
+      "veiculo": "Notícias ao Minuto Brasil",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTnJZamlpMTdLdTJVMDN5YXhyTG5hMGJHTTdLSTF0VG1va2RFRkpmaF9yNE01SjlPenJmY0w2Q2dlMm5ZdTQ3cDZhb0d6V2R5OEgtSkhhNXpoZ2Y5THpET2JFSUpQS3Q0V1l1dnBPSy11eHFSX3JpRE1zeW9kWHBCR1daUkZDZVNqM3J2X2ViSEZSdG5vcHRSQmQtN1FqQkgwRFFxbF9Fa2lIRzRT?oc=5",
+      "assunto": "Aprovação de proposta para barrar pautas-bomba no Congresso",
+      "editoria": "política",
+      "nota": 8,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O STF aprovou proposta de súmula para barrar 'pautas-bomba' do Congresso, segundo o STF e as matérias.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "Folha",
+              "noticiasaominuto.com.br",
+              "InfoMoney"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "A proposta foi apresentada pelo ministro Gilmar Mendes.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Folha",
+              "noticiasaominuto.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A votação ocorreu por unanimidade nesta sexta-feira, 18.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              3
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "InfoMoney"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "O STF aprovou proposta de súmula apresentada pelo ministro Gilmar Mendes para barrar leis ou atos normativos que criem despesas sem indicação de fonte de receita.",
+        "ressalvas": "A matéria 3 aponta aprovação por unanimidade, enquanto a matéria 1 menciona oito votos favoráveis e o voto de Flávio Dino acompanhando a maioria.",
+        "lados": "O Senado manifestou-se contra a aprovação sob o argumento de ausência de requisitos para edição de súmula vinculante; por outro lado, a maioria dos ministros do STF votou a favor da medida para impor limites fiscais.",
+        "lado_a": {
+          "quem": "os ministros do STF",
+          "argumento": "Aprovar súmula para barrar criação de despesas sem fonte de receita.",
+          "dado": "",
+          "fontes": [
+            1,
+            2,
+            3
+          ]
+        },
+        "lado_b": {
+          "quem": "o Senado",
+          "argumento": "Não estão caracterizados os requisitos para edição de súmula vinculante.",
+          "dado": "",
+          "fontes": [
+            1
+          ]
+        },
+        "data_do_fato": "18/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central é recente, está confirmado por múltiplas fontes e atende aos critérios do canal.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "STF tem maioria para barrar pautas-bomba no Congresso - 18/12/2026 - Economia - Folha",
+          "url": "https://www1.folha.uol.com.br/mercado/2026/12/stf-tem-oito-votos-para-aprovar-proposta-de-gilmar-mendes-que-barra-pautas-bomba.shtml",
+          "dominio": "folha.uol.com.br",
+          "data": "Fri, 18 Dec 2026 18:34:00 GMT",
+          "trecho": "O STF (Supremo Tribunal Federal) reúne oito votos favoráveis à edição de uma súmula para impedir que o Congresso Nacional aprove pautas-bomba. A proposta foi apresentada pelo ministro Gilmar Mendes e busca barrar projetos que criem despesas sem indicação de uma fonte de receita. [...] A medida também determina que devem ser observadas as condições da Lei de Responsabilidade Fiscal \"inclusive a indicação de medidas compensatórias nas hipóteses em que exigidas\". Os ministros Alexandre de Moraes, Cármen Lúcia, Cristiano Zanin, Dias Toffoli, Luiz Fux, André Mendonça e o presidente, Edson Fachin, votaram para validar a proposta de Gilmar. [...] O ministro Flávio Dino também acompanhou a maioria e incluiu na proposta que a regra também deve valer para \"atos administrativos normativos\" do Legislativo e do Judiciário em todos os níveis da federação. O Senado chegou a se manifestar contra a aprov",
+          "completo": "O STF (Supremo Tribunal Federal) reúne oito votos favoráveis à edição de uma súmula para impedir que o Congresso Nacional aprove pautas-bomba. A proposta foi apresentada pelo ministro Gilmar Mendes e busca barrar projetos que criem despesas sem indicação de uma fonte de receita. Pelo texto, será inconstitucional \"lei ou ato normativo que crie ou altere despesa obrigatória ou implique renúncia de receita, inclusive por meio da concessão, ampliação ou prorrogação de incentivo ou benefício fiscal, sem estimativa de impacto orçamentário e financeiro apresentada no curso do processo legislativo\". A medida também determina que devem ser observadas as condições da Lei de Responsabilidade Fiscal \"inclusive a indicação de medidas compensatórias nas hipóteses em que exigidas\". Os ministros Alexandre de Moraes, Cármen Lúcia, Cristiano Zanin, Dias Toffoli, Luiz Fux, André Mendonça e o presidente, Edson Fachin, votaram para validar a proposta de Gilmar. O ministro Flávio Dino também acompanhou a maioria e incluiu na proposta que a regra também deve valer para \"atos administrativos normativos\" do Legislativo e do Judiciário em todos os níveis da federação. O Senado chegou a se manifestar contra a aprovação da medida sob o argumento de que não estão caracterizados os requisitos para edição de uma súmula vinculante, medida que uniformiza o entendimento do STF sobre um determinado tema e precisa ser seguida pelos Três Poderes. Os oito ministros que já votaram, porém, foram no sentido contrário. O tema vem sendo tratado pela corte há algum tempo. Em setembro, as pautas-bomba foram assunto em sessão do STF, quando o plenário invalidou trechos de duas leis de Curitiba que reestruturaram as carreiras de professores e de profissionais da educação na capital paranaense sem previsão de fonte de receitas. Na ocasião, os ministros fizeram um debate mais amplo sobre a questão fiscal e Gilmar citou a criação de novas despesas inclusive via PEC (Proposta de Emenda à Constituição), o que, segundo ele, é algo \"extremamente problemático\", pois traduz uma tentativa de \"contornar tudo o que materializa a ideia da separação dos Poderes\". Um mês antes, o Senado havia aprovado uma PEC sobre a aposentadoria dos agentes de saúde. Gilmar criticou a medida devido ao impacto fiscal bilionário —R$ 30 bilhões em dez anos, conforme cálculos da equipe econômica do governo federal. \"Banalizou-se a aprovação desse tipo de emenda como forma de contornar o veto do presidente da República. Estamos diante de um sério problema federativo. Ninguém deve gastar além das suas posses, e é preciso haver esse limite\", defendeu o decano nesta quinta.",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "STF aprova proposta que barra 'pautas-bomba' do Congresso",
+          "url": "https://www.noticiasaominuto.com.br/economia/2438236/stf-aprova-proposta-que-barra-pautas-bomba-do-congresso",
+          "dominio": "noticiasaominuto.com.br",
+          "data": "Sat, 19 Dec 2026 17:00:00 GMT",
+          "trecho": "A proposta de súmula aprovada foi elaborada pelo decano da Corte, o ministro Gilmar Mendes, e estabelece que é \"inconstitucional a lei ou ato normativo que",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "STF aprova proposta que barra 'pautas-bomba' do ...",
+          "url": "https://www.infomoney.com.br/politica/stf-aprova-proposta-que-barra-pautas-bomba-do-congresso",
+          "dominio": "infomoney.com.br",
+          "data": "Sat, 19 Dec 2026 17:00:00 GMT",
+          "trecho": "O Supremo Tribunal Federal (STF) aprovou nesta sexta-feira, 18, por unanimidade, uma proposta de súmula vinculante para barrar as chamadas “pautas-bomba”,",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [
+    {
+      "manchete": "Projeto que criminaliza misoginia fica parado na Câmara sem votação em 2026",
+      "veiculo": "oacreagora.com",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSXV2VHdlekFGeHo0TTRyaC1qaUhBLVFtQXVOUjJ1TWlGTkxCWHRJUkJ0MXVrbmxsRUI1Q0ozX0QxVGlmMnJ6dUF3SjFmTlEtaWNFY3dsNTBsWDNNeURNQlF6WVlrbXhCR3N6c3g3eVJ2TEpuSVgxeVdrTmxhcEkxNGpzUWIyRjRyVTMxZWZwcEhIMGQwOE4tNnhuZ3dNNHVv?oc=5",
+      "assunto": "Impasse em projeto que criminaliza a misoginia",
+      "editoria": "costumes",
+      "nota": 8,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O projeto de lei que criminaliza a misoginia não será votado em 2026 e fica parado na Câmara dos Deputados.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "independentes": 5,
+            "oficial": false,
+            "veiculos": [
+              "poderparaiba.com.br",
+              "cidade091.com.br",
+              "g1",
+              "cadernomercado.com.br",
+              "oacreagora.com"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "O texto relatado por Tabata Amaral previa pena de até cinco anos de prisão para ofensas contra mulheres.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              2
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "cidade091.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O travamento ocorreu após impasse entre o governo e bancadas religiosas, com resistência de evangélicos e acordos descumpridos.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              3
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "poderparaiba.com.br",
+              "g1"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "O projeto de lei que criminaliza a misoginia ficou parado na Câmara dos Deputados e não será votado em 2026, ficando para 2027.",
+        "ressalvas": "Detalhes sobre o teor da pena e os atores específicos do impasse constam em poucas fontes ou apenas em manchetes.",
+        "lados": "Segundo as matérias, o projeto enfrenta impasse devido a divergências e resistência entre o governo e bancadas religiosas.",
+        "lado_a": {
+          "quem": "defensores do projeto e relatoria",
+          "argumento": "Criminalização necessária para punir ofensas contra mulheres por gênero.",
+          "dado": "pena de até cinco anos de prisão segundo a proposta",
+          "fontes": [
+            2
+          ]
+        },
+        "lado_b": {
+          "quem": "bancadas religiosas e críticos",
+          "argumento": "Resistência ao texto gerando impasse e acordos descumpridos.",
+          "dado": "",
+          "fontes": [
+            1,
+            3
+          ]
+        },
+        "data_do_fato": "19/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central é recente, amplamente confirmado por múltiplas matérias e fontes oficiais de manchete, sem extrapolações.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Projeto que criminaliza a misoginia trava na Câmara após impasse entre governo e bancadas religiosas",
+          "url": "https://poderparaiba.com.br/projeto-que-criminaliza-a-misoginia-trava-na-camara-apos-impasse-entre-governo-e-bancadas-religiosas",
+          "dominio": "poderparaiba.com.br",
+          "data": "Sat, 19 Dec 2026 13:00:00 GMT",
+          "trecho": "O projeto de lei que criminaliza a misoginia voltou a enfrentar obstáculos na Câmara dos Deputados e não será votado em 2026. A confirmação foi recebida",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Câmara adia votação de projeto que criminaliza misoginia e deixa proposta para 2027",
+          "url": "https://cidade091.com.br/noticias/camara-adia-votacao-de-projeto-que-criminaliza-misoginia-e-deixa-proposta-para-2027",
+          "dominio": "cidade091.com.br",
+          "data": "Sat, 19 Dec 2026 08:00:00 GMT",
+          "trecho": "Texto relatado por Tabata Amaral previa pena de até cinco anos de prisão para ofensas contra mulheres por sua condição de gênero; divergências entre",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "PL da Misoginia parado na Câmara: impasse no governo, resistência de evangélicos e acordos descumpridos",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQeV9FTWJfOUU4bHhvSEQyWXBFQWNXdU92alNSSGp6WE5TSnM4YVB6aHFYUXhNTk0tNURYVlJiQWhybWV0M1pKc3RTYmRzbkZfSi0tNmwxcW56cFZld2NJRXJ2aGdJMEJQZ2IteDM1eFhoN0Rrb1BhU1FpVlRJOFdqX1FwaERrTTFybHlKWFJEazNPSWZ1NlVtQm9YX2dGY3FmRThidFo3a1luMzY0WGJOaWdSUTQzSlR6aGkwMl90dGRWUWNEQjFkeTd2QzdjRkl1UXpuZlBJUXcwTDIwSm8wVENuMmtKQ2V6MXpZQ9IB-wFBVV95cUxOcElfMjlWTUFpYlJ5UTU4RWZOVEpFT0dHdktwaGJuZzQtN0dtZEtQVXE2eFY3ZTRXd0ZMeWNNSWJ4M0UtN3NKcjZiZ0xlRk1EZmI0M0E2dFI2em5ULWdzVlpWSU5MUDFzdVItVmkzUkVsc1g1M3dhbTVYNGNwb2hzQVlTdTFJek4wTGlpVklQM0hPMXB3X2RRVUNSY0xLV1ZFS09DOUNvQXNrVDJOQXRBZEdmUnptZzI0UHpMVXpiQ0lvNDAxejMxR2lRYWpWLVV1LUozVEdaVGlXVmt0UEhlVl9LWnFOcjdqQ2JBQk85YVd4dDl6dXRROG5QYw?oc=5",
+          "dominio": "g1.globo.com",
+          "data": "2026-12-19",
+          "trecho": "PL da Misoginia parado na Câmara: impasse no governo, resistência de evangélicos e acordos descumpridos",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Projeto que criminaliza a misoginia fica para 2027 na Câmara",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPLUxKRldmbi1MMGgtV1FCeFMzOVdSMkd6NjVydjlwSVdJem9QWGg5WWdOcGMyOUpMUEUzak9qei1idEd6eVNJekZHV2VhdkV1eVdadFUxUU1YOFpUQ1J3YVJQUEVUY0xfMEVBNjhmRkt2TVl0dDdCdWN4WXI0V2pQSnJJNllLaUV4ZWQ5aWFiTDBPcTZ1c2JjTHkwZ3Fta0VZMVRjdWdRRWVKTnE5ajByRTlMSF8wRGdQaHhrMFlwTDZnd0l1UkhycmNRS1ZZaExBejZZSUl0TFQ?oc=5",
+          "dominio": "cadernomercado.com.br",
+          "data": "2026-12-19",
+          "trecho": "Projeto que criminaliza a misoginia fica para 2027 na Câmara",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Projeto que criminaliza misoginia fica parado na Câmara sem votação em 2026",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSXV2VHdlekFGeHo0TTRyaC1qaUhBLVFtQXVOUjJ1TWlGTkxCWHRJUkJ0MXVrbmxsRUI1Q0ozX0QxVGlmMnJ6dUF3SjFmTlEtaWNFY3dsNTBsWDNNeURNQlF6WVlrbXhCR3N6c3g3eVJ2TEpuSVgxeVdrTmxhcEkxNGpzUWIyRjRyVTMxZWZwcEhIMGQwOE4tNnhuZ3dNNHVv?oc=5",
+          "dominio": "oacreagora.com",
+          "data": "2026-12-19",
+          "trecho": "Projeto que criminaliza misoginia fica parado na Câmara sem votação em 2026",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 2
+    }
+  ],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "O Supremo barrou despesas sem fonte de receita. Foi a decisão certa? Participe do debate.",
+    "gancho_tela": "Supremo barrou despesas sem *receita*?",
+    "pergunta_curta": "Supremo barrou despesas?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O Supremo aprovou proposta de súmula para barrar pautas-bomba do Congresso. A medida foi apresentada pelo ministro Gilmar Mendes.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "STF",
+        "marcos": [
+          {
+            "data": "18/12",
+            "texto": "Aprovação pelo STF",
+            "quando": "aprovou"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta que a súmula impõe limites fiscais contra a criação de despesas.",
+        "tela": "Aprovar súmula para barrar criação de despesas",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "STF"
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica alega que não estão caracterizados os requisitos necessários para edição.",
+        "tela": "Ausência de requisitos para edição de súmula",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Senado"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. O Supremo barrou despesas sem receita? Comenta sim ou não.",
+    "fechamento_tela": "Supremo barrou despesas?",
+    "serie": "Debate do dia",
+    "titulo": "Supremo barrou despesas sem fonte de receita? | E Você?",
+    "descricao": "O STF aprovou proposta de súmula apresentada por Gilmar Mendes para barrar leis que criem despesas sem receita. O Senado manifestou-se contra.",
+    "pergunta": "O Supremo barrou despesas sem fonte de receita? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "stf",
+      "congresso",
+      "orcamento",
+      "politica"
+    ]
+  },
+  "duracao_estimada": 48,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-19T23:10:21.289Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-19T23:13:02.623Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-19T23:13:17.314Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- detalhe "
+    },
+    {
+      "ts": "2026-12-19T23:13:21.831Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-19T23:13:22.370Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-19T23:13:22.370Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 3,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (8 problemas)",
+      "ajustar (1 problema)",
+      "aprovar"
+    ],
+    "em": "2026-12-19T23:13:21.831Z"
+  },
+  "versao": 3,
+  "telegram_msg": 252,
+  "mensagens": [
+    252
+  ],
+  "aprovada_em": "2026-12-19T23:13:22.370Z",
+  "producao_pedida": "2026-12-19T23:13:22.370Z"
+}
