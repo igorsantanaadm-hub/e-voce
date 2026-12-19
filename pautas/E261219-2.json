@@ -1,0 +1,155 @@
+{
+  "id": "E261219-2",
+  "criada_em": "2026-12-19T22:29:28.074Z",
+  "status": "descartada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-20T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-20T23:00:00.000Z",
+  "tema": "Congresso aprova os projetos da LDO e do Orcamento de 2027",
+  "noticias": [],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "Sete trilhões e meio foram aprovados no Orçamento. Foi a decisão certa? Escolhe um lado.",
+    "gancho_tela": "Aprovar o Orçamento de 2027 foi *certo*?",
+    "pergunta_curta": "Orçamento de 2027 foi certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O Congresso aprovou as contas de dois mil e vinte e sete. O texto segue para sanção.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Agência Brasil",
+        "marcos": [
+          {
+            "data": "17/12",
+            "texto": "Aprovado no Congresso",
+            "quando": "aprovou"
+          },
+          {
+            "data": "2027",
+            "texto": "Sanção presidencial",
+            "quando": "segue"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta um texto equilibrado. São setenta e três bilhões de superávit previsto.",
+        "tela": "Orçamento realista e equilibrado",
+        "destaque": "R$ 73,2 bi",
+        "rotulo_valor": "superávit primário previsto",
+        "quando_valor": "setenta",
+        "fonte_tela": "Governo federal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta restrições fiscais. A oposição registrou voto contrário ao projeto.",
+        "tela": "Oposição aponta falta de rigor",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Parlamentares de oposição"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. O Orçamento foi certo? Comenta sim ou não.",
+    "fechamento_tela": "Orçamento de 2027 foi certo?",
+    "serie": "Debate do dia",
+    "titulo": "Orçamento de 2027 foi aprovado pelo Congresso | E Você?",
+    "descricao": "O Congresso Nacional aprovou o Orçamento e a LDO de 2027. Veja os argumentos de quem defende e de quem critica a decisão.",
+    "pergunta": "O Orçamento de 2027 foi uma decisão certa? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "orcamento",
+      "economia",
+      "congresso"
+    ]
+  },
+  "duracao_estimada": 45,
+  "alertas": [
+    "opinião/adjetivo: abertura: \"Sete trilhões e meio foram aprovados no Orçamento. Foi a decisão certa? Escolhe um lado.\"",
+    "opinião/adjetivo: abertura: tela \"Aprovar o Orçamento de 2027 foi *certo*?\""
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-19T22:29:28.074Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-19T22:35:41.898Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-19T22:35:56.960Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-19T22:36:01.795Z",
+      "acao": "revisor: cortou Congresso aprova os projetos da LDO e do Orcamento de 2027"
+    },
+    {
+      "ts": "2026-12-19T22:36:01.795Z",
+      "acao": "revisor: descartar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-19T22:36:01.796Z",
+      "acao": "descartada pelo editor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: Troque \"Sete trilhões e meio foram aprovados no Orçamento. Foi a decisão certa? Escolhe um lado.\" por \"O Congresso aprovou o Orçamento de 2027 de sete trilhões e meio. Foi a decisão certa?\" "
+    ],
+    "decisao": "descartar",
+    "motivos": [
+      "opinião/adjetivo: abertura: \"Sete trilhões e meio foram aprovados no Orçamento. Foi a decisão certa? Escolhe um lado.\"",
+      "opinião/adjetivo: abertura: tela \"Aprovar o Orçamento de 2027 foi *certo*?\"",
+      "depois do corte sobraram só 0 notícia(s)"
+    ],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (3 problemas)",
+      "ajustar (4 problemas)",
+      "cortar (2 problemas)",
+      "descartar"
+    ],
+    "em": "2026-12-19T22:36:01.795Z"
+  },
+  "versao": 3,
+  "cortadas": [
+    {
+      "n": 1,
+      "assunto": "Congresso aprova os projetos da LDO e do Orcamento de 2027",
+      "manchete": "Congresso aprova os projetos da LDO e do Orçamento de 2027",
+      "link": "https://www.camara.leg.br/noticias/1331308-congresso-aprova-os-projetos-da-ldo-e-do-orcamento-de-2027",
+      "veiculo": "Agência Câmara",
+      "editoria": "economia",
+      "motivos": [
+        "opinião/adjetivo: abertura: \"Sete trilhões e meio foram aprovados no Orçamento. Foi a decisão certa? Escolhe um lado.\"",
+        "opinião/adjetivo: abertura: tela \"Aprovar o Orçamento de 2027 foi *certo*?\""
+      ]
+    }
+  ],
+  "cortes": 1
+}
