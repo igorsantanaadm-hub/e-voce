@@ -1,0 +1,149 @@
+{
+  "id": "E261219-4",
+  "criada_em": "2026-12-19T22:39:38.473Z",
+  "status": "descartada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-20T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-20T23:00:00.000Z",
+  "tema": "Cortes em programas sociais geram debate no país",
+  "noticias": [],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "Pesquisa aponta divisão sobre cortes em programas sociais. Qual o seu lado? Escolhe um.",
+    "gancho_tela": "Cortes em programas sociais dividem o *país*?",
+    "pergunta_curta": "Cortes sociais dividem o país?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "Pesquisa recente aponta divisão na opinião pública. O debate sobre os recursos segue aberto.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "PoderData",
+        "marcos": [
+          {
+            "data": "19/12",
+            "texto": "Divisão na opinião pública",
+            "quando": "pesquisa"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta apoio a cortes, segundo quarenta e cinco por cento dos entrevistados.",
+        "tela": "Apoio a cortes de recursos",
+        "destaque": "45%",
+        "rotulo_valor": "dos entrevistados favoráveis",
+        "quando_valor": "quarenta",
+        "fonte_tela": "PoderData"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta rejeição a cortes, segundo quarenta e sete por cento dos entrevistados.",
+        "tela": "Rejeição a cortes de recursos",
+        "destaque": "47%",
+        "rotulo_valor": "dos entrevistados contrários",
+        "quando_valor": "quarenta",
+        "fonte_tela": "PoderData"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Apoia os cortes sociais? Comenta sim ou não.",
+    "fechamento_tela": "Cortes sociais dividem o país?",
+    "serie": "Debate do dia",
+    "titulo": "Cortes em programas sociais dividem o Brasil? | E Você?",
+    "descricao": "Pesquisa mostra a divisão da opinião pública sobre cortes em programas sociais no Brasil.",
+    "pergunta": "Cortes em programas sociais dividem o país? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "programassociais",
+      "economia",
+      "brasil"
+    ]
+  },
+  "duracao_estimada": 44,
+  "alertas": [
+    "opinião/adjetivo: abertura: \"Qual o seu lado? Escolhe um.\""
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-19T22:39:38.473Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-19T22:42:25.982Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-19T22:42:41.094Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- opinião/"
+    },
+    {
+      "ts": "2026-12-19T22:42:45.815Z",
+      "acao": "revisor: cortou Cortes em programas sociais geram debate no país"
+    },
+    {
+      "ts": "2026-12-19T22:42:45.815Z",
+      "acao": "revisor: descartar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-19T22:42:45.815Z",
+      "acao": "descartada pelo editor"
+    }
+  ],
+  "descartes_edicao": 2,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: Na frase \"Escolhe um.\", o verbo está no imperativo induzindo a resposta, altere para \"Qual a sua opinião?\"."
+    ],
+    "decisao": "descartar",
+    "motivos": [
+      "opinião/adjetivo: abertura: \"Qual o seu lado? Escolhe um.\"",
+      "revisor: abertura: Na frase \"Escolhe um.\", o verbo está no imperativo induzindo a resposta, altere para \"Qual a sua opinião?\".",
+      "depois do corte sobraram só 0 notícia(s)"
+    ],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (7 problemas)",
+      "ajustar (3 problemas)",
+      "cortar (2 problemas)",
+      "descartar"
+    ],
+    "em": "2026-12-19T22:42:45.815Z"
+  },
+  "versao": 3,
+  "cortadas": [
+    {
+      "n": 1,
+      "assunto": "Cortes em programas sociais geram debate no país",
+      "manchete": "Corte em programas sociais divide brasileiros, aponta pesquisa",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOUDNQRVJnQzAxcGxJZEw5bmI3emdoNHNXVC02b1BwVElwTXlIb0xWeDVXcmZaOE9zWWc3SS1GV2RfdE9mZXFVRFJxTUtCbERIdi1mekxfeWRCSldpLTBsbjdWbUNnWmNFV1NuSzNZSDAtZUo3VzdCT3N0eWt0dGliQmJ2VHRHLUM5cE1seVNTQkJCU3FHamE5MkpvT2tSN1RpSHFnSHBVOWo4cGtQcEtSQ0E1b3lFZw?oc=5",
+      "veiculo": "Única News",
+      "editoria": "economia",
+      "motivos": [
+        "opinião/adjetivo: abertura: \"Qual o seu lado? Escolhe um.\"",
+        "revisor: abertura: Na frase \"Escolhe um.\", o verbo está no imperativo induzindo a resposta, altere para \"Qual a sua opinião?\"."
+      ]
+    }
+  ],
+  "cortes": 1
+}
