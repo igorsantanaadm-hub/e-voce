@@ -1,0 +1,158 @@
+{
+  "id": "E261219-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "E se quem parasse na vaga de idoso tivesse que empurrar o carrinho?",
+  "template": "na_minha_cidade",
+  "criada_em": "2026-12-19T17:21:56.271Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-19T17:21:56.271Z",
+  "producao_pedida": "2026-12-19T17:21:56.271Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-20T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-20T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "E se quem parasse na vaga de idoso tivesse que empurrar o carrinho?",
+    "capa": "VAGA DE IDOSO",
+    "elenco": [
+      {
+        "personagem": "biel",
+        "nome": "Biel"
+      },
+      {
+        "personagem": "pai",
+        "nome": "Pai"
+      },
+      {
+        "personagem": "ze",
+        "nome": "Seu Zé"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Parou em vaga de idoso? Na minha cidade, quem estaciona na vaga de idoso tem que empurrar o carrinho de compras de todos os idosos do mercado naquele dia.",
+        "cenario": "mercado",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "É a regra aqui. Parou na vaga reservada sem cartão de credencial, vira assistente de compras dos vovôs da cidade até o mercado fechar.",
+        "cenario": "rua",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Meu pai sempre defendeu essa regra com unhas e dentes. Ele dizia que desrespeito com idoso tinha que ser pago com trabalho duro.",
+        "cenario": "sala",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Só que ontem a gente tava com muita pressa. O estacionamento tava lotado e meu pai parou só por dois minutinhos na vaga do seu Zé.",
+        "cenario": "rua",
+        "presentes": [
+          "pai",
+          "ze"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Quando saímos do mercado, o seu Zé já tava lá esperando do lado do carro, sorrindo com um carrinho abarrotado de sacos de arroz e caixas de leite.",
+        "cenario": "mercado",
+        "presentes": [
+          "pai",
+          "ze"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Pode ir pegando o meu carrinho, meu jovem! E me ajuda que ainda tem mais três idosos na fila!",
+        "quem": "ze",
+        "cenario": "mercado",
+        "presentes": [
+          "ze",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Meu pai teve que rodar o mercado inteiro empurrando compras pesadas pra quatro idosos. Chegou em casa morrendo de dor nas costas!",
+        "cenario": "mercado",
+        "presentes": [
+          "pai",
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Aqui no mundo de verdade é diferente: segundo o Código de Trânsito Brasileiro, estacionar em vaga reservada para idoso sem credencial é infração gravíssima.",
+        "cenario": "rua",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, isso é justo? Se a pessoa parou na vaga errada, devia empurrar o carrinho do idoso ou só pagar a multa? Comenta aí.",
+      "opcoes": [
+        "EMPUPRAR CARRINHO",
+        "PAGAR A MULTA"
+      ]
+    },
+    "descricao": "Na cidade do Biel, estacionar em vaga de idoso tem uma punição bem diferente. Veja o que aconteceu quando o pai dele caiu na própria regra!",
+    "hashtags": [
+      "transitocerto",
+      "vagaidoso",
+      "cotidiano",
+      "humor",
+      "debate"
+    ],
+    "capa_caixa": "EMPUPRA OU MULTA?",
+    "fato_real": {
+      "texto": "Segundo o Código de Trânsito Brasileiro, estacionar em vaga de idoso sem o cartão é infração gravíssima.",
+      "tela": "Segundo o CTB, a infração é gravíssima.",
+      "fonte": "Globo",
+      "url": "https://autoesporte.globo.com/servicos/noticia/2023/08/esqueci-de-colocar-o-cartao-de-idoso-no-para-brisa-posso-ser-multado.ghtml"
+    },
+    "template": "na_minha_cidade",
+    "gancho_fala": "Parou em vaga de idoso? Na minha cidade, quem estaciona na vaga de idoso tem que empurrar o carrinho de compras de todos os idosos do mercado naquele dia.",
+    "duracao_estimada": 85
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-19T17:21:56.271Z",
+      "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    }
+  ]
+}
