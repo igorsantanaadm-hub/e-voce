@@ -1,0 +1,245 @@
+{
+  "id": "E261219-3",
+  "criada_em": "2026-12-19T22:36:29.647Z",
+  "status": "descartada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-20T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-20T23:00:00.000Z",
+  "tema": "Adiantamento do cronograma da reforma tributaria e novos impostos",
+  "noticias": [
+    {
+      "manchete": "Ministério da Fazenda aceita adiamento da reforma tributária, decisão final ficará a cargo do Supremo Tribunal Federal e prazo de adaptação poderá se estender até 2027.",
+      "veiculo": "Repórter Maceió",
+      "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQbk94Tl84NmZfU2lFMF9pLTd4MEI0T3N5RTZRZ1RKSUVCNDBjUkxDdHROYjNoYXViT3JtM2J3S3lTbDEwdUhEZGJSZ0NiZGxDU0lmT1ZnOGpTaXlLLW43ZmpTYTZfbGQtNXczcHctSVQwazgzeHZDQjl3d0ZGdURYTmtWTXpLM2pNMGpSdElZODRYQXpKbkVES0VzNlExZklHM2VCMkNUQ0dGWGh1RmdzM05rOFVDNU91RVNhM1VUSDM4cDl4WjlfTU1SdmRiQ3MtX1dGMHkyVUozRVV1RkNYLUt1Ry1XSW5kY3FmZnM4Z0xyM3E0Qk10NlBTSmp4MDhjTzMxV1lJdzBOT2I0ZWxhY2JUbFZYS24ycmRWWEs0ODFpMW8?oc=5",
+      "assunto": "Adiantamento do cronograma da reforma tributaria e novos impostos",
+      "editoria": "economia",
+      "nota": 8,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O Ministério da Fazenda aceitou um acordo e pediu ao STF o adiamento do início da reforma tributária para março, com período de testes podendo se prolongar por dois meses.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              2,
+              3,
+              4
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Estadão",
+              "nbnoticias.com.br",
+              "reportermaceio.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "O ministro Dias Toffoli havia negado anteriormente pedidos de entidades para adiar a cobrança de novos tributos em 2027.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "gynnoticias.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "O Ministério da Fazenda aceitou um acordo para adiar por dois meses o início da reforma tributária, com a decisão final sob alçada do STF, conforme noticiado em dezembro de 2026.",
+        "ressalvas": "A decisão final de alteração do cronograma depende de autorização do Supremo Tribunal Federal.",
+        "lados": "Segundo o Ministério da Fazenda e entidades, há a aceitação de um adiamento de dois meses para o período de testes e adaptação. Anteriormente, entidades apontavam dificuldades técnicas, enquanto o STF mantinha o cronograma original de janeiro de 2027.",
+        "lado_a": {
+          "quem": "Ministério da Fazenda e entidades empresariais",
+          "argumento": "Aceita acordo para adiar o início da reforma tributária visando prazo de adaptação.",
+          "dado": "Adiantamento por dois meses, estendendo o período para março.",
+          "fontes": [
+            2,
+            3,
+            4
+          ]
+        },
+        "lado_b": {
+          "quem": "Confederações empresariais (CNA, CNC, CNT, CNS)",
+          "argumento": "Apontaram pendências na regulamentação e dificuldades de adaptação das empresas às mudanças.",
+          "dado": "Defesa de prazo mínimo de 90 dias ou adiamento maior.",
+          "fontes": [
+            1,
+            2
+          ]
+        },
+        "data_do_fato": "19/12/2026",
+        "veredito": "PASSA",
+        "motivo": "A notícia principal sobre o Ministério da Fazenda aceitar o adiamento está confirmada por múltiplas matérias recentes e válidas.",
+        "ajustes": [
+          "rebaixei \"O ministro Dias Toffoli havia negado anteriormente…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Toffoli nega pedido para adiar cobrança de novos impostos sobre consumo em 2027 | GYN Noticias - Notícias de Goiás e Goiânia",
+          "url": "https://www.gynnoticias.com.br/juridico/toffoli-nega-pedido-para-adiar-cobranca-de-novos-impostos-sobre-consumo-em-2027/6552",
+          "dominio": "gynnoticias.com.br",
+          "data": "Thu, 17 Dec 2026 21:00:00 GMT",
+          "trecho": "O que diz a decisão O relator destacou que o Senado Federal já fixou em 10,5% a alíquota de referência da CBS para 2027. Também argumentou que adiar apenas a cobrança da contribuição poderia comprometer o cronograma de transição, que prevê a extinção do PIS e da Cofins. [...] Embora tenha reconhecido as dificuldades de implementação do novo sistema, Toffoli considerou que as autoridades responsáveis vêm adotando medidas para viabilizar as mudanças e que os argumentos apresentados pelas entidades não demonstram urgência suficiente para suspender a implementação da reforma ou prorrogar o período de testes. O que muda em 2027 Aprovada em 2023 e regulamentada em 2025, a reforma tributária prevê a substituição gradual dos atuais tributos sobre o consumo. [...] Após a fase de testes em 2026, a CBS, de competência federal, substituirá o PIS e a Cofins a partir de janeiro de 2027. Já o IBS, de c",
+          "completo": "Rosinei Coutinho/STF Toffoli nega pedido para adiar cobrança de novos tributos em 2027 Toffoli nega pedido para adiar cobrança de novos tributos em 2027 O ministro Dias Toffoli, do Supremo Tribunal Federal (STF), negou os pedidos para adiar o início da cobrança da Contribuição sobre Bens e Serviços (CBS) e do Imposto sobre Bens e Serviços (IBS), previsto para 1º de janeiro de 2027. Os dois tributos fazem parte da reforma tributária sobre o consumo. A decisão foi tomada nessa quarta-feira (16.12). A decisão individual do ministro é analisada pelo plenário do STF em sessão virtual extraordinária nesta quinta-feira (17), com encerramento previsto para as 12h de sexta-feira (18). Os pedidos foram apresentados em duas ações pela Confederação da Agricultura e Pecuária do Brasil (CNA), pela Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC), pela Confederação Nacional do Transporte (CNT) e pela Confederação Nacional de Serviços (CNS). As entidades defendem que seja respeitado um prazo mínimo de 90 dias entre a definição das alíquotas de referência e o início da cobrança dos tributos. Também foram apontadas pendências na regulamentação do novo sistema e dificuldades de adaptação das empresas às mudanças. O que diz a decisão Ao analisar os pedidos, Toffoli entendeu que não há impedimento constitucional para o início da cobrança em janeiro de 2027. Segundo o ministro, a reforma tributária dispensou a exigência do intervalo de 90 dias para a fixação das alíquotas de referência, mas manteve a obrigação de que os percentuais sejam definidos no ano anterior ao de sua aplicação. O relator destacou que o Senado Federal já fixou em 10,5% a alíquota de referência da CBS para 2027. Também argumentou que adiar apenas a cobrança da contribuição poderia comprometer o cronograma de transição, que prevê a extinção do PIS e da Cofins. Embora tenha reconhecido as dificuldades de implementação do novo sistema, Toffoli considerou que as autoridades responsáveis vêm adotando medidas para viabilizar as mudanças e que os argumentos apresentados pelas entidades não demonstram urgência suficiente para suspender a implementação da reforma ou prorrogar o período de testes. O que muda em 2027 Aprovada em 2023 e regulamentada em 2025, a reforma tributária prevê a substituição gradual dos atuais tributos sobre o consumo. Após a fase de testes em 2026, a CBS, de competência federal, substituirá o PIS e a Cofins a partir de janeiro de 2027. Já o IBS, de competência compartilhada entre estados e municípios, será cobrado com alíquota de 0,1%, dividida igualmente entre as duas esferas. A substituição gradual do ICMS e do ISS pelo IBS começará em 2029. A transição para o novo sistema tributário deverá ser concluída em 2033. Leia também: Moraes reduz penas de 37 condenados por atos golpistas",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Ministério da Fazenda aceita acordo e pede ao STF para adiar início da reforma tributária para março",
+          "url": "https://www.estadao.com.br/economia/fazenda-aceita-acordo-e-pede-ao-stf-para-adiar-inicio-da-reforma-tributaria-para-marco-de-2027",
+          "dominio": "estadao.com.br",
+          "data": "Sat, 19 Dec 2026 18:00:00 GMT",
+          "trecho": "Pasta diz que período de testes pode se prolongar por mais dois meses, caso haja autorização da Suprema Corte; entidades queriam prazo maior,",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Ministério da Fazenda aceita acordo e pede ao STF para ...",
+          "url": "https://www.nbnoticias.com.br/noticia/132957/ministerio-da-fazenda-aceita-acordo-e-pede-ao-stf-para-adiar-inicio-da-reforma-tributaria",
+          "dominio": "nbnoticias.com.br",
+          "data": "Sat, 19 Dec 2026 21:00:00 GMT",
+          "trecho": "Ministério da Fazenda anunciou neste sábado (19 de dezembro) que aceita uma proposta de acordo apresentada por entidades empresariais para adiar por dois meses",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Ministério da Fazenda aceita adiamento da reforma tributária, decisão final ficará a cargo do Supremo Tribunal Federal e prazo de adaptação poderá se estender até 2027.",
+          "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQbk94Tl84NmZfU2lFMF9pLTd4MEI0T3N5RTZRZ1RKSUVCNDBjUkxDdHROYjNoYXViT3JtM2J3S3lTbDEwdUhEZGJSZ0NiZGxDU0lmT1ZnOGpTaXlLLW43ZmpTYTZfbGQtNXczcHctSVQwazgzeHZDQjl3d0ZGdURYTmtWTXpLM2pNMGpSdElZODRYQXpKbkVES0VzNlExZklHM2VCMkNUQ0dGWGh1RmdzM05rOFVDNU91RVNhM1VUSDM4cDl4WjlfTU1SdmRiQ3MtX1dGMHkyVUozRVV1RkNYLUt1Ry1XSW5kY3FmZnM4Z0xyM3E0Qk10NlBTSmp4MDhjTzMxV1lJdzBOT2I0ZWxhY2JUbFZYS24ycmRWWEs0ODFpMW8?oc=5",
+          "dominio": "reportermaceio.com.br",
+          "data": "2026-12-19",
+          "trecho": "Ministério da Fazenda aceita adiamento da reforma tributária, decisão final ficará a cargo do Supremo Tribunal Federal e prazo de adaptação poderá se estender até 2027.",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "A reforma tributária pode ser adiada. Foi a decisão certa? Escolha um lado e participe.",
+    "gancho_tela": "Adiar a reforma tributária foi *certo*?",
+    "pergunta_curta": "Adiar reforma foi certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "A Fazenda aceitou adiar o início da reforma tributária. A decisão final agora depende do Supremo.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Ministério da Fazenda",
+        "marcos": [
+          {
+            "data": "19/12",
+            "texto": "Acordo para adiamento",
+            "quando": "Fazenda"
+          },
+          {
+            "data": "2027",
+            "texto": "Decisão final do STF",
+            "quando": "depende"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta a busca por um prazo de adaptação para empresas segundo o governo.",
+        "tela": "Prazo extra para adaptação",
+        "destaque": "2 meses",
+        "rotulo_valor": "de adiamento no início da reforma",
+        "quando_valor": "dois",
+        "fonte_tela": "Ministério da Fazenda"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta pendências e defende prazos maiores para as empresas segundo confederações.",
+        "tela": "Falta de regulamentação adequada",
+        "destaque": "90 dias",
+        "rotulo_valor": "de prazo mínimo pelas entidades",
+        "quando_valor": "noventa",
+        "fonte_tela": "Confederações empresariais"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Adiar reforma foi certo? Comenta sim ou não.",
+    "fechamento_tela": "Adiar reforma foi certo?",
+    "serie": "Debate do dia",
+    "titulo": "Adiar a reforma tributária foi certo? | E Você?",
+    "descricao": "A Fazenda aceitou um acordo para adiar a reforma tributária. Entenda os dois lados da discussão.",
+    "pergunta": "O adiamento da reforma tributária foi correto? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "reformatributaria",
+      "economia",
+      "stf"
+    ]
+  },
+  "duracao_estimada": 46,
+  "alertas": [
+    "quem defende: o número 2 do cartão não aparece nas matérias: confira"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-19T22:36:29.647Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-19T22:38:46.778Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-19T22:39:01.699Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- quem def"
+    },
+    {
+      "ts": "2026-12-19T22:39:06.392Z",
+      "acao": "revisor: descartar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-19T22:39:06.392Z",
+      "acao": "descartada pelo editor"
+    }
+  ],
+  "descartes_edicao": 1,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "descartar",
+    "motivos": [
+      "quem defende: o número 2 do cartão não aparece nas matérias: confira"
+    ],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (4 problemas)",
+      "ajustar (1 problema)",
+      "descartar (1 problema)"
+    ],
+    "em": "2026-12-19T22:39:06.392Z"
+  },
+  "versao": 3
+}
