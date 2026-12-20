@@ -1,0 +1,323 @@
+{
+  "id": "E261220-2",
+  "criada_em": "2026-12-20T22:43:48.124Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-21T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-21T23:00:00.000Z",
+  "tema": "Governo pede ao STF homologação de acordo para adiar reforma tributária",
+  "noticias": [
+    {
+      "manchete": "Governo pede a Toffoli homologação de acordo para adiar reforma tributária",
+      "veiculo": "Gazeta do Povo",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNM1dXTnl2S3dRbGlnd2ItTFVDd2pqdTlGSTg2S0U2V191TzNwWjYzZExCejNfakt2cFR1R1d0V2ZvOHhJQXNyQ09FeDRoMlNuNVZNRHdob3dIdG5LbXY3bDJlbTBPSDNVVG9RX2VmSERMZ1VhWXNfV041cGlIZU42d0lLQm9JMFdlZVBFcWZBTERwZUFTSi1JdExqNGVXVU9IaWgtb2tIc2p2VTg4WldWVWk4Smg2aTQ?oc=5",
+      "assunto": "Governo pede ao STF homologação de acordo para adiar reforma tributária",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O Ministério da Fazenda anunciou que vai propor ao STF, junto com a AGU e o Comitê Gestor do IBS, o adiamento do início da reforma tributária para 1º de março de 2027.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "independentes": 5,
+            "oficial": false,
+            "veiculos": [
+              "Gazeta do Povo",
+              "jota.info",
+              "Metrópoles",
+              "O Globo",
+              "InfoMoney"
+            ],
+            "reconhecidos": 5
+          },
+          {
+            "texto": "A mudança depende de homologação pelo Supremo Tribunal Federal.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              5,
+              6,
+              7
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "Metrópoles",
+              "O Globo",
+              "InfoMoney"
+            ],
+            "reconhecidos": 3
+          },
+          {
+            "texto": "Até que haja uma decisão da Corte, permanece valendo o calendário de início da reforma em 1º de janeiro de 2027.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              5,
+              6,
+              7
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "Metrópoles",
+              "O Globo",
+              "InfoMoney"
+            ],
+            "reconhecidos": 3
+          },
+          {
+            "texto": "O STF havia mantido o cronograma inicial da reforma tributária um dia antes, em decisão que seguiu o voto do ministro Dias Toffoli.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              5,
+              6
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Metrópoles",
+              "O Globo"
+            ],
+            "reconhecidos": 2
+          }
+        ],
+        "fato_central": "O governo federal anunciou neste sábado (19/12) que vai propor ao STF a homologação de um acordo para adiar o início da reforma tributária para 1º de março de 2027.",
+        "ressalvas": "A alteração do calendário ainda depende de homologação pelo STF, e o cronograma original de 1º de janeiro de 2027 continua valendo até eventual decisão da Corte.",
+        "lados": "O governo e as entidades setoriais apoiam a prorrogação para garantir uma transição mais organizada e adaptação dos sistemas, enquanto o STF havia mantido anteriormente o cronograma original por maioria de votos.",
+        "lado_a": {
+          "quem": "governo federal e confederações empresariais",
+          "argumento": "A prorrogação garante uma transição mais organizada e adaptação dos sistemas.",
+          "dado": "Adiar a implementação por 60 dias, passando para 1º de março de 2027.",
+          "fontes": [
+            5,
+            6
+          ]
+        },
+        "lado_b": {
+          "quem": "entidades empresariais nas ADIs",
+          "argumento": "A cobrança inicial desrespeita o prazo constitucional de noventena e pendências de regulamentação.",
+          "dado": "Prazo de 90 dias entre a definição das alíquotas e a exigência dos tributos.",
+          "fontes": [
+            5,
+            6
+          ]
+        },
+        "data_do_fato": "19/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado pelas matérias recentes e oficiais.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Governo pede a Toffoli homologação de acordo para adiar reforma tributária",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNM1dXTnl2S3dRbGlnd2ItTFVDd2pqdTlGSTg2S0U2V191TzNwWjYzZExCejNfakt2cFR1R1d0V2ZvOHhJQXNyQ09FeDRoMlNuNVZNRHdob3dIdG5LbXY3bDJlbTBPSDNVVG9RX2VmSERMZ1VhWXNfV041cGlIZU42d0lLQm9JMFdlZVBFcWZBTERwZUFTSi1JdExqNGVXVU9IaWgtb2tIc2p2VTg4WldWVWk4Smg2aTQ?oc=5",
+          "dominio": "gazetadopovo.com.br",
+          "data": "2026-12-20",
+          "trecho": "Governo pede a Toffoli homologação de acordo para adiar reforma tributária",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 2,
+          "titulo": "Tributária: acordo do governo muda cenário no STF e aumenta chance de adiamento",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQSGpuQ3E4T0dxdk94TlpoQXVjVWtjdDQ3R0ZpaXJqeEVScGppS0ppTnViVENKcUNmYnRBU3FmVEh4bE8wSkhFaTI3ZVpueTNISGhKU2VEUVFOR0VidENHclQyTnRzVENWRlJOMUZaMWRUSGlEUmNKTUQxbFRDOHFvT3NGUWZ3SVRtOVpSZ2xyR1RDa3ZWVlpkT0dUaS1Rd2FuUzIzNVp6YlRJa0Joc2gtZ1l1d3R0R0RxYzQwR2JtTlFkSWlZRGIyc1dMZE11Rk4zUGtwUQ?oc=5",
+          "dominio": "jota.info",
+          "data": "2026-12-20",
+          "trecho": "Tributária: acordo do governo muda cenário no STF e aumenta chance de adiamento",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 3,
+          "titulo": "Governo aceita aumentar período de testes da Reforma Tributária",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSy1KTXUwZFl5S2wySC1WYjBETlNINW9WeUZERGV5NUtPY2VOS29iVWswVWIxWDMxUEt0QVVzeUJNcWVqRkJ3YkIwb3N6OVZxc0gyejlGSXlNbXozNXRpT01nUkVqbkpIQ1N1SjA3b2N0bnNYT3pUbWRhNHh0VFFNSkpxLUw3VWd2UWh5V19ZLWZZdlNlU0Zsa1Q2cEt0SWY5UTgyeWNpR29nV1pmQWEwSXk2UFBZRDdDeS1WN2VB?oc=5",
+          "dominio": "agenciabrasil.ebc.com.br",
+          "data": "2026-12-19",
+          "trecho": "Governo aceita aumentar período de testes da Reforma Tributária",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Governo pede ao STF para adiar início da reforma tributária",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxORDFKVFU4S1d0UmZfc3l2WkVzUnkwRW04LV9wUl9KTzFldzlWMEVEUWtiV0VVb3p2VkZVckhpanB0elRZOE1tU3RONHVHSnJVMzF0X0gtQnI4TXQ2VVduZDB2MTdSYm15SWVFcUZBT1JaZHlqZV92T1JuLUhCNUdzejR5WDduWkRwYkxHaXBhbFFzTXRLdnlQWmJiNW8xUQ?oc=5",
+          "dominio": "metropoles.com",
+          "data": "2026-12-19",
+          "trecho": "Governo pede ao STF para adiar início da reforma tributária",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Governo pede ao STF para adiar início da reforma tributária",
+          "url": "https://www.metropoles.com/brasil/governo-anuncia-acordo-para-adiar-reforma-tributaria-para-marco",
+          "dominio": "metropoles.com",
+          "data": "Sat, 19 Dec 2026 19:12:00 GMT",
+          "trecho": "Governo pede ao STF para adiar início da reforma tributária Se o Acordo Judicial for homologado pelo STF, a mudança tributária pode ficar para 1º de março de 2027 O governo acolheu pedidos de Confederações Nacionais de diferentes setores econômicos e propôs ao STF um acordo judicial nas ações que questionam o início da reforma. Se a proposta for aceita, a mudança tributária pode ficar para 1º de março de 2027, com o início da cobrança da Contribuição sobre Bens e Serviços (CBS), do IBS e do Imposto Seletivo. [...] “Havendo a homologação do acordo, os testes permanecerão nos meses de janeiro e fevereiro, e PIS, Cofins, IPI e IOF-Seguros seguirão em vigor até 28 de fevereiro de 2027. Ou seja, o acordo não suspende a exigibilidade de tributos”, acrescenta a Fazenda. O governo ainda afirma que a prorrogação servirá para “as empresas se adaptarem às novas normas e concluírem os ajustes nos se",
+          "completo": "Brasil Governo pede ao STF para adiar início da reforma tributária Se o Acordo Judicial for homologado pelo STF, a mudança tributária pode ficar para 1º de março de 2027 Imagem colorida de calculadora e cédula de real O Ministério da Fazenda anunciou, neste sábado (19/12), que vai propor, junto com a Advocacia-Geral da União e o Comitê Gestor do Imposto sobre Bens e Serviços (IBS), ao Supremo Tribunal Federal (STF), o adiamento do início da reforma tributária, marcado para 1º de janeiro de 2027 . O governo acolheu pedidos de Confederações Nacionais de diferentes setores econômicos e propôs ao STF um acordo judicial nas ações que questionam o início da reforma. Se a proposta for aceita, a mudança tributária pode ficar para 1º de março de 2027, com o início da cobrança da Contribuição sobre Bens e Serviços (CBS), do IBS e do Imposto Seletivo . O Ministério da Fazenda destaca que, até que o acordo seja eventualmente aprovado pelo STF, permanece valendo o calendário de início da reforma em 1º de janeiro de 2027. “As empresas, portanto, precisam continuar se preparando para essa data”, diz a pasta. “Havendo a homologação do acordo, os testes permanecerão nos meses de janeiro e fevereiro, e PIS, Cofins, IPI e IOF-Seguros seguirão em vigor até 28 de fevereiro de 2027. Ou seja, o acordo não suspende a exigibilidade de tributos”, acrescenta a Fazenda. O governo ainda afirma que a prorrogação servirá para “as empresas se adaptarem às novas normas e concluírem os ajustes nos seus sistemas operacionais.” Entre no canal de WhatsApp do Metrópoles A confederações que pediram pelo adiamento do início da reforma tributária celebraram a possibilidade de acordo. A Confederação Nacional da Indústria (CNI), a Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC), a Confederação da Agricultura e Pecuária do Brasil (CNA) e a Confederação Nacional do Transporte (CNT) – que representam setores econômicos – emitiram um comunicando manifestando apoio ao gesto do Ministério da Fazenda em conjunto com a AGU. “A decisão do governo federal de adiar por 60 dias a implementação das novas regras da reforma tributária. A medida representa um avanço para assegurar às empresas uma transição mais organizada para o novo sistema tributário, especialmente as de pequeno e médio porte”, diz trecho de publicação no site da CNI. STF manteve cronograma Um dia antes do governo propor o Acordo Judicial, o STF manteve o cronograma de implementação da reforma tributária. Por maioria dos votos, o Plenário seguiu a decisão do ministro Dias Toffoli da última quarta-feira (16/12), que negou pedidos de entidades representativas dos setores produtivos e de serviços para adiar o início da nova etapa. O placar foi de sete votos para manutenção do início da reforma em 1º de janeiro e três para uma suspensão do prazo. A votação foi realizada no âmbito das Ações Diretas de Inconstitucionalidade (ADIs), ajuizadas pela Confederação da Agricultura e Pecuária do Brasil (CNA), pela Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC), pela Confederação Nacional do Transporte (CNT) e pela Confederação Nacional de Serviços (CNS). As entidades alegam que a cobrança deveria respeitar o prazo constitucional de 90 dias entre a definição das alíquotas de referência e o início da exigência dos tributos . Também foram apontadas pendências na regulamentação e na implementação do novo sistema tributário. Agora, com o pedido do governo, a Corte vai reavaliar o tema. Como vai funcionar a reforma tributária Pelo cronograma original, a partir de janeiro de 2027 deixa de existir a cobrança do Programa de Integração Social e Programa de Formação do Patrimônio do Servidor Público (PIS/Pasep) e da Contribuição para Financiamento da Seguridade Social (Cofins). Já o Imposto sobre Produtos Industrializados (IPI) terá as alíquotas zeradas para quase todos os produtos — mantendo a cobrança apenas para proteger a competitividade da Zona Franca de Manaus. A cobrança dos impostos extintos será substituída pelo modelo de Imposto sobre Valor Agregado (IVA), formado por dois novos tributos: Contribuição sobre Bens e Serviços (CBS) e IBS. A cobrança tributária pela mudança nos três tributos (PIS/Pasep, Cofins e IPI) passará a ser feita por meio da CBS, que também vai incorporar a arrecadação do Imposto sobre Operações Financeiras (IOF) sobre seguros. A alíquota de referência da CBS será de 10,5%. Apesar disto, há redutores que variam de 30%, 50%, 60% e 100% para produtos específicos, conforme a Lei Complementar nº 214/2025. Com isto, na prática, as alíquotas podem ser de 7,28%, 5,2%, 4,16% ou 0%. Em meados de novembro, o ministro da Fazenda, Dario Durigan, estimou que a alíquota média da CBS seria de 8,5%, quando a taxa de referência ainda estava em 11,3%, antes de ser reduzida no Senado. O texto que cria a CBS também estabelece uma lista de alimentos que ficarão isentos de tributação, ou seja, a cesta básica. São eles: arroz, feijão, carnes, farinha de mandioca, farinha de",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "Governo recua e aceita adiar Reforma Tributária para março, após acordo com confederações",
+          "url": "https://oglobo.globo.com/economia/noticia/2026/12/19/governo-anuncia-acordo-para-adiar-entrada-em-vigor-do-cbs-para-marco.ghtml",
+          "dominio": "oglobo.globo.com",
+          "data": "Sat, 19 Dec 2026 22:00:00 GMT",
+          "trecho": "Governo recua e aceita adiar Reforma Tributária para março, após acordo com confederações O governo anunciou neste sábado um acordo para propor adiar para 1º de março a entrada em vigor da Reforma Tributária. Em nota, o Ministério da Fazenda informou que, em conjunto com a Advocacia-Geral da União (União) e o Comitê Gestor do IBS, acolheu pedido de confedereções de setores econômicos para que a proposta de nova data seja levada ao Supremo Tribunal Federal (STF). Até que haja uma decisão da Corte, o início da cobrança dos novos impostos continua sendo 1º de janeiro. [...] O acordo foi anunciado pelo governo um dia após o STF decidir por manter o início da nova etapa da Reforma Tributária em 1º de janeiro. Por maioria, o plenário referendou na sexta-feira a decisão do ministro Dias Toffoli, que negou os pedidos de confederações empresariais para adiar a cobrança da Contribuição sobre Bens ",
+          "completo": "Governo recua e aceita adiar Reforma Tributária para março, após acordo com confederações Nova data depende de aval do Supremo. Trabuco, futuro ministro da Fazenda, participou das discussões com setores econômicos, segundo interlocutores Governo aceita adiar Reforma Tributária O governo anunciou neste sábado um acordo para propor adiar para 1º de março a entrada em vigor da Reforma Tributária. Em nota, o Ministério da Fazenda informou que, em conjunto com a Advocacia-Geral da União (União) e o Comitê Gestor do IBS, acolheu pedido de confedereções de setores econômicos para que a proposta de nova data seja levada ao Supremo Tribunal Federal (STF). Até que haja uma decisão da Corte, o início da cobrança dos novos impostos continua sendo 1º de janeiro. \"Caso o acordo seja acolhido pelo Supremo Tribunal Federal, o período de testes da Reforma será prorrogado até 1º de março de 2027, data em que começará plenamente a cobrança da CBS, do IBS e do Imposto Seletivo\", diz a nota conjunta (leia a íntegra abaixo). O acordo foi anunciado pelo governo um dia após o STF decidir por manter o início da nova etapa da Reforma Tributária em 1º de janeiro. Por maioria, o plenário referendou na sexta-feira a decisão do ministro Dias Toffoli, que negou os pedidos de confederações empresariais para adiar a cobrança da Contribuição sobre Bens e Serviços (CBS), tributo federal que substitui PIS e Cofins. O governo vinha se colocando contra o adiamento. Segundo integrantes do governo ouvidos pelo GLOBO, o futuro ministro da Fazenda, Luiz Carlos Trabuco, participou das discussões que viabilizou o acordo para postegar o início das novas cobranças. O entendimento no STF é que a proposta de adiamento deve ser apresentada dentro da mesma ação. \"Se confirmado o acordo, a prorrogação servirá para as empresas se adaptarem às novas normas e concluírem os ajustes nos seus sistemas operacionais. A União e o Comitê Gestor do IBS continuarão dando as bases para esta adaptação\", diz a nota da Fazenda. — Foto: Editoria de arte O Comitê Gestor do Imposto sobre Bens e Serviços (IBS), criado pela reforma tributária, é responsável por administrar a arrecadação e distribuir os recursos do novo tributo, que substituirá o ICMS, estadual, e o ISS, municipal. A criação da CBS e do IBS, que também entrará em vigor gradualmente em 2027, estão entre as inovações da reforma. O objetivo é simplificar o complexo sistema tributário brasileiro, unificando tributos. O Ministério da Fazenda afirma que, caso o adiamento seja aceito pelo STF, os testes dos novos impostos continuarão em janeiro e fevereiro, com cobraças de PIS, Cofins, IPI e IOF-Seguros em vigor até 28 de fevereiro de 2027. \"Ou seja, o acordo não suspende a exigibilidade de tributos\", diz a pasta. O eventual adiamento também deve atingir a cobrança do chamado imposto seletivo (IS), criado pela Reforma Tributária para encarecer produtos considerados prejudiciais à saúde ou ao meio ambiente, como cigarros, bebidas e carros. A entrada em vigor das novas alíquotas, contudo, estava prevista para fevereiro, pois o governo só publicou a Medida Provisória no mês passado. Como era o cronograma original da reforma Reforma Tributária: infográfico com linha do tempo da transição — Foto: Arte O GLOBO As ações foram apresentadas ao STF pela Confederação da Agricultura e Pecuária do Brasil (CNA), pela Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC) e pela Confederação Nacional do Transporte (CNT), em conjunto, e pela Confederação Nacional de Serviços (CNS). As entidades alegavam que a alíquota da CBS foi definida tarde demais para valer em janeiro, sem respeitar a noventena, o prazo de 90 dias entre a criação ou o aumento de um tributo e sua cobrança. Na avaliação das confederações, a medida viola uma garantia individual dos contribuintes que, por ser considerada cláusula pétrea da Constituição, não poderia ser suprimida nem mesmo por meio de uma emenda constitucional. O Tribunal de Contas da União (TCU) calculou a alíquota de referência em 11,35% no fim de outubro, e o Senado a fixou em 10,5%, em resolução publicada no último dia 11. As confederações também pediam que o regime de teste deste ano, com alíquotas de 0,9% para a CBS e de 0,1% para o Imposto sobre Bens e Serviços (IBS), continuasse valendo até que o Ministério da Fazenda, a Receita Federal e o Comitê Gestor do IBS resolvessem 13 pendências de regulamentação, como regras para produtores rurais e o cronograma do split payment, o recolhimento do imposto no momento do pagamento. Em nota, as entidades comemoraram o acordo, embora afirmem considerar que o adiamento por seis meses fosse mais adequado. Para as confederações de setores econômicos, \"a prorrogação por 60 dias reduz riscos e permite que mais empresas possam se ajustar ao cumprimento das novas obrigações tributárias\". \"O governo demonstra, assim, sensibilidade e disposição para ampliação do diálogo. Nós sempre estaremos dispostos a contribuir para a construção de uma nação que ten",
+          "manchete": false
+        },
+        {
+          "n": 7,
+          "titulo": "Adiamento da reforma tributária: veja o que muda para as empresas",
+          "url": "https://www.infomoney.com.br/business/adiamento-da-reforma-tributaria-veja-o-que-muda-para-as-empresas",
+          "dominio": "infomoney.com.br",
+          "data": "Sun, 20 Dec 2026 19:17:51 GMT",
+          "trecho": "IM Business Publicidade O início da cobrança dos novos tributos sobre o consumo criados pela reforma tributária pode ficar para 1º de março de 2027, e não mais para 1º de janeiro. O Ministério da Fazenda anunciou no sábado (19) que aceita levar ao Supremo Tribunal Federal (STF) um acordo proposto por confederações empresariais para estender por dois meses o período de testes do novo sistema. A mudança ainda depende de homologação da Corte, e até lá o calendário original continua valendo. [...] Quem decide e quando? Como o Judiciário está em recesso, o acordo deve ser analisado pelo presidente do STF, Edson Fachin, já que o relator, Dias Toffoli, restringiu sua atuação no período a matérias criminais. Pelo regimento interno, a homologação de acordos não exige o aval dos demais ministros, e ainda não há data para a análise. Continua depois da publicidade [...] “Se há acordo entre as partes",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "O governo quer adiar a reforma tributária. Foi a decisão certa? Deixe seu voto.",
+    "gancho_tela": "Adiar a reforma tributária foi a *decisão* certa?",
+    "pergunta_curta": "Adiar a reforma foi certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O governo propôs ao Supremo adiar a reforma tributária. A mudança depende de aprovação.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Ministério da Fazenda",
+        "marcos": [
+          {
+            "data": "19/12",
+            "texto": "Proposta de adiamento",
+            "quando": "governo"
+          },
+          {
+            "data": "2027",
+            "texto": "Novo prazo pretendido",
+            "quando": "início"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende diz que a prorrogação garante uma transição para primeiro de março de dois mil e vinte e sete.",
+        "tela": "Garante transição mais organizada e segura",
+        "destaque": "60 dias",
+        "rotulo_valor": "de prorrogação no prazo",
+        "quando_valor": "sessenta",
+        "fonte_tela": "Governo federal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que a cobrança desrespeita regras, exigindo noventa dias entre as alíquotas e os tributos.",
+        "tela": "Desrespeita o prazo constitucional",
+        "destaque": "90 dias",
+        "rotulo_valor": "de prazo constitucional exigido",
+        "quando_valor": "noventa",
+        "fonte_tela": "Entidades"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Adiar a reforma foi certo? Comenta sim ou não.",
+    "fechamento_tela": "Adiar a reforma foi certo?",
+    "serie": "Debate do dia",
+    "titulo": "Adiar a reforma tributária foi a decisão certa? | E Você?",
+    "descricao": "O governo propôs ao STF adiar o início da reforma tributária. Entenda os argumentos de quem apoia e de quem critica a mudança.",
+    "pergunta": "Adiar a reforma tributária para março de 2027 foi certo? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "reformatributaria",
+      "economia",
+      "stf"
+    ]
+  },
+  "duracao_estimada": 50,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-20T22:43:48.124Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-20T22:47:00.222Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-20T22:47:19.618Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-20T22:47:25.881Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-20T22:47:26.443Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-20T22:47:26.444Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: Abertura é uma lista de assuntos ao invés do fato mais forte do giro."
+    ],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): revisor: abertura: Abertura é uma lista de assuntos ao invés do fato mais forte do giro."
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (2 problemas)",
+      "ajustar (1 problema)",
+      "aprovar"
+    ],
+    "em": "2026-12-20T22:47:25.881Z"
+  },
+  "versao": 3,
+  "telegram_msg": 265,
+  "mensagens": [
+    265
+  ],
+  "aprovada_em": "2026-12-20T22:47:26.443Z",
+  "producao_pedida": "2026-12-20T22:47:26.443Z"
+}
