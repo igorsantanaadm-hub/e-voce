@@ -1,0 +1,169 @@
+{
+  "id": "E261220-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Quem comeu a marmita da colega de trabalho?",
+  "template": "quem_esta_errado",
+  "criada_em": "2026-12-20T17:43:53.766Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-20T17:43:53.766Z",
+  "producao_pedida": "2026-12-20T17:43:53.766Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-21T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-21T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Quem comeu a marmita da colega de trabalho?",
+    "capa": "MARMITA SUMIDA",
+    "elenco": [
+      {
+        "personagem": "julia",
+        "nome": "Júlia"
+      },
+      {
+        "personagem": "bia",
+        "nome": "Bia"
+      },
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "fala",
+        "texto": "Você teve a cara de pau de comer a minha lasanha de frango da geladeira?",
+        "quem": "julia",
+        "cenario": "escritorio",
+        "presentes": [
+          "julia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Sua lasanha? A marmita preta era minha, tava escrito Bia com caneta azul!",
+        "quem": "bia",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Minha marmita era preta e eu escrevi Bia com caneta azul em cima!",
+        "quem": "julia",
+        "cenario": "escritorio",
+        "presentes": [
+          "julia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Olha bem na minha cara, Júlia. Eu trouxe frango com batata doce hoje!",
+        "quem": "bia",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "As duas compraram a mesma marmita na feira do bairro...",
+        "cenario": "escritorio",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Meninas, pra que essa gritaria toda por causa de almoço?",
+        "quem": "marcos",
+        "cenario": "escritorio",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Ela comeu o meu almoço que tava guardado com tanto carinho!",
+        "quem": "julia",
+        "cenario": "escritorio",
+        "presentes": [
+          "julia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Ela roubou a minha comida e ainda tá achando ruim!",
+        "quem": "bia",
+        "cenario": "escritorio",
+        "presentes": [
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Só que tinha um detalhe...",
+        "cenario": "escritorio",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Gente, desculpa... Eu peguei a marmita errada no micro-ondas achando que era a minha.",
+        "quem": "marcos",
+        "cenario": "escritorio",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "Quem está errado? Comenta, e não vale mentir.",
+      "opcoes": [
+        "Júlia",
+        "Bia",
+        "Marcos"
+      ]
+    },
+    "descricao": "Duas colegas brigam pela marmita sumida na geladeira do escritório, mas a verdade vai te surpreender.",
+    "hashtags": [
+      "trabalho",
+      "marmita",
+      "fofoca",
+      "debate",
+      "comida"
+    ],
+    "capa_caixa": "QUEM COMEU?",
+    "template": "quem_esta_errado",
+    "gancho_fala": "Você teve a cara de pau de comer a minha lasanha de frango da geladeira?",
+    "duracao_estimada": 46
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-20T17:43:53.766Z",
+      "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    }
+  ]
+}
