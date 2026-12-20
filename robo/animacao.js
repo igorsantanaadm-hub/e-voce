@@ -92,6 +92,14 @@ async function filmar(cenas, destino, fps = 24, abrirNavegador = v.abrirNavegado
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-r', String(fps), destino]);
   let erroFF = '', fechou = false;
+  // 20/12/2026: guarda o número do FFmpeg na hora em que ele abre. Se ele nem chegou a abrir (FFmpeg não instalado),
+  // ff.kill() do Node podia virar "matar o grupo todo" (kill 0) e derrubava a própria máquina do GitHub: a rodada
+  // parecia congelada em "Testar as regras" e nem o cancelamento era aceito. Agora só mata se ele estiver vivo.
+  const pidFF = ff.pid;
+  const pararFF = () => {
+    if (fechou || !(pidFF > 0) || ff.exitCode !== null || ff.signalCode !== null) return;
+    try { process.kill(pidFF, 'SIGKILL'); } catch (e) { /* já tinha saído */ }
+  };
   ff.stderr.on('data', d => { erroFF += d; });
   ff.stdin.on('error', () => {});   // FFmpeg saiu antes da hora: o motivo aparece no "terminou", não aqui
   const terminou = new Promise((ok, falha) => {
@@ -125,7 +133,7 @@ async function filmar(cenas, destino, fps = 24, abrirNavegador = v.abrirNavegado
       }
     }
   } catch (e) {
-    ff.kill('SIGKILL');             // sem quadro bom, não adianta esperar o FFmpeg
+    pararFF();                      // sem quadro bom, não adianta esperar o FFmpeg
     throw e;
   } finally {
     ff.stdin.end();
