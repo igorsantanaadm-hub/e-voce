@@ -191,3 +191,8 @@
 não estava no elenco, e o aviso de volta não dizia QUEM, então ela repetia o erro. Agora o código conserta: "quem" com o nome
 ("Lu", "Dona Cida") vira o id, e personagem do catálogo esquecido no elenco entra nele (até 3). Se ainda assim não der, o
 aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
+
+
+## 20/12/2026 — [motor] salvar no repositório com 4 tentativas
+- 30 workflows dos 4 robôs (e-voce, giro60, sabia-nao, varzeiro) salvavam com `git pull --rebase && git push` UMA vez só: se outro robô salvasse no meio ou a rede do GitHub caísse (fafito, 18/12: "GnuTLS recv error"), o trabalho da rodada se perdia.
+- Agora são até 4 tentativas (espera 5, 10, 15, 20 s; desfaz rebase com conflito antes de tentar de novo). Se as 4 falharem, o aviso no Telegram sai como antes.
