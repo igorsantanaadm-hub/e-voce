@@ -1247,6 +1247,18 @@ t('histórias: o código conserta o que dá e barra o que não dá (catálogo, v
   assert.ok(/longa demais/.test(hs.validarHistoria(historiaTeste(), 'quem_esta_errado', apertado).problemas.join(' | ')));
   assert.deepStrictEqual(hs.validarHistoria(historiaTeste(), 'quem_esta_errado', apertado, { ultima: true }).problemas, []);
 });
+t('histórias: "quem" com o nome em vez do id, ou personagem esquecido no elenco, o código conserta (20/12/2026)', () => {
+  const h = historiaTeste();
+  h.cenas[1].quem = 'Marcos';              // o nome, não o id
+  h.cenas[4].quem = 'cida';                // do catálogo, mas fora do elenco: entra (cabe até 3)
+  const { k, problemas } = hs.validarHistoria(h, 'quem_esta_errado', cfgReal);
+  assert.deepStrictEqual(k.elenco.map(e => e.personagem), ['lu', 'marcos', 'cida']);
+  assert.strictEqual(k.cenas[1].quem, 'marcos');
+  assert.ok(!problemas.some(p => /elenco/.test(p)), problemas.join(' | '));
+  const ruim = historiaTeste(); ruim.cenas[1].quem = 'fulano';
+  const p2 = hs.validarHistoria(ruim, 'quem_esta_errado', cfgReal).problemas.join(' | ');
+  assert.ok(/"quem": "fulano"; use um destes ids: lu, marcos/.test(p2), 'o aviso diz quem e quais ids valem: ' + p2);
+});
 t('histórias: o catálogo do Node e do Python é o mesmo arquivo, e cada template tem o seu jeito', () => {
   for (const p of Object.values(hs.CAT.personagens)) assert.ok(/^pt-BR-/.test(p.voz) && p.descricao && ['f', 'm'].includes(p.genero));
   assert.ok(['biel', 'rafa'].every(x => hs.CAT.personagens[x].faixa === 'crianca'));

@@ -186,3 +186,8 @@
 - Causa: o Igor trocou o nome da conta na Cloudflare (para o nome dele não aparecer no navegador). Esse nome faz parte do endereço `*.workers.dev`, e os robôs e o webhook do Telegram continuavam no endereço antigo, que deixou de existir.
 - Conserto: "Instalar a recepção (Cloudflare)" rodado nos 4 robôs; o `cloudflare/endereco.txt` passou para o endereço novo e o webhook foi religado sem apagar os cliques pendentes. Cliques testados logo depois: verdes nos 4.
 - Regra: mudou o nome da conta (subdomínio) da Cloudflare → rodar "Instalar a recepção" em cada robô na hora.
+
+**20/12/2026 — História do dia barrada 4× pela mesma fala.** A IA pôs uma fala ("Lu, você comeu a minha marmita…") em quem
+não estava no elenco, e o aviso de volta não dizia QUEM, então ela repetia o erro. Agora o código conserta: "quem" com o nome
+("Lu", "Dona Cida") vira o id, e personagem do catálogo esquecido no elenco entra nele (até 3). Se ainda assim não der, o
+aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
