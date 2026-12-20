@@ -320,6 +320,21 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
   k.titulo = limpa(k.titulo).slice(0, 90); k.capa = limpa(k.capa).slice(0, 30); k.capa_caixa = limpa(k.capa_caixa).slice(0, 22);
   k.elenco = (k.elenco || []).filter((e, i, l) => PERSONAGENS.includes(e.personagem) && l.findIndex(x => x.personagem === e.personagem) === i)
     .map(e => ({ personagem: e.personagem, nome: limpa(e.nome).slice(0, 18) || e.personagem }));
+  // 20/12/2026: a IA às vezes põe em "quem" o NOME ("Lu", "Dona Cida") em vez do id, ou um personagem do catálogo que
+  // esqueceu no elenco; 4 tentativas barradas pela mesma fala e a história do dia não saiu. O código conserta o que dá:
+  // nome → id; personagem do catálogo fora do elenco entra nele, se ainda couber (até 3).
+  const semAcento = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const acharQuem = q => {
+    const s = semAcento(q);
+    if (PERSONAGENS.includes(s)) return s;
+    const e = k.elenco.find(e => semAcento(e.nome) === s || s.split(/\s+/).includes(semAcento(e.nome)));
+    return e ? e.personagem : q;
+  };
+  for (const x of k.cenas || []) if (x && x.tipo === 'fala') {
+    x.quem = acharQuem(x.quem);
+    if (PERSONAGENS.includes(x.quem) && !k.elenco.some(e => e.personagem === x.quem) && k.elenco.length < 3)
+      k.elenco.push({ personagem: x.quem, nome: x.quem.charAt(0).toUpperCase() + x.quem.slice(1) });
+  }
   const ids = k.elenco.map(e => e.personagem);
   const n = k.elenco.length;
   if (template === 'quem_esta_errado' && (n < 2 || n > 3)) problemas.push('o "Quem está errado?" precisa de 2 ou 3 personagens (veio ' + n + ')');
@@ -329,7 +344,7 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
   k.cenas = (k.cenas || []).map(x => {
     const cena = { tipo: TIPOS.includes(x.tipo) ? x.tipo : 'narracao', texto: limpa(x.texto) };
     if (cena.tipo === 'fala') {
-      if (!ids.includes(x.quem)) { problemas.push('fala de quem não está no elenco: "' + cena.texto.slice(0, 40) + '"'); }
+      if (!ids.includes(x.quem)) { problemas.push('fala de quem não está no elenco ("quem": "' + (x.quem || '') + '"; use um destes ids: ' + ids.join(', ') + '): "' + cena.texto.slice(0, 40) + '"'); }
       cena.quem = x.quem;
     }
     cena.cenario = CENARIOS.includes(x.cenario) ? x.cenario : ultimo || CENARIOS[0];
