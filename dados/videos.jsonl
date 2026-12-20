@@ -160,3 +160,5 @@
 {"video_id":"E261220-1","data":"2026-12-20T18:00:36.132Z","status":"aprovado","titulo":"Quem comeu a marmita da colega de trabalho?","duracao":50.5,"edicao":"história"}
 {"video_id":"E261220-1","data":"2026-12-20T18:22:48.047Z","status":"agendado","via":"buffer_api","rede":"youtube","publica_em":"2026-12-21T15:00:00.000Z","titulo":"Quem comeu a marmita da colega de trabalho?"}
 {"video_id":"E261220-1","data":"2026-12-20T18:22:48.595Z","status":"agendado","via":"buffer_api","rede":"tiktok","publica_em":"2026-12-21T15:00:00.000Z","titulo":"Quem comeu a marmita da colega de trabalho?"}
+{"video_id":"E261219-5","data":"2026-12-20T22:01:14.444Z","status":"publicado","rede":"instagram","url":"https://www.instagram.com/reel/DhL7UOFAmmU/","agendada":true,"titulo":"Supremo barrou despesas sem fonte de receita? | E Você?"}
+{"video_id":"E261219-5","data":"2026-12-20T22:01:27.343Z","status":"publicado","rede":"facebook","url":"https://www.facebook.com/reel/1166425362880536/","agendada":true,"titulo":"Supremo barrou despesas sem fonte de receita? | E Você?"}
