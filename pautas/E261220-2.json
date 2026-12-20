@@ -197,7 +197,7 @@
   "noticias_fora": [],
   "roteiro": {
     "formato": "balanca",
-    "gancho_fala": "O governo quer adiar a reforma tributária. Foi a decisão certa? Deixe seu voto.",
+    "gancho_fala": "Governo quer adiar a reforma tributária. Foi a decisão certa? Comenta um lado.",
     "gancho_tela": "Adiar a reforma tributária foi a *decisão* certa?",
     "pergunta_curta": "Adiar a reforma foi certo?",
     "cenas": [
@@ -208,7 +208,7 @@
         "imagem_prompt": "",
         "imagem_ia": "",
         "papel": "fato",
-        "fala": "O governo propôs ao Supremo adiar a reforma tributária. A mudança depende de aprovação.",
+        "fala": "O governo propôs ao Supremo adiar a reforma. A mudança ainda depende de aprovação.",
         "tela": "O fato",
         "destaque": "",
         "fonte_tela": "Ministério da Fazenda",
@@ -221,7 +221,7 @@
           {
             "data": "2027",
             "texto": "Novo prazo pretendido",
-            "quando": "início"
+            "quando": "mudança"
           }
         ]
       },
@@ -232,7 +232,7 @@
         "imagem_prompt": "",
         "imagem_ia": "",
         "papel": "a",
-        "fala": "Quem defende diz que a prorrogação garante uma transição para primeiro de março de dois mil e vinte e sete.",
+        "fala": "Quem defende aponta que a prorrogação garante uma transição segura até primeiro de março.",
         "tela": "Garante transição mais organizada e segura",
         "destaque": "60 dias",
         "rotulo_valor": "de prorrogação no prazo",
@@ -246,7 +246,7 @@
         "imagem_prompt": "",
         "imagem_ia": "",
         "papel": "b",
-        "fala": "Quem critica aponta que a cobrança desrespeita regras, exigindo noventa dias entre as alíquotas e os tributos.",
+        "fala": "Quem critica aponta que a cobrança desrespeita regras, exigindo noventa dias entre as alíquotas.",
         "tela": "Desrespeita o prazo constitucional",
         "destaque": "90 dias",
         "rotulo_valor": "de prazo constitucional exigido",
@@ -266,7 +266,7 @@
       "stf"
     ]
   },
-  "duracao_estimada": 50,
+  "duracao_estimada": 44,
   "alertas": [],
   "historico": [
     {
@@ -292,6 +292,14 @@
     {
       "ts": "2026-12-20T22:47:26.444Z",
       "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-20T22:50:49.648Z",
+      "acao": "ajuste: O vídeo saiu com 52 s e o máximo é 50 s. Deixe as falas 15% mais curtas (abertura, fato, os dois lados e o fim), sem tir"
+    },
+    {
+      "ts": "2026-12-20T22:50:49.648Z",
+      "acao": "revisor: refazer vídeo (longo demais: 52.3 s)"
     }
   ],
   "descartes_edicao": 0,
@@ -313,11 +321,19 @@
     ],
     "em": "2026-12-20T22:47:25.881Z"
   },
-  "versao": 3,
+  "versao": 4,
   "telegram_msg": 265,
   "mensagens": [
     265
   ],
   "aprovada_em": "2026-12-20T22:47:26.443Z",
-  "producao_pedida": "2026-12-20T22:47:26.443Z"
+  "producao_pedida": "2026-12-20T22:50:49.648Z",
+  "revisor_video": {
+    "refeitos": 1,
+    "motivos": [
+      "longo demais: 52.3 s"
+    ],
+    "trocas": [],
+    "sem_imagem": []
+  }
 }
