@@ -1,0 +1,108 @@
+{
+  "id": "E261221-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Achei carteira na rua e quero o dinheiro. Devolvo ou guardo?",
+  "template": "sou_obrigado",
+  "criada_em": "2026-12-21T22:26:00.261Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-21T22:26:00.261Z",
+  "producao_pedida": "2026-12-21T22:26:00.261Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-22T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-22T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Achei carteira na rua e quero o dinheiro. Devolvo ou guardo?",
+    "capa": "CARTEIRA NA RUA",
+    "elenco": [
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Você tá andando na calçada e acha uma carteira gordinha cheia de notas e com o documento do dono junto.",
+        "cenario": "rua",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você abre, vê o dinheiro e pensa: ninguém viu nada. Ficar com a grana é crime?",
+        "cenario": "rua",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Meu amigo Marcos diz que achado não é roubado e que a sorte bateu na sua porta.",
+        "quem": "marcos",
+        "cenario": "rua",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Metade das pessoas acha que o dinheiro agora é seu por direito de achado.",
+        "cenario": "rua",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "A outra metade lembra que a carteira tem documento e apropriação indébita dá cadeia.",
+        "cenario": "rua",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E você, devolve pro dono ou fica com o dinheiro? Comenta.",
+      "opcoes": [
+        "DEVOLVO A GRANA",
+        "FICO COM TUDO"
+      ]
+    },
+    "descricao": "Você achou uma carteira na rua com dinheiro e documentos. É crime ficar com a grana? Deixe sua opinião!",
+    "hashtags": [
+      "direito",
+      "achado",
+      "dinheiro",
+      "debate"
+    ],
+    "lei": {
+      "codigo": "Código Penal",
+      "artigo": "Art. 169, parágrafo único, II",
+      "resumo": "Apropriar-se de coisa alheia vinda ao poder por erro é crime",
+      "pena": "Detenção de um mês a um ano ou multa",
+      "texto": "Pelo Código Penal, é crime apropriar-se de coisa alheia vinda ao seu poder por achar. A pena é de detenção de um mês a um ano ou multa, a menos que você entregue ao dono ou à autoridade em até quinze dias.",
+      "busca": "Código Penal Artigo 169 apropriação de coisa achada",
+      "fonte": "tjdft.jus.br",
+      "url": "https://www.tjdft.jus.br/institucional/imprensa/campanhas-e-produtos/direito-facil/edicao-semanal/achado-nao-e-roubado"
+    },
+    "capa_caixa": "DEVOLVE OU FICA?",
+    "template": "sou_obrigado",
+    "gancho_fala": "Você tá andando na calçada e acha uma carteira gordinha cheia de notas e com o documento do dono junto.",
+    "duracao_estimada": 47
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-21T22:26:00.261Z",
+      "acao": "história escrita pela IA (sou_obrigado) e aprovada pelo editor"
+    }
+  ]
+}
