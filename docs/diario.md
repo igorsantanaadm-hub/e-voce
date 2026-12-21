@@ -206,3 +206,10 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Não barra nada: vira a linha "🏭 Só aviso" no Telegram e `avisos_fabrica` na pauta. Depois de uma semana de medidas, decidir o que passa a refazer o vídeo.
 - Calibrado com 6 Reels reais do Jararaca (nenhum alarme) e 3 vídeos com defeito de propósito (todos pegos); zoom lento não conta como parado.
 - Histórias: 1 s de folga no mínimo de duração (vídeo de 44,8 s foi barrado com mínimo de 45).
+
+## 21/12/2026 — estoque de reserva (pedido do Igor: garantir que sempre saia algo)
+- `robo/reserva.js` + `reserva:` no config: até 3 histórias prontas e aprovadas pelo editor. 10 min depois das 12h e das 19h, se nada saiu nem está agendado, sai a mais antiga (Instagram, Facebook e Buffer).
+- Completa 1 por dia, às 20h37 (depois do debate, para não disputar a cota de voz). Reserva fica sempre no fim da fila de produção.
+- História que fica pronta depois que a reserva saiu no lugar dela vira reserva. Se a rede recusar a reserva, não gasta outra no mesmo horário.
+- O despertador usa a agenda do Worker com um número fora das pautas (`-9012`, `-9019`): não precisa reinstalar a recepção.
+- Simulado com os dados reais de 8 a 21/12: a reserva teria entrado em 7 dos 28 horários.
