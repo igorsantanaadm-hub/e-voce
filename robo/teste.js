@@ -1337,6 +1337,27 @@ t('histórias: pena de crime cabe, correção parte da versão anterior e RECITA
   assert.ok(hs.respostaRuim(new Error('História (sou_obrigado): resposta vazia (RECITATION) em gemini-3.6-flash')));
   assert.ok(!hs.respostaRuim(new Error('História: gemini: HTTP 429 quota')));
 });
+t('histórias: lei conferida no trecho do artigo certo, dúvida e pena consertadas pelo código (21/12/2026)', () => {
+  assert.deepStrictEqual(hs.numerosDosArtigos('Art. 169, parágrafo único, II'), ['169']);
+  assert.deepStrictEqual(hs.numerosDosArtigos('Art. 30, § 2º, I e Art. 198'), ['30', '198']);
+  assert.deepStrictEqual(hs.numerosDosArtigos('Art. 1.228 e 171-A'), ['1228', '171-A']);
+  const enche = 'Texto de outro artigo qualquer. '.repeat(3000);
+  const codigo = enche + 'Art. 16. Outro. Art. 1690. Outro. Art. 169-A. Outro. ' + enche + 'Art. 169 - Apropriar-se de coisa alheia vinda por erro. ' + enche + 'Art. 1.228. O proprietário.';
+  const rec = hs.recortarArtigos(codigo, ['169']);
+  assert.ok(rec.startsWith('Art. 169 - Apropriar-se') && rec.length <= 1500, rec.slice(0, 80));
+  assert.ok(hs.recortarArtigos(codigo, ['1228']).startsWith('Art. 1.228. O proprietário'));
+  assert.ok(hs.recortarArtigos(codigo, ['169-A']).startsWith('Art. 169-A.'));
+  assert.strictEqual(hs.recortarArtigos(codigo, ['999']), '');
+  const pena = hs.encurtarPena('Crime: detenção de um mês a um ano ou multa');
+  assert.ok(pena === 'Crime: detenção de 1 mês a 1 ano ou multa' && pena.length <= hs.MAX_PENA, pena);
+  const k = historiaTeste(); k.elenco = [];
+  k.cenas = Array.from({ length: 5 }, () => ({ tipo: 'narracao', texto: 'Você acha uma carteira na calçada', cenario: 'sala' }));
+  const v1 = hs.validarHistoria(k, 'sou_obrigado', cfgReal, { ideia: 'Você acha uma carteira na rua. Ficar com o dinheiro é crime?' });
+  assert.strictEqual(v1.k.cenas[0].texto, 'Você acha uma carteira na calçada. Ficar com o dinheiro é crime?');
+  assert.ok(!v1.problemas.some(p => /dúvida/.test(p)));
+  // vídeo deitado: o fps depois do scale (antes a memória passava de 11 GB e a máquina caía)
+  assert.ok(/setsar=1,fps=30\[fundo\]/.test(fs.readFileSync(path.join(__dirname, 'horizontal.js'), 'utf8')));
+});
 t('histórias: toda voz do catálogo tem Gemini e Kokoro (com tom de criança mais agudo)', () => {
   const kokoro = ['pf_dora', 'pm_alex', 'pm_santa'];
   for (const ch of Object.keys(hs.CAT.personagens).concat(['narrador', 'narrador_voce'])) {
@@ -1629,6 +1650,8 @@ import('../cloudflare/largada.mjs').then(L => {
   return testesVozHistoria();
 }).then(() => {
   return testesBancoHistorias();
+}).then(() => {
+  return testesLei();
 }).then(() => {
   return testeFormatoDebate();
 }).then(() => {
@@ -1990,4 +2013,32 @@ async function testesBancoHistorias() {
   assert.strictEqual(pedidos, 1, 'todas as listas com o suficiente: não gasta IA');
   fs.rmSync(pasta, { recursive: true, force: true });
   n++; console.log('✅ histórias: banco de ideias reabastece sozinho o formato que está acabando, sem mexer no seu arquivo');
+}
+
+async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pela mesma lei, e a história do dia não saiu
+  const lei = { codigo: 'Código Penal', artigo: 'Art. 169, II', resumo: 'Ficar com coisa achada é crime', pena: 'Crime: 1 mês a 1 ano ou multa', texto: 'Pelo Código Penal...', busca: 'x' };
+  const pagina = { dominio: 'planalto.gov.br', titulo: 'CP', url: 'https://planalto.gov.br/cp', trecho: '', completo: 'Outro artigo. '.repeat(1000) + 'Art. 169 - Apropriar-se' };
+  const buscas = []; let pedido = '', confirma = true;
+  const serv = { pesquisar: async (q, cf, sites) => { buscas.push(sites); return sites ? [pagina] : [{ ...pagina, dominio: 'blogdesconhecido.com' }]; },
+    gemini: async (cf, sis, p) => { pedido = p; return confirma ? { confirmado: true, fonte: 1, motivo: '' } : { confirmado: false, fonte: 0, motivo: 'a pena é outra' }; } };
+  const ok = await hs.checarLei(cfgReal, lei, serv);
+  assert.ok(ok.ok && ok.ok.url === pagina.url && pedido.includes('Art. 169 - Apropriar-se'), 'a IA recebe o artigo citado');
+  assert.ok(buscas.length === 2 && buscas[1].includes('planalto.gov.br'), 'sem fonte boa, procura nos sites oficiais');
+  confirma = false;
+  assert.deepStrictEqual(await hs.checarLei(cfgReal, lei, serv), { motivo: 'a pena é outra' });
+
+  const cfgCurto = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { duracao_min_seg: 5 }) });
+  const historia = () => ({ titulo: 'T', capa: 'C', capa_caixa: 'X', descricao: 'D', hashtags: [], elenco: [],
+    cenas: Array.from({ length: 5 }, () => ({ tipo: 'narracao', texto: 'Você achou uma coisa na rua. Pode ficar com ela?', cenario: 'sala' })),
+    lei: { ...lei, texto: 'Pelo Código Penal, ficar com coisa achada é crime, e a pena vai de um mês a um ano de detenção, ou então multa.' },
+    pergunta: { fala: 'E você, devolve ou fica? Comenta.', opcoes: ['DEVOLVO', 'FICO'] } });
+  const pedidos = [];
+  const passos = { escrever: async (cf, tp, us, correcao, ideia, anterior) => { pedidos.push({ correcao, ideia, anterior }); return historia(); }, revisar: async () => [],
+    conferirLei: async (cf, l) => pedidos.length < 3 ? { motivo: 'a pena é outra' } : { ok: l } };
+  const feito = await hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['Carteira. É crime?', 'Chinelo. Dá multa?'], passos);
+  assert.deepStrictEqual([feito.tentativas, feito.ideia], [3, 'Chinelo. Dá multa?'], 'barrada 2 vezes: passa para a ideia seguinte');
+  assert.ok(pedidos[1].ideia === 'Carteira. É crime?' && /a pena é outra/.test(pedidos[1].correcao[0]) && pedidos[1].anterior, 'antes de trocar, a IA conserta sabendo o motivo');
+  assert.ok(!pedidos[2].correcao && !pedidos[2].anterior, 'ideia nova começa do zero');
+  await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?', 'B?'], { ...passos, conferirLei: async () => ({ motivo: 'nada' }) }), /6 tentativas/, 'sem lei confirmada, nunca sai');
+  n++; console.log('✅ histórias: lei não confirmada diz o motivo e, na 2ª vez, passa para a próxima ideia do banco');
 }

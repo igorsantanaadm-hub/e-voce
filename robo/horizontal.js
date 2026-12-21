@@ -213,7 +213,9 @@ async function montar({ vertical, caps, semana, pasta, destino }) {
   const lista = path.join(pasta, 'paineis.txt');
   fs.writeFileSync(lista, linhas.join('\n') + '\n');
   ff(['-f', 'concat', '-safe', '0', '-i', lista, '-i', vertical, '-filter_complex',
-    '[0:v]fps=30,scale=' + L + ':' + A + ',format=yuv420p,setsar=1[fundo];' +
+    // 21/12/2026: o fps vem DEPOIS do scale. Antes, cada painel parado virava milhares de imagens separadas na memória
+    // (mais de 11 GB) e a máquina do GitHub caía no meio; assim são repetições da mesma imagem (0,7 GB no teste).
+    '[0:v]scale=' + L + ':' + A + ',format=yuv420p,setsar=1,fps=30[fundo];' +
     '[1:v]scale=' + VIDEO_L + ':' + A + ':flags=lanczos,setsar=1[cena];' +
     '[fundo][cena]overlay=' + VIDEO_X + ':0:shortest=1[saida]',
     '-map', '[saida]', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-pix_fmt', 'yuv420p',

@@ -211,7 +211,7 @@ async function pesquisar(consulta, cfg = {}, dominios) {
     .filter(x => r.ehOficial(r.host(x.url)) || r.emPortugues((x.title || '') + ' ' + (x.content || '')))
     .map(x => ({
       titulo: x.title || '', url: x.url, dominio: r.host(x.url), data: x.published_date || '',
-      trecho: r.limpa(x.content).slice(0, 900), completo: r.limpa(x.raw_content).slice(0, 5000),
+      trecho: r.limpa(x.content).slice(0, 900), completo: r.limpa(x.raw_content).slice(0, cfg.texto_max || 5000),   // texto_max: a lei inteira (historias.js → checarLei)
     }));
 }
 

@@ -168,10 +168,11 @@ function lerBanco(arquivo = ARQ_BANCO, arquivoAuto = ARQ_BANCO_AUTO) {
 }
 const usadasDoBanco = registros => new Set(registros.map(x => normalizar(x.ideia_banco)).filter(Boolean));
 // Puro (testável): a próxima premissa do template que ainda não saiu (registros = dados/historias.jsonl), ou null
-function ideiaDoBanco(banco, template, registros = []) {
+function ideiasDoBanco(banco, template, registros = []) {
   const usadas = usadasDoBanco(registros);
-  return (banco[template] || []).find(x => !usadas.has(normalizar(x))) || null;
+  return (banco[template] || []).filter(x => !usadas.has(normalizar(x)));
 }
+const ideiaDoBanco = (...a) => ideiasDoBanco(...a)[0] || null;
 function restantesPorTemplate(banco, templates, registros = []) {
   const usadas = usadasDoBanco(registros);
   return Object.fromEntries(templates.map(t => [t, (banco[t] || []).filter(x => !usadas.has(normalizar(x))).length]));
@@ -312,7 +313,14 @@ function dilemaNoComeco(texto, max) {
   return i >= 0 && i < max;
 }
 // ultima = última tentativa: aceita até o máximo de verdade (duracao_max_seg), sem a folga de 5 s (06/12: barrou uma de 92 s)
-function validarHistoria(k, template, cfg, { ultima = false } = {}) {
+// Pena que não cabe na tela: "um mês a um ano" vira "1 mês a 1 ano" (21/12/2026: barrada por UMA letra) (puro, testável)
+function encurtarPena(p) {
+  if (p.length <= MAX_PENA) return p;
+  const n = { um: 1, dois: 2, 'três': 3, quatro: 4, cinco: 5, seis: 6, oito: 8, dez: 10 };
+  return p.replace(/(^|\s)(um|dois|três|quatro|cinco|seis|oito|dez)(?=\s+(?:a\s|mês|meses|anos?\b|dias?\b))/gi, (_, e, x) => e + n[x.toLowerCase()]);
+}
+
+function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}) {
   const problemas = [];
   const h = cfgHist(cfg);
   k.template = template;
@@ -389,7 +397,7 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
   if (template === 'sou_obrigado') {
     delete k.fato_real;
     const l = k.lei || {};
-    k.lei = { codigo: limpa(l.codigo).slice(0, 40), artigo: limpa(l.artigo), resumo: limpa(l.resumo), pena: limpa(l.pena),
+    k.lei = { codigo: limpa(l.codigo).slice(0, 40), artigo: limpa(l.artigo), resumo: limpa(l.resumo), pena: encurtarPena(limpa(l.pena)),
       texto: limpa(l.texto), busca: limpa(l.busca) || (limpa(l.codigo) + ' ' + limpa(l.artigo)) };
     const faltam = ['codigo', 'artigo', 'resumo', 'pena', 'texto'].filter(x => !k.lei[x]);
     if (faltam.length) problemas.push('a "lei" está incompleta (falta: ' + faltam.join(', ') + ')');
@@ -398,6 +406,11 @@ function validarHistoria(k, template, cfg, { ultima = false } = {}) {
     if (k.lei.pena.length > MAX_PENA) problemas.push('a "pena" está longa demais para a tela (até ' + MAX_PENA + ' letras, veio ' + k.lei.pena.length + '): "' + k.lei.pena + '"');
     const pl = k.lei.texto.split(' ').length;
     if (k.lei.texto && (pl < 15 || pl > 60)) problemas.push('a fala da lei precisa de 25 a 50 palavras (veio ' + pl + ')');
+    // 21/12/2026: faltou a dúvida no começo? O código põe a pergunta da ideia do banco no fim da 1ª narração
+    const temDuvida = () => /\?/.test(k.cenas.slice(0, 3).map(x => x.texto).join(' '));
+    const duvida = (String(ideia || '').match(/[^.!?]+\?/g) || []).pop();
+    const abre = k.cenas.slice(0, 3).find(x => x.tipo === 'narracao');
+    if (!temDuvida() && duvida && abre) abre.texto = abre.texto.replace(/([^.!…])$/, '$1.') + ' ' + duvida.trim();
     if (!/\?/.test(k.cenas.slice(0, 3).map(x => x.texto).join(' '))) problemas.push('a dúvida ("é obrigado?", "dá multa?") tem que aparecer nas 3 primeiras cenas');
   } else delete k.lei;
   const dur = estimarDuracao(k);
@@ -459,23 +472,70 @@ async function checarFato(cfg, fato) {
   return { texto: String(v.frase_corrigida || fato.texto).trim(), tela: fato.tela, fonte: r.nomeVeiculo(f.dominio), url: f.url };
 }
 
-// A lei do "Sou obrigado?" (15/12/2026): a frase inteira (artigo, o que diz, a pena e a exceção) tem que bater com fonte
-// oficial ou veículo reconhecido. Diferente do fato_real, aqui a fala da IA fica como está (não troca pela frase corrigida):
-// ou confirma tudo, ou a história volta para a IA escolher outra situação. Na dúvida, fica de fora.
-async function checarLei(cfg, lei) {
+// Os números dos artigos: "Art. 169, parágrafo único, II" → ["169"]; "Art. 30, I e Art. 198" → ["30", "198"] (puro, testável)
+function numerosDosArtigos(artigo) {
+  const semParagrafo = String(artigo || '').replace(/§+\s*\d+\s*[ºo°]?/g, ' ');
+  return [...new Set((semParagrafo.match(/\d[\d.]*(?:-[A-Z]\b)?/g) || []).map(x => x.replace(/\./g, '')))];
+}
+// 21/12/2026: a página de um código tem centenas de artigos, e a IA só recebia o COMEÇO dela (2.500 letras): o Art. 169 do
+// Código Penal nunca estava no pedaço, e a lei verdadeira era barrada. Aqui sai só o trecho de cada artigo citado (puro, testável).
+function recortarArtigos(texto, numeros, tamanho = 1500) {
+  const partes = [];
+  for (const n of numeros) {
+    const [num, letra] = n.split('-');
+    const comPonto = num.length > 3 ? num.slice(0, -3) + '\\.?' + num.slice(-3) : num;   // 1228 ou 1.228
+    const re = new RegExp('\\bArt(?:igo)?\\.?\\s*' + comPonto + (letra ? '\\s*-\\s*' + letra + '\\b' : '(?!\\d|\\.\\d|\\s?-[A-Z]\\b)'), 'g');
+    // até 2 aparições: nas leis alteradas, a página do Planalto traz a redação antiga e a nova
+    let m, fim = -1, achou = 0;
+    while (achou < 2 && (m = re.exec(texto))) {
+      if (m.index < fim) continue;
+      partes.push(texto.slice(m.index, m.index + tamanho)); fim = m.index + tamanho; achou++;
+    }
+  }
+  return partes.join('\n[...]\n');
+}
+// Sites onde o texto da lei está publicado (2ª busca, só se a 1ª não confirmar)
+const SITES_DE_LEI = ['planalto.gov.br', 'senado.leg.br', 'camara.leg.br', 'tjdft.jus.br', 'stj.jus.br'];
+
+// A lei do "Sou obrigado?" (15/12/2026): a fala inteira (artigo, o que diz, a pena e a exceção) tem que bater com fonte
+// oficial ou veículo reconhecido. A fala da IA fica como está: ou confirma tudo, ou a história volta com o MOTIVO.
+// Devolve { ok: lei com a fonte } ou { motivo }. serv: trocável nos testes.
+async function checarLei(cfg, lei, serv = require('./servicos')) {
   const frase = lei.texto + ' (' + lei.codigo + ', ' + lei.artigo + ': ' + lei.resumo + '; pena: ' + lei.pena + ')';
-  const ok = await checarFato(cfg, { texto: frase, tela: lei.resumo, busca: lei.busca });
-  return ok ? Object.assign({}, lei, { fonte: ok.fonte, url: ok.url }) : null;
+  const numeros = numerosDosArtigos(lei.artigo);
+  // no trânsito, o artigo diz só "infração média": o valor da multa está no 258 e os pontos no 259
+  if (/ctb|tr[âa]nsito/i.test(lei.codigo)) for (const n of ['258', '259']) if (!numeros.includes(n)) numeros.push(n);
+  const cfgBusca = Object.assign({}, cfg, { topico_busca: 'general', texto_max: 3000000 });
+  let motivo = 'nenhuma fonte oficial encontrada', achados = [];
+  for (const sites of [undefined, SITES_DE_LEI]) {
+    const novos = (await serv.pesquisar(sites ? lei.codigo + ' ' + lei.artigo + ' ' + lei.busca : lei.busca, cfgBusca, sites))
+      .filter(x => (r.ehOficial(x.dominio) || r.ehReconhecido(x.dominio, cfg.veiculos_extras || [])) && !achados.some(a => a.url === x.url));
+    if (!novos.length) continue;
+    achados = achados.concat(novos);
+    const pedido = 'FALA: ' + frase + '\n\nTEXTOS:\n' + achados.map((x, i) => '[' + (i + 1) + '] ' + x.dominio + ' — ' + x.titulo + '\n' +
+      (x.trecho || '') + '\n' + (recortarArtigos(x.completo || '', numeros) || (x.completo || '').slice(0, 2500))).join('\n\n');
+    const v = await serv.gemini(cfg, P.CONFERE_LEI, pedido, { type: 'OBJECT', properties: { confirmado: { type: 'BOOLEAN' }, fonte: { type: 'INTEGER' },
+      motivo: { type: 'STRING' } }, required: ['confirmado', 'fonte', 'motivo'] }, 0, 'Checagem da lei');
+    const f = achados[(v.fonte || 0) - 1];
+    if (v.confirmado === true && f) return { ok: Object.assign({}, lei, { fonte: r.nomeVeiculo(f.dominio), url: f.url }) };
+    motivo = String(v.motivo || '').trim().slice(0, 250) || 'os textos encontrados não trazem tudo o que a fala diz';
+  }
+  return { motivo };
 }
 
 // Escreve, confere e revisa (até TENTATIVAS vezes; eram 3, viraram 4 em 08/12). Devolve { k, avisos } ou lança erro com os motivos.
 const TENTATIVAS = 4;
 const respostaRuim = e => /resposta vazia|não veio em JSON|RECITATION/.test(String((e && e.message) || ''));
-async function criarHistoria(cfg, template, usados, ideia = null) {
-  let correcao = null, ultimo = [], anterior = null;
-  for (let tentativa = 1; tentativa <= TENTATIVAS; tentativa++) {
+// 21/12/2026: lei não confirmada 2 vezes com a mesma ideia → passa para a ideia seguinte do banco, com 2 tentativas a mais
+// (antes o aviso mandava "escolha OUTRA situação", mas a ideia do banco continuava no pedido: a IA repetia a mesma lei).
+// ideias: as próximas do banco, em ordem (só o "Sou obrigado?" usa mais de uma). passos: trocáveis nos testes.
+async function criarHistoria(cfg, template, usados, ideias = [], passos = {}) {
+  const { escrever, revisar, conferirLei } = Object.assign({ escrever: escreverHistoria, revisar: revisarHistoria, conferirLei: checarLei }, passos);
+  let correcao = null, ultimo = [], anterior = null, qual = 0, leiBarrada = 0, limite = TENTATIVAS;
+  for (let tentativa = 1; tentativa <= limite; tentativa++) {
+    const ideia = ideias[qual] || null;
     let bruta;
-    try { bruta = await escreverHistoria(cfg, template, usados, correcao, ideia, anterior); }
+    try { bruta = await escrever(cfg, template, usados, correcao, ideia, anterior); }
     catch (e) {
       // 16/12/2026: resposta bloqueada (RECITATION = copiou texto pronto, como o artigo de uma lei) ou fora do formato
       // derrubava o robô na hora. Agora conta como uma tentativa barrada e a IA escreve de novo. Cota, chave etc. seguem derrubando.
@@ -487,13 +547,19 @@ async function criarHistoria(cfg, template, usados, ideia = null) {
       correcao = (correcao || []).filter(x => !/^a resposta (foi bloqueada|veio vazia)/.test(x)).concat(motivo); ultimo = [motivo];
       continue;
     }
-    const { k, problemas } = validarHistoria(bruta, template, cfg, { ultima: tentativa === TENTATIVAS });
+    const { k, problemas } = validarHistoria(bruta, template, cfg, { ultima: tentativa === limite, ideia });
     let todos = problemas;
-    if (!todos.length) todos = (await revisarHistoria(cfg, k)).map(p => 'editor: ' + p);
+    if (!todos.length) todos = (await revisar(cfg, k)).map(p => 'editor: ' + p);
+    let trocar = false;
     if (!todos.length && k.lei) {
-      const ok = await checarLei(cfg, k.lei).catch(e => { c.log('checagem da lei falhou: ' + e.message.slice(0, 100)); return null; });
-      if (ok) k.lei = ok;
-      else todos = ['a lei não foi confirmada em fonte oficial (' + k.lei.codigo + ', ' + k.lei.artigo + '): escolha OUTRA situação, com artigo e pena que você tem certeza'];
+      const res = await conferirLei(cfg, k.lei).catch(e => { c.log('checagem da lei falhou: ' + e.message.slice(0, 100)); return { motivo: 'a checagem falhou' }; });
+      if (res.ok) k.lei = res.ok;
+      else {
+        leiBarrada++;
+        trocar = leiBarrada >= 2;
+        todos = ['a lei não foi confirmada em fonte oficial (' + k.lei.codigo + ', ' + k.lei.artigo + '): ' + res.motivo +
+          (trocar ? '' : '. Conserte só isso, na mesma situação')];
+      }
     }
     if (!todos.length) {
       const avisos = [];
@@ -502,13 +568,17 @@ async function criarHistoria(cfg, template, usados, ideia = null) {
         if (ok) k.fato_real = ok;
         else { avisos.push('fato real não confirmado ("' + k.fato_real.texto.slice(0, 80) + '"): saiu do vídeo'); delete k.fato_real; }
       }
-      return { k, avisos, tentativas: tentativa };
+      return { k, avisos, tentativas: tentativa, ideia };
     }
     c.log('história barrada (tentativa ' + tentativa + '): ' + todos.join(' | ').slice(0, 300));
-    // quando a correção pede OUTRA situação (lei não confirmada), a versão anterior não vai junto
-    correcao = todos; ultimo = todos; anterior = todos.some(x => /OUTRA situação/.test(x)) ? null : k;
+    correcao = todos; ultimo = todos; anterior = k;
+    if (trocar) {   // situação nova: a versão anterior não vai junto
+      leiBarrada = 0; anterior = null;
+      if (ideias[qual + 1]) { qual++; correcao = null; limite = TENTATIVAS + 2; c.log('trocando de ideia: ' + ideias[qual]); }
+      else { if (ideia) qual++; correcao = [todos[0] + '. Escolha OUTRA situação, com artigo e pena que você tem certeza']; }
+    }
   }
-  throw new Error('a IA não acertou a história em ' + TENTATIVAS + ' tentativas: ' + ultimo.join(' · ').slice(0, 400));
+  throw new Error('a IA não acertou a história em ' + limite + ' tentativas: ' + ultimo.join(' · ').slice(0, 400));
 }
 
 // ------------------------------------------------------------------ pauta (pura, testável)
@@ -753,9 +823,10 @@ async function principal() {
       const rb = await reabastecerBanco(cfg, registros);
       if (rb.novas.length) c.log('banco de histórias reabastecido: ' + rb.novas.length + ' premissas novas (' + Object.keys(rb.cotas).join(', ') + ')');
     } catch (e) { c.log('reabastecer o banco de histórias falhou (a história segue): ' + e.message.slice(0, 200)); }
-    const ideia = ideiaDoBanco(lerBanco(), template, registros);
-    c.log('história de ' + edicao.publicar_em + ': template ' + template + (ideia ? ' · ideia do banco: ' + ideia : ' · sem ideia no banco (a IA inventa)'));
-    const { k, avisos, tentativas } = await criarHistoria(cfg, template, usados, ideia);
+    const banco = lerBanco();
+    const ideias = ideiasDoBanco(banco, template, registros).slice(0, template === 'sou_obrigado' ? 3 : 1);
+    c.log('história de ' + edicao.publicar_em + ': template ' + template + (ideias.length ? ' · ideia do banco: ' + ideias[0] : ' · sem ideia no banco (a IA inventa)'));
+    const { k, avisos, tentativas, ideia } = await criarHistoria(cfg, template, usados, ideias);
     const id = c.novoId(require('./pautas').proximoNumero(agora), agora);
     const pauta = montarPauta(k, id, edicao, cfg, agora);
     if (avisos.length) pauta.alertas = avisos;
@@ -778,4 +849,5 @@ async function principal() {
 if (require.main === module) principal();
 module.exports = { normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
+  numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, encurtarPena,
   cortarNaPalavra, dilemaNoComeco, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, audioDemais };
