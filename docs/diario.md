@@ -191,3 +191,8 @@
 não estava no elenco, e o aviso de volta não dizia QUEM, então ela repetia o erro. Agora o código conserta: "quem" com o nome
 ("Lu", "Dona Cida") vira o id, e personagem do catálogo esquecido no elenco entra nele (até 3). Se ainda assim não der, o
 aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
+
+**21/12/2026 — História do dia (2 falhas) e debates da semana (queda de domingo).**
+- História: a checagem da lei só lia as 2.500 primeiras letras da página, e o Art. 169 do Código Penal fica muito depois. Agora lê o trecho do artigo citado (no CTB, também o 258 e o 259), tenta uma 2ª busca só em sites oficiais e diz o MOTIVO quando não confirma. A regra segue: sem lei confirmada, não sai.
+- O aviso pedia "OUTRA situação", mas a ideia do banco continuava no pedido. Barrada 2 vezes pela lei → passa para a ideia seguinte (até 6 tentativas; limite do job 35 min). O código também conserta a dúvida que falta no começo e a pena que passa do tamanho.
+- Semana: a montagem do vídeo deitado passava de 11 GB de memória (reproduzido) e a máquina do GitHub caía. `fps` depois do `scale` no `horizontal.js`: 0,7 GB, mesmo resultado. +2 testes (127).

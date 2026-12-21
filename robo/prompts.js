@@ -275,6 +275,16 @@ Use SOMENTE as matérias. "confirmado" = true só se pelo menos uma matéria diz
 Em "fonte", o número da melhor matéria que confirma (0 se nenhuma). Em "frase_corrigida", a frase reescrita para ficar
 exatamente do tamanho do que as matérias dizem (ou vazia se não confirmado).`;
 
+// A lei do "Sou obrigado?" (21/12/2026): prompt próprio, que diz O QUE não bateu (antes a IA só ouvia "não confirmada").
+const CONFERE_LEI = `Você é o checador de leis do "E Você?". Recebe a fala de um vídeo sobre uma lei federal e textos numerados.
+Use SOMENTE os textos, nunca a sua memória. Confira CADA parte: o código e o artigo, o que a lei diz, a pena ou a multa
+(com os valores) e a exceção, se houver. As partes podem estar em textos diferentes. A fala pode usar palavras simples,
+desde que o sentido seja o mesmo, sem exagero. Conselho prático (ex.: "o melhor é procurar o dono") não precisa estar no texto,
+desde que não contrarie a lei. Se o mesmo artigo aparecer em duas redações, vale a mais nova; trecho revogado não confirma nada.
+"confirmado" = true só se TODAS as partes aparecem nos textos; na dúvida, false.
+Em "fonte", o número do texto que traz o artigo (0 se nenhum). Em "motivo", se não confirmou, diga em uma frase curta qual
+parte não bateu e o que o texto diz no lugar (vazio se confirmou).`;
+
 // Debates da semana (16/12/2026, vídeo longo do YouTube aos domingos): só os debates que já foram ao ar na semana (fatos e
 // lados já checados; histórias inventadas NÃO entram). As telas (marcos, cartões, fontes) vêm dos vídeos do dia; a IA escreve
 // uma fala mais longa para cada parte de cada debate, o título do capítulo e a pergunta. O fim e o "comenta" são do código.
@@ -320,4 +330,4 @@ DURAÇÃO: só os capítulos, entre {MIN} e {MAX} segundos no total (cerca de 2,
 - hashtags: de 3 a 4, sem # e sem acento (ex.: debate, politica, brasil). O sistema acrescenta a do canal.`;
 
 module.exports = { TRIAGEM, CHECAGEM, ROTEIRO, ROTEIRO_BALANCA, REVISAO, REVISOR_FINAL, REVISOR_VIDEO, REVISOR_QUADROS, ENCOMENDA, CONFERE_IMAGEM,
-  HISTORIA, REVISOR_HISTORIA, REVISOR_VIDEO_HISTORIA, CONFERE_FATO, SEMANA };
+  HISTORIA, REVISOR_HISTORIA, REVISOR_VIDEO_HISTORIA, CONFERE_FATO, CONFERE_LEI, SEMANA };

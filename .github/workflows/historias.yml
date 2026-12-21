@@ -30,7 +30,7 @@ concurrency:
 jobs:
   historia:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35      # 21/12/2026 (era 20): com o Google sobrecarregado cada tentativa leva até 4 min, e agora são até 6
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}              # reserva da IA (grátis): entra se o Gemini falhar
