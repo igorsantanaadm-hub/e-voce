@@ -196,3 +196,7 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - História: a checagem da lei só lia as 2.500 primeiras letras da página, e o Art. 169 do Código Penal fica muito depois. Agora lê o trecho do artigo citado (no CTB, também o 258 e o 259), tenta uma 2ª busca só em sites oficiais e diz o MOTIVO quando não confirma. A regra segue: sem lei confirmada, não sai.
 - O aviso pedia "OUTRA situação", mas a ideia do banco continuava no pedido. Barrada 2 vezes pela lei → passa para a ideia seguinte (até 6 tentativas; limite do job 35 min). O código também conserta a dúvida que falta no começo e a pena que passa do tamanho.
 - Semana: a montagem do vídeo deitado passava de 11 GB de memória (reproduzido) e a máquina do GitHub caía. `fps` depois do `scale` no `horizontal.js`: 0,7 GB, mesmo resultado. +2 testes (127).
+
+## 20/12/2026 — [motor] salvar no repositório com 4 tentativas
+- 30 workflows dos 4 robôs (e-voce, giro60, sabia-nao, varzeiro) salvavam com `git pull --rebase && git push` UMA vez só: se outro robô salvasse no meio ou a rede do GitHub caísse (fafito, 18/12: "GnuTLS recv error"), o trabalho da rodada se perdia.
+- Agora são até 4 tentativas (espera 5, 10, 15, 20 s; desfaz rebase com conflito antes de tentar de novo). Se as 4 falharem, o aviso no Telegram sai como antes.
