@@ -131,6 +131,10 @@
     {
       "ts": "2026-12-22T15:02:11.842Z",
       "acao": "publicação falhou: instagram: Meta: An unexpected error has occurred. Please retry your request later. (código 2)"
+    },
+    {
+      "ts": "2026-12-22T15:22:34.889Z",
+      "acao": "publicado no instagram"
     }
   ],
   "video": {
@@ -152,7 +156,6 @@
   "mensagens": [
     281
   ],
-  "agendado": "2026-12-22T15:22:11.642Z",
   "buffer_auto": {
     "youtube": {
       "id": "6b29b5c6a5fa4d02e3ac608e",
@@ -172,7 +175,12 @@
       "id": "1869079060779398",
       "permalink": "https://www.facebook.com/reel/1869079060779398/",
       "quando": "2026-12-22T15:02:11.641Z"
+    },
+    "instagram": {
+      "id": "17927890905221930",
+      "permalink": "https://www.instagram.com/reel/DhQU7X0u2m5/",
+      "quando": "2026-12-22T15:01:53+0000",
+      "repetido": true
     }
-  },
-  "falhas_publicacao": 1
+  }
 }
