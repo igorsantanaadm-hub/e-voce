@@ -1,0 +1,202 @@
+{
+  "id": "E261222-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Pix de valor alto caiu na sua conta por engano: o que fazer?",
+  "template": "e_se_fosse_voce",
+  "criada_em": "2026-12-22T19:36:02.318Z",
+  "status": "video_aprovado",
+  "aprovada_em": "2026-12-22T19:36:02.318Z",
+  "producao_pedida": "2026-12-22T19:36:02.318Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-23T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-23T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Pix de valor alto caiu na sua conta por engano: o que fazer?",
+    "capa": "PIX DEZ MIL REAIS",
+    "elenco": [
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "lu",
+        "nome": "Lu"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Você tá na sala de casa, descansando no sofá depois de um longo dia de trabalho, quando o celular apita.",
+        "cenario": "sala",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você pega o aparelho e abre a notificação do aplicativo do banco para checar o saldo.",
+        "cenario": "sala",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Uma transferência Pix no valor de dez mil reais acabou de cair direto na sua conta corrente.",
+        "cenario": "sala",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Não tem nenhuma mensagem explicativa, apenas o primeiro nome de uma pessoa totalmente desconhecida.",
+        "cenario": "sala",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Mano, clica em devolver agora mesmo! Ficar com dinheiro que não é seu é confusão na certa.",
+        "quem": "marcos",
+        "cenario": "sala",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Calma aí! Se você fizer um Pix de volta por conta própria, pode cair no golpe do estorno duplo. Espera o banco entrar em contato!",
+        "quem": "lu",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Uma hora se passa. Ninguém manda mensagem, o banco não bloqueia o valor e o saldo continua lá positivo.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você tá com as contas de água, luz e aluguel totalmente atrasadas neste mês.",
+        "cenario": "sala",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Com o dinheiro parado na conta, a pressão de tomar uma atitude rápida só aumenta.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, você devolve o Pix imediatamente ou espera o banco resolver? Comenta.",
+      "opcoes": [
+        "DEVOLVE AGORA",
+        "ESPERA O BANCO"
+      ]
+    },
+    "descricao": "Um Pix de dez mil reais caiu na sua conta por engano e ninguém entrou em contato até agora. O que você faz nessa situação?",
+    "hashtags": [
+      "pix",
+      "dinheiro",
+      "banco",
+      "dilema",
+      "evoce"
+    ],
+    "capa_caixa": "DEVOLVE OU ESPERA?",
+    "template": "e_se_fosse_voce",
+    "gancho_fala": "Você tá na sala de casa, descansando no sofá depois de um longo dia de trabalho, quando o celular apita.",
+    "duracao_estimada": 60
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-22T19:36:02.318Z",
+      "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-22T19:48:14.656Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-22T19:48:14.658Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-22T19:48:14.659Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-22T19:49:20.646Z",
+      "acao": "agendado para 2026-12-23T15:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-22T19:49:24.952Z",
+      "acao": "youtube agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-22T19:49:25.833Z",
+      "acao": "tiktok agendado pelo Buffer"
+    }
+  ],
+  "video": {
+    "produzido_em": "2026-12-22T19:48:14.656Z",
+    "duracao": 61.4,
+    "tamanho_mb": 3.7,
+    "file_id": "BAACAgEAAxkDAAIBK2sq0_51YSIoNr_51rtAXMkWmLR8AALyBwAC1VRZRZpgxHAf356vPQQ",
+    "telegram_msg": 299,
+    "prompts": [],
+    "minutos_producao": 2.2,
+    "voz": "Gemini (gemini-2.5-flash-preview-tts, 3 vozes) — reserva: gemini-3.8-flash-tts: voz de lu com 35 s para o texto: falou além do texto (leu a instrução?); gemini-3.8-flash-lite-tts: voz de marcos com 48 s para o texto: f",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-22T19:48:14.658Z"
+  },
+  "mensagens": [
+    299
+  ],
+  "agendado": "2026-12-23T15:00:00.000Z",
+  "buffer_auto": {
+    "youtube": {
+      "id": "6b2ad444686d599fa873fbb7",
+      "quando": "2026-12-23T15:00:00.000Z",
+      "conta": "E Você?",
+      "criado_em": "2026-12-22T19:49:24.952Z"
+    },
+    "tiktok": {
+      "id": "6b2ad44512a5a7357cf4fee1",
+      "quando": "2026-12-23T15:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-22T19:49:25.833Z"
+    }
+  }
+}
