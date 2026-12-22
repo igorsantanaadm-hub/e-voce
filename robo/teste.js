@@ -61,6 +61,17 @@ function pautaTeste() {
 }
 
 
+t('fábrica: as medidas viram avisos em português; vídeo bom não avisa nada; falha na medição não atrapalha', () => {
+  const f = require('./fabrica');
+  const bom = { inicio: { medio: 90, max: 250 }, fim: { medio: 60, max: 250 }, parados: [], lufs: -14.3, pico: -2 };
+  assert.deepStrictEqual(f.frases(bom), []);
+  const ruim = f.frases({ inicio: { medio: 16, max: 31 }, fim: { medio: 16, max: 16 }, parados: [{ inicio: 3, duracao: 6.5 }], lufs: -20, pico: 0.5 }).join(' | ');
+  for (const t of ['começa com a tela preta', 'termina com a tela preta', 'parada por 6,5 s', '-20,0 LUFS', 'estourando']) assert.ok(ruim.includes(t), t);
+  // parado até o fim: o ffmpeg só escreve o começo
+  assert.deepStrictEqual(f.lerParados('freeze_start: 1\nfreeze_duration: 5.5\nfreeze_end: 6.5\nfreeze_start: 20', 27), [{ inicio: 1, duracao: 5.5 }, { inicio: 20, duracao: 7 }]);
+  assert.deepStrictEqual(f.lerParados('freeze_start: 24', 27), [], 'menos de 5 s não conta');
+  assert.deepStrictEqual(f.avisos('/nao/existe.mp4'), []);
+});
 t('vigia: produção e cliques chamam outra rodada igual e derrubam a travada (no máximo 2 extras)', () => {
   const ler = a => require('js-yaml').load(fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', a), 'utf8'));
   for (const [arq, job, passo] of [['producao.yml', 'video', 'Produzir o vídeo'], ['cliques.yml', 'cliques', 'Ler e processar os cliques']]) {

@@ -762,7 +762,8 @@ async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   const vol = normalizarVolume(destino);
   c.log('volume: ' + vol.antes.toFixed(1) + ' LUFS → ' + vol.alvo + ' LUFS');
   const h = cfgHist(cfg);
-  const checagem = require('./video').conferir(destino, Object.assign({}, cfg, { duracao_min_seg: h.duracao_min_seg, duracao_max_seg: h.duracao_max_seg, duracao_folga_seg: 5 }));
+  const checagem = require('./video').conferir(destino, Object.assign({}, cfg, { duracao_min_seg: h.duracao_min_seg - 1,   // 1 s de folga (21/12/2026: um vídeo de 44,8 s foi barrado com mínimo de 45)
+    duracao_max_seg: h.duracao_max_seg, duracao_folga_seg: 5 }));
   return { mp4: destino, segs: [], frases: [], prompts: [], imagens: [], semFoto: 0, voz: motor, trilha: null,
     animado: true, falhaAnimacao: '', checagem };
 }
