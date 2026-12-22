@@ -217,12 +217,17 @@ async function pesquisar(consulta, cfg = {}, dominios) {
 
 // ------------------------------------------------------------------ RSS
 // Baixa um feed e devolve os itens (a leitura do XML é código puro, em regras.js)
+// Acentos: o UOL manda o feed em ISO-8859-1; lido como UTF-8, "à" virava símbolo estranho (21/12/2026)
+async function textoDoFeed(resp) {
+  const tipo = String((resp.headers && resp.headers.get && resp.headers.get('content-type')) || '');
+  return /iso-8859-1|windows-1252/i.test(tipo) ? new TextDecoder('windows-1252').decode(await resp.arrayBuffer()) : resp.text();
+}
 async function lerFeed(fonte) {
   const url = fonte.url || 'https://news.google.com/rss/search?q=' + encodeURIComponent(fonte.busca + ' when:1d') + '&hl=pt-BR&gl=BR&ceid=BR:pt-419';
   // o Google News devolve 429 (muitos pedidos) quando vários feeds chegam juntos: espera e tenta de novo
   for (let t = 1; ; t++) {
     const resp = await c.buscar(url, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; robo-evoce/1.0)' } }, 30000);
-    const xml = await resp.text();
+    const xml = await textoDoFeed(resp);
     if (resp.status === 429 && t < 3) { await c.dormir(5000 * t); continue; }
     if (!resp.ok || xml.indexOf('<item') === -1) throw new Error('HTTP ' + resp.status);
     return r.lerRss(xml, fonte.nome);
@@ -245,4 +250,4 @@ async function buscarManchetes(consulta) {
   }));
 }
 
-module.exports = { USO, gemini, groq, groqPronto, paraJsonSchema, enviarArquivo, apagarArquivo, pesquisar, lerFeed, buscarManchetes };
+module.exports = { USO, gemini, groq, groqPronto, paraJsonSchema, enviarArquivo, apagarArquivo, pesquisar, lerFeed, textoDoFeed, buscarManchetes };

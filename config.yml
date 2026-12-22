@@ -113,6 +113,13 @@ fontes:
     busca: 'imposto OR "salário mínimo" OR aposentadoria OR "escala 6x1"'
   - nome: Google News – Sociedade
     busca: 'STF decisão OR "segurança pública" OR educação OR escola proposta'
+  # 21/12/2026: feeds a mais (pedido do Igor)
+  - nome: UOL Notícias
+    url: https://rss.uol.com.br/feed/noticias.xml
+  - nome: UOL Economia
+    url: https://rss.uol.com.br/feed/economia.xml
+  - nome: BBC News Brasil
+    url: https://feeds.bbci.co.uk/portuguese/rss.xml
 
 # Veículos reconhecidos a mais (o robô já conhece a grande imprensa; veja RECONHECIDOS em robo/regras.js).
 # Uma notícia só é confirmada com pelo menos 1 veículo reconhecido ou fonte oficial. Escreva o endereço sem www.

@@ -95,11 +95,14 @@ const dec = s => String(s || '')
   .replace(/&#x([0-9a-f]+);/gi, (m, n) => { try { return String.fromCodePoint(parseInt(n, 16)); } catch (e) { return ' '; } })
   .replace(/\s+/g, ' ').trim();
 // Lê os itens de um feed RSS: [{ titulo, link, data (ms), veiculo }]
+// Data do feed em número. O UOL escreve em português ("Seg, 21 Dez 2026 22:04:21 -0300"), que o JavaScript não entende (21/12/2026)
+const MES_PT = { fev: 'Feb', abr: 'Apr', mai: 'May', ago: 'Aug', set: 'Sep', out: 'Oct', dez: 'Dec' };
+const dataDoFeed = t => new Date(String(t).replace(/^\s*[^\s,]+,\s*/, '').replace(/\b(fev|abr|mai|ago|set|out|dez)\b/i, m => MES_PT[m.toLowerCase()])).getTime();
 function lerRss(xml, nomeFonte) {
   const itens = [];
   for (const b of (String(xml).match(/<item[\s>][\s\S]*?<\/item>/g) || [])) {
     const tag = n => { const m = b.match(new RegExp('<' + n + '(?:\\s[^>]*)?>([\\s\\S]*?)<\\/' + n + '>')); return m ? dec(m[1]) : ''; };
-    let titulo = tag('title'); const link = tag('link'); const data = new Date(tag('pubDate')).getTime();
+    let titulo = tag('title'); const link = tag('link'); const data = dataDoFeed(tag('pubDate'));
     let veiculo = tag('source');
     const site = (b.match(/<source[^>]*\surl="([^"]+)"/) || [])[1] || '';
     if (veiculo && titulo.endsWith(' - ' + veiculo)) titulo = titulo.slice(0, -(veiculo.length + 3)).trim();
