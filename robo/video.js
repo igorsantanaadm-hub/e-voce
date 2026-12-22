@@ -101,7 +101,8 @@ function conferir(arquivo, cfg) {
   const folga = Number.isFinite(cfg.duracao_folga_seg) ? cfg.duracao_folga_seg : 5;
   if (dur > cfg.duracao_max_seg + folga) problemas.push('longo demais: ' + dur.toFixed(1) + ' s');
   if (mb > 45) problemas.push('arquivo grande: ' + mb.toFixed(1) + ' MB (o bot do Telegram envia até 50 MB)');
-  return { problemas, duracao: dur, tamanho_mb: Number(mb.toFixed(1)) };
+  // proteções da fábrica (21/12/2026): só avisam; ficam fora de "problemas" para o revisor não barrar por elas
+  return { problemas, duracao: dur, tamanho_mb: Number(mb.toFixed(1)), avisos: require('./fabrica').avisos(arquivo) };
 }
 
 module.exports = { montar, misturarAudio, conferir, acharTrilha, sonda, FPS };
