@@ -217,3 +217,10 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - História que fica pronta depois que a reserva saiu no lugar dela vira reserva. Se a rede recusar a reserva, não gasta outra no mesmo horário.
 - O despertador usa a agenda do Worker com um número fora das pautas (`-9012`, `-9019`): não precisa reinstalar a recepção.
 - Simulado com os dados reais de 8 a 21/12: a reserva teria entrado em 7 dos 28 horários.
+
+## 22/12/2026 — Instagram e Facebook saem pela Cloudflare (teste só neste canal)
+- Antes, o despertador da Cloudflare só chamava o GitHub; com o GitHub parado, nada saía. Agora, ao agendar, o robô deixa vídeo e legenda na Cloudflare e o Worker publica no minuto marcado (`cloudflare/publicar.mjs`).
+- Só depois ele chama o GitHub, que anota os links e publica o que tiver faltado. Se a Cloudflare falhar, o GitHub publica como antes.
+- Contra post repetido: antes de publicar o GitHub pergunta (`/robo/publicacao/assumir`) e espera se ela estiver no meio; resposta perdida vira conferência nos posts recentes, nunca repetição.
+- O `META_TOKEN` passa a ficar também como segredo na Cloudflare (autorizado pelo Igor em 22/12). Só vale depois de rodar "Instalar a recepção (Cloudflare)". Desligar: `publicar_pela_nuvem: false`.
+- Testado no simulador da Cloudflare com Meta e GitHub falsos (inclusive GitHub fora do ar). Post real: ainda não.

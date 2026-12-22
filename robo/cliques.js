@@ -43,6 +43,45 @@ async function avisarAgenda(id, quando) {
   catch (e) { c.log('⚠️ o Worker não guardou o horário de ' + id + ' (' + e.message + '): fica para a rodada de segurança'); }
 }
 
+// ☁️ Publicação pela Cloudflare (22/12/2026, cloudflare/publicar.mjs): deixa vídeo e legenda lá com antecedência e o Worker
+// publica no horário, mesmo com o GitHub fora do ar. Qualquer falha aqui só devolve ao jeito de antes (o GitHub publica).
+async function guardarNaNuvem(pauta, cfg = c.lerConfig()) {
+  if (!WORKER || !cfg.publicar_pela_nuvem || !pauta.agendado || Date.parse(pauta.agendado) < Date.now() + 60000) return false;
+  const redes = ['instagram', 'facebook'].filter(x => !(pauta.redes || {})[x]);
+  if (!redes.length) return false;
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'nuvem-'));
+  try {
+    const nome = pauta.id + '-v' + ((pauta.video && pauta.video.versao) || 1) + '.mp4';   // o mesmo arquivo que o Buffer usa
+    let video = WORKER + '/midia/' + encodeURIComponent(nome);
+    if (!(await c.buscar(video, { method: 'HEAD' }, 60000)).ok) {
+      const arq = (await require('./guardado').buscarVideo(pauta, path.join(pasta, nome))).arquivo;
+      video = await require('./buffer').linkPublico(arq, nome);
+    }
+    await worker('/publicacao', { id: pauta.id, video, legenda: require('./meta').legendaDaPauta(pauta), redes });
+    c.log('☁️ ' + pauta.id + ' guardada na Cloudflare para publicar sozinha');
+    return true;
+  } catch (e) { c.log('⚠️ ' + pauta.id + ' não ficou na Cloudflare (' + e.message + '): quem publica é o GitHub'); return false; }
+  finally { fs.rmSync(pasta, { recursive: true, force: true }); }
+}
+// Antes de publicar, pergunta ao Worker. true = ele está publicando agora: não mexer (ele chama o GitHub quando acabar).
+// O que ele já publicou entra na pauta, e o robô só faz o que faltou.
+async function nuvemPublicando(pauta, perguntar = worker) {
+  if (!WORKER && perguntar === worker) return false;
+  let r;
+  try { r = await perguntar('/publicacao/assumir', { id: pauta.id }); }
+  catch (e) { c.log('a Cloudflare não respondeu sobre ' + pauta.id + ' (' + e.message + '): sigo pelo GitHub'); return false; }
+  if (r.ocupado) return true;
+  for (const [rede, dados] of Object.entries(r.redes || {})) {
+    if (pauta.redes && pauta.redes[rede]) continue;
+    (pauta.redes = pauta.redes || {})[rede] = dados;
+    (pauta.historico = pauta.historico || []).push({ ts: dados.quando || new Date().toISOString(), acao: 'publicado no ' + rede + ' pela Cloudflare' });
+    c.acrescentarJsonl(c.ARQ.videos, { video_id: pauta.id, data: dados.quando || new Date().toISOString(), status: 'publicado', rede,
+      url: dados.permalink || '', agendada: true, via: 'cloudflare', titulo: pauta.roteiro.titulo });
+  }
+  if ((r.erros || []).length) c.log('Cloudflare não completou ' + pauta.id + ': ' + r.erros.join(' | ') + ' — tento pelo GitHub');
+  return false;
+}
+
 // ------------------------------------------------------------------ pautas no disco
 function lerPauta(id) {
   if (!c.ID_VALIDO.test(id)) return null;   // id fora do padrão: nem tenta abrir arquivo
@@ -309,13 +348,19 @@ async function reescrever(cfg, pauta, instrucao) {
 // Baixa o MP4 guardado (artefato do GitHub, ou a cópia do Telegram) e publica nas duas redes.
 // Uma falha no Facebook nunca desfaz o Instagram; cada rede que deu certo fica gravada na pauta e não repete.
 async function publicarPauta(pauta, agendada) {
+  if (await nuvemPublicando(pauta)) {
+    c.log(pauta.id + ': a Cloudflare está publicando agora; ela chama o robô quando terminar');
+    if (!agendada) await c.telegram('☁️ ' + pauta.id + ' já está sendo publicada agora. O aviso com os links chega em alguns minutos.');
+    return;
+  }
   const meta = require('./meta');
   const { buscarVideo } = require('./guardado');
   pauta.redes = pauta.redes || {};
   const erros = [];
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'publicar-'));
   try {
-    const arquivo = (await buscarVideo(pauta, path.join(pasta, pauta.id + '.mp4'))).arquivo;
+    // tudo já saiu pela Cloudflare: nem baixa o vídeo
+    const arquivo = publicadaTudo(pauta) ? null : (await buscarVideo(pauta, path.join(pasta, pauta.id + '.mp4'))).arquivo;
     const legenda = meta.legendaDaPauta(pauta);
     for (const [rede, publicar] of [['instagram', meta.publicarInstagram], ['facebook', meta.publicarFacebook]]) {
       if (pauta.redes[rede]) continue;
@@ -358,6 +403,10 @@ async function publicarPauta(pauta, agendada) {
 // Pacote do Buffer: texto + MP4 original (documento, sem recompressão) + botão "✅ Agendado no Buffer".
 // Se já está no Buffer e o horário mudou, só avisa para ajustar lá.
 async function pacoteBuffer(pauta, quandoIso) {
+  // agendada: além do Buffer, deixa o Instagram e o Facebook prontos na Cloudflare (depois do Buffer, para usar o mesmo arquivo)
+  try { await enviarAoBuffer(pauta, quandoIso); } finally { if (quandoIso) await guardarNaNuvem(pauta); }
+}
+async function enviarAoBuffer(pauta, quandoIso) {
   const cfg = c.lerConfig();
   const b = require('./buffer');
   const auto = process.env.BUFFER_API_KEY ? b.redesAutomaticas(cfg) : [];
@@ -731,4 +780,4 @@ if (require.main === module) {
     .catch(async e => { await c.avisarErro('cliques', e); process.exit(1); });
 }
 module.exports = { lerCallback, lerComando, aplicarAcao, trocarImagem, registrosNoticias, resumoFila, pautaDaMensagem, lerHorarioEscrito,
-  motivoNaoPublica, vencida, horarioDaEdicao, textoBuffer, planoDoRevisor, cobrirHorarios, gravarPendentes, principal, confirmar, BOTOES, SUBMENU, PRONTA, AGENDA, BUFFER };
+  motivoNaoPublica, vencida, horarioDaEdicao, textoBuffer, planoDoRevisor, cobrirHorarios, nuvemPublicando, gravarPendentes, principal, confirmar, BOTOES, SUBMENU, PRONTA, AGENDA, BUFFER };
