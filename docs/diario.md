@@ -224,3 +224,7 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Contra post repetido: antes de publicar o GitHub pergunta (`/robo/publicacao/assumir`) e espera se ela estiver no meio; resposta perdida vira conferência nos posts recentes, nunca repetição.
 - O `META_TOKEN` passa a ficar também como segredo na Cloudflare (autorizado pelo Igor em 22/12). Só vale depois de rodar "Instalar a recepção (Cloudflare)". Desligar: `publicar_pela_nuvem: false`.
 - Testado no simulador da Cloudflare com Meta e GitHub falsos (inclusive GitHub fora do ar). Post real: ainda não.
+
+## 22/12/2026 — [motor] Telegram fora do ar não joga fora o vídeo pronto
+- A V261222-5 do VARzeiro ficou pronta e aprovada, mas a mensagem do Telegram falhou ("sem conexão") e o vídeo se perdeu.
+- Com o editor aprovando sozinho, o robô anota no log e segue: guarda o vídeo no GitHub e agenda. Se é o Igor que aprova, o erro continua (precisa do botão).
