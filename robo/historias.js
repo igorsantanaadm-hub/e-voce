@@ -12,6 +12,7 @@ const { execFileSync } = require('child_process');
 const c = require('./comum');
 const r = require('./regras');
 const ag = require('./agenda');
+const rsv = require('./reserva');
 const P = require('./prompts');
 
 const CAT = require('../historias/catalogo.json');
@@ -588,7 +589,10 @@ function montarPauta(k, id, edicao, cfg, agora = new Date()) {
   const iso = agora.toISOString();
   return { id, tipo: 'historia', categoria: 'historia', tema: k.titulo, template: k.template, criada_em: iso,
     status: sozinho ? 'aprovada' : 'aguardando', ...(sozinho ? { aprovada_em: iso, producao_pedida: iso } : {}),
-    edicao, vence_em: new Date(Date.parse(edicao.publicar_em) + h.validade_horas * 3600000).toISOString(),
+    // reserva (21/12/2026): sem horário marcado, vale por semanas
+    edicao, ...(edicao.publicar_em ? {} : { reserva: true }),
+    vence_em: new Date(edicao.publicar_em ? Date.parse(edicao.publicar_em) + h.validade_horas * 3600000
+      : agora.getTime() + rsv.cfgReserva(cfg).validade_dias * 86400000).toISOString(),
     roteiro: k, noticias: [], alertas: [], historico: [{ ts: iso, acao: 'história escrita pela IA (' + k.template + ')' + (sozinho ? ' e aprovada pelo editor' : '') }] };
 }
 
@@ -596,7 +600,7 @@ function montarPauta(k, id, edicao, cfg, agora = new Date()) {
 function textoDaHistoria(p) {
   const k = p.roteiro;
   const nome = id => ((k.elenco || []).find(e => e.personagem === id) || {}).nome || id;
-  return ['📖 E VOCÊ? — história de ' + ag.diaHoraBR(p.edicao.publicar_em) + ' · ' + p.id,
+  return ['📖 E VOCÊ? — ' + (p.edicao.publicar_em ? 'história de ' + ag.diaHoraBR(p.edicao.publicar_em) : 'história de RESERVA') + ' · ' + p.id,
     '🎭 ' + CAT.templates[k.template].nome + ' · uns ' + k.duracao_estimada + ' s', '📌 ' + k.titulo, '',
     ...k.cenas.map(x => x.tipo === 'cartela' ? '🟨 ' + x.texto : x.tipo === 'fala' ? nome(x.quem) + ': ' + x.texto : '🎙️ ' + x.texto),
     ...(k.fato_real ? ['', '✅ Fato real: ' + k.fato_real.texto + ' (' + k.fato_real.fonte + ')'] : []),
@@ -794,10 +798,12 @@ function decidirVideoHistoria(pauta, res, cfg, agora = new Date(), visao = null)
 
 // ------------------------------------------------------------------ principal
 function lerRegistros() { return c.lerJsonl(ARQ_HIST); }
-function pautasDoDia(publicarEm) {
+function todasAsPautas() {
   if (!fs.existsSync(c.ARQ.pautas)) return [];
-  return fs.readdirSync(c.ARQ.pautas).filter(a => a.endsWith('.json')).map(a => c.lerJson(path.join(c.ARQ.pautas, a), null))
-    .filter(p => p && p.tipo === 'historia' && p.edicao && p.edicao.publicar_em === publicarEm && p.status !== 'descartada');
+  return fs.readdirSync(c.ARQ.pautas).filter(a => a.endsWith('.json')).map(a => c.lerJson(path.join(c.ARQ.pautas, a), null)).filter(Boolean);
+}
+function pautasDoDia(publicarEm) {
+  return todasAsPautas().filter(p => p.tipo === 'historia' && p.edicao && p.edicao.publicar_em === publicarEm && p.status !== 'descartada');
 }
 const ARQ_ULTIMA = path.join(require('os').tmpdir(), 'evoce-historia-id.txt');
 
@@ -814,8 +820,11 @@ async function principal() {
     }
     if (!h.ativo && process.env.FORCAR !== 'true') { c.log('histórias desligadas (config.yml → historias: ativo: false)'); return; }
     const agora = new Date();
-    const edicao = edicaoDaHistoria(cfg, agora);
-    if (pautasDoDia(edicao.publicar_em).length) { c.log('já existe história para ' + edicao.publicar_em); return; }
+    // rodada da noite: só completa o estoque (robo/reserva.js); a história do dia não muda
+    const paraReserva = process.env.RESERVA === 'true';
+    if (paraReserva && !rsv.faltaReserva(cfg, todasAsPautas(), agora)) { c.log('estoque de reserva completo (ou desligado): nada a fazer'); return; }
+    const edicao = paraReserva ? { nome: 'reserva', texto: 'reserva', publicar_em: null } : edicaoDaHistoria(cfg, agora);
+    if (!paraReserva && pautasDoDia(edicao.publicar_em).length) { c.log('já existe história para ' + edicao.publicar_em); return; }
     const registros = lerRegistros();
     const template = process.env.TEMPLATE && TEMPLATES.includes(process.env.TEMPLATE) ? process.env.TEMPLATE : escolherTemplate(cfg, registros);
     const usados = registros.slice(-h.memoria).map(x => x.titulo + (x.resumo ? ' — ' + x.resumo : ''));
@@ -826,7 +835,7 @@ async function principal() {
     } catch (e) { c.log('reabastecer o banco de histórias falhou (a história segue): ' + e.message.slice(0, 200)); }
     const banco = lerBanco();
     const ideias = ideiasDoBanco(banco, template, registros).slice(0, template === 'sou_obrigado' ? 3 : 1);
-    c.log('história de ' + edicao.publicar_em + ': template ' + template + (ideias.length ? ' · ideia do banco: ' + ideias[0] : ' · sem ideia no banco (a IA inventa)'));
+    c.log('história de ' + (edicao.publicar_em || 'reserva') + ': template ' + template + (ideias.length ? ' · ideia do banco: ' + ideias[0] : ' · sem ideia no banco (a IA inventa)'));
     const { k, avisos, tentativas, ideia } = await criarHistoria(cfg, template, usados, ideias);
     const id = c.novoId(require('./pautas').proximoNumero(agora), agora);
     const pauta = montarPauta(k, id, edicao, cfg, agora);
@@ -835,7 +844,8 @@ async function principal() {
     c.acrescentarJsonl(ARQ_HIST, { data: agora.toISOString(), id, template, titulo: k.titulo, resumo: k.descricao.slice(0, 120), tentativas, ...(ideia ? { ideia_banco: ideia } : {}) });
     fs.writeFileSync(ARQ_ULTIMA, id);
     if (pauta.status === 'aprovada') {
-      await c.telegram('🤖 Editor aprovou a história do dia. O vídeo vem a seguir; sai às ' + h.publica + '.\n\n' + textoDaHistoria(pauta) +
+      await c.telegram((paraReserva ? '🧯 História de reserva escrita e aprovada pelo editor. O vídeo fica guardado e só sai se um horário ficar vazio.\n\n'
+        : '🤖 Editor aprovou a história do dia. O vídeo vem a seguir; sai às ' + h.publica + '.\n\n') + textoDaHistoria(pauta) +
         (avisos.length ? '\n\nℹ️ ' + avisos.join(' · ') : ''));
     } else {
       const { BOTOES } = require('./cliques');

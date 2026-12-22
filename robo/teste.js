@@ -1194,6 +1194,55 @@ t('largada: cada horário do config.yml tem o cron de reserva no pautas.yml (Bra
 });
 
 // ------------------------------------------------------------------ histórias desenhadas (05/12/2026)
+// ================================================================== estoque de reserva (21/12/2026)
+const rsv = require('./reserva');
+const cfgR = { edicoes: [{ nome: 'noite', publica: '19:00' }], historias: { ativo: true, publica: '12:00' }, reserva: { ativo: true, minimo: 3, espera_min: 10, janela_horas: 3, validade_dias: 45 } };
+const MEIODIA = '2026-12-22T15:00:00.000Z', NOITE = '2026-12-22T22:00:00.000Z';
+const reservaT = (n, extra) => Object.assign({ id: 'E261220-' + n, tipo: 'historia', reserva: true, status: 'video_aprovado', criada_em: '2026-12-20T0' + n + ':00:00Z',
+  vence_em: '2027-02-01T00:00:00Z', video: {}, roteiro: { titulo: 'R' + n }, edicao: { nome: 'reserva', publicar_em: null }, redes: {} }, extra || {});
+t('reserva: horário vazio usa a mais antiga; coberto, cedo demais ou tarde demais não usa', () => {
+  const r2 = [reservaT(2), reservaT(1)], as = h => new Date('2026-12-22T' + h + ':00Z');
+  assert.deepStrictEqual(rsv.horarios(cfgR, as('15:10')), [MEIODIA, NOITE]);
+  const p = rsv.plano(cfgR, r2, as('15:10'));
+  assert.strictEqual(p.length, 1); assert.strictEqual(p[0].slot, MEIODIA); assert.strictEqual(p[0].pauta.id, 'E261220-1');
+  assert.deepStrictEqual(rsv.plano(cfgR, r2, as('15:05')), [], '5 min depois ainda espera');
+  assert.deepStrictEqual(rsv.plano(cfgR, r2, as('18:30')), [], 'passou da janela de 3 h');
+  assert.deepStrictEqual(rsv.plano(Object.assign({}, cfgR, { reserva: { ativo: false } }), r2, as('15:10')), [], 'desligado');
+  const doDia = x => Object.assign({ id: 'E261221-1', tipo: 'historia', status: 'video_aprovado', video: {}, redes: {}, edicao: { publicar_em: MEIODIA } }, x);
+  assert.deepStrictEqual(rsv.plano(cfgR, r2.concat(doDia({ redes: { instagram: { quando: '2026-12-22T15:02:19+0000' } } })), as('15:10')), [], 'já saiu');
+  assert.deepStrictEqual(rsv.plano(cfgR, r2.concat(doDia({ agendado: '2026-12-22T15:20:00Z' })), as('15:10')), [], 'nova tentativa marcada');
+  assert.strictEqual(rsv.plano(cfgR, r2.concat(doDia({ status: 'com_video' })), as('15:10')).length, 1, 'vídeo pronto mas parado esperando aprovação não cobre');
+  assert.strictEqual(rsv.plano(cfgR, [], as('15:10'))[0].pauta, null, 'estoque vazio');
+  assert.strictEqual(rsv.prontas([reservaT(1, { vence_em: '2026-12-01T00:00:00Z' }), reservaT(2, { status: 'com_video' })], as('15:10')).length, 0);
+  assert.ok(rsv.faltaReserva(cfgR, r2, as('15:10')) && !rsv.faltaReserva(cfgR, r2.concat(reservaT(3, { status: 'aprovada', video: null })), as('15:10')), 'conta a que está em produção');
+});
+async function testesReserva() {   // assíncrono: roda no fim, na fila
+  const k = require('./cliques'), agora = new Date('2026-12-22T15:10:30Z');
+  const atrasada = { id: 'E261221-1', tipo: 'historia', status: 'video_aprovado', revisor_agendar: 'x', video: {}, redes: {}, edicao: { publicar_em: MEIODIA }, vence_em: '2026-12-22T21:00:00Z' };
+  const pautas = [reservaT(1), reservaT(2), atrasada], salvas = [], avisos = [], marcados = [], buf = [];
+  const m = { pautas, salvar: p => salvas.push(p.id), avisar: async x => { avisos.push(x); }, buffer: async (p, q) => { buf.push([p.id, q]); }, marcar: async (id, q) => { marcados.push([id, q]); } };
+  await k.cobrirHorarios(cfgR, agora, m);
+  assert.deepStrictEqual(salvas, ['E261220-1']); assert.deepStrictEqual(buf, [['E261220-1', null]]); assert.ok(/sobraram: 1/.test(avisos[0]));
+  assert.strictEqual(pautas[0].agendado, agora.toISOString()); assert.strictEqual(k.motivoNaoPublica(pautas[0], agora), null, 'pronta para a publicação de sempre');
+  assert.deepStrictEqual(marcados, [['E261222-9019', '2026-12-22T22:10:00.000Z'], ['E261223-9012', '2026-12-23T15:10:00.000Z']]);
+  for (const [id] of marcados) assert.ok(/^E\d{6}-\d+$/.test(id), 'formato que o Worker aceita');
+  delete pautas[0].agendado;   // a rede recusou 3 vezes
+  await k.cobrirHorarios(cfgR, new Date('2026-12-22T16:00:00Z'), m);
+  assert.strictEqual(salvas.length, 1, 'não gasta a segunda reserva no mesmo horário');
+  assert.ok(rsv.viraReserva(atrasada, pautas, cfgR, agora) && atrasada.reserva && !atrasada.revisor_agendar && atrasada.vence_em > '2027-02-01');
+  assert.strictEqual(k.planoDoRevisor(Object.assign(reservaT(2), { revisor_agendar: 'x' }), cfgR, [], agora), null, 'reserva não se agenda sozinha');
+  n++; console.log('✅ reserva: cobre o horário com 1 só, não repete na rodada seguinte, e a história atrasada vira reserva');
+}
+t('reserva: a pauta nasce sem horário, com validade longa, e fica no fim da fila de produção', () => {
+  const agora = new Date('2026-12-21T23:37:00Z'), h = require('./historias');
+  const k = Object.assign(historiaTeste(), { template: 'quem_esta_errado', duracao_estimada: 50, pergunta: { fala: 'Quem?', opcoes: ['A', 'B'] } });
+  const p = h.montarPauta(k, 'E261221-3', { nome: 'reserva', texto: 'reserva', publicar_em: null }, cfgR, agora);
+  assert.ok(p.reserva && p.vence_em === '2027-02-04T23:37:00.000Z'); assert.ok(/RESERVA/.test(h.textoDaHistoria(p)));
+  assert.ok(!h.montarPauta(k, 'E261221-4', { publicar_em: MEIODIA }, cfgR, agora).reserva);
+  const fila = require('./producao').filaDeProducao([p, { id: 'E261222-1', status: 'aprovada', aprovada_em: '2026-12-22T19:40:00Z' }], agora);
+  assert.deepStrictEqual(fila.map(x => x.id), ['E261222-1', 'E261221-3']);
+});
+
 const hs = require('./historias');
 function historiaTeste() {
   return { titulo: 'O vizinho pegou a vaga dela?', capa: 'VIZINHO x VIZINHA', descricao: 'A vaga é da rua ou de quem chegou primeiro?',
@@ -1662,7 +1711,7 @@ import('../cloudflare/largada.mjs').then(L => {
 }).then(() => {
   return testesBancoHistorias();
 }).then(() => {
-  return testesLei();
+  return testesLei().then(testesReserva);
 }).then(() => {
   return testeFormatoDebate();
 }).then(() => {

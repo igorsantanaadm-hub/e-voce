@@ -331,7 +331,8 @@ function precisaVideo(p, agora = Date.now()) {
   return !!p.producao_pedida && (!p.video || String(p.video.produzido_em || '') < String(p.producao_pedida));
 }
 function filaDeProducao(pautas, agora = Date.now()) {
-  return pautas.filter(p => precisaVideo(p, agora)).sort((a, b) => String(a.producao_pedida || a.aprovada_em || a.id)
+  // reserva sempre por último: nunca passa na frente do vídeo do dia
+  return pautas.filter(p => precisaVideo(p, agora)).sort((a, b) => (a.reserva ? 1 : 0) - (b.reserva ? 1 : 0) || String(a.producao_pedida || a.aprovada_em || a.id)
     .localeCompare(String(b.producao_pedida || b.aprovada_em || b.id)));
 }
 function lerPautas() {
@@ -420,7 +421,7 @@ async function principal() {
     }
     const aprovaSozinho = modoRev === 'sozinho' && decisao.acao === 'aprovar';
     const notaRevisor = decisao ? '\n' + (decisao.acao === 'aprovar' && modoRev === 'sozinho'
-      ? '🤖 Editor aprovou o vídeo: agenda no horário da edição.' + ((decisao.avisos || []).length
+      ? (pauta.reserva ? '🧯 Editor aprovou a reserva: fica guardada e só sai se um horário ficar vazio.' : '🤖 Editor aprovou o vídeo: agenda no horário da edição.') + ((decisao.avisos || []).length
         ? '\nℹ️ ' + decisao.avisos.join(' · ').slice(0, 300) : '') : rv.textoDecisao(decisao, modoRev)) : '';
     const msg = await c.telegramArquivo('sendVideo', { caption: (notaRevisor.trim() + '\n' + legenda).trim().slice(0, 1000), supports_streaming: true,
       width: v.LARGURA, height: v.ALTURA, duration: Math.round(res.checagem.duracao),
