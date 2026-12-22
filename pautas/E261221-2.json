@@ -1,0 +1,352 @@
+{
+  "id": "E261221-2",
+  "criada_em": "2026-12-22T01:48:23.431Z",
+  "status": "video_aprovado",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-22T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-23T01:48:23.431Z",
+  "tema": "Congresso derruba veto sobre FGTS menor no primeiro emprego",
+  "noticias": [
+    {
+      "manchete": "Congresso derruba veto e jovem poderá ter FGTS menor no primeiro emprego; entenda",
+      "veiculo": "Folha de S.Paulo",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOS3FOSWNNRjZuMVM5UGhDdTRwOFB1UTZ0Q3VJRF9NMU5GYk9KcGhpa2RsQ29SbWw2RXYtRkxxeXQtdUI3RWNGOG96RFluZDAtNFpJM1BjWnEzd2c5dWsyU19oR2t0MmQwR0NJWndCeUtMUGRHM2E2OWQ3Smt5Tmpib3NianoycHFFbTdER0NRYWF6NHZpN2c1U3FYd1lDTl93Rkd4SC1RX3pDSmRBRjBNeG5oMThleGpBNjBEVUdfaldsN1kzOVFNbjFlOVE?oc=5",
+      "assunto": "Congresso derruba veto sobre FGTS menor no primeiro emprego",
+      "editoria": "trabalho",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O Congresso Nacional derrubou o veto do governo ao projeto que cria o Contrato de Primeiro Emprego para jovens de 18 a 29 anos, reduzindo o FGTS e a contribuição patronal à Previdência.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "independentes": 7,
+            "oficial": false,
+            "veiculos": [
+              "contabeis.com.br",
+              "sipces.org.br",
+              "Folha",
+              "rede98.com.br",
+              "reporterpb.com.br",
+              "nsctotal.com.br",
+              "bancarioscascavel.org.br",
+              "jmonline.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A proposta reduz os depósitos do FGTS de 8% para 2%, 4% ou 6%, e a contribuição patronal à Previdência de 20% para 10%.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "contabeis.com.br",
+              "sipces.org.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O governo havia vetado a proposta em junho apontando incompatibilidade com os estudos e impacto na Previdência.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "contabeis.com.br",
+              "sipces.org.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "O Congresso Nacional derrubou, em sessão conjunta realizada em 17 de dezembro, o veto ao projeto que institui o Contrato de Primeiro Emprego, permitindo FGTS reduzido para jovens de 18 a 29 anos.",
+        "ressalvas": "A modalidade ainda depende da promulgação e publicação da lei para começar a valer.",
+        "lados": "Parlamentares defenderam que a redução de encargos incentiva a contratação de jovens sem experiência, enquanto o governo argumentou anteriormente que a medida reduz proteções trabalhistas e afeta a Previdência.",
+        "lado_a": {
+          "quem": "parlamentares favoráveis",
+          "argumento": "A redução dos encargos pode incentivar empresas a contratar jovens sem experiência.",
+          "dado": "",
+          "fontes": [
+            1
+          ]
+        },
+        "lado_b": {
+          "quem": "o governo",
+          "argumento": "A jornada pode ser incompatível com os estudos, reduzir proteções e prejudicar as contas da Previdência.",
+          "dado": "",
+          "fontes": [
+            1,
+            2
+          ]
+        },
+        "data_do_fato": "17/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado pelas fontes e é recente.",
+        "ajustes": [
+          "rebaixei \"A proposta reduz os depósitos do FGTS de 8% para 2…\" (só 0 veículo reconhecido entre contabeis.com.br, sipces.org.br)",
+          "rebaixei \"O governo havia vetado a proposta em junho apontan…\" (só 0 veículo reconhecido entre contabeis.com.br, sipces.org.br)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Primeiro emprego terá FGTS reduzido e menor contribuição patronal",
+          "url": "https://www.contabeis.com.br/noticias/81946/primeiro-emprego-tera-fgts-reduzido-e-menor-contribuicao-patronal",
+          "dominio": "contabeis.com.br",
+          "data": "Fri, 18 Dec 2026 19:30:01 GMT",
+          "trecho": "TRABALHO JUVENIL O Congresso Nacional derrubou, em sessão conjunta nesta quinta-feira (17), o veto integral ao projeto que cria o Contrato de Primeiro Emprego para jovens de 18 a 29 anos. A proposta reduz o depósito do Fundo de Garantia do Tempo de Serviço (FGTS) de 8% para 2%, 4% ou 6%, conforme o porte e a natureza do empregador, e diminui de 20% para 10% a contribuição patronal à Previdência Social. [...] A medida está prevista no Projeto de Lei 5.228/2019, que institui uma modalidade de contratação voltada a jovens sem emprego formal anterior. Com a derrubada do veto, o texto segue para promulgação e passará a integrar a legislação após publicação no Diário Oficial da União. [...] Durante a sessão que derrubou o veto, parlamentares defenderam que a redução dos encargos pode incentivar empresas a contratar jovens sem experiência. Por outro lado, houve críticas à criação de condições t",
+          "completo": "REFIS DO ICMS REFIS do ICMS 2026 na Paraíba termina nesta sexta-feira (18) REFIS do ICMS 2026 termina nesta sexta-feira (18)\") TRABALHO JUVENIL O Congresso Nacional derrubou, em sessão conjunta nesta quinta-feira (17), o veto integral ao projeto que cria o Contrato de Primeiro Emprego para jovens de 18 a 29 anos. A proposta reduz o depósito do Fundo de Garantia do Tempo de Serviço (FGTS) de 8% para 2%, 4% ou 6%, conforme o porte e a natureza do empregador, e diminui de 20% para 10% a contribuição patronal à Previdência Social. A medida está prevista no Projeto de Lei 5.228/2019, que institui uma modalidade de contratação voltada a jovens sem emprego formal anterior. Com a derrubada do veto, o texto segue para promulgação e passará a integrar a legislação após publicação no Diário Oficial da União. A mudança altera o custo das contratações para as empresas que utilizarem a modalidade. A redução da contribuição previdenciária patronal, porém, não se aplica a microempreendedores individuais (MEIs) nem a empresas optantes pelo Simples Nacional. Pela regra geral, o empregador deposita mensalmente o equivalente a 8% da remuneração do trabalhador no FGTS. No contrato de primeiro emprego, os percentuais previstos serão: Além da redução no FGTS, a contribuição patronal à Seguridade Social será de 10% sobre a remuneração do jovem, em vez dos atuais 20%, observadas as exceções previstas para MEIs e empresas do Simples Nacional. A indenização de 40% sobre os depósitos do FGTS em caso de demissão sem justa causa permanece prevista. Portanto, a redução da alíquota mensal não elimina esse direito. A modalidade será destinada a jovens de 18 a 29 anos que não tenham tido emprego formal anterior. Contratos de experiência, trabalho intermitente e trabalho avulso não serão considerados vínculos anteriores para essa finalidade. O candidato deverá ter concluído curso de nível superior ou de educação profissional e tecnológica, ou estar matriculado em uma dessas formações ou na Educação de Jovens e Adultos (EJA). Quem não tiver concluído essas formações e estiver fora da escola terá até dois meses após a contratação para apresentar a matrícula e retornar aos estudos. Se interromper o curso, poderá manter o emprego caso ingresse em outra formação dentro do mesmo prazo. O contrato terá prazo mínimo de seis meses e máximo de dois anos, com possibilidade de até três prorrogações dentro do limite total de 24 meses. Ao final, poderá ser convertido em contrato por prazo indeterminado, caso haja acordo entre as partes. As empresas poderão utilizar a modalidade para preencher novas vagas, respeitando o limite de 10% da média de empregados do ano anterior. Para empresas com até dez funcionários, será permitida a contratação de um jovem. Nos estabelecimentos com 11 a 20 empregados, o limite será de dois. O contrato não poderá ser utilizado para trabalho doméstico, rural, intermitente ou emprego público. Se o trabalhador for dispensado sem justa causa antes do término do contrato, não terá direito à indenização equivalente à metade dos salários que receberia até o fim do período contratado. Continuam assegurados, porém, os direitos previstos para a rescisão, como aviso prévio, saldo de salário, 13º salário proporcional, férias acrescidas de um terço e multa de 40% sobre os depósitos do FGTS. O projeto foi vetado integralmente em junho. Na justificativa, o governo apontou que a jornada prevista poderia ser incompatível com a continuidade dos estudos e que a redução dos depósitos do FGTS diminuiria as garantias trabalhistas dos jovens. Também foram levantadas preocupações sobre o impacto da redução da contribuição patronal no equilíbrio financeiro da Previdência Social. Durante a sessão que derrubou o veto, parlamentares defenderam que a redução dos encargos pode incentivar empresas a contratar jovens sem experiência. Por outro lado, houve críticas à criação de condições trabalhistas diferentes para essa faixa etária. Com a decisão do Congresso, o texto será promulgado. A modalidade ainda depende da publicação da lei para começar a produzir efeitos, e o governo deverá regulamentar pontos como rescisão contratual e faltas disciplinares. Com informações da Agência Senado Siga o Contábeis no WhatsApp e não perca nenhuma notícia ARTICULISTAS CONTÁBEIS O Portal Contábeis se isenta de quaisquer responsabilidades civis sobre eventuais discussões dos usuários ou visitantes deste site, nos termos da lei no 5.250/67 e artigos 927 e 931 ambos do novo código civil brasileiro. 1999 - 2026 Contábeis ® - Todos os direitos reservados. Política de privacidade · Preferências de cookies Controle como o Portal Contabeis usa cookies. Voce pode mudar essa escolha a qualquer momento pelo link \"Preferencias de cookies\" no rodape.",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Congresso derruba veto e cria contrato de primeiro emprego com FGTS menor | SIPCES",
+          "url": "https://www.sipces.org.br/noticia.php?id=24579",
+          "dominio": "sipces.org.br",
+          "data": "Fri, 18 Dec 2026 18:00:00 GMT",
+          "trecho": "Publicado em: 18/12/2026 O Congresso Nacional derrubou, nesta quinta-feira (17/12), em sessão conjunta, o veto do governo Lula ao projeto que cria um contrato de primeiro emprego para jovens de 18 a 29 anos. O texto agora vai virar lei. Na Câmara, 317 deputados votaram pela derrubada do veto e 145 pela manutenção. No Senado, foram 49 votos a favor da derrubada e 17 contra. [...] Pela proposta, as empresas que adotarem a modalidade poderão depositar menos no Fundo de Garantia do Tempo de Serviço (FGTS) desses trabalhadores e pagar uma contribuição menor à Previdência sobre os salários deles. O governo havia barrado a proposta em junho. Ao justificar o veto integral, o Planalto argumentou que a jornada de até 44 horas semanais era incompatível com os estudos e que os depósitos menores no FGTS reduziriam a proteção dos jovens. [...] Pela regra geral, a empresa deposita no FGTS o equivalente",
+          "completo": "Publicado em: 18/12/2026 O Congresso Nacional derrubou, nesta quinta-feira (17/12), em sessão conjunta, o veto do governo Lula ao projeto que cria um contrato de primeiro emprego para jovens de 18 a 29 anos. O texto agora vai virar lei. Na Câmara, 317 deputados votaram pela derrubada do veto e 145 pela manutenção. No Senado, foram 49 votos a favor da derrubada e 17 contra. Pela proposta, as empresas que adotarem a modalidade poderão depositar menos no Fundo de Garantia do Tempo de Serviço (FGTS) desses trabalhadores e pagar uma contribuição menor à Previdência sobre os salários deles. O governo havia barrado a proposta em junho. Ao justificar o veto integral, o Planalto argumentou que a jornada de até 44 horas semanais era incompatível com os estudos e que os depósitos menores no FGTS reduziriam a proteção dos jovens. Pela regra geral, a empresa deposita no FGTS o equivalente a 8% da remuneração do trabalhador. No contrato de primeiro emprego, o percentual será de: No veto, o governo também afirmou que a redução da contribuição das empresas prejudicaria as contas da Previdência. Para os contratos de primeiro emprego, o percentual pago pelo empregador cairá de 20% para 10% da remuneração. A redução não vale para microempreendedores individuais nem para empresas do Simples Nacional. O contrato de primeiro emprego será incluído na Consolidação das Leis do Trabalho (CLT) e passará a valer com a publicação da lei no Diário Oficial da União. A modalidade é voltada a jovens sem emprego formal anterior. Contratos de experiência e vínculos de trabalho intermitente ou avulso ficam fora dessa contagem. Poderão ser contratados estudantes do ensino superior, da educação profissional e tecnológica ou da educação de jovens e adultos (EJA). Quem já concluiu o ensino superior ou profissionalizante não precisará estar estudando. Quem estiver fora da escola e não tiver concluído nenhuma dessas duas formações terá dois meses após a contratação para se matricular e começar a frequentar as aulas. Caso contrário, a empresa perderá os benefícios. Aprovado pelo Congresso antes da mudança para a escala 5×2, o projeto prevê uma jornada de até oito horas diárias e 44 horas semanais para os jovens. Desde quarta (16/12), porém, a Constituição limita a jornada a 42 horas semanais. Em dezembro de 2027, o limite cairá para 40 horas. Pelo projeto, os jovens do primeiro emprego poderão trabalhar até duas horas extras por dia, mediante acordo individual ou negociação coletiva. Já o jovem que interromper os estudos poderá manter o emprego se ingressar em outro curso em até dois meses. A nova modalidade de contratação só poderá ser usada para preencher novas vagas e será proibida para trabalho intermitente. O limite de contratações será de 10% da média de funcionários da empresa no ano anterior. Empresas com até dez empregados poderão contratar um jovem. As que têm de 11 a 20 poderão contratar até dois. O contrato poderá durar de seis meses a dois anos, incluídas até três renovações. Se houver acordo entre as partes, poderá ser convertido em contrato por prazo indeterminado. Se for demitido sem justa causa antes do fim do contrato, o jovem não receberá a indenização equivalente à metade dos salários restantes. Terá direito, porém, a aviso prévio, saldo de salário, 13º proporcional, férias acrescidas de um terço e multa de 40% sobre os depósitos do FGTS. Fonte: Metrópoles Atendimento: Segunda a sexta-feira de 8h às 12h e de 13h às 17h © Copyright 2025 Sipces - Todos os direitos reservados",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Congresso derruba veto e jovem poderá ter FGTS menor no primeiro emprego; entenda",
+          "url": "https://www1.folha.uol.com.br/mercado/2026/12/congresso-derruba-veto-e-jovem-podera-ter-fgts-menor-no-primeiro-emprego-entenda.shtml",
+          "dominio": "folha.uol.com.br",
+          "data": "Mon, 21 Dec 2026 18:00:00 GMT",
+          "trecho": "Ministério do Trabalho e Emprego diz que não há previsão para o início da aplicação das novas regras.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Congresso derruba veto de Lula e jovens poderão ter FGTS reduzido no primeiro emprego; entenda",
+          "url": "https://rede98.com.br/noticias/politica/congresso-derruba-veto-de-lula-e-jovens-poderao-ter-fgts-reduzido-no-primeiro-emprego-entenda",
+          "dominio": "rede98.com.br",
+          "data": "Mon, 21 Dec 2026 19:00:00 GMT",
+          "trecho": "Jovens de 18 a 29 anos poderão ser contratados no primeiro emprego formal com depósitos menores do Fundo de Garantia do Tempo de Serviço (FGTS) e redução",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 5,
+          "titulo": "Congresso derruba veto e jovem poderá ter FGTS menor no primeiro emprego; entenda",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPRDdUWHJ6MEhadU5heW1DZkEyTjJzdERtQjlvbUNMLWdZdC04UXlockNyZks0R1BwcnN6MXAyMUhNdzdkeWRMNGt1d0ZPcE82V3E2VGNfdUVMVUlNb25UZmFVNGJCbkNQbEZfYjdtSWJ6ZkJNRjR2WVYtUm5wQTlOdjlUU0tyLUR6VGpwNnFVMFFWOERMZlNXcU5fT3NFTEVDV0w4bUJWZktYZFlCUXp1STYzRjZnVjZmZE5pc3JZeVVfUmZHbkxjWDFnbUN4OERiZEN3cU9GVU9jWXhTbERpNw?oc=5",
+          "dominio": "reporterpb.com.br",
+          "data": "2026-12-21",
+          "trecho": "Congresso derruba veto e jovem poderá ter FGTS menor no primeiro emprego; entenda",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 6,
+          "titulo": "FGTS cai até 75% para primeiro emprego e demissão antecipada perde indenização após Congresso derrubar veto",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPVjFOTW1sUWdybEE5MHJEenpnZ0Z0dEswMkpmd1Zqb1ptbkREak5iblVZbTNUdklidnUtd2JwOER0TUlNN2UycFFnQzVpaS1lTDRvNEFKMlNDZ0VGUFJIdklLb0xPSm5mTm4tV2ltRnpjdDhPZW85VThuYjY2ZmNzYnhYcHBudWVWbFRRODktT0x4ejNVeF9OU2JZRVhVTzFNWkxNN0NkRUE1YV9BVFNMUlRoNERTTWdfNXdac0stZVRuNWNlb25ZYTJTR0hZcFN1bkd3T2FIQkZNb3c?oc=5",
+          "dominio": "nsctotal.com.br",
+          "data": "2026-12-21",
+          "trecho": "FGTS cai até 75% para primeiro emprego e demissão antecipada perde indenização após Congresso derrubar veto",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 7,
+          "titulo": "Congresso derruba veto a programa que reduz FGTS",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOY0owMXhZeEcyTEN1U3phQkVYX3dZRHgzVm1lN0xacWhwMVQtY3h5NXZPX3Q5RGdVdDFzY0o4dU10QWZwekhKRVFCUlFVSlN2SnhaSTF2T3FpRThycDcxczluUGlQckYxNGJCQzR0T093Y2l3eGZfU0Fma2pvdHlJUWpoWnoyd3dCa1hXbDlUa0MwQTc0TkRQRFhn?oc=5",
+          "dominio": "bancarioscascavel.org.br",
+          "data": "2026-12-21",
+          "trecho": "Congresso derruba veto a programa que reduz FGTS",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 8,
+          "titulo": "Primeiro emprego: veto derrubado prevê FGTS menor e muda o custo das contratações",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbjkyZzRNdEVOTnRWWXB0bUlpYW1nOVB5UjVaTXk0QjFHaDhiTVJSRDY1cS12elhOcll3VHVNZ3h0aGJWVlBldTM4UDFvbmNzMk03Vzd0YnFXem9VZ2ZhNml0N0daWVFoVExSUmowd2hGd3EtdW5lMVdFNFhKV1Y5cS1HaE9rR056TnJaRk5DYzlSbkNfYkV0RDNBT2puUDdTaHZPUWU4enRXQWNVZUhzbkItZEk1SXpmeXZV0gHDAUFVX3lxTE5IcDlrSHlQbVY4ZDZEdzVpRmZKRHBSVEZZTThYdTRTTTNCSGRGTnhMdklnc1BNbGpadG92MDAxMjNSZkJoMENKUFlNUkpTVmN1OXh1eEU5blVDRGp0SWFRWFZHdHdKNE0yTzdtSUs0QkJYclBXcUpzc2tuZVlYdGhOZEhBcUM4ZWNFSGtWYkI1Z3UtR19RU2ZWanBjYllSeGNaVGowSUxmV3N2NGh3c1hLTFRGbFhaY0hWTEdzVFJtYTBBOA?oc=5",
+          "dominio": "jmonline.com.br",
+          "data": "2026-12-20",
+          "trecho": "Primeiro emprego: veto derrubado prevê FGTS menor e muda o custo das contratações",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "O Contrato de Primeiro Emprego foi aprovado pelo Congresso. Foi a decisão certa? Escolha um lado.",
+    "gancho_tela": "Primeiro Emprego aprovado pelo Congresso *certo*?",
+    "pergunta_curta": "Primeiro Emprego foi certo?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O Congresso derrubou o veto ao Contrato de Primeiro Emprego no dia dezessete. A medida reduz o FGTS.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Congresso Nacional",
+        "marcos": [
+          {
+            "data": "17/12",
+            "texto": "Veto derrubado",
+            "quando": "dezessete"
+          },
+          {
+            "data": "2026",
+            "texto": "Nova lei",
+            "quando": "medida"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende afirma que a redução de encargos pode incentivar empresas a contratar jovens.",
+        "tela": "Incentiva empresas a contratar jovens",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Parlamentares"
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que a medida reduz proteções trabalhistas e pode prejudicar a Previdência.",
+        "tela": "Reduz proteções e afeta a Previdência",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Governo"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Primeiro emprego foi certo? Comenta sim ou não.",
+    "fechamento_tela": "Primeiro Emprego foi certo?",
+    "serie": "Debate do dia",
+    "titulo": "Primeiro Emprego aprovado pelo Congresso | E Você?",
+    "descricao": "O Congresso derrubou o veto ao Contrato de Primeiro Emprego para jovens. Entenda o debate sobre a redução de encargos.",
+    "pergunta": "Contrato de Primeiro Emprego com FGTS reduzido foi uma boa decisão? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "primeiroemprego",
+      "trabalho",
+      "economia"
+    ]
+  },
+  "duracao_estimada": 48,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-22T01:48:23.431Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-22T01:53:17.484Z",
+      "acao": "revisor: aprovar"
+    },
+    {
+      "ts": "2026-12-22T01:53:19.522Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-22T01:53:19.523Z",
+      "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-22T01:55:24.374Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-22T01:55:24.377Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-22T01:55:24.378Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-22T01:56:03.968Z",
+      "acao": "agendado para 2026-12-22T22:00:00.000Z"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 0,
+    "passos": [
+      "aprovar"
+    ],
+    "em": "2026-12-22T01:53:17.484Z"
+  },
+  "telegram_msg": 286,
+  "mensagens": [
+    285,
+    286,
+    289
+  ],
+  "aprovada_em": "2026-12-22T01:53:19.522Z",
+  "producao_pedida": "2026-12-22T01:53:19.522Z",
+  "video": {
+    "produzido_em": "2026-12-22T01:55:24.374Z",
+    "duracao": 34.166667,
+    "tamanho_mb": 3.8,
+    "file_id": "BAACAgEAAxkDAAIBIWsp2Ivkbu-Yfo_lczHvHAjsP4KtAALvCQAC1VRRRdRLYTq5uILyPQQ",
+    "telegram_msg": 289,
+    "prompts": [],
+    "minutos_producao": 1.2,
+    "voz": "Gemini (Kore, Charon, Aoede)",
+    "trilha": {
+      "arquivo": "propria-documentario.mp3",
+      "id": "propria-documentario",
+      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "avisos_fabrica": [
+      "começa com a tela preta",
+      "termina com a tela preta"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-22T01:55:24.377Z"
+  },
+  "agendado": "2026-12-22T22:00:00.000Z",
+  "buffer_auto": {}
+}
