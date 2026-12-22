@@ -210,6 +210,17 @@ t('agenda: próximo horário de edição livre pula o que já está agendado', (
 });
 
 // ================================================================== coleta e regras de checagem
+t('feed do UOL: data em português e acento em ISO-8859-1 (antes o feed inteiro era ignorado)', () => {
+  const rg = require('./regras');
+  const item = d => '<item><title><![CDATA[Preço à vista]]></title><link><![CDATA[https://noticias.uol.com.br/a.htm]]></link><pubDate>' + d + '</pubDate></item>';
+  const lido = d => (rg.lerRss(item(d), 'UOL Notícias')[0] || {}).data;
+  assert.strictEqual(lido('Seg, 21 Dez 2026 22:04:21 -0300'), Date.parse('2026-12-22T01:04:21Z'));
+  assert.strictEqual(lido('Sáb, 05 Set 2026 10:00:00 -0300'), Date.parse('2026-09-05T13:00:00Z'));
+  for (const m of ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']) assert.ok(lido('Ter, 02 ' + m + ' 2026 10:00:00 -0300'), m);
+  assert.strictEqual(lido('Mon, 21 Dec 2026 22:04:21 GMT'), Date.parse('2026-12-21T22:04:21Z'), 'inglês continua igual');
+  assert.strictEqual(lido('2026-12-21T22:04:21Z'), Date.parse('2026-12-21T22:04:21Z'));
+  assert.strictEqual(lido('sem data'), undefined);
+});
 t('RSS: lê título, link, data e veículo; tira " - Veículo" do título e pula rede social', () => {
   const xml = '<rss><channel>' +
     '<item><title>Senado aprova reforma &amp; segue &#8220;rápido&#8221; - g1</title><link>https://g1.globo.com/a</link>' +

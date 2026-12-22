@@ -200,3 +200,8 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 ## 20/12/2026 — [motor] salvar no repositório com 4 tentativas
 - 30 workflows dos 4 robôs (e-voce, giro60, sabia-nao, varzeiro) salvavam com `git pull --rebase && git push` UMA vez só: se outro robô salvasse no meio ou a rede do GitHub caísse (fafito, 18/12: "GnuTLS recv error"), o trabalho da rodada se perdia.
 - Agora são até 4 tentativas (espera 5, 10, 15, 20 s; desfaz rebase com conflito antes de tentar de novo). Se as 4 falharem, o aviso no Telegram sai como antes.
+
+## 21/12/2026 — feeds a mais e leitor do UOL
+- Pedido do Igor. Entraram: UOL Notícias, UOL Economia e BBC News Brasil (g1 e Google Notícias já estavam).
+- O UOL manda data em português e acento em ISO-8859-1: o leitor ignorava o feed inteiro sem avisar. Corrigido em `lerRss` e `lerFeed`.
+- Reuters ficou de fora: não consegui testar o feed direto, e pelo Google Notícias vieram 4 itens, o primeiro sem título. NewsAPI/GNews não entraram: pedem chave e o plano grátis tem restrições.
