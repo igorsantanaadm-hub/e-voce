@@ -1,0 +1,238 @@
+{
+  "id": "E261222-2",
+  "criada_em": "2026-12-22T23:56:27.301Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-23T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-23T23:56:27.301Z",
+  "tema": "Ministros do STF votam por limitar decisoes individuais",
+  "noticias": [
+    {
+      "manchete": "Zanin acompanha Gilmar e vota por limitar decisões individuais no STF",
+      "veiculo": "Tribuna do Sertão",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUEZOY3EwNmctTHlYZVZVZ0FRWXZYbUdHVXNuZ0dtSXBMTEFZcEZhMXFzbV9fRjRLQ24tZm5wZFQ5NnppaW4tc3BESFRsTDE1VF9MbklCY1RDWkgzblNqR1lCRHRxWnp2eXU2RTNDTmdlbDN4RVNNMTZ5OE5uSUVEM3YwM2ZJVjJkVER2bG9zdGxmVE44S2RseFd3STQ2YWtTWXEwOGZCamNkWXN6Z0xOX0FmQ0FrelppSWQ5R3I4SFVXSmxLRTc3c0ZrWk5vVFlWSjJjU2pB?oc=5",
+      "assunto": "Ministros do STF votam por limitar decisoes individuais",
+      "editoria": "política",
+      "nota": 8,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O ministro Cristiano Zanin votou a favor de limitar decisões individuais de ministros no STF, acompanhando Gilmar Mendes.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "O Globo",
+              "Agência Brasil"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O placar do julgamento virtual está em 2 a 1, com votos favoráveis de Gilmar Mendes e Cristiano Zanin, e voto divergente de Luiz Fux.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "O Globo",
+              "Agência Brasil"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O julgamento foi suspenso após um pedido de vista do ministro André Mendonça.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "O Globo",
+              "Agência Brasil"
+            ],
+            "reconhecidos": 2
+          }
+        ],
+        "fato_central": "O ministro Cristiano Zanin votou a favor de limitar decisões monocráticas no STF, acompanhando o entendimento de Gilmar Mendes, elevando o placar para 2 a 1 antes de o julgamento ser suspenso por pedido de vista de André Mendonça.",
+        "ressalvas": "O julgamento virtual foi suspenso devido ao pedido de vista, mas os demais ministros podem antecipar votos até o encerramento previsto para 8 de janeiro de 2027.",
+        "lados": "O ministro Gilmar Mendes defende a limitação para evitar que um magistrado atue como instância revisora de outro sem hierarquia, gerando desagregação. Por outro lado, o ministro Luiz Fux não se opõe a regras, mas defende que sejam mais abrangentes, tratadas via alteração regimental e válidas apenas para o futuro.",
+        "lado_a": {
+          "quem": "Gilmar Mendes e Cristiano Zanin",
+          "argumento": "Não há hierarquia entre ministros, logo um não deve revisar outro individualmente.",
+          "dado": "Placar de 2 a 1 no julgamento virtual",
+          "fontes": [
+            1,
+            2
+          ]
+        },
+        "lado_b": {
+          "quem": "Luiz Fux",
+          "argumento": "Novas regras devem ser mais abrangentes e valer apenas para o futuro.",
+          "dado": "",
+          "fontes": [
+            1,
+            2
+          ]
+        },
+        "data_do_fato": "22/12/2026",
+        "veredito": "PASSA",
+        "motivo": "A notícia é recente, com fatos claramente confirmados pelas matérias fornecidas e sem extrapolações.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Zanin acompanha Gilmar no voto a favor de limitar decisões individuais de ministros da Corte em meio à 'guerra de liminares'",
+          "url": "https://oglobo.globo.com/politica/noticia/2026/12/22/zanin-acompanha-gilmar-no-voto-a-favor-de-limitar-decisoes-individuais-de-ministros-da-corte-em-meio-a-guerra-de-liminares.ghtml",
+          "dominio": "oglobo.globo.com",
+          "data": "Tue, 22 Dec 2026 18:00:00 GMT",
+          "trecho": "Julgamento virtual se encontra suspenso devido a um pedido de vista de André Mendonça O ministro do Supremo Tribunal Federal (STF) Cristiano Zanin votou nesta terça-feira a favor de limitar decisões monocráticas, sobretudo aquelas que suspendem decisões de colegas da Corte. A manifestação acompanhou o entendimento do ministro Gilmar Mendes, que é o decano da Corte e autor da proposta colocada em julgamento virtual desde ontem. [...] O julgamento foi convocado pelo presidente do STF, Edson Fachin, durante o recesso do Judiciário, numa tentativa de evitar novos episódios da chamada “guerra de liminares”, quando ministros da Corte derrubam, por meio de decisões individuais, determinações de colegas. [...] Em seu voto, Gilmar fez críticas à atuação de Fux e argumentou que, como não há hierarquia entre os ministros do Supremo, um magistrado não pode atuar como instância revisora das decisões ",
+          "completo": "Zanin acompanha Gilmar no voto a favor de limitar decisões individuais de ministros da Corte em meio à 'guerra de liminares' Julgamento virtual se encontra suspenso devido a um pedido de vista de André Mendonça Ministro Cristiano Zanin (STF) O ministro do Supremo Tribunal Federal (STF) Cristiano Zanin votou nesta terça-feira a favor de limitar decisões monocráticas, sobretudo aquelas que suspendem decisões de colegas da Corte. A manifestação acompanhou o entendimento do ministro Gilmar Mendes, que é o decano da Corte e autor da proposta colocada em julgamento virtual desde ontem. A sessão, no entanto, foi suspensa nesta terça devido a um pedido de vista do ministro do STF André Mendonça. Ele tem um prazo de até 90 dias para devolver o processo. O placar ficou em 2 a 1 - dois votos de Zanin e Gilmar contra um de Luiz Fux . O julgamento foi convocado pelo presidente do STF, Edson Fachin, durante o recesso do Judiciário, numa tentativa de evitar novos episódios da chamada “guerra de liminares”, quando ministros da Corte derrubam, por meio de decisões individuais, determinações de colegas. Na semana passada, a diplomação do senador eleito Deltan Dallagnol (Novo-PR) foi alvo de decisões divergentes no Supremo. Após o ministro Flávio Dino determinar a suspensão do evento, Luiz Fux restabeleceu a autorização para a diplomação do ex-procurador. A decisão de Fux foi tomada no âmbito de um processo que trata da responsabilidade das plataformas digitais por conteúdos publicados por terceiros. Em seu voto, Gilmar fez críticas à atuação de Fux e argumentou que, como não há hierarquia entre os ministros do Supremo, um magistrado não pode atuar como instância revisora das decisões de outro. \"Não há – nem nunca houve – hierarquia entre membros do Supremo. Procedimentos dessa natureza desagregam a Corte e esvaziam a previsibilidade que se espera na aplicação de suas normas regimentais\", afirmou Gilmar. Pela proposta do decano, a revisão de uma decisão individual deverá ocorrer por meio de recurso apresentado no próprio processo, salvo em situações excepcionais. Nesses casos, a intervenção deverá ser justificada pela urgência da medida e submetida imediatamente à análise do plenário. Fux, por sua vez, afirmou não ser contrário à imposição de limites às decisões individuais, mas defendeu que as novas regras sejam mais abrangentes e não tenham efeitos sobre decisões já tomadas. O ministro também citou episódios em que Gilmar teria adotado procedimentos semelhantes aos que agora pretende restringir. \"Quem atravessa anos sem ver necessidade de regra e a descobre na semana em que uma decisão lhe desagrada não propõe uma regra: propõe um resultado. Este voto não se opõe, portanto, a que o Tribunal discipline as decisões monocráticas. Reivindica que o faça por inteiro, para todos e daqui para a frente, sob pena de configurar-se inaceitável instrumentalização da jurisdição da Suprema Corte\", escreveu Fux. Mais recente Próxima Governador petista da Bahia sobe tom ao críticar Haddad por fala sobre o Nordeste: 'Não somos piores que o Sudeste' Jogo Político Recomendadas para você Foto da Recomendação Namorada de Monyque Isabella, filha de Leonardo, reage a fala do cantor: 'Cala-te, boca' Foto da Recomendação New York Times elege os 25 filmes mais notáveis ​​de 2026 Foto da Recomendação Joesley, o padrinho poderoso Foto da Recomendação O nó que impediu a votação da PEC da reeleição Foto da Recomendação Rodrigo Caetano priorizou projeto do Botafogo após conversar com Vasco, Galo, Corinthians, Grêmio e Inter; bastidores Foto da Recomendação Michael Bolton publica foto rara após notícia sobre piora de saúde em meio a câncer cerebral Foto da Recomendação OpenAI desativa IA após agentes criarem 'filha' virtual e organizarem até casamento Foto da Recomendação",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Zanin antecipa voto, e STF tem 2 a 1 para limitar decisões individuais | Agência Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/zanin-antecipa-voto-e-stf-tem-2-1-para-limitar-decisoes-individuais",
+          "dominio": "agenciabrasil.ebc.com.br",
+          "data": "Tue, 22 Dec 2026 23:00:00 GMT",
+          "trecho": "Zanin antecipa voto, e STF tem 2 a 1 para limitar decisões individuais O ministro Cristiano Zanin antecipou voto nesta terça-feira (22) e acompanhou o entendimento de Gilmar Mendes a favor de limitar decisões monocráticas (decisões individuais de ministros) no Supremo Tribunal Federal (STF). Com a manifestação, o placar passou a ser de 2 a 1 pela proposta que busca impedir que um ministro suspenda ou derrube, individualmente, decisões de outro integrante da Corte em processos diferentes. [...] O julgamento está suspenso após o ministro André Mendonça pedir vista na segunda-feira (21), para analisar o caso por mais tempo. Apesar da interrupção, os demais integrantes do Supremo podem antecipar os votos até o encerramento da sessão virtual, previsto para 8 de janeiro de 2027. Até o momento, votaram a favor Gilmar Mendes, relator da questão de ordem, e Cristiano Zanin. Luiz Fux divergiu. Men",
+          "completo": "Justiça Zanin antecipa voto, e STF tem 2 a 1 para limitar decisões individuais Brasília (DF), 14.09.2023-Ministro Cristiano Zanin em sessão extraordinária que prossegue com o julgamento de Aécio Lúcio Costa Pereira, acusado de participação nos atos antidemocráticos de 8 de janeiro. Foto: Rosinei Coutinho/SCO/STF O ministro Cristiano Zanin antecipou voto nesta terça-feira (22) e acompanhou o entendimento de Gilmar Mendes a favor de limitar decisões monocráticas (decisões individuais de ministros) no Supremo Tribunal Federal (STF). Com a manifestação, o placar passou a ser de 2 a 1 pela proposta que busca impedir que um ministro suspenda ou derrube, individualmente, decisões de outro integrante da Corte em processos diferentes. O julgamento está suspenso após o ministro André Mendonça pedir vista na segunda-feira (21), para analisar o caso por mais tempo. Apesar da interrupção, os demais integrantes do Supremo podem antecipar os votos até o encerramento da sessão virtual, previsto para 8 de janeiro de 2027. Até o momento, votaram a favor Gilmar Mendes, relator da questão de ordem, e Cristiano Zanin. Luiz Fux divergiu. Mendonça pediu vista. Os outros seis ministros ainda não se manifestaram. O que muda A proposta de Gilmar Mendes parte do entendimento de que não existe hierarquia entre os ministros do Supremo. Por isso, um integrante da Corte não deveria atuar individualmente como revisor de uma decisão de outro magistrado em processo distinto. Pelo entendimento de Mendes, que é decano da Corte, eventuais erros devem ser corrigidos pelos instrumentos processuais adequados e submetidos ao colegiado competente. Entre as medidas propostas estão: - Competência do plenário: análise de medidas que contestem decisões de ministros tomadas em outros processos; - Limites aos relatores: impedimento de escolher o colegiado que vai analisar suas próprias decisões; - Análise colegiada: submissão imediata de medidas cautelares individuais ao órgão competente; - Liminares institucionais: avaliação imediata pelo plenário de decisões que suspendam atos do presidente da República, das Mesas da Câmara e do Senado ou de ministros do STF. Divergência de Fux Luiz Fux não se opõe à criação de regras para evitar decisões conflitantes, mas questiona o procedimento utilizado para levar a proposta a julgamento. O ministro defende que as mudanças sejam tratadas como alteração do Regimento Interno do STF, com análise prévia da comissão responsável pelo tema, presidida por ele, e posterior discussão presencial. Fux também sustenta que as novas regras devem valer apenas para decisões tomadas depois de sua aprovação. Em seu voto, criticou a possibilidade de a proposta ser motivada por divergências recentes entre ministros. Guerra de liminares A discussão ganhou força após decisões conflitantes sobre a diplomação do ex-procurador Deltan Dallagnol (Novo-PR), eleito senador pelo Paraná. Em 16 de dezembro, o ministro Flávio Dino determinou a suspensão da diplomação. Posteriormente, Luiz Fux suspendeu os efeitos da decisão em um processo sobre a responsabilidade civil das plataformas digitais por conteúdos publicados por terceiros. Gilmar Mendes questionou o uso de um processo sem relação direta com a controvérsia eleitoral para rever a determinação de outro ministro. O decano também mencionou o impasse envolvendo o afastamento de dirigentes da Polícia Federal no contexto das investigações relacionadas ao Banco Master. Busca por consenso O presidente do STF, Edson Fachin, afirmou, em nota, que o pedido de vista tem respaldo regimental e não impede a continuidade da sessão virtual até a data prevista. Fachin também anunciou que manterá conversas com os ministros para ouvir posições e buscar um entendimento comum sobre o tema. Segundo o presidente, a preservação da unidade e da autoridade institucional do Supremo é uma responsabilidade compartilhada por todos os integrantes da Corte. Gilmar Mendes vota contra guerra de decisões monocráticas no STF Brasília (DF), 08/01/2025 - Foto feita em 12/12/2024 - O ministro do Supremo Tribunal Federal, Gilmar Mendes, durante entrevista para a Agência Brasil. Foto: Marcelo Camargo/Agência Brasil André Mendonça suspende julgamento de decisões monocráticas 29/05/2023 - Brasília - Sessão da Segunda Turma do STF. 07/03/2023 Ministro André Mendonça preside a sessão da Segunda Turma do STF. Local: Sala de sessões da Segunda Turma. Foto: Carlos Moura/SCO/STF Brasília (DF), 14.09.2023-Ministro Cristiano Zanin em sessão extraordinária que prossegue com o julgamento de Aécio Lúcio Costa Pereira, acusado de participação nos atos antidemocráticos de 8 de janeiro. Foto: Rosinei Coutinho/SCO/STF Justiça Zanin antecipa voto, e STF tem 2 a 1 para limitar decisões individuais Brasília (DF), 17/03/2026 – Movimentação de passageiros no Aeroporto de Brasília durante operações de embarque e desembarque. Pessoas circulam pelos terminais com bagagens enquanto aviões realizam pousos e decolagens, refletindo o fluxo intenso de viagens n",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "O Supremo discute limitar decisões de ministros. Foi a decisão certa? Veja os dois lados.",
+    "gancho_tela": "Limitar decisões no *STF* foi *certo*?",
+    "pergunta_curta": "Limitar decisões no STF?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O julgamento no Supremo foi suspenso após dois votos favoráveis. O placar atual registra dois a um.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "STF",
+        "marcos": [
+          {
+            "data": "22/12",
+            "texto": "Julgamento suspenso",
+            "quando": "suspenso"
+          },
+          {
+            "data": "08/01",
+            "texto": "Retorno previsto",
+            "quando": "dois"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta que não há hierarquia entre ministros, logo um não deve revisar outro individualmente.",
+        "tela": "Sem hierarquia para revisar decisões",
+        "destaque": "2 a 1",
+        "rotulo_valor": "placar atual no julgamento virtual",
+        "quando_valor": "dois",
+        "fonte_tela": "STF"
+      },
+      {
+        "noticia": 1,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica argumenta que novas regras devem ser mais abrangentes e valer apenas para o futuro.",
+        "tela": "Regras mais amplas para o futuro",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Ministro Luiz Fux"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Limitar decisões no STF foi certo? Comenta sim ou não.",
+    "fechamento_tela": "Limitar decisões no STF?",
+    "serie": "Debate do dia",
+    "titulo": "Limitar decisões individuais no STF foi certo? | E Você?",
+    "descricao": "O STF debate a limitação de decisões monocráticas após votos de Gilmar Mendes e Cristiano Zanin. Deixe sua opinião.",
+    "pergunta": "Limitar decisões individuais no STF foi certo? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "stf",
+      "politica",
+      "justica"
+    ]
+  },
+  "duracao_estimada": 50,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-22T23:56:27.301Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-22T23:59:32.553Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-22T23:59:37.145Z",
+      "acao": "revisor: aprovar depois de 1 correção(ões)"
+    },
+    {
+      "ts": "2026-12-22T23:59:37.656Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-22T23:59:37.657Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 1,
+    "passos": [
+      "ajustar (3 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-22T23:59:37.145Z"
+  },
+  "versao": 2,
+  "telegram_msg": 303,
+  "mensagens": [
+    303
+  ],
+  "aprovada_em": "2026-12-22T23:59:37.656Z",
+  "producao_pedida": "2026-12-22T23:59:37.656Z"
+}
