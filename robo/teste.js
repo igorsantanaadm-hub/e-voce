@@ -1714,6 +1714,8 @@ import('../cloudflare/largada.mjs').then(L => {
     assert.strictEqual(L.largadaVencida('05:37', ms('2026-12-02T09:17:00Z')), null);
   });
   testesBalanca();
+  return testesNuvem();
+}).then(() => {
   return filmagemComDefeito();
 }).then(() => {
   return testesConferencia();
@@ -2112,4 +2114,62 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
   assert.ok(!pedidos[2].correcao && !pedidos[2].anterior, 'ideia nova começa do zero');
   await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?', 'B?'], { ...passos, conferirLei: async () => ({ motivo: 'nada' }) }), /6 tentativas/, 'sem lei confirmada, nunca sai');
   n++; console.log('✅ histórias: lei não confirmada diz o motivo e, na 2ª vez, passa para a próxima ideia do banco');
+}
+
+// ------------------------------------------------------------------ publicação pela Cloudflare (22/12/2026)
+async function testesNuvem() {
+  const P = await import('../cloudflare/publicar.mjs');
+  // Meta de mentira: guarda o que "foi ao ar" e falha onde o teste mandar
+  const cenario = async (opc = {}) => {
+    const ar = { instagram: opc.igNoAr ? [{ id: 'velho', caption: 'Legenda  X' }] : [], facebook: [] };
+    const publicados = { instagram: 0, facebook: 0 };
+    const pedir = async (cam, p, met) => {
+      if (opc.foraDoAr) throw new Error('Meta: fora do ar');
+      if (cam === '/IG/media' && met !== 'POST') return { data: ar.instagram };
+      if (cam === '/IG/media') return { id: 'cont' };
+      if (cam === '/cont') return { status_code: opc.igRecusa ? 'ERROR' : 'FINISHED' };
+      if (cam === '/IG/media_publish') { publicados.instagram++; ar.instagram.push({ id: 'ig1', caption: 'Legenda X', permalink: 'https://i/1' });
+        if (opc.respostaPerdida) throw new Error('tempo esgotado'); return { id: 'ig1' }; }
+      if (cam === '/ig1') return { permalink: 'https://i/1' };
+      if (cam === '/PG/video_reels' && met !== 'POST') return { data: ar.facebook };
+      if (cam === '/PG/video_reels' && p.upload_phase === 'start') return { video_id: 'fb1' };
+      if (cam === '/PG/video_reels') { publicados.facebook++; if (opc.respostaPerdida) throw new Error('tempo esgotado'); return { success: true }; }
+      if (cam === '/fb1') return { status: { publishing_phase: { status: publicados.facebook ? 'complete' : 'not_started' } }, permalink_url: '/reel/1' };
+      throw new Error('pedido inesperado ' + cam);
+    };
+    let agora = 1e12, passos = 0;
+    const f = P.comecar(P.novaFicha({ id: 'E261222-1', video: 'https://w/v.mp4', legenda: 'Legenda X', redes: ['instagram', 'facebook'] }), agora);
+    while (f.estado !== 'feito' && passos++ < 200) { await P.avancar(f, { pedir, enviarLink: async () => ({}), contas: { ig: 'IG', pagina: 'PG' }, salvar: async () => {}, agora }); agora += 15000; }
+    return { f, publicados, r: P.resposta(f) };
+  };
+  const normal = await cenario(), perdida = await cenario({ respostaPerdida: true }), jaFoi = await cenario({ igNoAr: true });
+  const recusa = await cenario({ igRecusa: true }), fora = await cenario({ foraDoAr: true });
+  t('nuvem: publica uma vez em cada rede e devolve os links', () => {
+    assert.deepStrictEqual(normal.publicados, { instagram: 1, facebook: 1 });
+    assert.strictEqual(normal.r.redes.instagram.permalink, 'https://i/1');
+    assert.strictEqual(normal.r.redes.facebook.permalink, 'https://www.facebook.com/reel/1');
+  });
+  t('nuvem: resposta perdida ou vídeo que já está no ar nunca viram post repetido', () => {
+    assert.deepStrictEqual(perdida.publicados, { instagram: 1, facebook: 1 });
+    assert.ok(perdida.r.redes.instagram && perdida.r.redes.facebook && !perdida.r.erros.length);
+    assert.strictEqual(jaFoi.publicados.instagram, 0);
+    assert.strictEqual(jaFoi.r.redes.instagram.id, 'velho');
+  });
+  t('nuvem: rede com erro não segura a outra, e Meta fora do ar devolve tudo para o GitHub', () => {
+    assert.ok(!recusa.r.redes.instagram && recusa.r.redes.facebook && /instagram/.test(recusa.r.erros[0]));
+    assert.strictEqual(fora.r.erros.length, 2);
+    assert.deepStrictEqual(fora.publicados, { instagram: 0, facebook: 0 });
+  });
+  t('nuvem: quem pergunta antes da hora assume; durante a publicação, espera', () => {
+    const f = P.novaFicha({ id: 'E261222-1', video: 'v', legenda: 'x', redes: ['instagram'] });
+    assert.deepStrictEqual([P.resposta(null).ocupado, P.resposta(f).ocupado, P.resposta(f).apagar], [false, false, true]);
+    assert.strictEqual(P.resposta(P.comecar(f, 1)).ocupado, true);
+  });
+  const cliques = require('./cliques');
+  const ocupado = await cliques.nuvemPublicando({ id: 'E261222-1' }, async () => ({ ocupado: true }));
+  const semResposta = await cliques.nuvemPublicando({ id: 'E261222-1' }, async () => { throw new Error('404'); });
+  t('nuvem: o robô espera quando ela está publicando e segue sozinho quando ela não responde', () => {
+    assert.strictEqual(ocupado, true);
+    assert.strictEqual(semResposta, false);
+  });
 }

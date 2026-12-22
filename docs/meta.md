@@ -71,6 +71,9 @@ São três segredos no GitHub e um clique. Todos em **evoce → Settings → Sec
 Se der erro "não achei o endereço do Worker": abra **Workers & Pages** uma vez no painel da Cloudflare
 (ela cria o seu endereço `…workers.dev`) e rode o passo 4 de novo.
 
+**Publicar pela Cloudflare** (22/12/2026): a instalação copia o `META_TOKEN` para a Cloudflare e confere se ele funciona
+(passo "Conferir o token da Meta na Cloudflare"). Trocou o `META_TOKEN` no GitHub? Rode "Instalar a recepção" de novo.
+
 **Desligar** (voltar ao jeito antigo): mesmo workflow, escolhendo **desinstalar**.
 
 ---

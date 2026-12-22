@@ -10,15 +10,20 @@
 //   POST /robo/agenda              ← o robô marca/desmarca {id, quando|null}    (idem)
 //   GET  /robo/agenda              ← consulta a agenda                          (idem)
 //   POST /robo/midia?nome=X.mp4    ← o robô guarda um vídeo (corpo = arquivo)   (idem; some sozinho em 70 dias)
+//   POST /robo/publicacao          ← o robô deixa {id, video, legenda, redes} para o Worker publicar no horário da agenda (idem)
+//   POST /robo/publicacao/assumir  ← o robô pergunta {id}: "posso publicar?" e recebe o que já saiu (idem)
+//   GET  /robo/publicacao/teste    ← confere o token da Meta sem publicar nada (idem)
 //   GET  /midia/X.mp4              → link PÚBLICO do vídeo (o Buffer busca daqui na hora de publicar)
 //   GET  /instalar?chave=…         → liga o webhook do Telegram apontando para cá
 //   GET  /desinstalar?chave=…      → desliga o webhook (o robô volta a buscar de 2 em 2 horas)
 //
 // Segredos (wrangler secret put): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, GITHUB_TOKEN, ROBO_SECRET, WEBHOOK_SECRET
+//   e META_TOKEN (22/12/2026, autorizado pelo Igor; sem ele quem publica é o GitHub, como antes)
 // Variáveis: GITHUB_REPO = "dono/repositorio" (wrangler.toml); LARGADAS = "HH:MM,…" (config.yml → largadas, na instalação)
 // Largada (02/12/2026): no horário de cada largada, chama o GitHub para rodar a "Pautas da edição" (largada.mjs).
 import { DurableObject } from 'cloudflare:workers';
 import { proximaLargada, largadaVencida } from './largada.mjs';
+import { VERSAO, novaFicha, comecar, avancar, resposta } from './publicar.mjs';
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
 const texto = (t, status = 200) => new Response(t, { status, headers: { 'content-type': 'text/plain; charset=utf-8' } });
@@ -46,6 +51,29 @@ async function disparar(env, tipo) {
       'x-github-api-version': '2022-11-28', 'user-agent': 'evoce-worker', 'content-type': 'application/json' },
     body: JSON.stringify({ event_type: tipo }) });
   if (r.status !== 204) throw new Error('GitHub respondeu ' + r.status + ': ' + (await r.text()).slice(0, 200));
+}
+
+// ---- Meta. O token vai no cabeçalho (nunca no endereço) e nunca aparece em resposta ou log.
+const tokenMeta = env => String(env.META_TOKEN || '').trim();
+async function lerMeta(r) {
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error('Meta: ' + ((j.error && j.error.message) || 'HTTP ' + r.status) + (j.error && j.error.code ? ' (código ' + j.error.code + ')' : ''));
+  return j;
+}
+async function pedirMeta(env, caminho, params, metodo = 'GET') {
+  const corpo = new URLSearchParams(params || {}), url = 'https://graph.facebook.com/' + VERSAO + caminho;
+  return lerMeta(await fetch(metodo === 'POST' ? url : url + '?' + corpo, { method: metodo, body: metodo === 'POST' ? corpo : undefined,
+    headers: { authorization: 'Bearer ' + tokenMeta(env) }, signal: AbortSignal.timeout(60000) }));
+}
+// o Facebook baixa o vídeo sozinho do link público (documentação da Meta: cabeçalho file_url)
+async function enviarLinkMeta(env, videoId, link) {
+  return lerMeta(await fetch('https://rupload.facebook.com/video-upload/' + VERSAO + '/' + videoId, { method: 'POST',
+    headers: { authorization: 'OAuth ' + tokenMeta(env), file_url: link }, signal: AbortSignal.timeout(120000) }));
+}
+async function contasMeta(env) {
+  const eu = await pedirMeta(env, '/me', { fields: 'id,name,instagram_business_account{id,username}' });
+  if (!eu.instagram_business_account) throw new Error('o META_TOKEN não é um token de Página com Instagram ligado');
+  return { pagina: String(eu.id), nome: eu.name || '', ig: String(eu.instagram_business_account.id), usuario: eu.instagram_business_account.username || '' };
 }
 
 // quem mandou o update (clique ou mensagem)
@@ -98,6 +126,7 @@ export default {
       const eu = await tg(env, 'getMe', {});
       const bot = eu.ok ? '@' + eu.result.username + ' (' + eu.result.first_name + ')' : '⚠️ token não aceito pelo Telegram: ' + eu.description;
       if (url.pathname === '/desinstalar') {
+        await central.fetch('https://central/publicacao/limpar', { method: 'POST', body: '{}' });   // desligado não publica
         const r = await tg(env, 'deleteWebhook', { drop_pending_updates: false });
         return texto('Bot: ' + bot + '\n' + (r.ok ? '✅ webhook desligado. O robô volta a buscar os cliques sozinho — apague o arquivo cloudflare/endereco.txt no GitHub.' : '⚠️ ' + r.description));
       }
@@ -153,11 +182,42 @@ export class Central extends DurableObject {
       if (req.method === 'POST') {
         if (!/^E\d{6}-\d+$/.test(String(corpo.id || ''))) return json({ ok: false, erro: 'id inválido' }, 400);
         if (corpo.quando && Number.isFinite(Date.parse(corpo.quando))) agenda[corpo.id] = new Date(corpo.quando).toISOString();
-        else delete agenda[corpo.id];
+        else {
+          delete agenda[corpo.id];
+          const f = await st.get('p:' + corpo.id);
+          if (f && f.estado === 'esperando') await st.delete('p:' + corpo.id);   // cancelou: não publica mais
+        }
         await st.put('agenda', agenda);
         await this.programar(agenda);
       }
       return json({ ok: true, agenda, despertador: await st.getAlarm() });
+    }
+    // ---- publicação pela nuvem (cloudflare/publicar.mjs)
+    if (caminho === '/publicacao/teste') {
+      try { const k = await contasMeta(this.env); return json({ ok: true, pagina: k.nome, instagram: k.usuario }); }
+      catch (e) { return json({ ok: false, erro: e.message }); }
+    }
+    if (caminho === '/publicacao/limpar' && req.method === 'POST') {
+      for (const [k, f] of await st.list({ prefix: 'p:' })) if (f.estado === 'esperando') await st.delete(k);
+      return json({ ok: true });
+    }
+    if (caminho === '/publicacao/assumir' && req.method === 'POST') {
+      const f = await st.get('p:' + corpo.id), r = resposta(f);
+      if (r.apagar) await st.delete('p:' + corpo.id);
+      return json(Object.assign({ ok: true }, r));
+    }
+    if (caminho === '/publicacao' && req.method === 'POST') {
+      if (!tokenMeta(this.env)) return json({ ok: false, erro: 'sem META_TOKEN na Cloudflare' }, 400);
+      const redes = (corpo.redes || []).filter(x => x === 'instagram' || x === 'facebook');
+      if (!/^E\d{6}-\d+$/.test(String(corpo.id || '')) || !/^https:\/\//.test(String(corpo.video || '')) || !corpo.legenda || !redes.length)
+        return json({ ok: false, erro: 'faltou id, video, legenda ou redes' }, 400);
+      if (!((await st.get('agenda')) || {})[corpo.id]) return json({ ok: false, erro: 'esta pauta não está na agenda' }, 400);
+      const atual = await st.get('p:' + corpo.id);
+      if (atual && atual.estado === 'publicando') return json({ ok: false, erro: 'já está publicando' }, 409);
+      await st.put('p:' + corpo.id, novaFicha({ id: corpo.id, video: corpo.video, legenda: corpo.legenda, redes }));
+      // faxina: resultados com mais de 7 dias
+      for (const [k, f] of await st.list({ prefix: 'p:' })) if (f.estado === 'feito' && Date.now() - f.inicio > 7 * 86400000) await st.delete(k);
+      return json({ ok: true });
     }
     return json({ ok: false, erro: 'rota desconhecida' }, 404);
   }
@@ -198,18 +258,47 @@ export class Central extends DurableObject {
 
   // acorda no horário mais cedo da agenda ou da próxima largada
   async programar(agenda) {
-    const horas = Object.values(agenda).map(Date.parse).filter(Number.isFinite);
+    // enquanto o Worker publica uma pauta, quem manda é o próximo passo dela (o GitHub só é chamado no fim)
+    const andando = [...(await this.ctx.storage.list({ prefix: 'p:' })).values()].filter(f => f.estado === 'publicando');
+    const horas = Object.keys(agenda).filter(id => !andando.some(f => f.id === id)).map(id => Date.parse(agenda[id])).filter(Number.isFinite);
+    for (const f of andando) horas.push(f.proximo || Date.now());
     const largada = proximaLargada(this.env.LARGADAS, Date.now());
     if (largada) horas.push(largada);
     if (horas.length) await this.ctx.storage.setAlarm(Math.min(...horas));
     else await this.ctx.storage.deleteAlarm();
   }
 
+  // começa as fichas cujo horário chegou e dá um passo nas que estão andando. Devolve as pautas ainda em andamento.
+  async publicarPelaNuvem() {
+    const st = this.ctx.storage, agora = Date.now(), agenda = (await st.get('agenda')) || {};
+    const andando = [];
+    for (const [k, f] of await st.list({ prefix: 'p:' })) {
+      if (f.estado === 'esperando' && agenda[f.id] && Date.parse(agenda[f.id]) <= agora + 5000) { comecar(f, agora); await st.put(k, f); }
+      if (f.estado === 'publicando') andando.push(f);
+    }
+    let contas = null, erro = null;
+    const presas = [];
+    for (const f of andando) {
+      if (f.proximo > agora + 5000) { presas.push(f.id); continue; }
+      const salvar = x => st.put('p:' + x.id, x);
+      if (!contas && !erro) { try { contas = await contasMeta(this.env); } catch (e) { erro = e; } }
+      await avancar(f, { agora, salvar, contas: contas || {},
+        pedir: erro ? async () => { throw erro; } : (...a) => pedirMeta(this.env, ...a), enviarLink: (id, l) => enviarLinkMeta(this.env, id, l) });
+      await salvar(f);
+      if (f.estado === 'publicando') presas.push(f.id);
+      else console.log('nuvem: ' + f.id + ' ' + Object.entries(f.redes).map(([n, r]) => n + '=' + r.fase + (r.erro ? ' (' + r.erro + ')' : '')).join(' · '));
+    }
+    return presas;
+  }
+
   async alarm() {
     const st = this.ctx.storage;
+    let presas = [];
+    // erro aqui nunca impede o caminho antigo (chamar o GitHub)
+    try { presas = await this.publicarPelaNuvem(); } catch (e) { console.log('nuvem falhou: ' + e.message); }
     const agenda = (await st.get('agenda')) || {};
     const agora = Date.now();
-    const vencidas = Object.keys(agenda).filter(id => Date.parse(agenda[id]) <= agora + 5000);
+    const vencidas = Object.keys(agenda).filter(id => Date.parse(agenda[id]) <= agora + 5000 && !presas.includes(id));
     let falhou = false;
     if (vencidas.length) {
       try {

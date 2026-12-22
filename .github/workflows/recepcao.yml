@@ -29,6 +29,7 @@ jobs:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       ROBO_PAT: ${{ secrets.ROBO_PAT }}
+      META_TOKEN: ${{ secrets.META_TOKEN }}          # publicar pela Cloudflare (autorizado pelo Igor em 22/12/2026)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,6 +77,7 @@ jobs:
           printf '%s' "$ROBO_PAT"        | npx --yes wrangler@4.20.0 secret put GITHUB_TOKEN
           printf '%s' "$ROBO_SECRET"      | npx --yes wrangler@4.20.0 secret put ROBO_SECRET
           printf '%s' "$WEBHOOK_SECRET"   | npx --yes wrangler@4.20.0 secret put WEBHOOK_SECRET
+          if [ -n "$META_TOKEN" ]; then printf '%s' "$META_TOKEN" | npx --yes wrangler@4.20.0 secret put META_TOKEN; fi
           echo "$URL" > endereco.txt
           rm -f deploy.log
           echo "--- ligando o webhook do Telegram"
@@ -88,6 +90,21 @@ jobs:
             echo "$RESP" | grep -q "webhook ligado" && break
           done
           echo "$RESP" | grep -q "webhook ligado" || { echo "::error::o webhook não ligou (se a resposta for 'chave errada' nas 4 tentativas, regrave o ROBO_WORKER_SECRET só com letras e números)"; exit 1; }
+
+      - name: Conferir o token da Meta na Cloudflare (não publica nada)
+        # não trava a instalação: sem isto, quem publica é o GitHub, como antes
+        if: inputs.acao == 'instalar'
+        continue-on-error: true
+        run: |
+          URL=$(cat cloudflare/endereco.txt)
+          for t in 1 2 3 4; do
+            RESP=$(curl -s --max-time 40 -H "Authorization: Bearer $ROBO_SECRET" "$URL/robo/publicacao/teste")
+            echo "tentativa $t: $RESP"
+            echo "$RESP" | grep -q '"ok":true' && exit 0
+            sleep $((t * 8))
+          done
+          echo "::warning::a Cloudflare não conseguiu usar o META_TOKEN: a publicação segue pelo GitHub"
+          exit 1
 
       - name: Desligar o webhook
         if: inputs.acao == 'desinstalar'
