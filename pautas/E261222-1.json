@@ -5,7 +5,7 @@
   "tema": "Pix de valor alto caiu na sua conta por engano: o que fazer?",
   "template": "e_se_fosse_voce",
   "criada_em": "2026-12-22T19:36:02.318Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-22T19:36:02.318Z",
   "producao_pedida": "2026-12-22T19:36:02.318Z",
   "edicao": {
@@ -140,6 +140,37 @@
     {
       "ts": "2026-12-22T19:36:02.318Z",
       "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-22T19:48:14.656Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-22T19:48:14.658Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-22T19:48:14.659Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-22T19:48:14.656Z",
+    "duracao": 61.4,
+    "tamanho_mb": 3.7,
+    "file_id": "BAACAgEAAxkDAAIBK2sq0_51YSIoNr_51rtAXMkWmLR8AALyBwAC1VRZRZpgxHAf356vPQQ",
+    "telegram_msg": 299,
+    "prompts": [],
+    "minutos_producao": 2.2,
+    "voz": "Gemini (gemini-2.5-flash-preview-tts, 3 vozes) — reserva: gemini-3.8-flash-tts: voz de lu com 35 s para o texto: falou além do texto (leu a instrução?); gemini-3.8-flash-lite-tts: voz de marcos com 48 s para o texto: f",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-22T19:48:14.658Z"
+  },
+  "mensagens": [
+    299
+  ],
+  "revisor_agendar": "2026-12-22T19:48:14.659Z"
 }
