@@ -5,7 +5,7 @@
   "tema": "E se quem fura fila fosse pro fim de todas as filas por uma semana?",
   "template": "na_minha_cidade",
   "criada_em": "2026-12-23T03:37:58.792Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-23T03:37:58.792Z",
   "producao_pedida": "2026-12-23T03:37:58.792Z",
   "edicao": {
@@ -217,6 +217,39 @@
     {
       "ts": "2026-12-23T03:37:58.792Z",
       "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-23T03:42:29.359Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-23T03:42:29.364Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-23T03:42:29.365Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-23T03:42:29.359Z",
+    "duracao": 67.6,
+    "tamanho_mb": 3.8,
+    "file_id": "BAACAgEAAxkDAAIBOGsrQyQigpHy-R9svrP4vsapN323AAItCAAC1VRZRcIu823KUYevPQQ",
+    "telegram_msg": 312,
+    "prompts": [],
+    "minutos_producao": 2.1,
+    "voz": "Gemini (gemini-2.5-flash-preview-tts, 2 vozes) — reserva: gemini-3.8-flash-tts: voz de pai com 32 s para o texto: falou além do texto (leu a instrução?); gemini-3.8-flash-lite-tts: voz de pai com 29 s para o texto: fal",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [
+      "imagem parada por 5,2 s (a partir de 54,3 s)"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-23T03:42:29.364Z"
+  },
+  "mensagens": [
+    312
+  ],
+  "revisor_agendar": "2026-12-23T03:42:29.365Z"
 }
