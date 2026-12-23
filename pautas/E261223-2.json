@@ -1,0 +1,308 @@
+{
+  "id": "E261223-2",
+  "criada_em": "2026-12-23T23:50:36.492Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-24T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-24T23:50:36.492Z",
+  "tema": "Balanço de aprovações de acordos internacionais e ajustes fiscais no Congresso",
+  "noticias": [
+    {
+      "manchete": "Retrospectiva 2026: Câmara aprova PEC da Segurança, Lei Antifacção e aumenta penas",
+      "veiculo": "Agência Câmara",
+      "link": "https://www.camara.leg.br/noticias/1332196-retrospectiva-2026-camara-aprova-pec-da-seguranca-lei-antifaccao-e-aumenta-penas",
+      "assunto": "Aprovação de novas medidas e aumento de penas na segurança pública",
+      "editoria": "segurança",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "A Câmara dos Deputados aprovou a PEC da Segurança Pública, a Lei Antifacção e o aumento de penas ao longo de 2026.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              6
+            ],
+            "independentes": 1,
+            "oficial": true,
+            "veiculos": [
+              "Câmara"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O Congresso Nacional promulgou a Emenda Constitucional que cria um novo pacto federativo para a segurança e endurece regras para chefes de facções e milícias.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              3
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "integracaoregionalnews.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "Segundo a retrospectiva da Câmara dos Deputados e matérias jornalísticas, o Congresso e o Legislativo avançaram em pautas de segurança pública em 2026, incluindo a aprovação de medidas de endurecimento de penas e um novo pacto federativo.",
+        "ressalvas": "A manchete agrupa diferentes iniciativas legislativas (PEC da Segurança e Lei Antifacção) sob o balanço retrospectivo do ano de 2026.",
+        "lados": "As matérias detalham a articulação entre o Executivo e o Legislativo para a aprovação de medidas de segurança, registrando o apoio governamental à integração federativa e as discussões sobre o alcance de propostas penais.",
+        "lado_a": {
+          "quem": "o governo federal e parlamentares aliados",
+          "argumento": "A nova emenda e as propostas trazem integração federativa e combate ao crime organizado.",
+          "dado": "Criação do Sistema Único de Segurança Pública e repasses de recursos para estados e municípios.",
+          "fontes": [
+            3
+          ]
+        },
+        "lado_b": {
+          "quem": "parlamentares da oposição e críticos",
+          "argumento": "Apontam divergências sobre a abrangência de propostas ligadas ao endurecimento penal e maioridade.",
+          "dado": "",
+          "fontes": [
+            1,
+            2
+          ]
+        },
+        "data_do_fato": "23/12/2026",
+        "veredito": "PASSA",
+        "motivo": "A manchete está sustentada pelas matérias oficiais e de retrospectiva legislativa que confirmam a aprovação e promulgação de medidas de segurança pública pela Câmara e pelo Congresso em 2026.",
+        "ajustes": [
+          "rebaixei \"O Congresso Nacional promulgou a Emenda Constituci…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Maioridade penal, STF e bets: o que pode avançar no novo Congresso em 2027?",
+          "url": "https://www.infomoney.com.br/politica/maioridade-penal-stf-e-economia-o-que-pode-avancar-no-novo-congresso-em-2027",
+          "dominio": "infomoney.com.br",
+          "data": "Sun, 20 Dec 2026 10:00:00 GMT",
+          "trecho": "Publicidade A chegada de um Congresso mais à direita, em fevereiro de 2027, deve mudar as prioridades de votação em Brasília. Projetos ligados à segurança pública, ao endurecimento de penas e ao controle sobre o Judiciário ganham espaço com o fortalecimento da oposição, enquanto propostas econômicas e sociais do governo Lula dependerão de negociações com os partidos de centro. [...] InfoMoney Premium Quanto custa a posse de Lula em 2027 e quem vai pagar a conta? O avanço da bancada ligada à segurança pública pode aumentar a pressão pela aprovação da proposta. A principal divergência continuará sendo a abrangência da mudança, já que parte dos governistas defende restringi-la aos crimes mais graves. Continua depois da publicidade A aprovação de uma emenda constitucional exige pelo menos 308 votos na Câmara e 49 no Senado, em dois turnos em cada Casa. 1. Endurecimento das penas e combate ao",
+          "completo": "Publicidade A chegada de um Congresso mais à direita, em fevereiro de 2027, deve mudar as prioridades de votação em Brasília. Projetos ligados à segurança pública, ao endurecimento de penas e ao controle sobre o Judiciário ganham espaço com o fortalecimento da oposição, enquanto propostas econômicas e sociais do governo Lula dependerão de negociações com os partidos de centro. O PL, partido de Jair e Flávio Bolsonaro, será o principal beneficiado pela nova composição. A legenda elegeu 121 deputados federais e terá a maior bancada do Senado, com pelo menos 28 parlamentares. O resultado amplia sua capacidade de influenciar as comissões e disputar o comando das duas Casas. A primeira definição ocorrerá em 1º de fevereiro, quando deputados e senadores tomarão posse e escolherão os novos presidentes da Câmara e do Senado. Essas eleições serão decisivas para estabelecer quais propostas terão prioridade nos plenários durante os próximos dois anos. InfoMoney Premium Inscreva-se gratuitamente e receba em primeira mão a manchete de amanhã do InfoMoney Quanto custa a posse de Lula em 2027 e quem vai pagar a conta? Governo prevê financiamento público e privado para cerimônia em Brasília, mas orçamento total ainda não foi divulgado A seguir, os principais temas que podem ganhar força na nova legislatura. 1. Redução da maioridade penal Uma das principais bandeiras da oposição é reduzir de 18 para 16 anos a idade mínima de responsabilização criminal. A proposta voltou a ganhar força durante a campanha eleitoral de 2026. O presidente Lula chegou a defender a redução para crimes hediondos, mas enfrentou resistência dentro do próprio PT. Continua depois da publicidade Na Câmara, o deputado Mendonça Filho (PL-PE) apresentou um parecer que permite responsabilizar criminalmente adolescentes a partir dos 16 anos por qualquer crime. O texto também prevê que os jovens cumpram pena em estabelecimentos separados dos adultos. No início de dezembro, a comissão especial da Câmara dos Deputados aprovou, por 22 votos favoráveis e 7 contrários. O avanço da bancada ligada à segurança pública pode aumentar a pressão pela aprovação da proposta. A principal divergência continuará sendo a abrangência da mudança, já que parte dos governistas defende restringi-la aos crimes mais graves. Continua depois da publicidade A aprovação de uma emenda constitucional exige pelo menos 308 votos na Câmara e 49 no Senado, em dois turnos em cada Casa. 1. Endurecimento das penas e combate ao crime organizado O fortalecimento da bancada da segurança pública também deve impulsionar propostas de aumento de penas, restrições a benefícios penitenciários e mudanças nas regras de progressão de regime. A PEC da Segurança Pública, promulgada em dezembro de 2026, ampliou a participação da União na coordenação das políticas de combate ao crime. Sua implementação deverá abrir novas discussões sobre financiamento, competências policiais e integração entre os estados. Continua depois da publicidade Parlamentares da oposição também defendem mudanças nas regras aplicadas a integrantes de organizações criminosas, incluindo critérios mais rigorosos para concessão de benefícios penais. A composição das comissões de Segurança Pública e de Constituição e Justiça será importante para definir o andamento dessas matérias. 1. Fiscalização e impeachment de ministros do STF A relação entre Congresso e Supremo Tribunal Federal deverá ocupar parte importante da agenda de 2027, especialmente no Senado. Continua depois da publicidade A eleição ampliou a presença de parlamentares críticos à atuação de ministros da Corte. Com isso, propostas para restringir decisões individuais, modificar procedimentos de julgamento e ampliar mecanismos de fiscalização podem receber novo impulso. Os pedidos de impeachment de ministros do STF também deverão voltar ao debate político. Pela Constituição, cabe ao Senado processar e julgar ministros do Supremo por crimes de responsabilidade. Uma eventual condenação exige o voto de dois terços dos senadores, equivalente a 54 dos 81 integrantes da Casa. O PL, mesmo com a maior bancada, dependerá de apoio de outras legendas. Além disso, o presidente do Senado exerce papel central na tramitação dos pedidos. 1. Novas regras fiscais e revisão dos gastos públicos O novo governo começará 2027 sob pressão para conter o crescimento da dívida e cumprir as metas fiscais. As medidas apresentadas no fim de 2026 incluem restrições à expansão das despesas e mudanças tributárias, mas o impacto dependerá da execução do Orçamento e das decisões do Congresso. A equipe do futuro ministro da Fazenda, Luiz Carlos Trabuco, poderá precisar negociar novas medidas de arrecadação e revisão de gastos ao longo do ano. No Legislativo, a oposição tende a pressionar por cortes de despesas, enquanto partidos da base governista deverão defender a preservação de programas sociais e investimentos. Outro ponto de conflito será o volume de recursos destinado às emendas parlamentares, que se tornaram um",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Vaga para preso de 16 anos? O dado da maioridade penaL",
+          "url": "https://ndmais.com.br/politica/senado-congresso-maioridade-penal-seguranda",
+          "dominio": "ndmais.com.br",
+          "data": "Sat, 19 Dec 2026 12:00:17 GMT",
+          "trecho": "1. 1Nomeado para o Ministério da Segurança Pública, Geraldo Alckmin terá de gerir a PEC da maioridade penal em meio a um sistema prisional superlotado e sem vagas. 2. 2O sistema prisional fechou 2025 com déficit de 222.034 vagas, e a proposta exige que adolescentes de 16 e 17 anos cumpram pena em locais separados dos adultos. 3. 3Alckmin e Lula defendem a redução da maioridade apenas para crimes graves ou hediondos, divergindo do texto do relator Mendonça Filho, que inclui todos os crimes. [...] Se a redução da maioridade penal para 16 anos passar no Congresso em 2027, a conta vai cair, em boa parte, no colo de Geraldo Alckmin (PSB). Nomeado por Lula para comandar o recém-criado Ministério da Segurança Pública, o vice-presidente assume a pasta que vai gerir o dinheiro previsto na PEC e encontra um sistema prisional sem espaço para receber mais ninguém. [...] A Medida Provisória 1.405/202",
+          "completo": "1. 1Nomeado para o Ministério da Segurança Pública, Geraldo Alckmin terá de gerir a PEC da maioridade penal em meio a um sistema prisional superlotado e sem vagas. 2. 2O sistema prisional fechou 2025 com déficit de 222.034 vagas, e a proposta exige que adolescentes de 16 e 17 anos cumpram pena em locais separados dos adultos. 3. 3Alckmin e Lula defendem a redução da maioridade apenas para crimes graves ou hediondos, divergindo do texto do relator Mendonça Filho, que inclui todos os crimes. Resumo e áudio gerados por inteligência artificial a partir do texto desta matéria. Geraldo Alckmin enquadrado do peito para cima em frente a um fundo azul liso. Ele é um homem de pele clara, calvo e grisalho, usa óculos de grau, paletó escuro e camisa social branca sem gravata. Ele fala em um microfone preto próximo ao rosto, enquanto ergue a mão direita espalmada para a frente.Como titular do novo Ministério da Segurança Pública, Geraldo Alckmin enfrentará o desafio da lotação dos presídios caso a maioridade penal seja reduzidaFoto: Paulo Pinto/Agência Brasil/ND Mais Se a redução da maioridade penal para 16 anos passar no Congresso em 2027, a conta vai cair, em boa parte, no colo de Geraldo Alckmin (PSB). Nomeado por Lula para comandar o recém-criado Ministério da Segurança Pública, o vice-presidente assume a pasta que vai gerir o dinheiro previsto na PEC e encontra um sistema prisional sem espaço para receber mais ninguém. A Medida Provisória 1.405/2026, publicada em 4 de dezembro, passou para o novo ministério a Polícia Federal, a Polícia Rodoviária Federal, a Polícia Penal Federal e a Força Nacional. Também foram para Alckmin o Fundo Nacional de Segurança Pública e o Fundo Penitenciário Nacional (Funpen), além da política penal nacional. O detalhe pesa: são exatamente os dois fundos que a PEC da maioridade penal reforça com R$ 9,6 bilhões até 2029. Conteúdos em alta Tem vaga nos presídios? Os números dizem que não O sistema prisional brasileiro fechou 2025 com 727.301 pessoas em celas físicas e um déficit de 222.034 vagas, segundo o 19º ciclo do Sisdepen, da Secretaria Nacional de Políticas Penais (Senappen). O país tem a terceira maior população carcerária do mundo, atrás apenas de Estados Unidos e China. A própria Senappen calculou, em novembro de 2025, na CPI do Crime Organizado do Senado, quanto custaria zerar o problema: R$ 14 bilhões só para construir cerca de 202 mil vagas. “Temos cerca de 500 mil vagas para 702 mil presos”, afirmou na ocasião o diretor de Inteligência Penal da secretaria, Antônio Glautter Morais. O custeio das novas unidades viria por fora. A comparação expõe o tamanho do buraco: o reforço previsto na PEC, de R$ 9,6 bilhões até 2029, fica abaixo do que o governo estima apenas para obras — e o texto proíbe usar esse dinheiro para pagar pessoal. Onde ficariam os presos de 16 e 17 anos O texto aprovado na comissão especial em 8 de dezembro, por 22 votos a 7, determina que jovens de 16 e 17 anos condenados cumpram pena em estabelecimentos separados dos adultos. Ou seja: não basta abrir espaço nos presídios que existem. União, estados e Distrito Federal terão de adaptar ou construir unidades próprias. Aqui mora o paradoxo. Enquanto as prisões estão superlotadas, o sistema socioeducativo opera com folga: pelos dados do CNJ divulgados em 2025, as unidades reuniam 10.957 adolescentes para 18.114 vagas, uma taxa de ocupação de cerca de 60%. A PEC tira jovens de um sistema com vagas ociosas e os empurra para outro que já não tem onde colocá-los. Alckmin defende versão mais branda que a da Câmara O desafio de Alckmin não é só de estrutura. É também político. Em outubro, em plena campanha, o vice defendeu a redução, mas com limites. “Eu defendo 16 anos para crimes graves, latrocínio, homicídio, crimes contra a vida”, disse em Salvador. A posição acompanha a de Lula, que já defendeu a mudança apenas para crimes hediondos. O texto do relator Mendonça Filho (PL-PE), porém, vale para todos os crimes inclusive os sem violência, como alertou a oposição na comissão. Alckmin já foi contra a redução. Na época, defendia como alternativa ampliar de três para oito anos o tempo máximo de internação para adolescentes autores de crimes hediondos. A mudança de discurso é um flanco que a oposição deve explorar se ele tiver de defender, no Congresso, uma posição intermediária. Stories - Turismo Aeroportos brasileiros devem movimentar 8,5 milhões de passageiros até 5 de janeiro e capital à beira-mar aparece entre os destinos mais cobiçados de verão - Justiça MPF move ação contra influenciador e redes sociais por ataques racistas a Ana Elisa, deputada do PT, e pede indenização de R$ 6,5 milhões por danos morais - Animais Cobra mais rápida do Brasil é encontrada em jardim de casa em SC e biólogo faz alerta sobre fama de ‘brava’: ‘Pode morder’ - Segurança Deolane Bezerra é atendida após incêndio em cela e segue presa em SP; entenda o que houve e quando são as audiências - Infraestrutura Reinauguração da ‘estrada mais temida d",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Congresso promulga Emenda com novo pacto federativo para a segurança - Integração Regional",
+          "url": "https://www.integracaoregionalnews.com.br/blog/congresso-promulga-emenda-com-novo-pacto-federativo-para-a-seguranca",
+          "dominio": "integracaoregionalnews.com.br",
+          "data": "Sat, 19 Dec 2026 02:41:33 GMT",
+          "trecho": "Congresso promulga Emenda com novo pacto federativo para a segurança O Congresso Nacional promulgou, nesta quinta-feira (3), a Emenda Constitucional nº 142 que cria um novo pacto entre municípios, estados, Distrito Federal e União para combater o crime organizado.A mudança ainda endurece regras para chefes de facções e milícias. De autoria do Executivo, a mudança é uma das apostas do governo federal para melhorar a segurança pública. [...] Facções criminosas A Emenda ainda estabelece, por meio de uma mudança no Artigo 5º, a previsão de penas mais duras e regimes de reclusão mais restritos para chefes de facções e milícias, “proporcionais às posições hierárquicas que ocupem”, como prisão em unidades de segurança máxima e restrição ou vedação à progressão de penas. [...] Fundos e polícia municipal A Emenda ainda cria o Sistema de Políticas Penais, responsável pelo sistema prisional brasile",
+          "completo": "Congresso promulga Emenda com novo pacto federativo para a segurança O Congresso Nacional promulgou, nesta quinta-feira (3), a Emenda Constitucional nº 142 que cria um novo pacto entre municípios, estados, Distrito Federal e União para combater o crime organizado. A mudança ainda endurece regras para chefes de facções e milícias. De autoria do Executivo, a mudança é uma das apostas do governo federal para melhorar a segurança pública. A nova Emenda alterou, entre outros dispositivos, o Artigo 144 da Constituição Federal que estabelece que a segurança é dever do Estado, consolidando o Sistema Único de Segurança Pública (SUSP), que articula o combate ao crime entre todos as unidades da federação. O presidente Luiz Inácio Lula da Silva compareceu à cerimônia e assinou a criação do novo ministério da Segurança Pública, que será conduzido pelo vice-presidente Geraldo Alckmin , também presente na promulgação de hoje. Lula condicionava a criação do ministério à aprovação da proposta. A sessão também contou com a presença do presidente do Supremo Tribunal Federal (STF), Edson Fachin, e do ministro Alexandre de Moraes, além e outras autoridades da República. O presidente do Congresso Nacional, Davi Alcolumbre (União-AP), destacou que a proposta foi aprovada no Senado por unanimidade e defendeu que a mudança não afeta o comando dos estados sobre a segurança pública. “A vida do nosso povo está acima de qualquer divergência política. Legislativo e Executivo estão unidos em uma missão: combater a criminalidade e garantir a segurança das famílias brasileiras. O crime organizado não respeita divisas estaduais, nem limites municipais”, disse. Convidado para fazer uma fala, o presidente Lula cedeu a palavra ao vice-presidente e futuro ministro da Segurança Pública, Geraldo Alckimin. Ele destacou que a promulgação dessa Emenda foi o “maior passo” que o Brasil deu para integrar a segurança pública do país desde a Constituição de 1988. “A sanção da PEC que traz avanços significativos, não à fragmentação e à dispersão, mas à integração federativa. Nós não queremos União brigando com estado, estado brigando com prefeitura, mas os três integrados com banco de dados, inteligência, tecnologia. Hoje o crime é transnacional”, destacou. Novo pacto federativo Desde a Constituição de 1988, a segurança pública nos territórios tem sido de responsabilidade dos estados e do Distrito Federal (DF), com a União atuando contra determinados crimes por meio das polícias Federal (PF) e Rodoviária Federal (PRF). A nova redação do Artigo 144 modifica essa lógica, atribuindo maior responsabilidade da União ao incluir que a segurança deve ser exercida \"em regime de cooperação federativa\" e \"por meio da atuação integrada e descentralizada\" das diferentes instituições da segurança. No dispositivo constitucional que trata da PF, por exemplo, a Emenda incluiu novas atribuições ao determinar que o órgão deve apurar crimes “cuja prática tenha repercussão interestadual ou internacional e exija repressão uniforme, como aquelas cometidas por organizações criminosas e milícias privadas”. Na seção que aborda o SUSP, a nova Emenda incluiu na Constituição que os órgãos de segurança pública deverão se articular em regime de cooperação federativa, \"por meio do Sistema Único de Segurança Pública, destinado a assegurar a eficiência da prevenção, da persecução e da execução penal\". Facções criminosas A Emenda ainda estabelece, por meio de uma mudança no Artigo 5º, a previsão de penas mais duras e regimes de reclusão mais restritos para chefes de facções e milícias , “proporcionais às posições hierárquicas que ocupem”, como prisão em unidades de segurança máxima e restrição ou vedação à progressão de penas. A Emenda ainda prevê medidas para recuperar patrimônios oriundos do crime, além da responsabilização de empresas envolvidas e a proteção a denunciantes e seus familiares. Fundos e polícia municipal A Emenda Constitucional ainda prevê a possibilidade de criação de polícias municipais de natureza civil, submetidas ao controle externo do Ministério Público, com a atribuição de realizar policiamento ostensivo e comunitário no âmbito das cidades onde atuarão. Outra novidade é a ampliação de atribuições da Polícia Rodoviária Federal (PRF) e a vinculação de parte do orçamento à segurança pública. Segundo a Emenda, 50% dos recursos do Fundo Nacional de Segurança Pública (FNSP) e do Fundo Penitenciário Nacional (Funpen) serão repassados pela União para os estados e municípios, excluída as despesas de custeio e investimento da polícia penitenciária nacional do Funpen. O texto ainda prevê que 10% do superávit financeiro anual do Fundo Social, ligado ao pré-sal, sejam destinados aos fundos da segurança, \"reforçando o financiamento contínuo das políticas nacionais de segurança pública e execução penal\". A Emenda ainda cria o Sistema de Políticas Penais , responsável pelo sistema prisional brasileiro, e autoriza União, estados e municípios a atuarem conjuntamente na legislação sob",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Relações Institucionais — Tribunal de Justiça do Distrito Federal e dos Territórios",
+          "url": "https://www.tjdft.jus.br/institucional/relacoes-institucionais",
+          "dominio": "tjdft.jus.br",
+          "data": "Tue, 22 Dec 2026 10:00:00 GMT",
+          "trecho": "Relações Institucionais Notícias - Miguel Godoy integrará o Centro de Estudos Constitucionais do STF - Dosimetria: STF inicia recálculo das penas dos condenados por atos contra o Estado Democrático de Direito - Acordo no STF prevê aumento gradual do limite orçamentário da Defensoria Pública da União - Confira a pauta do STF desta quinta-feira (17) SUPERIOR TRIBUNAL DE JUSTIÇA - 17/12/2026",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 5,
+          "titulo": "Lei da Dosimetria: chega a 107 o número de penas recalculadas após decisão do STF | Brasil de Fato",
+          "url": "https://www.brasildefato.com.br/2026/12/19/lei-da-dosimetria-chega-a-107-o-numero-de-penas-recalculadas-apos-decisao-do-stf",
+          "dominio": "brasildefato.com.br",
+          "data": "Sat, 19 Dec 2026 18:32:43 GMT",
+          "trecho": "O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), alcançou neste sábado (19) a marca de 107 penas recalculadas para condenados por atos golpistas e crimes contra o Estado Democrático de Direito, relacionados à trama golpista e aos atos de janeiro de 2023. O novo balanço inclui mais 40 decisões assinadas neste final de semana, com base na Lei da Dosimetria, validada pelo plenário da Corte na terça-feira (15). [...] Nas decisões já proferidas, o ministro adotou a redução mínima e o aumento máximo previstos pela nova legislação. De acordo com Moraes, a revisão não pode resultar em um “abrandamento excessivo das punições que comprometa a proteção da democracia”. [...] Alcance total e pedidos da cúpula golpista Ao todo, 455 condenados podem ser beneficiados pela Lei da Dosimetria, promulgada em maio de 2026, após o Congresso Nacional derrubar o veto do presidente Luiz Inácio ",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "Retrospectiva 2026: Câmara aprova PEC da Segurança, Lei Antifacção e aumenta penas",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMUUwSnRiTEl4ZzZHMDM2a3A3Qm5lOWp6Znh1VWFxTEIwQzVBRlpBWnRlQjNRaDVKY2tXQUlQb295ZWlSUEd0SFdIdHBsUjYxb2J2WDR3c2l0MWU0RThfNTJjMkVSWHh1VkpWa2FOTl9tLXJ6NjhtdjhXUEM5TUhHSDl5RjlOVFFDeWFhekFLQ0xNZHdKaFNueHU0NThZUThFdkJRdmhENHRkbWJjQW5EZlNnR1NPVmxhX3AyTVB0MVU?oc=5",
+          "dominio": "camara.leg.br",
+          "data": "2026-12-23",
+          "trecho": "Retrospectiva 2026: Câmara aprova PEC da Segurança, Lei Antifacção e aumenta penas",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 7,
+          "titulo": "Retrospectiva 2026: Câmara aprovou tributação das big techs e novas regras de concorrência no mercado digital",
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNeUk4bldjSzAwZ21ON2VwcmJjaVZkWkZicDMyY0JPbnoxTjRQUEE2N2diUnFBWS1NYUpmYUktNm9zS3ItMHFuZTlESVlYcjZObnVvQzFsdEJRaE1TNkIxWURFbDJLN2VDRzRaanh6VzBzODlsVVctdzMxa3dWZzNHMlNqbThsUm9yVVhwX1Fxdm9GSFhkbG5HTnkxTmlyY3NRd21mSjFKTFpGLXpDRlgzZnBFOWtRbV9ja2tNeUp1cHlvZ0xNU1o0QVhwLTE3alBiRGpobWNOSUpZWUFTY3FkU0t5SQ?oc=5",
+          "dominio": "diariodecuritiba.com",
+          "data": "2026-12-23",
+          "trecho": "Retrospectiva 2026: Câmara aprovou tributação das big techs e novas regras de concorrência no mercado digital",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "O Congresso aprovou medidas de segurança pública. Foram corretas? Comenta sim ou não.",
+    "gancho_tela": "Segurança pública aprovada pelo *Congresso*?",
+    "pergunta_curta": "Segurança pública foi correta?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "segurança",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O Congresso avançou em pautas de segurança pública em dois mil e vinte e seis. Medidas endurecem penas e criam um pacto.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Câmara dos Deputados",
+        "marcos": [
+          {
+            "data": "2026",
+            "texto": "Avanço na segurança",
+            "quando": "Congressistas"
+          },
+          {
+            "data": "Dezembro",
+            "texto": "Pacto federativo",
+            "quando": "Medidas"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "segurança",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta integração e combate ao crime organizado, segundo o governo federal.",
+        "tela": "Integração e combate ao crime",
+        "destaque": "SUSP",
+        "rotulo_valor": "sistema de segurança criado",
+        "quando_valor": "integracao",
+        "fonte_tela": "Governo federal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "segurança",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta divergências sobre a abrangência de propostas, segundo parlamentares da oposição.",
+        "tela": "Divergência no endurecimento penal",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Oposição"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. As medidas foram certas? Comenta sim ou não.",
+    "fechamento_tela": "Segurança pública foi correta?",
+    "serie": "Debate do dia",
+    "titulo": "Segurança pública aprovada pelo Congresso foi correta? | E Você?",
+    "descricao": "O Congresso avançou em pautas de segurança pública em dois mil e vinte e seis.",
+    "pergunta": "As medidas de segurança pública foram corretas? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "seguranca",
+      "congresso",
+      "lei"
+    ]
+  },
+  "duracao_estimada": 47,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-23T23:50:36.492Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-23T23:53:22.704Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-23T23:53:38.640Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-23T23:53:43.615Z",
+      "acao": "revisor: cortou Balanço de aprovações de acordos internacionais e ajustes fiscais no Congresso"
+    },
+    {
+      "ts": "2026-12-23T23:53:57.312Z",
+      "acao": "ajuste: Algumas notícias foram CORTADAS pelo editor e não existem mais. Monte o giro só com as notícias da lista, com abertura n"
+    },
+    {
+      "ts": "2026-12-23T23:54:13.923Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-23T23:54:20.856Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-23T23:54:21.414Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-23T23:54:21.414Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: Troque a abertura para o fato mais forte do giro, em vez de uma pergunta direta ao público."
+    ],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): revisor: abertura: Troque a abertura para o fato mais forte do giro, em vez de uma pergunta direta ao público."
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (3 problemas)",
+      "ajustar (1 problema)",
+      "cortar (2 problemas)",
+      "ajustar (7 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-23T23:54:20.856Z"
+  },
+  "versao": 5,
+  "cortadas": [
+    {
+      "n": 2,
+      "assunto": "Balanço de aprovações de acordos internacionais e ajustes fiscais no Congresso",
+      "manchete": "Retrospectiva 2026: Câmara aprova acordo Mercosul-UE, ajuste fiscal, Gás do Povo e Desenrola 3.0",
+      "link": "https://www.camara.leg.br/noticias/1332186-retrospectiva-2026-camara-aprova-acordo-mercosul-ue-ajuste-fiscal-gas-do-povo-e-desenrola-3-0",
+      "veiculo": "Agência Câmara",
+      "editoria": "economia",
+      "motivos": [
+        "opinião/adjetivo: abertura: \"O Congresso aprovou o Orçamento. Foi a decisão certa? Escolhe um lado e fica até o fim.\"",
+        "revisor: abertura: Abertura pede para o público escolher um lado e ficar até o fim, o que é um tom inadequado e não apresenta o fato mais forte do giro."
+      ]
+    }
+  ],
+  "cortes": 1,
+  "telegram_msg": 318,
+  "mensagens": [
+    318
+  ],
+  "aprovada_em": "2026-12-23T23:54:21.414Z",
+  "producao_pedida": "2026-12-23T23:54:21.414Z"
+}
