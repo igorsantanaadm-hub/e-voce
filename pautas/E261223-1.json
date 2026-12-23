@@ -1,0 +1,222 @@
+{
+  "id": "E261223-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "E se quem fura fila fosse pro fim de todas as filas por uma semana?",
+  "template": "na_minha_cidade",
+  "criada_em": "2026-12-23T03:37:58.792Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-23T03:37:58.792Z",
+  "producao_pedida": "2026-12-23T03:37:58.792Z",
+  "edicao": {
+    "nome": "reserva",
+    "texto": "reserva",
+    "publicar_em": null
+  },
+  "reserva": true,
+  "vence_em": "2027-02-06T03:37:58.792Z",
+  "roteiro": {
+    "titulo": "E se quem fura fila fosse pro fim de todas as filas por uma semana?",
+    "capa": "FURA FILA DÁ PUNIÇÃO?",
+    "elenco": [
+      {
+        "personagem": "biel",
+        "nome": "Biel"
+      },
+      {
+        "personagem": "pai",
+        "nome": "Pai do Biel"
+      },
+      {
+        "personagem": "cida",
+        "nome": "Dona Cida"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Furar fila merece punição severa? Na minha cidade, quem fura fila vai pro fim de todas as filas por uma semana.",
+        "cenario": "rua",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [
+          {
+            "personagem": "biel",
+            "expressao": "feliz"
+          },
+          {
+            "personagem": "pai",
+            "expressao": "bravo"
+          }
+        ],
+        "plano": "dupla"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Meu pai era o maior fiscal do bairro. Ele reclamava com qualquer um que tentava dar uma espertadinha.",
+        "cenario": "mercado",
+        "presentes": [
+          "pai",
+          "cida"
+        ],
+        "expressoes": [
+          {
+            "personagem": "pai",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "cida",
+            "expressao": "surpreso"
+          }
+        ],
+        "plano": "dupla"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Só que terça-feira ele tava atrasadão pro trabalho e furou a fila do pão na frente da dona Cida.",
+        "cenario": "mercado",
+        "presentes": [
+          "pai",
+          "cida"
+        ],
+        "expressoes": [
+          {
+            "personagem": "pai",
+            "expressao": "desconfiado"
+          },
+          {
+            "personagem": "cida",
+            "expressao": "bravo"
+          }
+        ],
+        "plano": "dupla"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Ela chamou o fiscal na hora. A punição começou no mesmo minuto.",
+        "cenario": "mercado",
+        "presentes": [
+          "pai",
+          "cida"
+        ],
+        "expressoes": [
+          {
+            "personagem": "pai",
+            "expressao": "triste"
+          },
+          {
+            "personagem": "cida",
+            "expressao": "feliz"
+          }
+        ],
+        "plano": "reacao"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Por sete dias, toda fila que meu pai entrava, o pessoal mandava ele ir direto pro final. Mercado, farmácia, tudo.",
+        "cenario": "onibus",
+        "presentes": [
+          "pai",
+          "biel"
+        ],
+        "expressoes": [
+          {
+            "personagem": "pai",
+            "expressao": "triste"
+          },
+          {
+            "personagem": "biel",
+            "expressao": "surpreso"
+          }
+        ],
+        "plano": "dupla"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Ele perdeu a condução quatro vezes e teve que andar dez quilômetros a pé.",
+        "cenario": "rua",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [
+          {
+            "personagem": "pai",
+            "expressao": "triste"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Aprendi a lição, filho, mas essa punição de uma semana é exagero demais!",
+        "quem": "pai",
+        "cenario": "sala",
+        "presentes": [
+          "pai",
+          "biel"
+        ],
+        "expressoes": [
+          {
+            "personagem": "pai",
+            "expressao": "bravo"
+          },
+          {
+            "personagem": "biel",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "close"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Aqui no mundo de verdade é diferente: segundo o Procon, furar fila viola o atendimento prioritário garantido por lei para idosos, mas no geral é regra de convivência.",
+        "cenario": "sala",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [
+          {
+            "personagem": "biel",
+            "expressao": "neutro"
+          }
+        ],
+        "plano": "close",
+        "destaque": "PROCON ATENDIMENTO PRIORITARIO"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, isso é justo? Mandar quem fura fila pro final de todas as filas por uma semana é justo ou exagerado? Comenta aí.",
+      "opcoes": [
+        "É JUSTO",
+        "É EXAGERO"
+      ]
+    },
+    "descricao": "Na cidade do Biel, quem passa na frente dos outros na fila pega uma semana de punição. O pai dele caiu na própria regra!",
+    "hashtags": [
+      "debates",
+      "historias",
+      "cotidiano",
+      "filas"
+    ],
+    "capa_caixa": "JUSTO OU EXAGERO?",
+    "fato_real": {
+      "texto": "Segundo o Procon, a prioridade em filas é um direito garantido por lei para idosos.",
+      "tela": "Furar fila viola regras de atendimento prioritário",
+      "fonte": "sc.gov.br",
+      "url": "https://www.procon.sc.gov.br/atendimento-prioritario-veja-quem-deve-furar-filas-e-sentar-em-onibus"
+    },
+    "template": "na_minha_cidade",
+    "gancho_fala": "Furar fila merece punição severa? Na minha cidade, quem fura fila vai pro fim de todas as filas por uma semana.",
+    "duracao_estimada": 69
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-23T03:37:58.792Z",
+      "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    }
+  ]
+}
