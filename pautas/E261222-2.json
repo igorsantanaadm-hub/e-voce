@@ -224,6 +224,10 @@
     {
       "ts": "2026-12-23T00:02:24.986Z",
       "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-23T00:03:00.962Z",
+      "acao": "agendado para 2026-12-23T22:00:00.000Z"
     }
   ],
   "descartes_edicao": 0,
@@ -274,5 +278,6 @@
     "versao": 1,
     "aprovado_em": "2026-12-23T00:02:24.984Z"
   },
-  "revisor_agendar": "2026-12-23T00:02:24.986Z"
+  "agendado": "2026-12-23T22:00:00.000Z",
+  "buffer_auto": {}
 }
