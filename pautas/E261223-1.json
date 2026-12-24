@@ -11,9 +11,8 @@
   "edicao": {
     "nome": "reserva",
     "texto": "reserva",
-    "publicar_em": null
+    "publicar_em": "2026-12-24T15:00:00.000Z"
   },
-  "reserva": true,
   "vence_em": "2027-02-06T03:37:58.792Z",
   "roteiro": {
     "titulo": "E se quem fura fila fosse pro fim de todas as filas por uma semana?",
@@ -229,6 +228,18 @@
     {
       "ts": "2026-12-23T03:42:29.365Z",
       "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-24T15:10:22.074Z",
+      "acao": "reserva usada no horário de 2026-12-24T15:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-24T15:12:05.665Z",
+      "acao": "publicado no instagram"
+    },
+    {
+      "ts": "2026-12-24T15:12:13.996Z",
+      "acao": "publicado no facebook"
     }
   ],
   "video": {
@@ -251,5 +262,18 @@
   "mensagens": [
     312
   ],
-  "revisor_agendar": "2026-12-23T03:42:29.365Z"
+  "usada_no_lugar": "2026-12-24T15:00:00.000Z",
+  "buffer_auto": {},
+  "redes": {
+    "instagram": {
+      "id": "17966555181252230",
+      "permalink": "https://www.instagram.com/reel/DhVfolhK5ge/",
+      "quando": "2026-12-24T15:11:58+0000"
+    },
+    "facebook": {
+      "id": "2024620688918060",
+      "permalink": "https://www.facebook.com/reel/2024620688918060/",
+      "quando": "2026-12-24T15:12:13.996Z"
+    }
+  }
 }
