@@ -5,7 +5,7 @@
   "tema": "Quem está errado na briga do carro emprestado?",
   "template": "quem_esta_errado",
   "criada_em": "2026-12-24T03:40:59.146Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-24T03:40:59.146Z",
   "producao_pedida": "2026-12-24T03:40:59.146Z",
   "edicao": {
@@ -195,6 +195,37 @@
     {
       "ts": "2026-12-24T03:40:59.146Z",
       "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-24T03:46:45.075Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-24T03:46:45.078Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-24T03:46:45.079Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-24T03:46:45.075Z",
+    "duracao": 77.3,
+    "tamanho_mb": 4.7,
+    "file_id": "BAACAgEAAxkDAAIBRWsslaTACCFh0bGeuQ7ZNC2U18qMAAI1DQACto1pRZcJWlxVHo_DPQQ",
+    "telegram_msg": 325,
+    "prompts": [],
+    "minutos_producao": 2.9,
+    "voz": "Gemini (gemini-2.5-flash-preview-tts, 4 vozes) — reserva: gemini-3.8-flash-tts: voz de julia com 45 s para o texto: falou além do texto (leu a instrução?); gemini-3.8-flash-lite-tts: voz de pai com 47 s para o texto: f",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-24T03:46:45.078Z"
+  },
+  "mensagens": [
+    325
+  ],
+  "revisor_agendar": "2026-12-24T03:46:45.079Z"
 }
