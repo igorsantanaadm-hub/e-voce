@@ -14,6 +14,27 @@ const { cabeca, esc } = require('./visual');
 const LADO_A = '#3A86FF', LADO_B = '#F77F00';
 const FUNDO = '#1E1035', AMARELO = '#FFD166';
 
+// Temas do debate (24/12/2026): o mesmo debate com outra cara a cada dia (rodízio, robo/estilos.js). As cores dos dois lados,
+// os tempos e os textos não mudam; muda o fundo, o recorte do cartão e a textura. classico = como sempre foi.
+const TEMAS = {
+  classico: '',
+  gibi: `body{background:radial-gradient(circle,#3b2a78 28%,transparent 30%) 0 0/26px 26px,#2a1a5e}.bz-raios{opacity:.2}
+.bz-card{border-radius:6px;border:9px solid #120a24;box-shadow:16px 18px 0 #120a24}.bz-listras{opacity:.2;background-image:radial-gradient(circle,#000 34%,transparent 36%);background-size:22px 22px}
+.bz-arg,.bz-perg,.bz-valor{-webkit-text-stroke:10px #120a24;paint-order:stroke fill}.bz-bt{border-radius:14px;border:8px solid #120a24;box-shadow:12px 12px 0 #120a24}.bz-fixa{border:7px solid #120a24;border-radius:4px}`,
+  papel: `body{background:repeating-linear-gradient(93deg,rgba(255,255,255,.025) 0 3px,transparent 3px 9px),repeating-linear-gradient(2deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px),#4a3426}.bz-raios{display:none}
+.bz-card{border-radius:3px;rotate:-1.1deg;box-shadow:0 26px 44px rgba(0,0,0,.55);outline:14px solid #f5ecd8;outline-offset:-2px}.bz-listras{opacity:.16;background-image:repeating-linear-gradient(88deg,#000 0 1px,transparent 1px 5px),repeating-linear-gradient(-3deg,#fff 0 2px,transparent 2px 9px)}
+.bz-fixa{border-radius:2px;rotate:.7deg;background:#f8f0de}.bz-bt{border-radius:10px;rotate:-1.5deg;outline:9px solid #f5ecd8}`,
+  lousa: `body{background:radial-gradient(ellipse at 30% 40%,rgba(255,255,255,.09),transparent 60%),#21382f;box-shadow:inset 0 0 0 22px #8a5a33}.bz-raios{opacity:.04}
+.bz-card{border-radius:10px;box-shadow:none;outline:6px dashed rgba(255,255,255,.75);outline-offset:-20px}.bz-listras{opacity:.14;background-image:repeating-linear-gradient(-35deg,#fff 0 2px,transparent 2px 9px)}
+.bz-fixa{background:#f4f1e6;border-radius:4px}.bz-bt{border-radius:16px;box-shadow:none;outline:5px dashed rgba(255,255,255,.8);outline-offset:-14px}`,
+  pixel: `body{background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 6px,transparent 6px 12px),repeating-conic-gradient(#241a52 0 25%,#1b133f 0 50%) 0 0/72px 72px}.bz-raios{display:none}
+.bz-card{border-radius:0;box-shadow:0 0 0 10px #fff,0 0 0 20px #120a24,20px 20px 0 20px rgba(0,0,0,.4)}.bz-listras{opacity:.13;background-image:repeating-conic-gradient(#000 0 25%,transparent 0 50%);background-size:24px 24px}
+.bz-fixa,.bz-logo b,.bz-pill{border-radius:0}.bz-fixa{box-shadow:0 0 0 8px #120a24}.bz-bt{border-radius:0;box-shadow:0 0 0 8px #fff,0 0 0 16px #120a24}.bz-ponto{border-radius:0}`,
+  neon: `body{background:linear-gradient(rgba(130,90,255,.16) 2px,transparent 2px) 0 0/90px 90px,linear-gradient(90deg,rgba(130,90,255,.16) 2px,transparent 2px) 0 0/90px 90px,#0b0618}.bz-raios{opacity:.03}
+.bz-card{box-shadow:0 0 90px rgba(150,110,255,.55),inset 0 0 0 5px rgba(255,255,255,.85),inset 0 0 120px rgba(0,0,0,.45)}.bz-listras{opacity:.05}
+.bz-perg,.bz-arg{text-shadow:0 0 34px rgba(255,255,255,.55)}.bz-bt{box-shadow:0 0 60px rgba(150,110,255,.6),inset 0 0 0 5px #fff}`,
+};
+
 // Palavras com *destaque* (puro, testável): [{ p, marca }]
 function palavrasComMarca(texto) {
   return String(texto || '').split(/\s+/).filter(Boolean).map(w => {
@@ -176,7 +197,7 @@ function maiorParado(ag, duracao) {
 // parado = true: a página já abre no último quadro (tela parada, plano B quando a filmagem falha)
 function htmlBalanca(cena, parado = false) {
   const d = cena.dados || {}, tipo = cena.tipo, papel = tipo === 'cena' ? d.papel : tipo;
-  let h = cabeca().replace('</style>', CSS + '</style>').replace('<div class="faixa"></div>', '');
+  let h = cabeca().replace('</style>', CSS + (TEMAS[d.tema] || '') + '</style>').replace('<div class="faixa"></div>', '');
   h += '<div class="bz-raios" id="raios"></div>';
   if (papel === 'gancho') {
     h += `<div class="bz-sobre" id="sobre">${esc(d.sobre || 'O debate de hoje')}</div>` + palavrasHtml(d.tela, 'bz-perg') + (d.sem_botoes ? '' : botoes(1120));
@@ -299,4 +320,4 @@ window.addEventListener('load',()=>{
   Promise.race([espera.then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,8000))]).then(pronto,pronto);
 });`;
 
-module.exports = { htmlBalanca, palavrasComMarca, agendaBalanca, maiorParado, preencher, comecosDeFrase, MAX_PARADO, LADO_A, LADO_B };
+module.exports = { TEMAS, htmlBalanca, palavrasComMarca, agendaBalanca, maiorParado, preencher, comecosDeFrase, MAX_PARADO, LADO_A, LADO_B };

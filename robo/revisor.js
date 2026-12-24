@@ -184,7 +184,7 @@ async function assistirVideo(cfg, pauta, mp4, segs) {
   const pedido = ['FATOS CHECADOS:', blocoNoticias(pauta.noticias), '', 'ROTEIRO:',
     'ABERTURA: "' + k.gancho_fala + '" | tela "' + k.gancho_tela + '"']
     .concat((k.cenas || []).map((x, i) => 'NOTÍCIA ' + (i + 1) + ': "' + x.fala + '" | tela "' + x.tela + '"' + (x.destaque ? ' | destaque "' + x.destaque + '"' : '')))
-    .concat(['', 'LINHA DO TEMPO:'], linhaDoTempo(segs, k)).join('\n');
+    .concat(['', require('./estilos').avisoAoRevisor(pauta.estilo), 'LINHA DO TEMPO:'], linhaDoTempo(segs, k)).join('\n');
   const schema = { type: 'OBJECT', properties: {
     problemas: { type: 'ARRAY', items: { type: 'STRING' } },
     trocar_imagem: { type: 'ARRAY', items: { type: 'OBJECT', properties: { noticia: { type: 'INTEGER' }, termos: { type: 'STRING' } }, required: ['noticia', 'termos'] } },
@@ -232,7 +232,7 @@ async function olharQuadros(cfg, pauta, mp4, segs) {
     });
     const pedido = 'FATOS CHECADOS:\n' + blocoNoticias([noticia]) + '\n\nNARRAÇÃO DESTA PARTE: "' + cena.fala + '"\nTEXTO DA TELA: "' + cena.tela + '"' +
       (cena.destaque ? '\nDESTAQUE: "' + cena.destaque + '"' : '') + '\n\nAs 3 imagens são quadros desta parte do vídeo, em ordem.';
-    const v = await s.groq(cfg, P.REVISOR_QUADROS, pedido, schema, 'Revisor (quadros da notícia ' + (i + 1) + ')', quadros);
+    const v = await s.groq(cfg, P.REVISOR_QUADROS, require('./estilos').avisoAoRevisor(pauta.estilo) + '\n' + pedido, schema, 'Revisor (quadros da notícia ' + (i + 1) + ')', quadros);
     olhadas++;
     for (const p of v.problemas || []) problemas.push('no vídeo (notícia ' + (i + 1) + '): ' + String(p).slice(0, 200));
     if (v.imagem_combina === false) trocas.push({ cena: i + 1, termos: String(v.termos || cena.imagem_prompt || '').trim().slice(0, 120) });

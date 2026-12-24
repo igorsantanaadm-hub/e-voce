@@ -241,6 +241,10 @@ async function produzir(pauta, pasta, opcoes = {}) {
       fotos[i].push((await imagemDaCena(cena, n, termo, destino, usadas)) || fotos[i][n - 1] || null);
     }
   }
+  // estilo visual (24/12/2026, robo/estilos.js): redesenha as fotos num estilo diferente a cada vídeo; falhou, ficam as naturais
+  const est = require('./estilos');
+  pauta.estilo = await est.estilizarFotos([].concat(...fotos), est.decidir(c.lerConfig(), pauta, c.ARQ.pautas, { rapido: !!opcoes.blocosPorVoz }), pasta,
+    { id: pauta.id, texto: est.textoDaPauta(pauta), abrirNavegador: v.abrirNavegador, log: c.log });
   const fotoDoSegmento = s => s.tipo === 'fechamento' ? null : ((fotos[s.tipo === 'gancho' ? 0 : s.cena] || [])[s.tipo === 'gancho' ? 0 : s.foto] || null);
   // fonte na tela: os 2 veículos principais de cada notícia (o diferencial do canal: checagem aparecendo)
   const fonteDaCena = cena => {
@@ -269,7 +273,10 @@ async function produzir(pauta, pasta, opcoes = {}) {
   const duracaoVideo = segs.reduce((s, x) => s + x.duracao, 0);
   // Debates da semana (robo/semana.js, 16/12/2026): vários debates no mesmo vídeo, então cada parte leva a pergunta do SEU
   // debate (cena.pergunta_curta) e o rótulo do topo ("DEBATE 2"); "sobre", "comenta" e "sem_botoes" mudam a abertura e o fim.
-  const dadosBalanca = cena => ({ formato: 'balanca', pergunta_curta: (cena && cena.pergunta_curta) || k.pergunta_curta || '', duracaoVideo,
+  // tema visual do debate (24/12/2026): o que está há mais tempo sem aparecer; refazer mantém o mesmo
+  if (balanca) pauta.tema_visual = (c.lerConfig().estilos || {}).ativo === false ? 'classico'
+    : pauta.tema_visual || est.rodizio(Object.keys(require('./balanca').TEMAS), est.usadosNasPautas(c.ARQ.pautas, pauta.id, 'tema_visual'), pauta.id);
+  const dadosBalanca = cena => ({ formato: 'balanca', tema: pauta.tema_visual, pergunta_curta: (cena && cena.pergunta_curta) || k.pergunta_curta || '', duracaoVideo,
     fixa_rotulo: (cena && cena.fixa_rotulo) || k.fixa_rotulo || '', sobre: k.sobre || '', sem_botoes: !cena && !!k.sem_botoes,
     comenta: (cena && cena.comenta) || (!cena ? k.comenta || '' : ''),
     papel: cena ? cena.papel : '', marcos: cena ? cena.marcos || [] : [], rotulo_valor: cena ? cena.rotulo_valor || '' : '',

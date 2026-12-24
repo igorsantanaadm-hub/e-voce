@@ -23,6 +23,7 @@ from motor import *            # noqa: F401,F403  (W, H, F, txt, box_text, cap_w
 from desenho import *          # noqa: F401,F403  (sprite, boneco, camera, CENARIOS, chuva, legenda_tito, FG_Y...)
 from PIL import Image, ImageDraw, ImageFilter
 from functools import lru_cache
+from estilos import estilizada
 
 CAT = json.load(open(os.path.join(AQUI, "catalogo.json"), encoding="utf-8"))
 P = CAT["personagens"]
@@ -407,7 +408,7 @@ def segmentos(k):
         if c.get("cenario") == "pista": cena = cena_pista(c, tpl, n_pista); n_pista += 1
         elif c.get("plano") == "objeto": cena = cena_objeto(c, falante, tpl)
         else: cena = cena_pessoas(c, falante, tpl, voce=(tpl in ("e_se_fosse_voce", "sou_obrigado") and c.get("voce", True)))
-        segs.append(dict(say=c["texto"], scene=cena, pad=0.1, sfx=sfx, **voz_de(quem, k)))
+        segs.append(dict(say=c["texto"], scene=estilizada(cena, k.get("estilo")), pad=0.1, sfx=sfx, **voz_de(quem, k)))
     f = k.get("fato_real")
     if f and f.get("texto"):
         segs.append(dict(say=f["texto"], scene=cena_fato(f), sfx=[("whoosh", 0)], **voz_de(None, k)))
