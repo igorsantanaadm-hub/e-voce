@@ -1,0 +1,499 @@
+{
+  "id": "E261224-4",
+  "criada_em": "2026-12-24T23:50:11.996Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-25T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-25T23:50:11.996Z",
+  "tema": "Oficializacao do novo valor do salario minimo por decreto",
+  "noticias": [
+    {
+      "manchete": "Novo salário mínimo é oficializado por decreto; veja o valor",
+      "veiculo": "Hora Brasil",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOaUtPaTRtOUI0RHhRMDJfSXFuTGhxWldWR3pjYlcxaURIeFQ3SDJuMTFxYW9kRFdpWW1lei1DRGVCNzcyZzdOaUhnaUx5NS1Sdmt0d3Y3NzRDNE5CUTREbWJMb3VfWTk0X3FKQ1RJelFycElEanpkWGxaQlhDYWdaUV9mcWFhMkZfRXYyMUNzNnI3eXA2LW1qVVBldy1oaFpkZkxn?oc=5",
+      "assunto": "Oficializacao do novo valor do salario minimo por decreto",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O salário mínimo em 2027 será de R$ 1.743, representando um reajuste de 7,5% em relação ao valor atual de R$ 1.621.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "independentes": 9,
+            "oficial": false,
+            "veiculos": [
+              "cnt.br",
+              "otempo.com.br",
+              "bahianoticias.com.br",
+              "ndmais.com.br",
+              "portaltemponovo.com.br",
+              "Globo",
+              "UOL",
+              "Veja",
+              "istoe.com.br"
+            ],
+            "reconhecidos": 5
+          },
+          {
+            "texto": "O novo valor passa a valer em 1º de janeiro de 2027.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "independentes": 4,
+            "oficial": false,
+            "veiculos": [
+              "cnt.br",
+              "otempo.com.br",
+              "bahianoticias.com.br",
+              "ndmais.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "O cálculo do reajuste combina a inflação medida pelo INPC até novembro de 2026 (4,89%) com o crescimento do PIB de 2025 (2,5%).",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              4
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "cnt.br",
+              "otempo.com.br",
+              "ndmais.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "Um estudo da Confederação Nacional dos Municípios (CNM) aponta que o reajuste custará R$ 6,39 bilhões aos municípios, com maior impacto financeiro na Bahia.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              3
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "bahianoticias.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "O Ministério do Planejamento e Orçamento informou que o salário mínimo passará para R$ 1.743 em 2027, com reajuste de 7,5% sobre o valor atual de R$ 1.621.",
+        "ressalvas": "A oficialização definitiva depende da publicação do decreto presidencial.",
+        "lados": "A Confederação Nacional dos Municípios aponta que o reajuste gera forte impacto financeiro nas prefeituras sem nova fonte de recursos.",
+        "lado_a": {
+          "quem": "o governo federal",
+          "argumento": "O reajuste valoriza o piso nacional seguindo regras de inflação e PIB.",
+          "dado": "R$ 1.743",
+          "fontes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "lado_b": {
+          "quem": "Confederação Nacional dos Municípios (CNM)",
+          "argumento": "O aumento impõe novas despesas obrigatórias sem fonte de financiamento.",
+          "dado": "R$ 6,39 bilhões",
+          "fontes": [
+            3
+          ]
+        },
+        "data_do_fato": "23/12/2026",
+        "veredito": "PASSA",
+        "motivo": "Fato central verdadeiro, recente e amplamente confirmado pelas fontes.",
+        "ajustes": [
+          "rebaixei \"Um estudo da Confederação Nacional dos Municípios …\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Salário mínimo deve chegar a R$ 1.743 em 2027 - Contadores.cnt.br - O seu portal contabilista",
+          "url": "https://www.contadores.cnt.br/noticias/empresariais/2026/12/21/salario-minimo-deve-chegar-a-r-1-743-em-2027.html",
+          "dominio": "contadores.cnt.br",
+          "data": "Mon, 21 Dec 2026 11:43:00 GMT",
+          "trecho": "Salário mínimo deve chegar a R$ 1.743 em 2027 Novo valor deve começar a valer em 1º de janeiro Resumo da notícia O salário mínimo de 2027 está estimado em R$ 1.743, reajuste de 7,5% em relação ao valor atual. A projeção considera a inflação e o crescimento do PIB, mas o valor ainda depende de confirmação por decreto presidencial. O salário mínimo de 2027 deve ficar em R$ 1.743, considerando as regras de reajuste usadas para o piso brasileiro. [...] Apesar da estimativa técnica, o Ministério do Planejamento e Orçamento ressaltou que o valor ainda não é oficial. A definição do salário mínimo no país ocorre por meio de decreto presidencial, publicado pela Casa Civil da Presidência da República. Por isso, a confirmação do novo valor depende da edição do ato oficial que deve ocorrer na próxima semana.",
+          "completo": "Salário mínimo deve chegar a R$ 1.743 em 2027 Novo valor deve começar a valer em 1º de janeiro Resumo da notícia O salário mínimo de 2027 está estimado em R$ 1.743, reajuste de 7,5% em relação ao valor atual. A projeção considera a inflação e o crescimento do PIB, mas o valor ainda depende de confirmação por decreto presidencial. O salário mínimo de 2027 deve ficar em R$ 1.743, considerando as regras de reajuste usadas para o piso brasileiro. A projeção leva em conta o Índice Nacional de Preços ao Consumidor (INPC) acumulado de 12 meses até novembro (4,89%), divulgado na semana passada pelo Instituto Brasileiro de Geografia e Estatística (IBGE), somado ao índice de crescimento real do Produto Interno Bruto (PIB) de dois anos antes. Atualmente, o salário mínimo está em R$ 1.621. Se confirmado, o reajuste será de 7,5% ou R$ 122. Apesar da estimativa técnica, o Ministério do Planejamento e Orçamento ressaltou que o valor ainda não é oficial. A definição do salário mínimo no país ocorre por meio de decreto presidencial, publicado pela Casa Civil da Presidência da República. Por isso, a confirmação do novo valor depende da edição do ato oficial que deve ocorrer na próxima semana. Domine os temas por trás desta notícia Cursos práticos para aprofundar seus conhecimentos em folha, tributos, obrigações fiscais e rotinas contábeis. Ver catálogo completo",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Salário mínimo 2027: valor e quando começa a valer",
+          "url": "https://www.otempo.com.br/economia/2026/12/23/novo-salario-minimo-2027-saiba-valor-e-a-partir-de-quando-sera-aplicado",
+          "dominio": "otempo.com.br",
+          "data": "Wed, 23 Dec 2026 14:55:29 GMT",
+          "trecho": "O valor definitivo ainda depende da assinatura do presidente Luiz Inácio Lula da Silva (PT). Segundo o ministério, o decreto presidencial que oficializa o novo piso deve ser publicado ainda nesta quarta-feira (23/12), antevéspera de Natal. Seguir no Google [...] Quando o novo salário mínimo começa a valer? O valor projetado pelo governo é ligeiramente superior ao previsto no Orçamento de 2027, aprovado pelo Congresso Nacional em 17 de dezembro. O texto considera um salário mínimo de R$ 1.741, diferença de R$ 2 em relação à estimativa mais recente. A proposta orçamentária segue para sanção presidencial. A definição oficial do piso ocorre por decreto, publicado pela Casa Civil da Presidência da República.",
+          "completo": "O salário mínimo de 2027 deve ser de R$ 1.743, conforme projeção do Ministério do Planejamento e Orçamento. O valor representa um aumento de R$ 122 em relação ao piso atual, de R$ 1.621, equivalente a uma alta de 7,5%. A previsão é que o novo valor comece a valer em 1º de janeiro de 2027. Leia mais: Pensão alimentícia fixada no salário mínimo sobe sozinha em janeiro, mas quem pagar o valor antigo fica devendo O valor definitivo ainda depende da assinatura do presidente Luiz Inácio Lula da Silva (PT). Segundo o ministério, o decreto presidencial que oficializa o novo piso deve ser publicado ainda nesta quarta-feira (23/12), antevéspera de Natal. Seguir no Google Quando o novo salário mínimo começa a valer? Se a projeção for confirmada, o salário mínimo de R$ 1.743 será aplicado a partir de 1º de janeiro de 2027 . A partir dessa data, o novo piso servirá de referência para pagamentos e benefícios vinculados ao mínimo nacional. O valor projetado pelo governo é ligeiramente superior ao previsto no Orçamento de 2027 , aprovado pelo Congresso Nacional em 17 de dezembro. O texto considera um salário mínimo de R$ 1.741, diferença de R$ 2 em relação à estimativa mais recente. A proposta orçamentária segue para sanção presidencial. A definição oficial do piso ocorre por decreto, publicado pela Casa Civil da Presidência da República. Como é calculado o reajuste do salário mínimo? O reajuste do salário mínimo considera dois indicadores: a inflação acumulada em 12 meses e o crescimento da economia registrado dois anos antes. A fórmula combina a variação do Índice Nacional de Preços ao Consumidor (INPC) com o crescimento do Produto Interno Bruto (PIB). O INPC mede a variação dos preços de uma cesta de bens e serviços consumidos pelas famílias e é utilizado como referência para a atualização de benefícios e rendimentos. O índice acumulado até novembro de 2026 foi de 4,89%, segundo o Instituto Brasileiro de Geografia e Estatística (IBGE). Já o PIB, que representa a soma dos bens e serviços produzidos no país, teve crescimento de 2,5% em 2025, conforme dados revisados. Quais benefícios serão reajustados com o novo salário mínimo? A mudança no piso nacional também afeta pagamentos vinculados ao salário mínimo, como aposentadorias e pensões do Instituto Nacional do Seguro Social (INSS), Benefício de Prestação Continuada (BPC), seguro-desemprego e abono salarial PIS/Pasep. Confira os impactos previstos: - Aposentadorias e pensões do INSS: quem recebe o equivalente a um salário mínimo terá o benefício atualizado para o valor confirmado; - BPC: destinado a idosos com 65 anos ou mais e pessoas com deficiência de baixa renda que atendam aos critérios legais, o benefício equivale a um salário mínimo mensal; - Seguro-desemprego: nenhuma parcela pode ser inferior ao salário mínimo vigente; - Abono salarial PIS/Pasep: o pagamento é proporcional ao período trabalhado no ano-base. Quem trabalhou durante os 12 meses poderá receber o equivalente a um salário mínimo, enquanto os demais terão direito a valores proporcionais. Quem recebe aposentadoria ou pensão do INSS acima do piso nacional segue uma regra diferente. Nesse caso, o reajuste considera a variação do INPC, e não o mesmo percentual aplicado ao salário mínimo. Como ficam o seguro-desemprego e o abono salarial em 2027? O valor do seguro-desemprego é calculado com base na média dos salários recebidos pelo trabalhador antes da demissão. As faixas de pagamento e o teto do benefício são atualizados anualmente pelo Ministério do Trabalho e Emprego, conforme a variação do INPC. No caso do abono salarial PIS/Pasep, o calendário de pagamentos de 2027 começa em 15 de fevereiro, com os depósitos destinados aos trabalhadores nascidos em janeiro. O benefício será referente ao ano-base 2025.",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Estudo mostra que reajuste do mínimo custará R$ 6,39 bi aos municípios e maior impacto será na Bahia - Bahia Notícias",
+          "url": "https://www.bahianoticias.com.br/noticia/324998-estudo-mostra-que-reajuste-do-minimo-custara-rdollar-639-bi-aos-municipios-e-maior-impacto-sera-na-bahia",
+          "dominio": "bahianoticias.com.br",
+          "data": "Tue, 22 Dec 2026 18:40:00 GMT",
+          "trecho": "Estudo mostra que reajuste do mínimo custará R$ 6,39 bi aos municípios e maior impacto será na Bahia A confirmação do novo valor do mínimo aconteceu na última sexta-feira (18), com o Ministério do Planejamento e Orçamento divulgando que o reajuste será de 7,52%, o equivalente a um acréscimo de R$ 122 mensais. O decreto presidencial que oficializará o novo piso nacional deve ser publicado antes do Natal. O valor de R$ 1.743 do novo salário mínimo entrará em vigor em 1º de janeiro. O aumento já terá reflexo nos salários referentes ao mês, geralmente pagos em fevereiro.",
+          "completo": "Estudo mostra que reajuste do mínimo custará R$ 6,39 bi aos municípios e maior impacto será na Bahia Por Edu Mota, de Brasília Adicione o Bahia Notícias como fonte preferencial de notícias no Google! Carteira de trabalho Um estudo realizado pela Confederação Nacional dos Municípios (CNM) revela que o aumento do salário mínimo, de R$ 1.621 para R$ 1.743 em 2027, representará uma conta de R$ 6,39 bilhões a ser paga pelas prefeituras de todo o país. O estudo mostra ainda que o maior impacto financeiro com o reajuste será observado nos municípios do estado do Bahia. A confirmação do novo valor do mínimo aconteceu na última sexta-feira (18), com o Ministério do Planejamento e Orçamento divulgando que o reajuste será de 7,52%, o equivalente a um acréscimo de R$ 122 mensais. O decreto presidencial que oficializará o novo piso nacional deve ser publicado antes do Natal. O valor de R$ 1.743 do novo salário mínimo entrará em vigor em 1º de janeiro. O aumento já terá reflexo nos salários referentes ao mês, geralmente pagos em fevereiro. De acordo com o estudo realizado pela Confederação Nacional dos Municípios, as cidades de pequeno porte serão as mais afetadas por terem uma proporção maior de servidores ganhando perto do piso nacional. “A CNM não é contra a valorização dos servidores, mas defende um pacto federativo mais justo e se posiciona contra a imposição de novas despesas obrigatórias sem fonte de financiamento”, afirmou o presidente da entidade, Paulo Ziulkoski. No acumulado de 2003 a 2026, os reajustes de salário mínimo somam R$ 63,4 bilhões nos cofres municipais. Entre os Estados, São Paulo lidera em quantidade de pessoas impactadas em 2027 (11,6%), seguido por Minas Gerais (10,3%) e Bahia (9,2%). Juntos, os três concentram 31,1% dos 3,75 milhões de vínculos atingidos no país. Já em valores financeiros, o estudo da CNM revela que o maior impacto será entre os municípios da Bahia, com aumento de despesas da ordem de R$ 755,5 milhões. Depois da Bahia aparecem Minas Gerais (R$ 721,3 milhões) e Ceará (R$ 510,3 milhões). Em relação à Bahia, a CNM apurou que os municípios do estado possuem 320.007 servidores ativos, e o reajuste do mínimo sobre os vencimentos desses funcionários representará um impacto de R$ 747,7 milhões. Já os inativos, que são 24.736 em todo o estado, provocarão um impacto de R$ 7,7 milhões a partir do aumento. A entidade analisa que o peso do reajuste no mínimo acompanha o crescimento do quadro de pessoal nos municípios. O estudo mostra que o número de ocupações na administração municipal subiu de 6,9 milhões em 2019 para 9,8 milhões em 2025. Desse total, cerca de 2,53 milhões de vínculos ativos recebem até 1,5 salário mínimo. Somados a 1,22 milhão de inativos, são 3,75 milhões de pessoas nessa base que deve ser contemplada com o reajuste.",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Salário mínimo de R$ 970? Lula compara valor atual com cenário sem reajuste real em live com Janones",
+          "url": "https://ndmais.com.br/politica/salario-minimo-de-r-970-lula-compara-valor-atual-com-cenario-sem-reajuste-real-em-live-com-janones",
+          "dominio": "ndmais.com.br",
+          "data": "Sun, 20 Dec 2026 18:18:10 GMT",
+          "trecho": "Últimas notícias Ao comparar o cenário atual com o que considera que ocorreria sem os reajustes reais, Lula mencionou o valor de aproximadamente R$ 970. Para 2027, o salário mínimo está projetado em R$ 1.743, embora ainda dependa de oficialização por decreto presidencial. O valor representa uma diferença de R$ 773 em relação à comparação apresentada pelo presidente. [...] Quando começa a valer o novo salário mínimo? O cálculo considera a inflação acumulada pelo INPC até novembro de 2026, de 4,89%, e o crescimento de 2,5% do PIB registrado em 2025. O novo valor deverá entrar em vigor em 1º de janeiro de 2027, após a publicação do decreto presidencial que oficializa o reajuste. Para os trabalhadores que recebem mensalmente, o primeiro pagamento com o novo piso deverá ocorrer em fevereiro, referente ao salário de janeiro. Stories",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 5,
+          "titulo": "Salário mínimo de 2027 terá reajuste e muda pagamentos do INSS",
+          "url": "https://www.portaltemponovo.com.br/salario-minimo-2027-reajuste-pagamentos-inss",
+          "dominio": "portaltemponovo.com.br",
+          "data": "Mon, 21 Dec 2026 16:05:48 GMT",
+          "trecho": "O Ministério do Planejamento e Orçamento informou, na última sexta-feira (18), que o piso nacional vai passar dos atuais R$ 1.621 para R$ 1.743. Dessa forma, os trabalhadores terão um acréscimo de R$ 122 por mês, equivalente a um reajuste de 7,53%. O anúncio aconteceu após a aprovação do Orçamento de 2027 pelo Congresso Nacional, na quinta-feira (17). Agora, resta a publicação do decreto presidencial que vai oficializar o novo valor.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "Salário mínimo sobe para R$ 1.743 em 2027; veja os impactos no bolso",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOVWIxQ1p3UTJyX1BsRU5RSnV3RDluZ1AySVZ0ZE15RVluZWp5OW9PNHJYaVBfVWRpaTVTR3dIaVBneE1vM3Fia05JV29DWk5PYWVncWE0REpEUDdCWEtIangtZV80QXJFZ1JIOW41X3NxOHY3ZmxtdW5odk4yRGQ2SW5HX25iM1dFS2NiSm1yWlFQeXkwSlVENGxxZW5GMHJJSjFRMUxIbUZkZGk1dDF3RmdiRWN3Z1U0cEFpOFRXcm1uNm1zVHphVzJlMVo4QlNMUWxCSEdsQkYzQ1h4XzdPYml30gHwAUFVX3lxTE51VkVDTWVVc0pKd0c5QWk3OUR5YUtMOGRtMUZiZ1hlLW5iS2Y3S21kOTVGdUVnM05OaEpKUTFSNVBXMllZb25GSzN5di02WHFLQ29HblpXMURQbk40TTVUQlBBalJObWhPSFNIY2FJY3otbURNbWg2a2VvM2M5a1JWUklQaDExY3dCVEVrVFNMcjNVS0ZENHkxZ2liV1VPUnhnQmt0U1BtOEtkaFpYaGZVUTlNRWFtUW9Hd08zNUo4Uy1WZkgwV195THhyZzJ2dnJsNEUtLTJkaTBhaHRJMkpzSVFPOGNDQkl6M0trMURQVA?oc=5",
+          "dominio": "valorinveste.globo.com",
+          "data": "2026-12-24",
+          "trecho": "Salário mínimo sobe para R$ 1.743 em 2027; veja os impactos no bolso",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 7,
+          "titulo": "Salário mínimo de 2027 será de R$1.743; confira todos os valores desde a criação do real",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZEtBY0xmMTQtazRpMkU2NE9td1VqNi0yMjJ0X1dHb09BX196VXV1N3ZkcGtsbVNOQWFxaXpzNGZPRmd0S29DZHVwS3c1Y1Q0ek13azJ4QnhHUnhlcFV6LU5oaTJZQm5ROG9MNFRuaFhKejlMTzlfekVIM2wzZFJXRE1nOWdPSm5PMkliaV9sZENfQlNuZXd5THNKNFZJMzN2X09MWVdJb1FyQ2tHTFQ2c3ZTR2Z1WHNEOXdOUXBtZ3BDQTZCdXZYNEczZlJLY2fSAdQBQVVfeXFMTm92WHNnajhKVzdpaGVZRVhzMTAwX0s1NEk2YVptRm04ZFJ3QmR6R2xROFc4WjA3ckxFaDFwbWh6dzV1Wmg4YjFQcm1Fa1hCZzJjSGJNempqNUp5Q0tlM2FsLUdYMXJhSVBWYTkxdHA5dVV2eXZSRlpvb2JkWm5DQi1zQXRDQ2hFaUpCd1lFUndfYjBGelJncl82c2tTNVZzM0U2UHh1MUtlakF5X3VkSFI2UlEwZFMteUIySTVYalhPdUc4dHJva29nMjVic2xncUdCTzQ?oc=5",
+          "dominio": "brasilescola.uol.com.br",
+          "data": "2026-12-24",
+          "trecho": "Salário mínimo de 2027 será de R$1.743; confira todos os valores desde a criação do real",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 8,
+          "titulo": "Governo confirma aumento do salário mínimo para R$ 1.743 em 2027",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQU2gzd1p6S19yQ3EtQU9zNTdSOEFyZmRSc05yN194R0tnOVEybndZdTN6dGtIQWZ1ZDNpYldoSFlJTXBTTWtWNVpxZmhGX1BUV2J1ajR1bGg1NnNQUDZmZ09kMmpyRENURWVhOTlXN0s2bElCTHVaWExzZFc2cXVQY3NzVUw1dUQyMGYxbUE3V3ZJM3pIT2dpUW9pUlBmcVBp?oc=5",
+          "dominio": "veja.abril.com.br",
+          "data": "2026-12-24",
+          "trecho": "Governo confirma aumento do salário mínimo para R$ 1.743 em 2027",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 9,
+          "titulo": "Lula oficializa salário mínimo de R$ 1.743 para 2027; veja o reajuste",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9BVjVSNVMwQllFNzRabzZHZ29MeGNMT1ZrUi1FQy13Z1FjV09tMmwzZ0t5bHVLUGduYmtXNGVpR2tvRzQyQ1BwWkJmWGxqSXlhYk1JblM2OGVadjFUQ1g4eXFIYzltWWpsM1Z5ZFRNdw?oc=5",
+          "dominio": "istoe.com.br",
+          "data": "2026-12-24",
+          "trecho": "Lula oficializa salário mínimo de R$ 1.743 para 2027; veja o reajuste",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [
+    {
+      "manchete": "IA está tirando empregos dos jovens? Estudos reforçam preocupação",
+      "veiculo": "g1 Economia",
+      "link": "https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/24/ia-esta-tirando-empregos-dos-jovens-estudos-reforcam-preocupacao.ghtml",
+      "assunto": "Estudos reforçam preocupação sobre inteligência artificial tirando empregos de jovens",
+      "editoria": "trabalho",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "Novos estudos reforçam que a inteligência artificial está contribuindo para uma desaceleração nas contratações e afetando vagas de entrada para jovens trabalhadores em áreas expostas à tecnologia.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              3
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "ufem.com.br",
+              "Estadão"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "Pesquisadores de Stanford apontaram que o emprego de jovens em ocupações muito expostas à IA ficou 19% abaixo do esperado em comparação a áreas menos expostas.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "ufem.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O banco central da França apontou que as contratações de pessoas de 21 a 29 anos nessas ocupações estavam cerca de 28% abaixo do nível de novembro de 2022.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "ufem.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O banco central da Coreia do Sul registrou redução de 285 mil empregos ocupados por jovens entre junho de 2022 e junho de 2026 em profissões vulneráveis.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "ufem.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "Estudo do FGV Ibre divulgado em abril mostra que jovens de 18 a 29 anos em ocupações expostas à tecnologia têm 5% menos chance de conseguir emprego.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "ufem.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "Novos estudos reunidos por economistas e instituições apontam que o avanço da inteligência artificial está contribuindo para uma desaceleração nas contratações e afetando vagas de nível básico para jovens em áreas mais expostas à tecnologia.",
+        "ressalvas": "A destruição em massa de empregos prevista por alguns líderes ainda não se concretizou de forma generalizada, sendo os efeitos mais restritos a setores específicos e a vagas de entrada.",
+        "lados": "Especialistas e economistas debatem se a inteligência artificial está causando um impacto negativo duradouro no mercado de trabalho de jovens e recém-formados ou se o efeito é apenas uma transição para novas funções.",
+        "lado_a": {
+          "quem": "Economistas e pesquisadores",
+          "argumento": "A IA reduz vagas de entrada e desacelera contratações de jovens.",
+          "dado": "Estudos mostram quedas expressivas nas contratações em áreas expostas.",
+          "fontes": [
+            1,
+            3
+          ]
+        },
+        "lado_b": {
+          "quem": "Lideranças de tecnologia e economistas céticos",
+          "argumento": "A IA reduz custos, estimula a demanda e cria novas vagas.",
+          "dado": "Pesquisas indicam que a maioria dos empregos atuais não existia décadas atrás.",
+          "fontes": [
+            1
+          ]
+        },
+        "data_do_fato": "23/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado por múltiplas matérias recentes e dados consistentes de pesquisas econômicas.",
+        "ajustes": [
+          "rebaixei \"Pesquisadores de Stanford apontaram que o emprego …\" (só 1 veículo independente, sem fonte oficial)",
+          "rebaixei \"O banco central da França apontou que as contrataç…\" (só 1 veículo independente, sem fonte oficial)",
+          "rebaixei \"O banco central da Coreia do Sul registrou redução…\" (só 1 veículo independente, sem fonte oficial)",
+          "rebaixei \"Estudo do FGV Ibre divulgado em abril mostra que j…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Carreira e IA em 2027: o que os estudos mostram para jovens | UFEM",
+          "url": "https://www.ufem.com.br/blog/carreira-e-ia-em-2027-o-que-os-estudos-mostram-para-jovens",
+          "dominio": "ufem.com.br",
+          "data": "Wed, 23 Dec 2026 09:21:47 GMT",
+          "trecho": "Carreira e IA em 2027: o que os estudos mostram para jovens Carreira e IA em 2027: o que os estudos mostram para jovens O risco para jovens em início de carreira é real nas áreas mais expostas à inteligência artificial, segundo estudos reunidos em reportagem da Forbes. Isso não quer dizer o fim dos empregos: as empresas estão abrindo menos vagas de entrada e procurando gente com habilidades mais especializadas em IA. [...] O que a notícia mostra sobre jovens e inteligência artificial Há também o outro lado. A reportagem lembra que a destruição em massa de empregos prevista por alguns líderes de tecnologia ainda não se concretizou. Muitos economistas esperam que a IA reduza custos, estimule a demanda e crie novas vagas, como ocorreu em outras revoluções tecnológicas. Um estudo de 2024 liderado por David Autor, do MIT, mostra que cerca de 60% dos empregos existentes nos Estados Unidos em 2",
+          "completo": "Carreira e IA em 2027: o que os estudos mostram para jovens Carreira e IA em 2027: o que os estudos mostram para jovens O risco para jovens em início de carreira é real nas áreas mais expostas à inteligência artificial, segundo estudos reunidos em reportagem da Forbes. Isso não quer dizer o fim dos empregos: as empresas estão abrindo menos vagas de entrada e procurando gente com habilidades mais especializadas em IA. Para quem está começando ou pensa em mudar de área em 2027, a pergunta útil é: que competências ainda fazem diferença quando a tecnologia assume tarefas básicas? Veja o que os números dizem e como se preparar. O que a notícia mostra sobre jovens e inteligência artificial Fonte: Forbes Carreira, reportagem \"Jovens Temem Perder Empregos para a IA. Estudos Indicam Que o Risco É Real\", disponível neste link. A reportagem parte da Índia, onde por três décadas um emprego em tecnologia da informação foi caminho para uma vida melhor. Hoje, parte das vagas de entrada vem sendo ocupada por IA. Sete representantes de instituições de ensino, em seis universidades indianas, relataram queda forte na contratação de alunos por empresas de TI: de 10% a 20% em Chennai, Pune e Jaipur e até 50% em Bhopal. O fenômeno não é só indiano. Os principais dados citados são estes: - Estados Unidos: pesquisadores de Stanford compararam o período entre novembro de 2022 e junho de 2026. O emprego de jovens em ocupações muito expostas à IA, como contabilidade e desenvolvimento de software, ficou 19% abaixo do que seria se acompanhasse áreas menos expostas, como construção civil e cabeleireiro. - França: o banco central apontou que as contratações de pessoas de 21 a 29 anos nessas ocupações estavam cerca de 28% abaixo do nível de novembro de 2022. - Coreia do Sul: o banco central registrou a redução de 285 mil empregos ocupados por jovens entre junho de 2022 e junho de 2026, com quase toda a queda em profissões consideradas mais vulneráveis à substituição pela tecnologia. - Brasil: um estudo do FGV Ibre, divulgado em abril, mostra que jovens de 18 a 29 anos em ocupações mais expostas à tecnologia têm 5% menos chance de conseguir emprego e renda quase 7% menor que a média das outras áreas. Há também o outro lado. A reportagem lembra que a destruição em massa de empregos prevista por alguns líderes de tecnologia ainda não se concretizou. Muitos economistas esperam que a IA reduza custos, estimule a demanda e crie novas vagas, como ocorreu em outras revoluções tecnológicas. Um estudo de 2024 liderado por David Autor, do MIT, mostra que cerca de 60% dos empregos existentes nos Estados Unidos em 2018 não existiam em 1940. Já outros especialistas, como Bill Gates, acreditam que desta vez o padrão pode ser diferente. O que isso significa para quem é ou quer ser profissional na era da IA O recado central não é abandonar uma carreira, e sim entender que o perfil buscado mudou. Lav Kumar, responsável pela inserção profissional dos alunos da Universidade de Chandigarh, resume: a era das contratações em massa está chegando ao fim, e as empresas procuram menos profissionais, porém com habilidades mais especializadas em IA. Na prática, isso tem alguns efeitos para quem planeja a carreira: - Tarefas básicas e repetitivas são as mais expostas. É justamente o tipo de trabalho que costumava servir de porta de entrada. - Só o diploma pesa menos. Saber usar a IA com critério, revisar resultados e aplicá-la ao contexto da própria área passa a ser diferencial. - Quem já atua também precisa se atualizar. A pressão não é exclusiva de recém-formados: toda função que usa tecnologia tende a mudar. - Áreas menos expostas seguem importantes. O estudo de Stanford usa construção civil e cabeleireiro como exemplos de ocupações menos suscetíveis. O mercado ainda está em transformação, e ninguém consegue garantir quais profissões surgirão. Por isso, a estratégia mais segura é combinar conhecimento da sua área com fluência em tecnologia e aprendizado contínuo. Como se qualificar: pós-graduação em Inteligência Artificial e Tecnologias Educacionais Quem quer ganhar familiaridade com IA pode buscar formação específica. A UFEM Educacional oferece a pós-graduação em Inteligência Artificial e Tecnologias Educacionais , com duração de 4 a 6 meses e 100% EAD, o que permite estudar sem deixar a rotina de trabalho de lado. É uma opção para quem atua com educação ou ensino e quer entender melhor como a tecnologia se conecta a essa área. Conheça o curso na página oficial: Inteligência Artificial e Tecnologias Educacionais. Se preferir tirar dúvidas antes, fale com a equipe pelo WhatsApp da UFEM. Além de um curso, vale montar uma rotina de atualização: testar ferramentas de IA nas tarefas do dia a dia, acompanhar o que muda na sua área e registrar o que você aprende. Perguntas frequentes A inteligência artificial vai acabar com os empregos dos jovens? A reportagem indica que a destruição em massa de empregos prevista por alguns líderes de tecnologia ainda não aconteceu. Poré",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "De Ormuz à inteligência artificial: os choques que marcaram a economia em 2026",
+          "url": "https://www.terra.com.br/economia/de-ormuz-a-inteligencia-artificial-os-choques-que-marcaram-a-economia-em-2026,3cbe125bcc0b35f313b8c77db0294c581b10p5ti.html",
+          "dominio": "terra.com.br",
+          "data": "Wed, 23 Dec 2026 16:53:29 GMT",
+          "trecho": "De Ormuz à inteligência artificial: os choques que marcaram a economia em 2026 IA e o trabalho em transformação Num cenário de conflitos, a economia mundial esteve em marcha lenta em 2026, ameaçando diretamente o mercado de trabalho. Enquanto isso, a profunda transformação gerada pela inteligência artificial já produz efeitos bem diretos nos empregos. Em abril, um estudo da Fundação Getulio Vargas mostrou que jovens de 18 a 29 anos empregados em setores mais expostos à automação tinham quase 5% menos chances de conseguir trabalho do que antes da chegada da IA.",
+          "completo": "De Ormuz à inteligência artificial: os choques que marcaram a economia em 2026 2026 foi um ano em que a economia global enfrentou novos choques a todo momento. Guerras e tensões no Oriente Médio empurraram os preços da energia para cima, as tarifas americanas remodelaram rotas comerciais, e a inteligência artificial deixou de ser uma promessa distante e acelerou a pressão sobre empregos. O Brasil foi, ao mesmo tempo, um país cortejado - por seu petróleo, seus minerais e alimentos - e que precisou diversificar seus parceiros, reduzir dependências e passar a levar a sério seu problema fiscal. Resumo Em 2026, o bloqueio do Estreito de Ormuz elevou o petróleo ao topo das exportações do Brasil, gerou temores inflacionários e acelerou o uso de carros elétricos na Europa. Tarifas dos EUA forçaram o país a buscar novos parceiros, impulsionando a entrada em vigor do acordo Mercosul-União Europeia. Paralelamente, o avanço da inteligência artificial começou a restringir vagas de entrada para jovens, enquanto debates sobre a regressividade tributária e a desigualdade na América Latina ganharam força. O ano começou com uma polêmica quase absurda, mas que refletia as disputas geopolíticas do nosso tempo: quanto custaria para os Estados Unidos comprar a Groenlândia? O presidente Donald Trump fazia uma nova investida sobre a ilha dinamarquesa, interessado em suas reservas minerais e em sua posição estratégica no Ártico. Mas, ao longo de 2026, o foco da atenção mundial se deslocou para outro ponto muito mais sensível: o Estreito de Ormuz. Em março, após a escalada de ataques americanos e israelenses contra o Irã, o regime iraniano anunciou o fechamento do corredor por onde costumavam passar cerca de 20 milhões de barris de petróleo por dia, ou um quinto do comércio mundial). O conflito colocou o Brasil em uma posição incomum: o país, que produz perto de 3,5 milhões de barris de petróleo por dia, passou a ser visto como uma alternativa de suprimento. O petróleo assumiu a liderança da pauta exportadora brasileira em 2026, à frente da soja. Mas o conflito também reacendeu o temor de inflação, recessão e escassez. \"Haverá pressão, sem dúvida, porque o petróleo é essencial para diversas indústrias. Ele é amplamente utilizado em toda a cadeia produtiva\", antecipava à RFI Roberto Ardenghy, presidente do Instituto Brasileiro de Petróleo. \"Fertilizantes como ureia e amônia, nitrogênio, dependem do gás natural, e o Brasil é grande importador desses insumos. Isso terá muitos reflexos por aqui também.\" Crise energética impulsiona carros elétricos Na Europa, a crise dos combustíveis provocada pela guerra no Oriente Médio impulsionou as vendas de carros elétricos. Na França, com a gasolina passando de € 2 por litro, a comercialização de veículos elétricos novos e usados cresceu quase 50% só no primeiro semestre do ano. \"Estamos em um crescimento contínuo há vários anos, mas, desde o começo deste ano, o aumento é muito mais acentuado, devido aos problemas com combustíveis. Como os carros elétricos praticamente não necessitam de manutenção, eles podem ser de três a cinco vezes mais econômicos\", relatou Alexandre Pires, gerente da concessionária JPA Autos, em Paris. A crise energética mostrou, mais uma vez, que a transição para fontes menos poluentes é mais do que uma preocupação ambiental: é também uma questão de segurança econômica. Tarifas e novos mercados Na área de comércio exterior, desde a volta de Donald Trump à Casa Branca, as tarifas americanas reduziram a fatia das exportações brasileiras para os Estados Unidos ao menor patamar em 200 anos. Setores como café solúvel, aço, alumínio e cobre sentiram o impacto. \"Os Estados Unidos eram um grande comprador há muitas décadas, então você não consegue diversificar imediatamente. Para os calçados, por exemplo, os EUA não são um grande destino para o setor como um todo, mas algumas empresas em particular dependiam quase totalmente do mercado americano\", observou Welber Barral, especialista em comércio internacional. O tarifaço também acelerou uma busca por novos mercados: acordos com a União Europeia e Singapura; negociações com o Japão; e conversas avançadas com Índia, Emirados Árabes Unidos, Canadá, Vietnã e Indonésia. O problema é que uma parte importante dessa diversificação também vai na direção da China, que já absorve quase um terço das exportações brasileiras. \"Diversificar é um pouco mais complexo do que se fala. O que preocupa nas trocas comerciais com a China é que, quando você analisa essa pauta, quase 90% está concentrado em quatro produtos: carnes, minério, soja e petróleo\", salientou Carlos Frederico Coelho, professor de comércio internacional da PUC-Rio. Acordo Mercosul - União Europeia A resposta a esse desafio veio, em parte, pelo acordo Mercosul-União Europeia, que em maio finalmente entrou em vigor depois de 25 anos de negociações. O efeito foi imediato: entre maio e setembro, as exportações brasileiras para o bloco europeu somaram US$ 27,2 bilhões, alta de 30,6% ante o",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "A inteligência artificial está afetando o mercado de trabalho? Mais evidências apontam que sim - Estadão",
+          "url": "https://www.estadao.com.br/economia/inteligencia-artificial-mercado-de-trabalho-evidencias",
+          "dominio": "estadao.com.br",
+          "data": "Tue, 22 Dec 2026 17:03:38 GMT",
+          "trecho": "Um estudo realizado por economistas do Departamento do Censo em setembro constatou que os graduados universitários que se formaram nas áreas mais expostas à IA — incluindo estatística, finanças e, principalmente, ciência da computação — estão tendo mais dificuldade para encontrar emprego e ganhando menos dinheiro desde o lançamento do ChatGPT em 2022. [...] Outro estudo realizado por economistas do Banco da Reserva Federal de Cleveland no mês passado constatou que o desemprego aumentou entre os trabalhadores em ocupações expostas à IA, em comparação com aqueles em outros empregos, sendo os trabalhadores mais jovens os mais afetados. [...] Leia também Pesquisas econômicas têm demonstrado consistentemente que se formar em um mercado de trabalho fraco reduz os rendimentos dos trabalhadores, mesmo anos depois. O estudo do Departamento do Censo constatou que jovens com diplomas em áreas mais ",
+          "completo": "'Inteligência artificial vai mudar a economia, mas adaptação pode levar a perda de empregos' Presidente do Conselho da Suzano compara a chegada da IA à invenção do automóvel, que tornou-se progressivamente mais seguro ao longo do tempo. Crédito: Edição: Júlia Pereira Gerando resumo Economistas há muito questionam as afirmações de que a inteligência artificial está perturbando o mercado de trabalho . Não mais. Nos últimos meses, uma onda de novas evidências convenceu até mesmo muitos economistas antes céticos de que a IA está levando a uma desaceleração nas contratações em algumas áreas, particularmente para trabalhadores iniciantes, e que a tecnologia está contribuindo para as elevadas taxas de desemprego entre recém-formados. Um estudo realizado por economistas do Departamento do Censo em setembro constatou que os graduados universitários que se formaram nas áreas mais expostas à IA — incluindo estatística, finanças e, principalmente, ciência da computação — estão tendo mais dificuldade para encontrar emprego e ganhando menos dinheiro desde o lançamento do ChatGPT em 2022. Outro estudo realizado por economistas do Banco da Reserva Federal de Cleveland no mês passado constatou que o desemprego aumentou entre os trabalhadores em ocupações expostas à IA, em comparação com aqueles em outros empregos, sendo os trabalhadores mais jovens os mais afetados. Um relatório do Burning Glass Institute, uma organização de pesquisa de mercado de trabalho, divulgado no mês passado, constatou que as empresas estão cada vez mais buscando pessoas com mais experiência para preencher vagas administrativas e que as oportunidades para iniciantes estão diminuindo. Leia também - The Economist: Se a IA tomar todos os empregos, o que as pessoas farão o dia todo? - The Economist: Apesar do sucesso na alta tecnologia, a economia da China terá dificuldades em 2027 Dados do Laboratório de Economia Digital da Universidade de Stanford, uma das primeiras fontes a detectar um efeito sobre os empregos, mostraram uma crescente disparidade de emprego entre trabalhadores iniciantes em ocupações mais e menos expostas à IA. Individualmente, nenhum dos estudos forneceu evidências definitivas de que a IA esteja eliminando empregos, dizem os economistas. Mas, em conjunto, eles retratam um mercado de trabalho que começa a ser afetado por uma onda que provavelmente se intensificará à medida que mais empresas integrarem a tecnologia de forma mais profunda em suas operações. “Eu era bastante cético em relação ao papel que a IA estava desempenhando”, disse Luke Pardue, diretor de políticas do Grupo de Estratégia Econômica do Aspen Institute. Mas isso mudou à medida que mais dados se tornaram disponíveis, afirmou. “Acho que podemos direcionar a conversa para o quanto a IA está tendo um impacto, em vez de questionar se a IA está ou não tendo um impacto”, concluiu. A maioria dos estudos ainda constata que os efeitos são relativamente modestos e restritos aos setores, como tecnologia e finanças, que demonstraram maior entusiasmo na adoção de ferramentas de IA. E, apesar de alguns anúncios de demissões em massa de grande repercussão, economistas afirmam haver poucas evidências de que a IA esteja causando perdas generalizadas de empregos. Em vez disso, o efeito parece se manifestar na desaceleração das contratações para programadores, agentes de atendimento ao cliente, contadores e outras funções que podem ser desempenhadas com eficiência por sistemas automatizados. Para quem está começando a carreira, no entanto, uma desaceleração nas contratações pode ter consequências duradouras. Pesquisas econômicas têm demonstrado consistentemente que se formar em um mercado de trabalho fraco reduz os rendimentos dos trabalhadores, mesmo anos depois. O estudo do Departamento do Censo constatou que jovens com diplomas em áreas mais expostas à IA sofreram uma queda nos rendimentos “de magnitude comparável às perdas salariais associadas à formação em meio a uma grande recessão”. Evidências mais fortes Os sinais sutis dos dados econômicos podem parecer surpreendentes, considerando as histórias que circularam no mundo corporativo americano nos últimos anos. A Salesforce , gigante do software empresarial, afirmou este ano que congelou em grande parte as contratações para engenheiros e muitas outras funções. A Shopify, plataforma de e-commerce, declarou no ano passado que estava exigindo que os gerentes demonstrassem a necessidade de novas posições, em vez de deixar a inteligência artificial fazer o trabalho. Em pesquisas de mercado, escritórios de advocacia, contabilidade e consultoria relatam a redução de seus processos seletivos. Líderes da indústria de tecnologia preveem que o pior ainda está por vir. Dario Amodei , CEO da Anthropic , uma das maiores empresas de IA, alertou no ano passado que a tecnologia poderia eliminar metade dos empregos de nível básico em apenas alguns anos. Já há evidências de que a IA está afetando o mercado de trabalho Muitos economistas concordaram q",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "IA e emprego: o que dizem 6 pesquisas recentes",
+          "url": "https://www.uol.com.br/tilt/colunas/iagora/2026/12/20/metade-das-pequenas-empresas-diz-que-trocou-gente-por-ia-veja-6-pesquisas.htm",
+          "dominio": "uol.com.br",
+          "data": "Sun, 20 Dec 2026 08:30:00 GMT",
+          "trecho": "Metade das pequenas empresas diz que trocou gente por IA; veja 6 pesquisas Talk/Inovabra: 86% levam IA pessoal para o trabalho IAgora? \\O alerta é para as empresas: quase 9 em cada 10 levam a IA pessoal para o trabalho, muitas vezes sem o chefe saber, e com ela dados de clientes e documentos sigilosos. UKG: 58% dos jovens da linha de frente pensam em sair por causa da IA \\A UKG, em parceria com a Workplace Intelligence, ouviu 7.400 trabalhadores da linha de frente, como profissionais de saúde, varejo, hotelaria e serviços técnicos, e 1.770 executivos. [...] \\58% dos trabalhadores da geração Z na linha de frente dizem planejar pedir demissão por causa da forma como a empresa adota IA. \\86% deles dizem que a empresa usa IA \"do jeito errado\", e 73% afirmam que a tecnologia complica o trabalho. Entre os executivos, 91% dizem que a IA facilita a vida desses funcionários. \\Ao mesmo tempo, 79% ",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 2
+    }
+  ],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "O salário mínimo será mil setecentos e quarenta e três reais. O valor é adequado?",
+    "gancho_tela": "Salário mínimo de R$ 1.743 é *adequado*?",
+    "pergunta_curta": "Salário mínimo de R$ 1.743 é bom?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O governo definiu o piso nacional para dois mil e vinte e sete. O cálculo usa inflação e o produto interno bruto.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Ministério do Planejamento e Orçamento",
+        "marcos": [
+          {
+            "data": "23/12",
+            "texto": "Anúncio do governo",
+            "quando": "definiu"
+          },
+          {
+            "data": "01/01",
+            "texto": "Início da vigência",
+            "quando": "dois"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende o reajuste diz que a medida valoriza o piso nacional seguindo regras oficiais.",
+        "tela": "Valorização seguindo regras de inflação e PIB",
+        "destaque": "R$ 1.743",
+        "rotulo_valor": "Novo salário mínimo nacional",
+        "quando_valor": "mil",
+        "fonte_tela": "Governo federal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que o aumento impõe novas despesas obrigatórias sem fonte de financiamento.",
+        "tela": "Despesas sem nova fonte de recursos",
+        "destaque": "R$ 6,39 bi",
+        "rotulo_valor": "Impacto financeiro nas prefeituras",
+        "quando_valor": "seis",
+        "fonte_tela": "CNM"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. O salário está bom? Comenta sim ou não.",
+    "fechamento_tela": "Salário mínimo de R$ 1.743 é bom?",
+    "serie": "Debate do dia",
+    "titulo": "Salário mínimo em 2027 de R$ 1.743 é adequado? | E Você?",
+    "descricao": "O governo anunciou o novo salário mínimo para 2027, gerando debate sobre o impacto nas contas públicas e a valorização do trabalhador.",
+    "pergunta": "O valor do salário mínimo para 2027 está adequado? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "salariominimo",
+      "economia",
+      "governo"
+    ]
+  },
+  "duracao_estimada": 50,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-24T23:50:11.996Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-24T23:53:01.473Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-24T23:53:06.493Z",
+      "acao": "revisor: aprovar depois de 1 correção(ões)"
+    },
+    {
+      "ts": "2026-12-24T23:53:08.696Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-24T23:53:08.696Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 1,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 1,
+    "passos": [
+      "ajustar (4 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-24T23:53:06.493Z"
+  },
+  "versao": 2,
+  "telegram_msg": 339,
+  "mensagens": [
+    338,
+    339
+  ],
+  "aprovada_em": "2026-12-24T23:53:08.696Z",
+  "producao_pedida": "2026-12-24T23:53:08.696Z"
+}
