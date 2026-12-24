@@ -184,7 +184,7 @@ function fotos(t){
     const op=k===0?easeOut((t+.35)/.35):(t<f.inicio?0:easeOut((t-f.inicio)/.3)); im.style.opacity=op;
     const p=clamp((t-f.inicio)/Math.max(.5,f.fim-f.inicio+.3)); const s=k%2?1.13-.1*p:1.03+.1*p;
     im.style.transform='scale('+s.toFixed(4)+')'; if(t>=f.inicio) atual=k; });
-  const cr=$('#cred'); if(cr&&C.fotos[atual]) cr.textContent=C.fotos[atual].ia?'Imagem gerada por IA':(C.fotos[atual].video?'Vídeo ilustrativo':C.fotos[atual].seq?'Arte sobre foto':'Imagem ilustrativa')+(C.fotos[atual].credito?' · '+C.fotos[atual].credito:'');
+  const cr=$('#cred'); if(cr&&C.fotos[atual]) cr.textContent=C.fotos[atual].ia?'Imagem gerada por IA':(C.fotos[atual].video?'Vídeo ilustrativo':C.fotos[atual].seq&&!C.fotos[atual].seq.cena?'Arte sobre foto':'Imagem ilustrativa')+(C.fotos[atual].credito?' · '+C.fotos[atual].credito:'');
 }
 // vídeo de fundo: a cada quadro vai para o instante certo (em loop) e espera a imagem chegar
 function videos(t){
@@ -256,7 +256,7 @@ function htmlAnimado(cena) {
   h += `<div class="legenda" id="leg"${tipo === 'fechamento' ? ' style="top:1420px"' : ''}><div id="legt"></div></div>`;
   const dados = { tipo, duracao: cena.duracao, destaque: d.destaque || '',
     legendas: (cena.legendas || []).map(l => ({ inicio: l.inicio, fim: l.fim, palavras: l.palavras.map(w => [w.p, w.inicio, w.fim]) })),
-    fotos: (cena.fotos || []).map(f => ({ seq: f.quadros ? { quadros: f.quadros.map(arq), laco: f.laco, fps: f.quadros_fps, inicio: require('./estilos').inicioDaSequencia(tipo, f, f.inicio) } : null, inicio: f.inicio, fim: f.fim, credito: f.credito || '', ia: !!f.ia, video: !!f.video })) };
+    fotos: (cena.fotos || []).map(f => ({ seq: f.quadros ? { quadros: f.quadros.map(arq), laco: f.laco, fps: f.quadros_fps, cena: !!f.inteira, inicio: require('./estilos').inicioDaSequencia(tipo, f, f.inicio) } : null, inicio: f.inicio, fim: f.fim, credito: f.credito || '', ia: !!f.ia, video: !!f.video })) };
   const { contagem } = require('./animacao');
   return h + '<script>window.C=' + JSON.stringify(dados).replace(/</g, '\\u003c') + ';' + require('./estilos').SCRIPT_SEQUENCIA + SCRIPT_ANIM(contagem.toString()) + '</script></body></html>';
 }
