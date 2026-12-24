@@ -1,0 +1,200 @@
+{
+  "id": "E261224-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Quem está errado na briga do carro emprestado?",
+  "template": "quem_esta_errado",
+  "criada_em": "2026-12-24T03:40:59.146Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-24T03:40:59.146Z",
+  "producao_pedida": "2026-12-24T03:40:59.146Z",
+  "edicao": {
+    "nome": "reserva",
+    "texto": "reserva",
+    "publicar_em": null
+  },
+  "reserva": true,
+  "vence_em": "2027-02-07T03:40:59.146Z",
+  "roteiro": {
+    "titulo": "Quem está errado na briga do carro emprestado?",
+    "capa": "CARRO ARRANHADO",
+    "elenco": [
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "pai",
+        "nome": "Beto"
+      },
+      {
+        "personagem": "julia",
+        "nome": "Júlia"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "fala",
+        "texto": "Beto, você me devolve o meu carro no fundo da reserva e ainda com esse risco enorme na porta?",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Beto, você me devolve o meu carro no fundo da reserva e ainda com esse risco enorme na porta?",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Que arranhão, Marcos? Isso já estava aí faz tempo! E a gasolina já estava quase no fim quando peguei.",
+        "quem": "pai",
+        "cenario": "cozinha",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Mentira pura! Eu deixei meio tanque no sábado de tarde e a pintura da lataria estava novinha!",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Gente, para com essa briga! O Beto só pegou o carro emprestado para me fazer um favor de urgência.",
+        "quem": "julia",
+        "cenario": "cozinha",
+        "presentes": [
+          "julia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Exatamente! Rodei a cidade inteira atrás do remédio da sua mãe e salvei o dia de todo mundo!",
+        "quem": "pai",
+        "cenario": "cozinha",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Ajudar é muito bom, mas custava colocar vinte reais de combustível? Eu quase fiquei a pé na avenida!",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Beto usou o carro a pedido da irmã.",
+        "cenario": "cozinha",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Marcos, meu irmão ajudou bastante. E sobre o risco na lataria... você nem sabe se foi ele mesmo.",
+        "quem": "julia",
+        "cenario": "cozinha",
+        "presentes": [
+          "julia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Só que tinha um detalhe...",
+        "cenario": "cozinha",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Na verdade, amor... eu raspei a porta na mureta da garagem na sexta-feira e esqueci de te contar.",
+        "quem": "julia",
+        "cenario": "cozinha",
+        "presentes": [
+          "julia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Viu só? Mas eu admito que rodei muito, gastei a gasolina toda e esqueci de abastecer no posto.",
+        "quem": "pai",
+        "cenario": "cozinha",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Quem está errado? Comenta, e não vale mentir.",
+        "cenario": "cozinha",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "Quem está errado? Comenta, e não vale mentir.",
+      "opcoes": [
+        "Marcos",
+        "Beto",
+        "Júlia"
+      ]
+    },
+    "descricao": "Beto pegou o carro de Marcos emprestado e devolveu sem gasolina e arranhado. De quem é a culpa dessa confusão?",
+    "hashtags": [
+      "evoce",
+      "debates",
+      "familia",
+      "carros",
+      "historias"
+    ],
+    "capa_caixa": "QUEM TÁ ERRADO?",
+    "template": "quem_esta_errado",
+    "gancho_fala": "Beto, você me devolve o meu carro no fundo da reserva e ainda com esse risco enorme na porta?",
+    "duracao_estimada": 78
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-24T03:40:59.146Z",
+      "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    }
+  ]
+}
