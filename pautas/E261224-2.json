@@ -1,0 +1,108 @@
+{
+  "id": "E261224-2",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Dirigir de chinelo de dedo dá multa de trânsito ou pode?",
+  "template": "sou_obrigado",
+  "criada_em": "2026-12-24T19:12:05.413Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-24T19:12:05.413Z",
+  "producao_pedida": "2026-12-24T19:12:05.413Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-25T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-25T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Dirigir de chinelo de dedo dá multa de trânsito ou pode?",
+    "capa": "DIRIGIR DE CHINELO",
+    "elenco": [],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Você decide dar um pulo rápido no mercado e vai dirigindo de chinelo de dedo. Mas será que isso dá multa?",
+        "cenario": "pista",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "No meio do caminho, você avista uma blitz de trânsito logo na frente e o coração dispara.",
+        "cenario": "pista",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você pensa em tirar o chinelo rapidinho e guiar descalço, mas fica em dúvida se isso é permitido.",
+        "cenario": "pista",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Muita gente acha que o agente nem repara no seu pé e que dirigir de chinelo é bobagem.",
+        "cenario": "pista",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Já outros garantem que o calçado pode enroscar no pedal, causar acidente e dar infração.",
+        "cenario": "pista",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Afinal, o motorista é proibido de dirigir de chinelo ou tá liberado?",
+        "cenario": "pista",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E você, dirige de chinelo ou prefere ir descalço? Comenta.",
+      "opcoes": [
+        "DIRIJO DE CHINELO",
+        "PREFIRO DESCALÇO"
+      ]
+    },
+    "descricao": "Descubra o que o Código de Trânsito Brasileiro diz sobre dirigir de chinelo de dedo ou descalço.",
+    "hashtags": [
+      "transito",
+      "multa",
+      "chinelo",
+      "carros"
+    ],
+    "lei": {
+      "codigo": "CTB",
+      "artigo": "Art. 252, IV",
+      "resumo": "Proibido calçado que não se firme nos pés",
+      "pena": "Infração média: R$ 130,16 e 4 pontos",
+      "texto": "Pelo Código de Trânsito Brasileiro, no artigo 252, inciso quatro, é proibido dirigir usando calçado que não se firme nos pés ou comprometa os pedais, como chinelo de dedo. A punição é infração média, com multa de cento e trinta reais e quatro pontos na carteira. Já dirigir descalço é permitido.",
+      "busca": "CTB artigo 252 IV dirigir de chinelo calçado que não se firme nos pés",
+      "fonte": "jovempan.com.br",
+      "url": "https://jovempan.com.br/noticias/brasil/entenda-se-pode-dirigir-de-chinelo-e-sem-camisa-no-verao-e-evite-multas.html"
+    },
+    "capa_caixa": "DÁ MULTA OU PODE?",
+    "template": "sou_obrigado",
+    "gancho_fala": "Você decide dar um pulo rápido no mercado e vai dirigindo de chinelo de dedo. Mas será que isso dá multa?",
+    "duracao_estimada": 57
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-24T19:12:05.413Z",
+      "acao": "história escrita pela IA (sou_obrigado) e aprovada pelo editor"
+    }
+  ]
+}
