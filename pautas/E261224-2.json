@@ -5,7 +5,7 @@
   "tema": "Dirigir de chinelo de dedo dá multa de trânsito ou pode?",
   "template": "sou_obrigado",
   "criada_em": "2026-12-24T19:12:05.413Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-24T19:12:05.413Z",
   "producao_pedida": "2026-12-24T19:12:05.413Z",
   "edicao": {
@@ -103,6 +103,41 @@
     {
       "ts": "2026-12-24T19:12:05.413Z",
       "acao": "história escrita pela IA (sou_obrigado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-24T19:17:09.377Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-24T19:17:09.380Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-24T19:17:09.382Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "video": {
+    "produzido_em": "2026-12-24T19:17:09.377Z",
+    "duracao": 83.1,
+    "tamanho_mb": 5.1,
+    "file_id": "BAACAgEAAxkDAAIBTWstb7T6GBhQ-_95C1IYlPfaY7gfAAKbCAACto1xRS-N_-itD5HkPQQ",
+    "telegram_msg": 333,
+    "prompts": [],
+    "minutos_producao": 1.2,
+    "voz": "Gemini (gemini-3.8-flash-tts, 1 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [
+      "imagem parada por 12,8 s (a partir de 49,0 s)",
+      "imagem parada por 15,8 s (a partir de 62,2 s)",
+      "volume em -15,2 LUFS (o certo é -14)"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-24T19:17:09.380Z"
+  },
+  "mensagens": [
+    333
+  ],
+  "revisor_agendar": "2026-12-24T19:17:09.382Z"
 }
