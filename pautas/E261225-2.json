@@ -1,0 +1,150 @@
+{
+  "id": "E261225-2",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "E se não devolver o pote da vizinha custasse um bolo?",
+  "template": "na_minha_cidade",
+  "criada_em": "2026-12-25T18:57:06.312Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-25T18:57:06.312Z",
+  "producao_pedida": "2026-12-25T18:57:06.312Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-26T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-26T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "E se não devolver o pote da vizinha custasse um bolo?",
+    "capa": "O POTE DA VIZINHA",
+    "elenco": [
+      {
+        "personagem": "biel",
+        "nome": "Biel"
+      },
+      {
+        "personagem": "cida",
+        "nome": "Dona Cida"
+      },
+      {
+        "personagem": "lu",
+        "nome": "Mãe"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Esqueceu de devolver o pote? Na minha cidade, quem não devolve o pote da vizinha em três dias paga multa em bolo.",
+        "cenario": "rua",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Esqueceu de devolver o pote? Na minha cidade, quem não devolve o pote da vizinha em três dias paga multa em bolo.",
+        "cenario": "rua",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Dona Cida é a maior defensora dessa regra. Ela vive fiscalizando a devolução dos potes do bairro todo.",
+        "cenario": "rua",
+        "presentes": [
+          "biel",
+          "cida"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Só que na semana passada, minha mãe levou um assado num pote de vidro bonito pra dona Cida.",
+        "cenario": "cozinha",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Passou uma semana inteira e nada do pote voltar. Minha mãe resolveu ir bater na porta dela pra cobrar.",
+        "cenario": "rua",
+        "presentes": [
+          "lu",
+          "cida"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Dona Cida percebeu que tinha esquecido o pote no armário dela e teve que assar um bolo de chocolate caprichado pra gente!",
+        "cenario": "cozinha",
+        "presentes": [
+          "cida"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Ela reclamou bastante e disse que agora só vai emprestar comida em pote descartável pra não ter prejuízo.",
+        "cenario": "sala",
+        "presentes": [
+          "biel",
+          "lu",
+          "cida"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Aqui no mundo de verdade, segundo o Código Civil, quem pega algo emprestado tem a obrigação de devolver no prazo combinado.",
+        "cenario": "sala",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, isso é justo? Quem não devolve o pote merece pagar bolo, ou pote de vizinha não tem prazo? Comenta aí.",
+      "opcoes": [
+        "MERECE PAGAR BOLO",
+        "SEM PRAZO DE VOLTA"
+      ]
+    },
+    "descricao": "Na cidade do Biel, esquecer de devolver o pote da vizinha gera uma punição bem doce. Veja o que aconteceu!",
+    "hashtags": [
+      "potedevizinha",
+      "vizinhos",
+      "cotidiano",
+      "humor",
+      "debate"
+    ],
+    "capa_caixa": "PAGA BOLO OU NÃO?",
+    "template": "na_minha_cidade",
+    "gancho_fala": "Esqueceu de devolver o pote? Na minha cidade, quem não devolve o pote da vizinha em três dias paga multa em bolo.",
+    "duracao_estimada": 71
+  },
+  "noticias": [],
+  "alertas": [
+    "fato real não confirmado (\"Aqui no mundo de verdade, segundo o Código Civil, quem pega algo emprestado tem \"): saiu do vídeo"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-25T18:57:06.312Z",
+      "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    }
+  ]
+}
