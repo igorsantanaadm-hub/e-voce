@@ -1,0 +1,350 @@
+{
+  "id": "E261225-3",
+  "criada_em": "2026-12-25T23:31:23.531Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-26T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-26T23:31:23.531Z",
+  "tema": "Proposta de retirada gradual de notas de maior valor",
+  "noticias": [
+    {
+      "manchete": "Projeto propõe retirada gradual das notas de R$ 50, R$ 100 e R$ 200",
+      "veiculo": "Somos Notícia",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9uVXR4ZTlDZVdmNjRBV3RmdjgzSWhfV3pFR2oyaERfZW1RUTB3ektldjA2eHpSZ2syV3gwYjNTc2ZZSjBzWERhU3B3eHhCWkp0UGFfUnVkb0ZKUW1UcVVwenNZczZXN2V4aUpqRmRhTUR5am1QRnk0?oc=5",
+      "assunto": "Proposta de retirada gradual de notas de maior valor",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O deputado federal Paulo Teixeira protocolou um projeto de lei na Câmara que prevê a retirada gradual das cédulas de R$ 50, R$ 100 e R$ 200.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9
+            ],
+            "independentes": 8,
+            "oficial": false,
+            "veiculos": [
+              "viacertanatal.com.br",
+              "gazetadoparana.com.br",
+              "bahiaeconomica.com.br",
+              "UOL",
+              "O Globo",
+              "band.com.br",
+              "Poder360",
+              "claudiodantas.com.br"
+            ],
+            "reconhecidos": 4
+          },
+          {
+            "texto": "O projeto tem como objetivo combater a sonegação fiscal, a corrupção, a lavagem de dinheiro e o financiamento do crime organizado.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              4
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "viacertanatal.com.br",
+              "gazetadoparana.com.br",
+              "UOL"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "As três cédulas somam R$ 364,2 bilhões, o equivalente a 93% do papel-moeda em circulação no país, segundo dados do Banco Central citados na proposta.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1,
+              2,
+              3
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "viacertanatal.com.br",
+              "gazetadoparana.com.br",
+              "bahiaeconomica.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O projeto estabelece um cronograma com três etapas de transição que dura cerca de três anos até o fim da validade das notas no comércio.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              3,
+              4
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "viacertanatal.com.br",
+              "bahiaeconomica.com.br",
+              "UOL"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "Segundo o deputado federal Paulo Teixeira (PT-SP), foi protocolado na Câmara dos Deputados um projeto de lei que prevê a retirada gradual de circulação das cédulas de R$ 50, R$ 100 e R$ 200.",
+        "ressalvas": "A proposta está em fase inicial de tramitação e ainda precisa passar por comissões, votação no Congresso e sanção presidencial para virar lei.",
+        "lados": "Segundo o autor da proposta, a medida ajuda a combater crimes e lavagem de dinheiro, pois o volume em espécie é incompatível com a rotina das famílias. Por outro lado, levantamentos apontam que a medida envolve desafios relacionados à inclusão financeira e à preservação dos recursos da população, visto que o dinheiro físico ainda é amplamente utilizado.",
+        "lado_a": {
+          "quem": "o deputado federal Paulo Teixeira (PT-SP)",
+          "argumento": "Cédulas de maior valor facilitam a criminalidade e movimentações ilícitas fora do sistema formal.",
+          "dado": "As notas de R$ 50, R$ 100 e R$ 200 somam R$ 364,2 bilhões (93% do papel-moeda).",
+          "fontes": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "lado_b": {
+          "quem": "levantamentos e análises com base em dados do Banco Central",
+          "argumento": "A medida impõe desafios à inclusão financeira, pois o dinheiro físico ainda é muito utilizado.",
+          "dado": "68,9% da população utilizava dinheiro físico em 2024, índice que chega a 75% entre quem ganha até dois salários mínimos.",
+          "fontes": [
+            2
+          ]
+        },
+        "data_do_fato": "22/12/2026",
+        "veredito": "PASSA",
+        "motivo": "Fato recente, confirmado por múltiplas matérias com fontes oficiais do Banco Central e dados claros do projeto de lei protocolado.",
+        "ajustes": [
+          "rebaixei \"As três cédulas somam R$ 364,2 bilhões, o equivale…\" (só 0 veículo reconhecido entre viacertanatal.com.br, gazetadoparana.com.br, bahiaeconomica.com.br)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Projeto de lei propõe retirada gradual das notas de R$ 50, R$ 100 e R$ 200 de circulação",
+          "url": "https://www.viacertanatal.com.br/2026/12/projeto-de-lei-propoe-retirada-gradual.html",
+          "dominio": "viacertanatal.com.br",
+          "data": "Thu, 24 Dec 2026 16:24:00 GMT",
+          "trecho": "Caso o texto seja aprovado pelo Congresso Nacional e sancionado pelo presidente Luiz Inácio Lula da Silva (PT), a nota de R$ 20 passará a ser a de maior valor no Brasil. De acordo com dados do Banco Central referentes a 18 de dezembro de 2026, as três cédulas somam R$ 364,2 bilhões — o equivalente a 93% de todo o papel-moeda em circulação no país, estimado em R$ 391,7 bilhões. Apenas a nota de R$ 100 responde por mais de 60% desse montante. Atualmente, circulam no Brasil: [...] \\- Notas de R$ 50: 1,7 bilhão de unidades (R$ 87 bilhões) \\- Notas de R$ 100: 2,4 bilhões de unidades (R$ 237 bilhões) \\- Notas de R$ 200: 201,2 milhões de unidades (R$ 40,2 bilhões) Considerando a população brasileira estimada em 213,4 milhões de habitantes pelo IBGE, o volume representa cerca de R$ 1.706 por pessoa. Cronograma de transição Para evitar transtornos à população, o projeto estabelece um processo gra",
+          "completo": "--- Foto: Reprodução/Magnific O deputado federal Paulo Teixeira (PT-SP) protocolou na Câmara dos Deputados o Projeto de Lei 6.814/2026, que prevê a retirada gradual de circulação das cédulas de R$ 50, R$ 100 e R$ 200 em todo o país. Protocolada na terça-feira (22), a proposta tem como objetivo combater a sonegação fiscal, a corrupção, a lavagem de dinheiro e o financiamento do crime organizado. Caso o texto seja aprovado pelo Congresso Nacional e sancionado pelo presidente Luiz Inácio Lula da Silva (PT), a nota de R$ 20 passará a ser a de maior valor no Brasil. De acordo com dados do Banco Central referentes a 18 de dezembro de 2026, as três cédulas somam R$ 364,2 bilhões — o equivalente a 93% de todo o papel-moeda em circulação no país, estimado em R$ 391,7 bilhões. Apenas a nota de R$ 100 responde por mais de 60% desse montante. Atualmente, circulam no Brasil: \\- Notas de R$ 50: 1,7 bilhão de unidades (R$ 87 bilhões) \\- Notas de R$ 100: 2,4 bilhões de unidades (R$ 237 bilhões) \\- Notas de R$ 200: 201,2 milhões de unidades (R$ 40,2 bilhões) Considerando a população brasileira estimada em 213,4 milhões de habitantes pelo IBGE, o volume representa cerca de R$ 1.706 por pessoa. Cronograma de transição Para evitar transtornos à população, o projeto estabelece um processo gradual dividido em três etapas: \\- 180 dias após a publicação da lei: o Banco Central encerra a emissão e a distribuição de novas notas de R$ 50, R$ 100 e R$ 200. \\- Nos 2 anos seguintes: as cédulas já existentes continuam valendo normalmente para pagamentos em todo o território nacional. \\- 180 dias após o fim da validade: as notas deixam de ser aceitas no comércio, mas bancos autorizados pelo BC ficam obrigados a recebê-las para depósito ou troca por valores menores, seguindo as regras de prevenção à lavagem de dinheiro. O texto também determina que o governo federal promova programas de inclusão bancária e incentivo a pagamentos eletrônicos, garantindo acesso gratuito para a população de baixa renda e mantendo o abastecimento de moedas e notas de até R$ 20, especialmente em áreas com menor acesso à internet. Justificativa e tramitação Na justificativa do projeto, Paulo Teixeira argumenta que a quantia em espécie em circulação é incompatível com a rotina da maioria das famílias, sugerindo que parte expressiva fica guardada fora do sistema financeiro formal e longe de rastreamento. A nota de R$ 50 foi incluída para evitar que o transporte de grandes somas migre para ela caso apenas as de R$ 100 e R$ 200 fossem recolhidas. O parlamentar citou ainda a expansão do Pix como fator que reduz o impacto da mudança e utilizou como referência internacional a decisão do Banco Central Europeu de encerrar a produção da cédula de 500 euros. A proposta está em fase inicial de tramitação na Câmara. Para virar lei, ainda precisa passar pelas comissões, ser aprovada por deputados e senadores e receber sanção presidencial. Até lá, todas as cédulas seguem válidas normalmente. Tags",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Projeto prevê fim das notas de R$ 50, R$ 100 e R$ 200; entenda os possíveis impactos",
+          "url": "https://gazetadoparana.com.br/publico/projeto-preve-fim-das-notas-de-r-50-r-100-e-r-200-entenda-os-possiveis-impactos",
+          "dominio": "gazetadoparana.com.br",
+          "data": "Thu, 24 Dec 2026 16:30:00 GMT",
+          "trecho": "Projeto prevê fim das notas de R$ 50, R$ 100 e R$ 200; entenda os possíveis impactos Projeto de lei prevê a retirada gradual de circulação das notas de R$ 50, R$ 100 e R$ 200, que concentram cerca de 93% do valor do papel-moeda brasileiro, segundo dados reproduzidos na proposta. O deputado federal Paulo Teixeira (PT-SP) apresentou, na última terça-feira (22), um projeto de lei que prevê a retirada gradual de circulação das notas de R$ 50, R$ 100 e R$ 200. [...] Caso a proposta seja aprovada pelo Congresso Nacional e sancionada pela Presidência da República, a cédula de R$ 20 passará a ser a de maior valor do real. O Projeto de Lei 6.814/2026 tem como justificativa o combate à corrupção, à sonegação fiscal, à lavagem de dinheiro e ao financiamento de atividades ilícitas. [...] Além disso, enquanto a medida europeia atingiu apenas uma denominação, preservando as notas de 100 e 200 euros, o",
+          "completo": "Projeto prevê fim das notas de R$ 50, R$ 100 e R$ 200; entenda os possíveis impactos Proposta do deputado Paulo Teixeira (PT-SP) tem como justificativa o combate à criminalidade, mas dados do Banco Central mostram que o dinheiro físico ainda é amplamente utilizado, sobretudo por idosos e pessoas de baixa renda Projeto de lei prevê a retirada gradual de circulação das notas de R$ 50, R$ 100 e R$ 200, que concentram cerca de 93% do valor do papel-moeda brasileiro, segundo dados reproduzidos na proposta. O deputado federal Paulo Teixeira (PT-SP) apresentou, na última terça-feira (22), um projeto de lei que prevê a retirada gradual de circulação das notas de R$ 50, R$ 100 e R$ 200. Caso a proposta seja aprovada pelo Congresso Nacional e sancionada pela Presidência da República, a cédula de R$ 20 passará a ser a de maior valor do real. O Projeto de Lei 6.814/2026 tem como justificativa o combate à corrupção, à sonegação fiscal, à lavagem de dinheiro e ao financiamento de atividades ilícitas. Entretanto, um levantamento da Gazeta do Paraná, com base em documentos oficiais, mostra que a medida também envolve desafios relacionados à inclusão financeira e à preservação dos recursos da população. Além disso, o precedente europeu utilizado pelo parlamentar para fundamentar a proposta apresenta uma diferença importante: embora tenha interrompido a emissão das notas de 500 euros, o Banco Central Europeu preservou a validade monetária das cédulas e garantiu a possibilidade de troca por tempo indeterminado. Cédulas concentram 93% do valor do papel-moeda em circulação Segundo dados do Banco Central (BC), referentes a 18 de dezembro de 2026 e reproduzidos na justificativa do projeto, as três denominações atingidas somam aproximadamente R$ 364,2 bilhões, o equivalente a 93% do valor do papel-moeda em circulação no Brasil. Desse montante, R$ 237 bilhões correspondem às notas de R$ 100; R$ 87 bilhões, às de R$ 50; e R$ 40,2 bilhões, às de R$ 200. Juntas, representam aproximadamente 4,31 bilhões de cédulas. A concentração de recursos nas três maiores denominações não é recente. Segundo as demonstrações financeiras do Banco Central, elas representavam 92,1% do valor do papel-moeda em circulação ao final de 2024 e 92,5% ao término de 2025. Para fundamentar sua argumentação, Paulo Teixeira divide o montante pela população brasileira, utilizando a estimativa de 213,4 milhões de habitantes do Instituto Brasileiro de Geografia e Estatística (IBGE), referente a 2025. Considerando a estimativa populacional de 2026, de 214,2 milhões de habitantes, cálculo da Gazeta do Paraná aponta uma média de aproximadamente R$ 1,7 mil por brasileiro, ou R$ 6,8 mil para uma família de quatro pessoas. Na avaliação do parlamentar, o volume de recursos em espécie seria incompatível com a realidade financeira da maioria das famílias brasileiras. O deputado argumenta que as cédulas de maior valor facilitam a movimentação de recursos ilícitos fora do sistema financeiro formal. A inclusão da nota de R$ 50, segundo ele, busca evitar que essas operações migrem para a denominação imediatamente inferior. Os números apresentados, contudo, não identificam quem detém esses recursos nem sua origem. O próprio Banco Central esclarece que o meio circulante abrange dinheiro em poder tanto do público quanto das instituições financeiras. A média calculada pelo parlamentar, portanto, não representa o valor efetivamente mantido em espécie pelas famílias. O projeto também não estima a parcela desses recursos associada à criminalidade nem quantifica os resultados esperados da medida no combate às atividades ilícitas. Dinheiro físico ainda é utilizado por quase 70% da população A expansão dos pagamentos eletrônicos é confirmada pela pesquisa O brasileiro e sua relação com o dinheiro, realizada pelo Banco Central em 2024. Naquele ano, o Pix já era utilizado por 76,4% da população pesquisada e representava o meio de pagamento mais frequente para 46,1% dos entrevistados, contra 22% que apontavam o dinheiro físico. Apesar do avanço da digitalização, 68,9% ainda utilizavam cédulas e moedas, ante 83,6% em 2021. O levantamento revela diferenças de acordo com a renda: entre as pessoas que recebem até dois salários mínimos, 75% utilizavam dinheiro físico. O percentual era de 69% entre aquelas com rendimentos de dois a cinco salários mínimos; 59,4% entre cinco e dez salários mínimos; e 58,3% entre as que recebiam mais de dez salários mínimos. Entre as pessoas com 60 anos ou mais, 72,7% utilizavam dinheiro em espécie. O Relatório de Cidadania Financeira 2025, também elaborado pelo BC, aponta que 15,5% ainda recebiam salários em espécie em 2024. Desse grupo, 46% recebiam até dois salários mínimos e 41% eram trabalhadores autônomos ou microempreendedores individuais (MEIs). Embora a pesquisa não identifique quantas pessoas dependem especificamente das três denominações atingidas pelo projeto, os indicadores mostram que eventuais limitações à circulação de dinheiro físico podem produzir imp",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "PROJETO PREVÊ RETIRADA DE NOTAS DE R$ 50, R$ 100 E R$ 200 DE CIRCULAÇÃO",
+          "url": "https://bahiaeconomica.com.br/economia-e-politica/projeto-preve-retirada-de-notas-de-r-50-r-100-e-r-200-de-circulacao-215062",
+          "dominio": "bahiaeconomica.com.br",
+          "data": "Thu, 24 Dec 2026 13:20:02 GMT",
+          "trecho": "PROJETO PREVÊ RETIRADA DE NOTAS DE R$ 50, R$ 100 E R$ 200 DE CIRCULAÇÃO Como seria a retirada das cédulas O texto estabelece um cronograma dividido em etapas para evitar impactos imediatos na população. Nos primeiros 180 dias após a publicação da eventual lei, o Banco Central deixaria de emitir e distribuir novas notas de R$ 50, R$ 100 e R$ 200. [...] Justificativa do projeto Na justificativa, Paulo Teixeira argumenta que uma parcela expressiva das cédulas de maior valor permanece fora do sistema financeiro formal, sem rastreamento, o que facilitaria a ocultação e o transporte de dinheiro de origem ilícita. A inclusão da nota de R$ 50 também é defendida pelo parlamentar. Segundo o texto, retirar apenas as cédulas de R$ 100 e R$ 200 poderia levar ao uso de notas de R$ 50 para transportar grandes quantias em dinheiro. [...] Até que esse processo seja concluído, todas as cédulas continuam v",
+          "completo": "PROJETO PREVÊ RETIRADA DE NOTAS DE R$ 50, R$ 100 E R$ 200 DE CIRCULAÇÃO Bruna Carvalho Bruna Carvalho Compartilhe a matéria Facebook WhatsappTwittericone do google Siga o Bahia Econômica10/07/2026 - Brasília - dinheiro, moeda, real, reais, cédula, cédulas, nota, notas, moeda brasileira, dinheiro brasileiro, inflação, inflação alta, deflação, economia, economia brasileira, mercado, mercado financeiro, finanças, finanças pessoais, orçamento, orçamento doméstico, renda, renda familiar, salário, salário mínimo, remuneração, vencimento, pagamento, poder de compra, custo de vida, custo dos alimentos, aumento de preços, alta dos preços, carestia, desvalorização, valorização, perda do poder de compra, crise econômica, recessão, crescimento econômico, consumo, consumidor, compras, supermercado, cesta básica, despesas, gastos, contas, contas a pagar, boletos, dívida, dívidas, endividamento, inadimplência, poupança, economia doméstica, investimento, investimentos, aplicações financeiras, juros, taxa de juros, taxa Selic, Banco Central, crédito, empréstimo, financiamento, cartão de crédito, débito, PIX, transferência bancária, banco, instituição financeira, orçamento familiar, planejamento financeiro, reserva de emergência, patrimônio, riqueza, patrimônio líquido, capital, capital financeiro, lucro, prejuízo, receita, despesa, balanço financeiro, impostos, tributos, tributação, imposto de renda, arrecadação, arrecadação fiscal, carga tributária, imposto, taxa, tarifas, câmbio, dólar, euro, cotação, câmbio flutuante, desvalorização cambial, valorização cambial, moeda estrangeira, inflação acumulada, índice de preços, IPCA, INPC, IGP-M, poder aquisitivo, renda per capita, desenvolvimento econômico, estabilidade econômica, política monetária, política fiscal, oferta, demanda, produtividade, consumo consciente, educação financeira, planejamento financeiro, equilíbrio financeiro, independência financeira, riqueza, prosperidade, orçamento público, gastos públicos, contas públicas, déficit, superávit, tesouro nacional, moeda forte, moeda fraca, liquidez, circulação de dinheiro, s 10/07/2026 - Brasília - dinheiro, moeda, real, reais, cédula, cédulas, nota, notas, moeda brasileira, dinheiro brasileiro, inflação, inflação alta, deflação, economia, economia brasileira, mercado, mercado financeiro, finanças, finanças pessoais, orçamento, orçamento doméstico, renda, renda familiar, salário, salário mínimo, remuneração, vencimento, pagamento, poder de compra, custo de vida, custo dos alimentos, aumento de preços, alta dos preços, carestia, desvalorização, valorização, perda do poder de compra, crise econômica, recessão, crescimento econômico, consumo, consumidor, compras, supermercado, cesta básica, despesas, gastos, contas, contas a pagar, boletos, dívida, dívidas, endividamento, inadimplência, poupança, economia doméstica, investimento, investimentos, aplicações financeiras, juros, taxa de juros, taxa Selic, Banco Central, crédito, empréstimo, financiamento, cartão de crédito, débito, PIX, transferência bancária, banco, instituição financeira, orçamento familiar, planejamento financeiro, reserva de emergência, patrimônio, riqueza, patrimônio líquido, capital, capital financeiro, lucro, prejuízo, receita, despesa, balanço financeiro, impostos, tributos, tributação, imposto de renda, arrecadação, arrecadação fiscal, carga tributária, imposto, taxa, tarifas, câmbio, dólar, euro, cotação, câmbio flutuante, desvalorização cambial, valorização cambial, moeda estrangeira, inflação acumulada, índice de preços, IPCA, INPC, IGP-M, poder aquisitivo, renda per capita, desenvolvimento econômico, estabilidade econômica, política monetária, política fiscal, oferta, demanda, produtividade, consumo consciente, educação financeira, planejamento financeiro, equilíbrio financeiro, independência financeira, riqueza, prosperidade, orçamento público, gastos públicos, contas públicas, déficit, superávit, tesouro nacional, moeda forte, moeda fraca, liquidez, circulação de dinheiro, s - Foto: Rafa Neddermeyer/Agência Brasil Dados do Banco Central citados na proposta mostram que as três cédulas somavam R$ 364,2 bilhões, o equivalente a 93% dos R$ 391,7 bilhões em papel-moeda em circulação no Brasil. A nota de R$ 100 concentrava mais de 60% desse total. O levantamento aponta a seguinte quantidade de cédulas em circulação: - R$ 50: 1,7 bilhão de unidades, equivalentes a R$ 87 bilhões; - R$ 100: 2,4 bilhões de unidades, que somavam R$ 237 bilhões; - R$ 200: 201,2 milhões de unidades, totalizando R$ 40,2 bilhões. Como seria a retirada das cédulas O texto estabelece um cronograma dividido em etapas para evitar impactos imediatos na população. Nos primeiros 180 dias após a publicação da eventual lei, o Banco Central deixaria de emitir e distribuir novas notas de R$ 50, R$ 100 e R$ 200. As cédulas já existentes continuariam válidas para pagamentos durante os dois anos seguintes. Depois desse período, deixariam de ser aceitas no comércio, mas os bancos autorizados ",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Projeto de Lei quer retirar de circulação notas de R$ 50, R$ 100 e R$ 200",
+          "url": "https://www.bol.uol.com.br/economia/2026/12/24/projeto-de-lei-retirar-circulacao-notas-r-50-r-100-r-200.ghtm",
+          "dominio": "bol.uol.com.br",
+          "data": "Thu, 24 Dec 2026 16:18:54 GMT",
+          "trecho": "Projeto de Lei quer retirar de circulação notas de R$ 50, R$ 100 e R$ 200 O que diz o projeto? A proposta ainda precisa passar pelo Congresso e não muda a validade atual do dinheiro. O texto atinge as notas de R$ 50, R$ 100 e R$ 200. A última foi lançada pelo Banco Central (BC) em setembro de 2020. [...] A retirada das cédulas levaria cerca de três anos em três etapas. Nos primeiros 180 dias após a aprovação, o BC pararia de emitir e distribuir novas notas de R$ 50, R$ 100 e R$ 200. Nos dois anos seguintes, o dinheiro já em circulação continuaria válido para pagamentos. Nos últimos 180 dias, as notas perderiam o valor de compra, mas bancos autorizados pelo BC ainda seriam obrigados a aceitá-las para depósito ou troca pelo valor integral, seguindo regras contra a lavagem de dinheiro. [...] O autor do projeto afirma que notas altas facilitam o crime. Na justificativa, Teixeira argumenta qu",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 5,
+          "titulo": "International Paper conclui retirada de listagem da Bolsa de valores de Londres Por Investing.com",
+          "url": "https://br.investing.com/news/sec-filings/international-paper-conclui-retirada-de-listagem-da-bolsa-de-valores-de-londres-93CH-2159530",
+          "dominio": "br.investing.com",
+          "data": "Tue, 22 Dec 2026 11:28:31 GMT",
+          "trecho": "Essa linha, disponível para múltiplos saques ao longo de um ano, vencerá em dezembro de 2029 e tem como objetivo financiar investimentos em energia renovável nas fábricas de celulose e papel da empresa nos Estados Unidos. Além disso, a International Paper assumiu a responsabilidade como emissora de diversas notas anteriormente emitidas por sua subsidiária, DS Smith plc, após aprovação dos detentores dos títulos. [...] Essas notas incluem dívidas relevantes denominadas em euros e libras esterlinas com vencimentos em 2027, 2029 e 2030.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "Projeto de lei propõe retirar de circulação notas de R$ 50, R$ 100 e R$ 200: entenda por quê",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQalMzU09JTGM4dkh2UVZpTFZNNkN0YXk2YWJia2lPeXB4ZThhMGhGeXJvakNXdkNpN0ZxNkxQRjBEWHE1dVRXSFRJbEpDekM4RzNsUDJEOEI4VDNGX0REWldncFFsWTZsSDVJZGFBY3c1cUttNndRWlM5VEtfdkJaZXprYk1pWWZBR0ZUMGhVZzlmYW92d2xrOWVyTFNxZFdCd1l1OE5CMEFZdFdhRFJJc29Ob1cwTUtxc1I4cTRwaExGUHQwb0UxNDByYUJ6bkJtSVVCMWNWWDTSAecBQVVfeXFMTmhYWWNQUmVzd2l4dzh4Y0x4MFlESEdSWF9RVU44X3dEcl9QQ21OXzhwVTJpbTFPMExqWmJBVUtxOUZaUDVPdm9HQXYwSnNYTzRGWHBtbnp2Z0lDcmJoTWdRNVVJdWdZTDJNVWRhUnBGT01QRnNxckdRTC02QkJvZlc2TDM5M3BscEljZDZSU2dTTmQ2dndHczlGQ2RQa1dlV3pDeXRvLU9WTzZwRHJwUXVsNWxMa1k0VEwzRW03WHNZRHU1SWZoNkZxRTI3RzlfTkF5b0xJMkZINzVJaFM2Q1NRaXU4SDdR?oc=5",
+          "dominio": "oglobo.globo.com",
+          "data": "2026-12-24",
+          "trecho": "Projeto de lei propõe retirar de circulação notas de R$ 50, R$ 100 e R$ 200: entenda por quê",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 7,
+          "titulo": "Projeto prevê retirada de circulação de notas de R$ 50, R$ 100 e R$ 200",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPNEdIVmRmZDZhY1I1VmR5cE1PTXgzV0FNN2pJcmdWQlBWSnpYSXl0cUdabVVsME5TRUxjNlVLRUpCejlDVnVYb0FoNE5lNjMzWlRhZHlxSHp0bzZPa2pxQXpCQzg2MUVsbnhyTGNvOHE3a3ZYYWg1ZHNfM21KS3pveVM4dlMwTzREaTdyRzQ1YmFTU1VtaFRKcmdZSTNGVU1pTUE?oc=5",
+          "dominio": "band.com.br",
+          "data": "2026-12-24",
+          "trecho": "Projeto prevê retirada de circulação de notas de R$ 50, R$ 100 e R$ 200",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 8,
+          "titulo": "Petista propõe fim das notas de R$ 50, R$ 100 e R$ 200",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMTAtRlBuMkpUMG5FMm1hY2hRR242SmxIdGZsSWdFUDAyME12RHBiRUNPOEdIU1FXeWxHeWpHTHE5MWxDeER2NFF4cVQ4RUE0MW9EOHFFc3VfbDFvZU5GeDZqOXZCVzBEQ1NXUlNwRlprTk8tZXBLbTNQUU1pbnM1a0NsVGd4RnhIdERtdndfQQ?oc=5",
+          "dominio": "poder360.com.br",
+          "data": "2026-12-24",
+          "trecho": "Petista propõe fim das notas de R$ 50, R$ 100 e R$ 200",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 9,
+          "titulo": "Deputado do PT quer retirar notas de R$ 50, R$ 100 e R$ 200 de circulação",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONTZjWFFRMnpoNzg1ZTBjb3NtNU9sN21IN19UYzhwdFJqQTVMSC1EMnFKMmlHUGRkS21Rd3VVT2tRSDdqVERic2prT2V2M1Q2VEVCUkR2VllQZ1h2RzE0Vms3V3pOV09vQ1dKdFJEdGxNb2tvbHQySGtLM0NXb1daVVFacktaNmJuNkp2Zi1WX3E5eFBZOE5GVmRxczE1YVFU?oc=5",
+          "dominio": "claudiodantas.com.br",
+          "data": "2026-12-25",
+          "trecho": "Deputado do PT quer retirar notas de R$ 50, R$ 100 e R$ 200 de circulação",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "Notas de maior valor podem sumir. O projeto ajuda a combater crimes? Escolha um lado.",
+    "gancho_tela": "Fim do dinheiro físico combate o *crime*?",
+    "pergunta_curta": "Fim das notas combate crime?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "Um projeto na Câmara propõe a retirada gradual das cédulas de maior valor. A proposta segue para análise.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Câmara dos Deputados",
+        "marcos": [
+          {
+            "data": "22/12",
+            "texto": "Projeto protocolado",
+            "quando": "projeto"
+          },
+          {
+            "data": "Três anos",
+            "texto": "Prazo de transição",
+            "quando": "prazo"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende afirma que notas altas facilitam crimes, somando noventa e três por cento do papel-moeda.",
+        "tela": "Cédulas de maior valor facilitam a criminalidade",
+        "destaque": "93%",
+        "rotulo_valor": "do total em circulação no país",
+        "quando_valor": "noventa",
+        "fonte_tela": "Deputado Paulo Teixeira"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta desafios para a inclusão, pois quase setenta por cento usavam dinheiro vivo.",
+        "tela": "Desafios para a inclusão financeira e população",
+        "destaque": "68,9%",
+        "rotulo_valor": "da população utilizava dinheiro físico",
+        "quando_valor": "setenta",
+        "fonte_tela": "Banco Central"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. O fim das cédulas é certo? Comenta sim ou não.",
+    "fechamento_tela": "Fim das notas combate crime?",
+    "serie": "Debate do dia",
+    "titulo": "Fim das notas de cem e duzentos reais | E Você?",
+    "descricao": "Projeto propõe retirar de circulação notas de R$ 50, R$ 100 e R$ 200. Qual sua opinião sobre o fim do dinheiro em espécie?",
+    "pergunta": "O fim das cédulas de maior valor é uma boa ideia? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "dinheiro",
+      "economia",
+      "brasil"
+    ]
+  },
+  "duracao_estimada": 50,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-25T23:31:23.531Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-25T23:33:59.395Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- duração "
+    },
+    {
+      "ts": "2026-12-25T23:34:53.238Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- quem def"
+    },
+    {
+      "ts": "2026-12-25T23:34:59.879Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-25T23:35:01.918Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-25T23:35:01.919Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (4 problemas)",
+      "ajustar (2 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-25T23:34:59.879Z"
+  },
+  "versao": 3,
+  "telegram_msg": 360,
+  "mensagens": [
+    359,
+    360
+  ],
+  "aprovada_em": "2026-12-25T23:35:01.918Z",
+  "producao_pedida": "2026-12-25T23:35:01.918Z"
+}
