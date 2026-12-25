@@ -23,6 +23,7 @@ const PADRAO = {
   debates_min: 3,          // com menos debates do que isso na semana, não sai vídeo (avisa no Telegram)
   duracao_min_seg: 240,
   duracao_max_seg: 540,
+  montagem: 'animada',     // animada = vídeo em pé + painel · palco = tela deitada inteira, com cenas desenhadas pela IA (robo/longo)
   publicar: 'youtube',     // youtube = sobe sozinho (com os segredos do YouTube) · telegram = só manda para você subir
   blocos_por_voz: 0,       // 0 = uma gravação por voz (3 pedidos de voz); N = grava de N em N partes (até 3 pedidos por grupo)
   canal: 'e voce',         // o nome do canal autorizado no YouTube tem que conter isto (trava contra o canal errado)
@@ -327,10 +328,20 @@ async function principal() {
     const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'semana-'));
     const inicio = Date.now();
     c.log('3/5 partes em pé (produção de sempre, formato balança)');
-    const res = await pr.produzir(reg, pasta, { blocosPorVoz: Number(sc.blocos_por_voz) || 0 });
+    // 25/12/2026: palco = tela deitada inteira, com cenas desenhadas pela IA (robo/longo). Se falhar, sai o de sempre, com a mesma voz.
+    const montagem = (teste && process.env.MONTAGEM) || sc.montagem;
+    let res = null, narracao = null;
+    if (montagem === 'palco') {
+      try {
+        const cfgVoz = c.lerConfig(), blocos = pr.montarBlocos(roteiro), porVez = Number(sc.blocos_por_voz) || 0;
+        narracao = porVez ? await pr.narrarEmPartes(blocos, cfgVoz, pasta, porVez) : await require('./voz').gerar(blocos, cfgVoz, pasta);
+        res = await require('./longo/longo').produzir(reg, blocos, narracao, pasta, Object.assign({}, cfgVoz, { palco_modelo: sc.palco_modelo }));
+      } catch (e) { c.log('⚠️ a tela cheia falhou: ' + e.message + '; fazendo o vídeo de sempre'); avisos.push('Tela cheia falhou (' + e.message.slice(0, 120) + '); saiu o formato com painel'); }
+    }
+    if (!res) res = await pr.produzir(reg, pasta, Object.assign({ blocosPorVoz: Number(sc.blocos_por_voz) || 0 }, narracao ? { narracao } : {}));
     c.log('4/5 vídeo deitado e capa');
     const caps = hz.capitulos(res.segs, roteiro);
-    const mp4 = await hz.montar({ vertical: res.mp4, caps, semana: reg.semana, pasta, destino: path.join(pasta, id + '-16x9.mp4') });
+    const mp4 = res.montagem === 'palco' ? res.mp4 : await hz.montar({ vertical: res.mp4, caps, semana: reg.semana, pasta, destino: path.join(pasta, id + '-16x9.mp4') });
     const duracao = video.sonda(mp4);
     const capa = await hz.capa({ texto: roteiro.capa_texto, semana: 'Semana de ' + reg.semana, destino: path.join(pasta, id + '-capa.jpg') });
     const minutos = ((Date.now() - inicio) / 60000).toFixed(1);
@@ -340,7 +351,7 @@ async function principal() {
     if (duracao > reg.limites.duracao_max_seg) problemas.push('longo demais: ' + duracao.toFixed(0) + ' s');
     const descricao = descricaoYoutube(roteiro, hz.textoCapitulos(caps.youtube), r.fontesDoGiro({ noticias: usados }));
     reg.video = { produzido_em: new Date().toISOString(), duracao: Number(duracao.toFixed(1)), minutos_producao: Number(minutos), voz: res.voz,
-      trilha: res.trilha || null, capitulos: caps.youtube, problemas, animado: res.animado };
+      trilha: res.trilha || null, capitulos: caps.youtube, montagem: res.montagem || 'animada', palco: res.palco, problemas, animado: res.animado };
     reg.descricao_youtube = descricao;
     if (process.env.GITHUB_ENV) fs.appendFileSync(process.env.GITHUB_ENV, 'VIDEO_ID=' + id + '\nVIDEO_MP4=' + mp4 + '\nVIDEO_CAPA=' + capa + '\n');
 

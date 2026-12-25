@@ -186,6 +186,8 @@ semana:
   dias: 7                         # debates dos últimos X dias
   debates_max: 7                  # capítulos, no máximo
   debates_min: 3                  # semana com menos debates do que isso fica sem vídeo longo (avisa no Telegram)
+  montagem: animada               # animada = vídeo em pé + painel (o de sempre) · palco = tela deitada inteira, com cenas desenhadas pela IA (25/12, em teste)
+  palco_modelo: gemini-3.6-flash  # modelo que inventa as cenas do palco (~3 pedidos a cada 10 cenas); acabou a cota, usa o modelo de sempre
   duracao_min_seg: 240            # 4 minutos
   duracao_max_seg: 540            # 9 minutos
   # Voz: 0 = uma gravação por voz (narradora + cada lado = 3 pedidos, ~2 a 3 min cada). Um número (ex.: 8) grava de 8 em 8

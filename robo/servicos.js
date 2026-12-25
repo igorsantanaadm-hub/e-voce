@@ -58,8 +58,11 @@ async function geminiSo(cfg, sistema, pedido, schema, rotulo, anexos) {
           throw new Error(rotulo + ': a resposta da IA não veio em JSON');
         }
       }
-      ultimo = modelo + ': HTTP ' + resp.status + ' ' + (await resp.text()).slice(0, 300);
-      if (resp.status === 429 && cotas.ehCotaDiariaGoogle(ultimo)) cotas.esgotou('gemini', contaGemini());   // acabou a cota do dia
+      const erroTodo = await resp.text();
+      ultimo = modelo + ': HTTP ' + resp.status + ' ' + erroTodo.slice(0, 300);
+      // acabou a cota do DIA: esperar e insistir no mesmo modelo não adianta (perdia ~100 s por pedido); vai direto para a reserva
+      if (resp.status === 429 && cotas.ehCotaDiariaGoogle(ultimo)) cotas.esgotou('gemini', contaGemini());   // aviso da Central, como sempre foi
+      if (resp.status === 429 && cotas.ehCotaDiariaGoogle(erroTodo)) break;
       if (resp.status === 400 || resp.status === 403) {
         if (/API key|API_KEY|PERMISSION_DENIED/i.test(ultimo)) throw new Error(rotulo + ': ' + ultimo + ' → confira o segredo GEMINI_API_KEY');
         break;   // pedido recusado por este modelo: tenta o reserva
