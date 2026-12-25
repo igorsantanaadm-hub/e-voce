@@ -54,7 +54,7 @@ function capitulosDaLinha(linha, titulos) {
   linha.forEach(x => { const u = caps[caps.length - 1]; if (u && u.n === x.cap) u.fim = x.ini + x.dur; else caps.push({ n: x.cap, numero: x.cap >= 0 ? x.cap + 1 : 0, titulo: titulos[x.cap] || '', ini: x.ini, fim: x.ini + x.dur }); });
   return caps;
 }
-// consertos do código na receita da IA (puro, testável): objeto não fica atrás do cartão da direita, gente não tomba nem gira,
+// consertos do código na receita da IA (puro, testável): objeto não fica atrás do cartão da direita, gente não tomba nem gira (nem avião: parece queda),
 // e laboratório, cozinha, mar... só aparecem quando a fala é sobre isso
 const LUGAR = { laboratorio: /cien|pesquis|vacin|rem[eé]d|sa[uú]de|v[ií]rus|doen|exame|hospital|m[eé]dic|estud/i, cozinha: /comida|aliment|carne|arroz|feij|caf[eé]|cozinh|restaurante|refei|supermercado/i, fundo_mar: /\bmar\b|oceano|submar|peixe/i,
   espaco: /espa[cç]|planeta|lua\b|sat[eé]lite|foguete|astr|nasa/i, neve: /neve|nevasca|frio|gelo|inverno/i, deserto: /deserto|seca\b|calor/i, floresta: /florest|amaz|mata\b|desmat|[aá]rvore/i };
@@ -63,7 +63,7 @@ function consertar(r, fala, i = 0, anterior = '') {
   const troca = n => { let k = i; while (NEUTROS[k % 5] === anterior) k++; return LUGAR[n] && !LUGAR[n].test(fala) ? NEUTROS[k % 5] : n; };
   r.cenario = troca(r.cenario); if (r.cenario_depois && troca(r.cenario_depois.qual) !== r.cenario_depois.qual) delete r.cenario_depois;
   r.elementos.forEach(e => { const meia = e.tam / 2 * (e.quantos > 1 && e.forma === 'fila' ? e.quantos * .92 : e.quantos > 1 ? 1.4 : 1), max = 50 + (46 - meia) / 1.25;
-    e.x = Math.min(e.x, max); e.acoes.forEach(a => { if (a.para_x != null) a.para_x = Math.min(a.para_x, max); if (GENTE.test(e.peca || '') && ['tomba', 'gira'].includes(a.faz)) a.faz = 'balanca'; }); });
+    e.x = Math.min(e.x, max); e.acoes.forEach(a => { if (a.para_x != null) a.para_x = Math.min(a.para_x, max); if ((GENTE.test(e.peca || '') || /airplane|helicopter/.test(e.peca || '')) && ['tomba', 'gira'].includes(a.faz)) a.faz = 'balanca'; }); });
   // câmera que anda para a direita empurraria o objeto para trás do cartão
   if (r.camera && (r.camera.faz === 'segue' || (r.camera.faz === 'aproxima' && r.elementos.some(e => e.x > 58 || e.acoes.some(a => a.para_x > 58))))) delete r.camera;
   return r;
@@ -130,7 +130,7 @@ function quadroHtml(q){if(q.tipo==='placar')return q.jogos.map(j=>'<div class="j
 $('#barra').innerHTML=CAPS.map(k=>'<div style="flex:'+(k.fim-k.ini)+'"><span></span></div>').join('');
 window.renderAt=t=>{let i=C.findIndex(x=>t<x.ini+x.dur);if(i<0)i=C.length-1;const x=C[i],q=t-x.ini,resta=x.dur-q,k=CAPS.find(z=>z.n===x.cap),seguinte=C[i+1],atraso=x.novoCap?FAIXA-.1:.28;cena(i)(q);
  if(ultT!==i){$('#tit').innerHTML=titulo(x.quadro&&x.quadro.tipo==='pergunta'?'':x.tela);caber($('#tit'),88,112,1300);const Q=$('#quadro');Q.style.display=x.quadro?'flex':'none';Q.className=x.quadro&&(x.quadro.jogos||[]).length>5?'dois':x.quadro&&(x.quadro.jogos||[]).length<4?'poucos':'';if(x.quadro){Q.innerHTML=quadroHtml(x.quadro);if(x.quadro.tipo==='pergunta')caber(Q.querySelector('.perg'),104,340,1300)}
-  $('#ficha').style.display=x.ficha?'block':'none';if(x.ficha){$('#ficha').innerHTML=fichaHtml(x.ficha);const n=$('#ficha .nu');if(n){let z=104;n.style.fontSize=z+'px';while(n.offsetWidth>370&&z>34){z-=3;n.style.fontSize=z+'px'}if(n.offsetWidth>370)n.style.whiteSpace='normal'}}ultT=i}
+  $('#ficha').style.display=x.ficha?'block':'none';if(x.ficha){$('#ficha').innerHTML=fichaHtml(x.ficha);const n=$('#ficha .nu');if(n){let z=104;n.style.fontSize=z+'px';while(n.offsetWidth>345&&z>34){z-=3;n.style.fontSize=z+'px'}if(n.offsetWidth>345)n.style.whiteSpace='normal'}}ultT=i}
  $('#tit').style.opacity=seguinte&&seguinte.mesmoTitulo?1:lim(resta/.2);
  [...$('#tit').children].forEach((s,j)=>{if(x.mesmoTitulo||(!i&&!x.novoCap)){s.style.opacity=1;s.style.transform='';return}const u=q-atraso-j*.06,m=mola(lim(u/.5));s.style.opacity=lim(u/.12);s.style.transform='translateY('+46*(1-m)+'px) scale('+(.6+.4*m)+')'});
  if(x.ficha){const m=x.mesmaFicha||!i?1:sai(lim((q-atraso-.1)/.45)),fim=seguinte&&seguinte.mesmaFicha?1:lim(resta/.2);$('#ficha').style.opacity=Math.min(m,fim);$('#ficha').style.transform='translateX('+500*(1-m)+'px)';const n=$('#ficha .nu');if(n&&!x.mesmaFicha)n.style.transform='scale('+mola(lim((q-atraso-.3)/.6))+')';

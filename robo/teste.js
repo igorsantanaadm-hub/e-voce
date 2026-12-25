@@ -2291,6 +2291,7 @@ async function testeLongo() {
   // consertos do código: fundo que não é do assunto, objeto atrás do cartão, gente tombando e o "mil" esquecido no contador
   const cons = L.consertar({ cenario: 'laboratorio', elementos: [{ peca: 'busts-in-silhouette', x: 95, tam: 40, quantos: 1, acoes: [{ faz: 'tomba' }] }] }, 'o salário subiu', 0);
   assert.strictEqual(cons.cenario, 'quadro'); assert.ok(50 + (cons.elementos[0].x - 50) * 1.25 - 8 + 20 <= 93); assert.strictEqual(cons.elementos[0].acoes[0].faz, 'balanca');
+  assert.strictEqual(L.consertar({ cenario: 'dia', elementos: [{ peca: 'airplane', x: 35, tam: 40, quantos: 1, acoes: [{ faz: 'tomba' }] }] }, 'voo cancelado', 0).elementos[0].acoes[0].faz, 'balanca');
   assert.strictEqual(R.grandeza(265, 'mais de duzentos e sessenta e cinco mil trabalhadores'), 'mil'); assert.strictEqual(R.grandeza(43, 'quarenta e três gols'), '');
   // direção sem internet + página pronta (sem cena em branco)
   const boa = { cenario: 'cidade', elementos: [{ id: 'a', peca: 'classical-building', x: 40, tam: 40 }], passagem: 'onda' }, d = await dirigir({ titulo: 'x', cenas: linha.map(x => ({ fala: x.fala, tela: x.tela })) }, { perguntar: async () => ({ cenas: linha.map(() => JSON.parse(JSON.stringify(boa))) }), humores: [], proibir: canal.PROIBIR });
