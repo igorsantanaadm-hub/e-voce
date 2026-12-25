@@ -8,7 +8,6 @@ const v = require('./visual');
 
 const FPS = 30;
 const ZOOM = 0.07;          // 7% de aproximação ao longo da cena
-const FADE = 0.25;          // fade de entrada e saída, em segundos
 const VOLUME_TRILHA = 0.22; // volume da trilha nas pausas; enquanto a voz fala, ela abaixa sozinha (ducking)
 
 const ff = (args, rotulo) => {
@@ -55,6 +54,11 @@ function montar(segmentos, audios, pasta, destino, trilha) {
   return misturarAudio(semSom, audios, pasta, destino, trilha);
 }
 
+// Filtro da imagem na montagem final: SEM escurecer o começo nem o fim (25/12/2026, veio do Giro 60).
+// O quadro 0 é a capa e a 1ª imagem no feed (saía preto), e as redes repetem o vídeo: o preto do fim virava um corte seco.
+// O som continua terminando com um fade curto (sem estalo).
+const filtroImagem = () => '[0:v]null[video]';
+
 // Junta o vídeo sem som (das telas paradas OU da filmagem animada, robo/animacao.js) com a narração e a trilha
 function misturarAudio(semSom, audios, pasta, destino, trilha) {
   const narracao = path.join(pasta, 'narracao.wav');
@@ -76,7 +80,7 @@ function misturarAudio(semSom, audios, pasta, destino, trilha) {
   } else filtro += '[1:a]anull[mix];';
   // volume parelho entre os vídeos (padrão de streaming) e fade no fim
   filtro += '[mix]loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st=' + Math.max(0, total - 0.4).toFixed(2) + ':d=0.4[audio];' +
-    '[0:v]fade=t=in:st=0:d=' + FADE + ',fade=t=out:st=' + Math.max(0, total - FADE).toFixed(2) + ':d=' + FADE + '[video]';
+    filtroImagem();
   ff(args.concat(['-filter_complex', filtro, '-map', '[video]', '-map', '[audio]',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.1',
     '-c:a', 'aac', '-b:a', '160k', '-ar', '44100', '-ac', '2', '-movflags', '+faststart', '-shortest', destino]), 'montagem final');
@@ -105,4 +109,4 @@ function conferir(arquivo, cfg) {
   return { problemas, duracao: dur, tamanho_mb: Number(mb.toFixed(1)), avisos: require('./fabrica').avisos(arquivo) };
 }
 
-module.exports = { montar, misturarAudio, conferir, acharTrilha, sonda, FPS };
+module.exports = { montar, misturarAudio, filtroImagem, conferir, acharTrilha, sonda, FPS };
