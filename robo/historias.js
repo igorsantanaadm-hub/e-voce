@@ -750,7 +750,11 @@ function normalizarVolume(mp4) {
 
 async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   const roteiro = path.join(pasta, 'roteiro.json');
-  fs.writeFileSync(roteiro, JSON.stringify(pauta.roteiro));
+  // estilo do desenho (24/12/2026, historias/estilos.py): roda sem repetir os últimos; "normal" é o de sempre
+  const est = require('./estilos');
+  pauta.estilo_historia = ((c.lerConfig().estilos || {}).ativo === false) ? 'normal'
+    : pauta.estilo_historia || est.rodizio(['normal', 'gibi', 'papel', 'lapis', 'tv', 'pixel'], est.usadosNasPautas(c.ARQ.pautas, pauta.id, 'estilo_historia'), pauta.id);
+  fs.writeFileSync(roteiro, JSON.stringify(Object.assign({}, pauta.roteiro, { estilo: pauta.estilo_historia })));
   const destino = path.join(pasta, pauta.id + '.mp4');
   const py = process.env.PYTHON || 'python3';
   const arqFalas = path.join(pasta, 'falas.json'), arqVozes = path.join(pasta, 'vozes.json');

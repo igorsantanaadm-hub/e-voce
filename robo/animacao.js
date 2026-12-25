@@ -45,7 +45,7 @@ function linhaDoTempo(segs, fotoDe, dadosDe) {
     const ultima = cena.fotos[cena.fotos.length - 1];
     if (foto && foto.arquivo) {
       if (ultima && ultima.arquivo === foto.arquivo) ultima.fim = r3(local + s.duracao);
-      else cena.fotos.push({ arquivo: foto.arquivo, credito: foto.credito || '', ia: !!foto.ia, video: !!foto.video, inicio: r3(local), fim: r3(local + s.duracao) });
+      else cena.fotos.push({ arquivo: foto.arquivo, credito: foto.credito || '', ia: !!foto.ia, video: !!foto.video, ...(foto.quadros ? { quadros: foto.quadros, laco: foto.laco, quadros_fps: foto.quadros_fps, inteira: foto.inteira } : {}), inicio: r3(local), fim: r3(local + s.duracao) });
     }
     cena.duracao = r3(cena.duracao + s.duracao);
     t += s.duracao;
