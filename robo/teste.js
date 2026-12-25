@@ -2316,8 +2316,29 @@ async function testeLongo() {
   n++; console.log('✅ vídeo longo em tela cheia: capítulos, cenas, regras do canal e página');
 }
 
+// 25/12/2026: nada de tela preta no começo/fim nem de tela parada (VARzeiro teve 14 s parados em notícia sem foto)
+async function testeTelaViva() {
+  const v = require('./visual'), an = require('./animacao'), video = require('./video');
+  assert.ok(!/fade/.test(video.filtroImagem()), 'a imagem não escurece no começo nem no fim');
+  let nav; try { nav = await v.abrirNavegador(); } catch (e) { console.log('   (sem Chrome aqui: a tela viva é conferida no GitHub)'); return; }
+  try {
+    let p = null;   // página nova para cada tela, como na filmagem
+    const foto = async t => { await p.evaluate(x => window.setT(x), t); return (await p.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 1300 } })).toString('base64'); };
+    const cena = (tipo, dados) => ({ tipo, duracao: 12, inicioGlobal: 0, fotos: [], legendas: [{ inicio: 0, fim: 12, palavras: an.palavrasComTempo('uma fala qualquer', 0, 12) }], dados });
+    const abre = async html => { if (p) await p.close(); p = await nav.newPage({ viewport: { width: 1080, height: 1920 } }); await p.setContent(html); await p.waitForFunction(() => document.body.dataset.pronto === '1', null, { timeout: 15000 }); };
+    const dados = { tela: 'Título de teste', editoria: 'x', indice: 1, total: 3, rotulo: 'sex, 25/12' };
+    await abre(v.htmlAnimado(cena('gancho', dados))); await p.evaluate(() => window.setT(0));
+    assert.ok(await p.evaluate(() => [...document.querySelectorAll('.w')].every(w => Number(getComputedStyle(w).opacity) === 1)), 'a abertura nasce com o título na tela');
+    for (const html of [v.htmlAnimado(cena('cena', dados)), v.htmlAnimado(cena('fechamento', dados))]) { await abre(html); assert.notStrictEqual(await foto(6), await foto(8), 'a tela sem foto continua se mexendo'); }
+    await abre(require('./balanca').htmlBalanca(cena('gancho', { formato: 'balanca', papel: 'gancho', tela: 'Isso foi certo?', pergunta_curta: 'Foi certo?', duracaoVideo: 40 }))); await p.evaluate(() => window.setT(0));
+    assert.ok(await p.evaluate(() => [...document.querySelectorAll('.bz-perg .bz-w')].every(w => Number(getComputedStyle(w).opacity) === 1)), 'a pergunta da balança nasce na tela');
+  } finally { await nav.close(); }
+  n++; console.log('✅ vídeo: abertura pronta no quadro 0, sem escurecer e sem tela parada');
+}
+
 // 22/12/2026: vídeo pronto e aprovado não se perde porque o Telegram caiu
 async function testeVideoSemTelegram() {
+  await testeTelaViva();
   await testeLongo();
   await testeCenasSemIA();
   const caiu = async () => { throw new Error('Telegram (sendVideo): sem conexão (fetch failed)'); };
