@@ -5,7 +5,7 @@
   "tema": "E se não devolver o pote da vizinha custasse um bolo?",
   "template": "na_minha_cidade",
   "criada_em": "2026-12-25T18:57:06.312Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-25T18:57:06.312Z",
   "producao_pedida": "2026-12-25T18:57:06.312Z",
   "edicao": {
@@ -145,6 +145,41 @@
     {
       "ts": "2026-12-25T18:57:06.312Z",
       "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-25T19:08:12.384Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-25T19:08:12.387Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-25T19:08:12.389Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo_historia": "lapis",
+  "video": {
+    "produzido_em": "2026-12-25T19:08:12.384Z",
+    "duracao": 90.3,
+    "tamanho_mb": 8.4,
+    "file_id": "BAACAgEAAxkDAAIBY2suvxu0GqtsZ84n2mx7-nwXmcrBAAKrBwAC9hV5RYwpA9kF7_hOPQQ",
+    "telegram_msg": 355,
+    "prompts": [],
+    "minutos_producao": 3.4,
+    "voz": "Gemini (gemini-3.8-flash-tts, 1 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [
+      "imagem parada por 5,3 s (a partir de 3,0 s)",
+      "imagem parada por 5,3 s (a partir de 41,5 s)"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-25T19:08:12.387Z"
+  },
+  "mensagens": [
+    355
+  ],
+  "revisor_agendar": "2026-12-25T19:08:12.389Z"
 }
