@@ -241,6 +241,12 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Notícia triste não usa esses estilos. Falhou: fotos naturais. Cores e faixa livre de texto: `config.yml` → `estilos` → `cena`.
 - Aqui a balança fica sempre equilibrada: o canal não toma partido.
 
+## 2026-12-25 — Vídeo longo de domingo em tela cheia, com cenas desenhadas **[motor]**
+- Pedido do Igor: levar o visual novo do Sabia Não? para os outros canais. Fica em `robo/longo` (`canal.js` = o que é só deste canal). Desenhos e fonte no repositório: nada novo para instalar.
+- A balança fica no cartão e só pende para quem fala. O código dá aos dois lados o mesmo cenário e tira alerta, susto e figura caindo; a pergunta com SIM e NÃO também é do código.
+- DESLIGADO (`config.yml` → `semana.montagem: animada`). Teste: Actions → semana → `montagem: palco` (manda no Telegram, não publica). Se falhar, sai o formato com painel, com a mesma voz.
+- Ensaio curto daqui, com voz de reserva: a cota do gemini-3.6-flash já tinha acabado e o modelo de reserva fez as cenas. Cota do dia esgotada agora vai direto para a reserva.
+
 ## 25/12/2026 — [motor] filtro de assunto sério ampliado nos estilos
 - Pedido do Igor: o filtro só pegava morte e tragédia; "homem é baleado" ou "casos de câncer" podiam sair com bonecos coloridos.
 - `estilos.assuntoSerio` agora pega também violência, crime, doença, preconceito, desaparecimento, demissão em massa e fome. Nesses, só os estilos sóbrios da lista do canal.

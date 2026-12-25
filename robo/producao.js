@@ -188,7 +188,7 @@ async function produzir(pauta, pasta, opcoes = {}) {
   // 1. narração: uma gravação por bloco (define a duração de tudo)
   c.log('1/4 narração: ' + blocos.length + ' blocos');
   // opcoes.blocosPorVoz (debates da semana): grava em partes; sem ele, como sempre (uma gravação por voz)
-  const narr = opcoes.blocosPorVoz ? await narrarEmPartes(blocos, c.lerConfig(), pasta, opcoes.blocosPorVoz) : await voz.gerar(blocos, c.lerConfig(), pasta);
+  const narr = opcoes.narracao ? opcoes.narracao : opcoes.blocosPorVoz ? await narrarEmPartes(blocos, c.lerConfig(), pasta, opcoes.blocosPorVoz) : await voz.gerar(blocos, c.lerConfig(), pasta);
   // duração máxima (12/12/2026): a narração passou do máximo do config.yml? acelera de leve (até 20%) para caber.
   // Não vale para o debate da semana (vídeo longo de propósito, com limites próprios em robo/semana.js).
   const maxSeg = (k.semana || opcoes.blocosPorVoz) ? 0 : c.lerConfig().duracao_max_seg;

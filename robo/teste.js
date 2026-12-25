@@ -2275,8 +2275,50 @@ async function testeCenasSemIA() {
   n++; console.log('✅ cenas: sem IA (ou com a IA fora do ar) a cena sai das palavras da fala, e dois assuntos dão cenas diferentes');
 }
 
+// ------------------------------------------------------------------ vídeo longo em tela cheia (25/12/2026, robo/longo)
+async function testeLongo() {
+  const L = require('./longo/longo'), canal = require('./longo/canal'), R = require('./longo/palco-receita'), { dirigir, instrucao } = require('./longo/diretor'), sinc = require('./longo/sincronia');
+  const pal = (s, i0, passo = 0.4) => s.split(' ').map((p, i) => ({ p, ini: i0 + i * passo, fim: i0 + i * passo + 0.35 }));
+  const CENAS = [['fato', 'O governo publicou a regra nova na sexta-feira e ela vale para todo o país. A mudança começa em janeiro e segue até o fim do ano que vem.'], ['a', 'Quem defende diz que a regra protege o consumidor.'], ['b', 'Quem critica diz que a regra encarece o serviço.'], ['pergunta', 'E você? Concorda com a regra?']]
+    .flatMap(([papel, fala]) => [7, 3].map(noticia => ({ noticia, papel, fala, pergunta_curta: 'Pergunta ' + noticia + '?', pergunta_debate: 'Concorda com a regra?', destaque: '10', rotulo_valor: 'dado' }))).sort((x, y) => y.noticia - x.noticia);
+  const reg = { id: 'S1', semana: '19/12 a 25/12', noticias: [], roteiro: { titulo: 'Resumo', cenas: CENAS } };
+  const falas = ['A semana começou assim.'].concat(CENAS.map(x => x.fala), ['Até domingo que vem.']);
+  const blocos = falas.map((texto, i) => ({ tipo: !i ? 'gancho' : i > CENAS.length ? 'fechamento' : 'cena', cena: i - 1, texto, frases: [{ tela: 'Tela *' + i + '*' }] }));
+  const horas = falas.map(f => pal(f, 0)), base = L.linhaDoTempo(blocos, horas.map(h => h[h.length - 1].fim + 0.2), horas, CENAS);
+  base.forEach(x => { const cn = x.tipo === 'cena' ? CENAS[x.cena] : null; x.quadro = cn && canal.quadro(cn, reg, {}); x.ficha = canal.ficha(x.tipo, cn, reg, {}); x.papel = cn && cn.papel; x.noticia = cn && cn.noticia; });
+  const linha = L.partirCenas(base), caps = L.capitulosDaLinha(linha, ['Um', 'Dois', 'Três']);
+  // capítulos na ordem do roteiro; a fala comprida vira mais de uma cena; nenhum segundo se perde; placar e pergunta são do código
+  assert.deepStrictEqual(caps.map(x => x.numero), [0, 1, 2, 0]);
+  assert.ok(linha.length > base.length); assert.ok(Math.abs(linha.reduce((a, x) => a + x.dur, 0) - base.reduce((a, x) => a + x.dur, 0)) < 0.01);
+  const ls = L.lotes(linha, 4); assert.deepStrictEqual([].concat(...ls).sort((a, b) => a - b), linha.map((x, i) => (x.quadro ? -1 : i)).filter(i => i >= 0));
+  // o que o canal não usa é recusado pelo código e nem é oferecido à IA
+  const conf = e => R.conferirReceita({ cenario: 'sala', elementos: [e] }, 'a lei foi aprovada', { humores: [], proibir: canal.PROIBIR });
+  for (const e of [{ especial: 'selo', texto: 'bom' }, { especial: 'balao', texto: 'oi' }, { peca: 'monkey' }, { peca: 'clown-face' }, { peca: 'grinning-face' }]) assert.strictEqual(conf(e).receita.elementos.length, 0, JSON.stringify(e));
+  assert.strictEqual(conf({ peca: 'classical-building' }).receita.elementos.length, 1);
+  const sis = instrucao([], canal.REGRAS, canal.PROIBIR); assert.ok(sis.includes('REGRAS DESTE CANAL')); assert.ok(!/· selo|· balao|multidao \{|MASCOTE|tentaculos/.test(sis));
+  assert.ok(R.temDesenhos() && R.svgDaFigura('judge').includes('<path'), 'os desenhos vêm no próprio repositório');
+  // consertos do código: fundo que não é do assunto, objeto atrás do cartão, gente tombando e o "mil" esquecido no contador
+  const cons = L.consertar({ cenario: 'laboratorio', elementos: [{ peca: 'busts-in-silhouette', x: 95, tam: 40, quantos: 1, acoes: [{ faz: 'tomba' }] }] }, 'o salário subiu', 0);
+  assert.strictEqual(cons.cenario, 'quadro'); assert.ok(50 + (cons.elementos[0].x - 50) * 1.25 - 8 + 20 <= 93); assert.strictEqual(cons.elementos[0].acoes[0].faz, 'balanca');
+  assert.strictEqual(L.consertar({ cenario: 'dia', elementos: [{ peca: 'airplane', x: 35, tam: 40, quantos: 1, acoes: [{ faz: 'tomba' }] }] }, 'voo cancelado', 0).elementos[0].acoes[0].faz, 'balanca');
+  assert.strictEqual(R.grandeza(265, 'mais de duzentos e sessenta e cinco mil trabalhadores'), 'mil'); assert.strictEqual(R.grandeza(43, 'quarenta e três gols'), '');
+  // direção sem internet + página pronta (sem cena em branco)
+  const boa = { cenario: 'cidade', elementos: [{ id: 'a', peca: 'classical-building', x: 40, tam: 40 }], passagem: 'onda' }, d = await dirigir({ titulo: 'x', cenas: linha.map(x => ({ fala: x.fala, tela: x.tela })) }, { perguntar: async () => ({ cenas: linha.map(() => JSON.parse(JSON.stringify(boa))) }), humores: [], proibir: canal.PROIBIR });
+  assert.strictEqual(d.relatorio.reserva.length, 0);
+  const prontas = L.preparar(linha, d.receitas); assert.strictEqual(prontas.filter(x => x.novoCap).length, 2); assert.ok(prontas.every(x => !x.receita.mascote && x.legendas.length));
+  assert.ok(L.html(prontas, caps).includes('PALCO.deitar()')); assert.strictEqual(L.cenaDaCapa(prontas).receita.elementos.length, 1);
+  assert.strictEqual(sinc.encaixar(['um', 'dois.', 'três'], { ini: 0, fim: 2, pausas: [{ a: 1, b: 1.3 }] }).length, 3);
+  // a pergunta é do código; os dois lados ficam com o mesmo cenário, sem efeito que assusta, e a balança pende só para quem fala
+  assert.strictEqual(prontas.filter(x => x.quadro && x.quadro.tipo === 'pergunta').length, 2);
+  const rs = linha.map((x, i) => ({ cenario: 'c' + i, efeitos: [{ tipo: 'perigo' }, { tipo: 'folhas' }], camera: { faz: 'treme' } })); canal.ajustar(rs, linha);
+  const de = p => rs.filter((_, i) => linha[i].tipo === 'cena' && CENAS[linha[i].cena].papel === p); assert.deepStrictEqual(de('a').map(r => r.cenario), de('b').map(r => r.cenario));
+  assert.ok(de('a').concat(de('b')).every(r => !r.camera && r.efeitos.length === 1)); assert.deepStrictEqual(['fato', 'a', 'b', 'pergunta'].map(p => canal.ficha('cena', CENAS.find(x => x.papel === p), reg).lado), ['meio', 'a', 'b', 'meio']);
+  n++; console.log('✅ vídeo longo em tela cheia: capítulos, cenas, regras do canal e página');
+}
+
 // 22/12/2026: vídeo pronto e aprovado não se perde porque o Telegram caiu
 async function testeVideoSemTelegram() {
+  await testeLongo();
   await testeCenasSemIA();
   const caiu = async () => { throw new Error('Telegram (sendVideo): sem conexão (fetch failed)'); };
   assert.deepStrictEqual(await c.videoNoTelegram({}, 'v.mp4', true, caiu), {}, 'aprovado pelo editor: o vídeo segue');

@@ -18,6 +18,11 @@ on:
         description: 'Fazer mesmo se já saiu o desta semana ou se estiver desligado no config'
         type: boolean
         default: false
+      montagem:
+        description: 'Visual (só vale no teste)'
+        type: choice
+        options: [palco, animada]
+        default: palco
 
 permissions:
   contents: write
@@ -30,7 +35,7 @@ concurrency:
 jobs:
   semana:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 170   # a tela cheia leva ~1h10; se falhar no fim, ainda cabe o formato com painel
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4
@@ -87,6 +92,7 @@ jobs:
           # no domingo automático (schedule) não há "inputs": vale false (publica de verdade)
           SO_TESTE: ${{ inputs.teste == true }}
           FORCAR: ${{ inputs.forcar == true }}
+          MONTAGEM: ${{ inputs.montagem }}               # só vale no teste; no domingo vale config.yml → semana.montagem
         run: node robo/semana.js
 
       - name: Guardar o vídeo em alta e a capa (para subir à mão, se precisar)
