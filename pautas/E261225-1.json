@@ -5,7 +5,7 @@
   "tema": "Seu amigo pede pra você mentir pra namorada dele: o que fazer?",
   "template": "e_se_fosse_voce",
   "criada_em": "2026-12-25T03:21:26.076Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-25T03:21:26.076Z",
   "producao_pedida": "2026-12-25T03:21:26.076Z",
   "edicao": {
@@ -130,6 +130,38 @@
     {
       "ts": "2026-12-25T03:21:26.076Z",
       "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-25T03:30:25.291Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-25T03:30:25.294Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-25T03:30:25.296Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo_historia": "normal",
+  "video": {
+    "produzido_em": "2026-12-25T03:30:25.291Z",
+    "duracao": 53.2,
+    "tamanho_mb": 3.3,
+    "file_id": "BAACAgEAAxkDAAIBXGst41Bu_FF-chcqyzbd0swb_PzPAAJwCAAC9hVxRSJJlHX9_G1NPQQ",
+    "telegram_msg": 348,
+    "prompts": [],
+    "minutos_producao": 1.8,
+    "voz": "Gemini (gemini-2.5-flash-preview-tts, 3 vozes) — reserva: gemini-3.8-flash-tts: voz de marcos com 27 s para o texto: falou além do texto (leu a instrução?); gemini-3.8-flash-lite-tts: voz de marcos com 53 s para o text",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-25T03:30:25.294Z"
+  },
+  "mensagens": [
+    348
+  ],
+  "revisor_agendar": "2026-12-25T03:30:25.296Z"
 }
