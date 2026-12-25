@@ -251,3 +251,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Pedido do Igor: o filtro só pegava morte e tragédia; "homem é baleado" ou "casos de câncer" podiam sair com bonecos coloridos.
 - `estilos.assuntoSerio` agora pega também violência, crime, doença, preconceito, desaparecimento, demissão em massa e fome. Nesses, só os estilos sóbrios da lista do canal.
 - Ficam de fora de propósito: "tiro de meta", "presa" (bicho), técnico demitido. Mesmo `robo/estilos.js` nos cinco canais. Teste novo.
+
+## 2026-12-25 — Vídeo longo em tela cheia: consertos do teste completo no GitHub **[motor]**
+- Os 3 testes (Giro 60, VARzeiro, E Você?) saíram em tela cheia, sem publicar. O do VARzeiro ficou com 3:19 (o mínimo é 4 min).
+- Capa e abertura do VARzeiro prometiam Neymar, que caiu na reescrita: `semana.semPromessaVazia` confere abertura, capa, título e descrição. A reescrita agora pede para manter os outros capítulos.
+- Vídeo abria com 1 quadro preto (foto antes de a página pintar): fotos de ensaio antes da primeira.
+- Gemini respondeu sem áudio e o E Você? caiu no Kokoro: `voz.js` pede mais 1 vez antes da reserva.

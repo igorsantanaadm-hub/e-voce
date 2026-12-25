@@ -201,6 +201,22 @@ function cortarCapitulos(roteiro, graves, minimo = 3) {
   return { roteiro: numerarCapitulos(roteiro), cortadas: [...ruins], resto };
 }
 
+// Abertura, capa e título só prometem o que está no vídeo. No teste de 25/12 a notícia do Neymar caiu na reescrita e a capa
+// continuou com o nome dele. Nome próprio que só aparece em notícia que ficou de fora → o código troca o texto. (puro, testável)
+function semPromessaVazia(roteiro, noticias) {
+  const palavras = t => String(t || '').split(/[^\p{L}\p{N}]+/u).filter(p => p.length >= 4), cenas = roteiro.cenas || [];
+  const noVideo = new Set(cenas.flatMap(cn => [cn.fala, cn.tela, cn.capitulo].flatMap(palavras)).map(r.norm));
+  const usadas = new Set(cenas.map(cn => cn.noticia));
+  const fora = new Set((noticias || []).filter(n => !usadas.has(n.n)).flatMap(n => palavras((n.checagem || {}).fato_central + '. ' + (n.manchete || '')))
+    .filter(p => /^\p{Lu}/u.test(p)).map(r.norm).filter(p => !noVideo.has(p)));
+  const falta = t => palavras(t).find(p => fora.has(r.norm(p))), trocas = [], cap = cenas[0] && cenas[0].capitulo;
+  const trocar = (campo, texto) => { const p = falta(roteiro[campo]); if (p) { trocas.push(campo + ' (' + p + ')'); roteiro[campo] = texto; } };
+  trocar('gancho_fala', 'Vem ver os temas que dividiram o Brasil nesta semana.'); trocar('gancho_tela', 'Os debates da *semana*');
+  trocar('capa_texto', cap || 'Debates da semana'); trocar('titulo', (cap ? cap + ' e mais: ' : '') + 'debates da semana | E Você?');
+  if (falta(roteiro.descricao)) { trocas.push('descricao'); roteiro.descricao = String(roteiro.descricao).split(/(?<=[.!?])\s+/).filter(f => !falta(f)).join(' '); }
+  return trocas;
+}
+
 const debatesNoRoteiro = roteiro => [...new Set((roteiro.cenas || []).map(x => x.noticia))];
 
 // Descrição do YouTube: o texto da IA, os capítulos, as fontes (com link: no YouTube o link abre) e os avisos
@@ -300,13 +316,15 @@ async function principal() {
     if (graves.length) {
       c.log('revisor: ' + graves.length + ' problema(s); reescrevendo — ' + graves.join(' | ').slice(0, 300));
       roteiro = arrumarSemana(await escrever(cfg, sc, debates, 'ROTEIRO ANTERIOR (JSON):\n' + JSON.stringify(roteiro) +
-        '\n\nPROBLEMAS QUE O REVISOR ACHOU (corrija todos, sem criar outros):\n' + graves.map(g => '- ' + g).join('\n')), debates, sc, semana);
+        '\n\nPROBLEMAS QUE O REVISOR ACHOU (corrija todos, sem criar outros; mantenha os outros capítulos e o tamanho de cada fala):\n' + graves.map(g => '- ' + g).join('\n')), debates, sc, semana);
       ({ graves, avisos } = separarAlertas(await conferir(cfg, sc, roteiro, debates)));
     }
     const corte = cortarCapitulos(roteiro, graves, sc.debates_min);
     roteiro = corte.roteiro;
     graves = corte.resto;
     if (corte.cortadas.length) avisos.push('Na dúvida, fica de fora: debate(s) ' + corte.cortadas.join(', ') + ' cortado(s) pelo revisor');
+    const trocas = semPromessaVazia(roteiro, debates);
+    if (trocas.length) avisos.push('Abertura, capa ou título citavam assunto que ficou de fora; o código trocou: ' + trocas.join(', '));
     const usados = debates.filter(n => debatesNoRoteiro(roteiro).includes(n.n)).map(n => {
       const x = Object.assign({}, n); delete x._cenas; return x; });
 
@@ -397,6 +415,6 @@ async function principal() {
 }
 
 module.exports = { PADRAO, cfgSemana, idSemana, rotuloSemana, debatesDaSemana, blocoParaIA, arrumarSemana, numerarCapitulos, ladosDaSemana,
-  separarAlertas, cortarCapitulos, curtoDemais, descricaoYoutube, falaFim, escrever, conferir, lerPautas, principal };
+  separarAlertas, cortarCapitulos, semPromessaVazia, curtoDemais, descricaoYoutube, falaFim, escrever, conferir, lerPautas, principal };
 
 if (require.main === module) principal();
