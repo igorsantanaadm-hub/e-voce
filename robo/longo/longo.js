@@ -175,7 +175,7 @@ async function folha(linha, receitas, pasta) {
 // imagem da capa: só a figura principal do 1º assunto, grande e parada, no lado que o texto da capa não cobre
 function cenaDaCapa(cenas) {
   const cap = cenas.filter(x => x.cap === 0 && !x.quadro), x = cap.find(y => y.receita.elementos.some(e => e.peca && !e.especial)) || cap[0] || cenas[0], r = x.receita, e = r.elementos.find(y => y.peca && !y.especial) || r.elementos[0];
-  const figura = e && Object.assign({}, e, { x: 64, tam: 46, quantos: 1, apoio: 'chao', altura: 0, entra: 'ja_esta', em: 0, sai: undefined, acoes: [] });
+  const figura = e && Object.assign({}, e, { x: 98, tam: 46, quantos: 1, apoio: 'chao', altura: 0, entra: 'ja_esta', em: 0, sai: undefined, acoes: [] });
   return Object.assign({}, x, { ini: 0, dur: 4, legendas: [], quadro: null, receita: Object.assign({}, r, { elementos: figura ? [figura] : [], efeitos: [], fluxos: [], camera: null, cenario_depois: null, primeira: true, ultima: true, passagem_antes: '' }) });
 }
 
