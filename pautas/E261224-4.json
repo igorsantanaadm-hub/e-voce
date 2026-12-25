@@ -488,6 +488,14 @@
     {
       "ts": "2026-12-24T23:56:16.701Z",
       "acao": "agendado para 2026-12-25T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-25T22:00:30.042Z",
+      "acao": "publicado no instagram pela Cloudflare"
+    },
+    {
+      "ts": "2026-12-25T22:00:30.042Z",
+      "acao": "publicado no facebook pela Cloudflare"
     }
   ],
   "descartes_edicao": 1,
@@ -539,6 +547,19 @@
     "versao": 1,
     "aprovado_em": "2026-12-24T23:55:48.702Z"
   },
-  "agendado": "2026-12-25T22:00:00.000Z",
-  "buffer_auto": {}
+  "buffer_auto": {},
+  "redes": {
+    "instagram": {
+      "id": "18107931431544907",
+      "permalink": "https://www.instagram.com/reel/DhYzORTulAo/",
+      "quando": "2026-12-25T22:00:30.042Z",
+      "via": "cloudflare"
+    },
+    "facebook": {
+      "id": "1962854034683331",
+      "permalink": "https://www.facebook.com/reel/1962854034683331/",
+      "quando": "2026-12-25T22:00:30.042Z",
+      "via": "cloudflare"
+    }
+  }
 }
