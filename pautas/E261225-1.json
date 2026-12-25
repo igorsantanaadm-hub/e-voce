@@ -1,0 +1,135 @@
+{
+  "id": "E261225-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Seu amigo pede pra você mentir pra namorada dele: o que fazer?",
+  "template": "e_se_fosse_voce",
+  "criada_em": "2026-12-25T03:21:26.076Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-25T03:21:26.076Z",
+  "producao_pedida": "2026-12-25T03:21:26.076Z",
+  "edicao": {
+    "nome": "reserva",
+    "texto": "reserva",
+    "publicar_em": null
+  },
+  "reserva": true,
+  "vence_em": "2027-02-08T03:21:26.076Z",
+  "roteiro": {
+    "titulo": "Seu amigo pede pra você mentir pra namorada dele: o que fazer?",
+    "capa": "ÁLIBI PRO AMIGO",
+    "elenco": [
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "bia",
+        "nome": "Bia"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Sábado, dez horas da manhã. O seu melhor amigo Marcos bate na sua porta com cara de desespero.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Por favor, cara! Se a Bia perguntar, fala que eu dormi aqui jogando videogame a noite toda!",
+        "quem": "marcos",
+        "cenario": "sala",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Ele confessa que foi pra uma festa escondido, perdeu o celular e não deu notícia. Ele tá apavorado.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Antes de você responder, a campainha toca. É a Bia, de braços cruzados e cara de poucos amigos.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Me fala a verdade! Esse cara dormiu aqui na sua casa ontem ou tava aprontando por aí?",
+        "quem": "bia",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O Marcos te olha implorando em silêncio pra você salvar a pele dele nessa confusão.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Se você mentir, ajuda o seu parceiro de anos, mas vira cúmplice. Se contar a verdade, a Bia descobre tudo, mas seu amigo vai te odiar.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, você cobre a mentira do seu amigo ou fala a verdade pra namorada dele? Comenta.",
+      "opcoes": [
+        "COBRE A MENTIRA",
+        "FALA A VERDADE"
+      ]
+    },
+    "descricao": "Seu melhor amigo te coloca contra a parede para ser o álibi dele. O que você faria nessa situação?",
+    "hashtags": [
+      "dilema",
+      "amizade",
+      "relacionamentos"
+    ],
+    "capa_caixa": "MENTE OU FALA?",
+    "template": "e_se_fosse_voce",
+    "gancho_fala": "Sábado, dez horas da manhã. O seu melhor amigo Marcos bate na sua porta com cara de desespero.",
+    "duracao_estimada": 51
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-25T03:21:26.076Z",
+      "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    }
+  ]
+}
