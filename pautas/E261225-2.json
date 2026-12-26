@@ -44,16 +44,6 @@
       },
       {
         "tipo": "narracao",
-        "texto": "Esqueceu de devolver o pote? Na minha cidade, quem não devolve o pote da vizinha em três dias paga multa em bolo.",
-        "cenario": "rua",
-        "presentes": [
-          "biel"
-        ],
-        "expressoes": [],
-        "plano": "aberto"
-      },
-      {
-        "tipo": "narracao",
         "texto": "Dona Cida é a maior defensora dessa regra. Ela vive fiscalizando a devolução dos potes do bairro todo.",
         "cenario": "rua",
         "presentes": [
