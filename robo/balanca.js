@@ -269,8 +269,9 @@ window.setT=function(t){
   const fx=$('#fixa'); if(P==='gancho'){ const p=easeBack((t-(D-.6))/.45); fx.style.opacity=clamp((t-(D-.6))/.2); fx.style.transform='translateY('+((1-p)*-60)+'px)'; }
   const A=C.ag||{batidas:[],extras:[]};
   if(P==='gancho'){
-    entra($('#sobre'),0,t,0,.3);
-    $$('.bz-perg .bz-w').forEach((w,i)=>entra(w,.05+i*.05,t,40,.3));
+    // 25/12/2026: a pergunta já nasce na tela: o quadro 0 é a capa nas redes (o risco amarelo e os botões seguem entrando na fala)
+    entra($('#sobre'),0,t+5,0,.3);
+    $$('.bz-perg .bz-w').forEach((w,i)=>entra(w,.05+i*.05,t+5,40,.3));
     marca($('.bz-perg .bz-mark'),1,t);
     const tb=A.botoes; estoura($('#sim'),tb,t,2.2,-8); estoura($('#nao'),tb+.22,t,2.2,8);
     pulsa($('.bz-perg'),A.extras,t);
