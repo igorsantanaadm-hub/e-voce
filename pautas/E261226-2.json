@@ -139,44 +139,58 @@
     {
       "ts": "2026-12-26T18:10:50.011Z",
       "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-26T18:23:30.735Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-26T18:23:30.737Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-26T18:23:30.739Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "estilo_historia": "plastico",
   "video": {
-    "produzido_em": "2026-12-26T18:10:11.201Z",
-    "duracao": 65.9,
-    "tamanho_mb": 16.4,
-    "file_id": "BAACAgEAAxkDAAIBfWswAwPTH-OKrToengMcvoU5lyEVAAKDCgACsZeIRT2Q9jwC2DKXPQQ",
-    "telegram_msg": 381,
+    "produzido_em": "2026-12-26T18:23:30.734Z",
+    "duracao": 48.9,
+    "tamanho_mb": 11.3,
+    "file_id": "BAACAgEAAxkDAAIBgGswBiLsTUcCCev5dqFPi0FvYp5JAAKMCgACsZeIRc8AAXXQq_4rlT0E",
+    "telegram_msg": 384,
     "prompts": [],
-    "minutos_producao": 5,
+    "minutos_producao": 5.9,
     "voz": "Gemini (gemini-3.8-flash-tts, 2 vozes)",
     "trilha": null,
     "problemas": [],
     "avisos_fabrica": [
-      "imagem parada por 6,2 s (a partir de 47,3 s)",
-      "imagem parada por 7,7 s (a partir de 53,8 s)",
-      "volume em -15,1 LUFS (o certo é -14)"
+      "imagem parada por 6,2 s (a partir de 30,7 s)",
+      "imagem parada por 7,7 s (a partir de 37,2 s)"
     ],
-    "versao": 1,
-    "aprovado_em": "2026-12-26T18:10:11.204Z"
+    "versao": 2,
+    "aprovado_em": "2026-12-26T18:23:30.737Z"
   },
   "mensagens": [
-    381
+    381,
+    384
   ],
-  "agendado": "2026-12-27T15:00:00.000Z",
   "buffer_auto": {
     "youtube": {
       "id": "6b300329eecc05c0d39c5b13",
       "quando": "2026-12-27T15:00:00.000Z",
       "conta": "E Você?",
-      "criado_em": "2026-12-26T18:10:49.188Z"
+      "criado_em": "2026-12-26T18:10:49.188Z",
+      "trocar": true
     },
     "tiktok": {
       "id": "6b3003296a8dfd2bf75488d3",
       "quando": "2026-12-27T15:00:00.000Z",
       "conta": "canalevoce",
-      "criado_em": "2026-12-26T18:10:50.011Z"
+      "criado_em": "2026-12-26T18:10:50.011Z",
+      "trocar": true
     }
-  }
+  },
+  "revisor_agendar": "2026-12-26T18:23:30.739Z"
 }
