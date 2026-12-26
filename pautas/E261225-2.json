@@ -165,27 +165,40 @@
     {
       "ts": "2026-12-26T11:58:17.000Z",
       "acao": "agendamento antigo cancelado e vídeo a refazer (pedido do Igor)"
+    },
+    {
+      "ts": "2026-12-26T12:01:34.402Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-26T12:01:34.404Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-26T12:01:34.405Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "estilo_historia": "lapis",
   "video": {
-    "produzido_em": "2026-12-26T02:40:40.203Z",
-    "duracao": 56.9,
-    "tamanho_mb": 5.7,
-    "file_id": "BAACAgEAAxkDAAIBc2svKSevVtMBXbBphb2RjEGI4o2LAAIlCAAC9hV5RedpajmADmVJPQQ",
-    "telegram_msg": 371,
+    "produzido_em": "2026-12-26T12:01:34.402Z",
+    "duracao": 53.3,
+    "tamanho_mb": 5.1,
+    "file_id": "BAACAgEAAxkDAAIBd2svrJ1kBxB2dvs_hAtzaTatwiBOAALnCAACsZeARawV-ky3nenYPQQ",
+    "telegram_msg": 375,
     "prompts": [],
-    "minutos_producao": 2,
+    "minutos_producao": 1.5,
     "voz": "Gemini (gemini-3.8-flash-tts, 1 vozes)",
     "trilha": null,
     "problemas": [],
     "avisos_fabrica": [],
-    "versao": 2,
-    "aprovado_em": "2026-12-26T02:40:40.208Z"
+    "versao": 3,
+    "aprovado_em": "2026-12-26T12:01:34.404Z"
   },
   "mensagens": [
     355,
-    371
+    371,
+    375
   ],
   "buffer_auto": {
     "youtube": {
@@ -200,5 +213,6 @@
       "conta": "canalevoce",
       "criado_em": "2026-12-25T19:09:11.316Z"
     }
-  }
+  },
+  "revisor_agendar": "2026-12-26T12:01:34.405Z"
 }
