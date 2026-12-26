@@ -95,16 +95,6 @@
         ],
         "expressoes": [],
         "plano": "aberto"
-      },
-      {
-        "tipo": "narracao",
-        "texto": "Aqui no mundo de verdade, segundo o Código Civil, quem pega algo emprestado tem a obrigação de devolver no prazo combinado.",
-        "cenario": "sala",
-        "presentes": [
-          "biel"
-        ],
-        "expressoes": [],
-        "plano": "aberto"
       }
     ],
     "pergunta": {
@@ -171,6 +161,10 @@
     {
       "ts": "2026-12-26T02:40:40.210Z",
       "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-26T11:58:17.000Z",
+      "acao": "agendamento antigo cancelado e vídeo a refazer (pedido do Igor)"
     }
   ],
   "estilo_historia": "lapis",
@@ -193,20 +187,18 @@
     355,
     371
   ],
-  "agendado": "2026-12-26T15:00:00.000Z",
   "buffer_auto": {
     "youtube": {
       "id": "6b2ebf559150bd720a5d4346",
-      "quando": "2026-12-26T15:00:00.000Z",
+      "quando": "2026-12-26T14:59:00.000Z",
       "conta": "E Você?",
       "criado_em": "2026-12-25T19:09:10.013Z"
     },
     "tiktok": {
       "id": "6b2ebf572b0a871074ef7472",
-      "quando": "2026-12-26T15:00:00.000Z",
+      "quando": "2026-12-26T14:59:00.000Z",
       "conta": "canalevoce",
       "criado_em": "2026-12-25T19:09:11.316Z"
     }
-  },
-  "revisor_agendar": "2026-12-26T02:40:40.210Z"
+  }
 }
