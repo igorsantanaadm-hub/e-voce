@@ -2222,10 +2222,25 @@ async function testesNuvem() {
     for (const tema of Object.keys(b.TEMAS)) { assertE.strictEqual(semCss(h(tema)), semCss(h('classico')), tema); assertE.ok(h(tema).includes(b.TEMAS[tema])); }
     assertE.ok(Object.keys(b.TEMAS).length >= 6);
   });
-  t('estilos: os nomes dos estilos da história existem no historias/estilos.py', () => {
-    const fsE = require('fs'), nomes = (x, r) => x.match(r)[1].match(/['"](\w+)['"]/g).map(y => y.slice(1, -1)).sort();
-    const js = nomes(fsE.readFileSync(__dirname + '/historias.js', 'utf8'), /rodizio\(\[([^\]]+)\]/).filter(x => x !== 'normal');
-    assertE.deepStrictEqual(js, nomes(fsE.readFileSync(__dirname + '/../historias/estilos.py', 'utf8'), /^ESTILOS = \{([^}]+)\}/m));
+  t('estilos: os nomes dos estilos da história existem no historias/estilos.py ou no 3D (historias/cena3d.js)', () => {
+    const fsE = require('fs'), h = require('./historias'), ler = a => fsE.readFileSync(__dirname + '/../historias/' + a, 'utf8');
+    const nomes = (x, r) => x.match(r)[1].match(/['"](\w+)['"]/g).map(y => y.slice(1, -1));
+    const tresD = nomes(ler('render.py'), /^TRES_D = \(([^)]+)\)/m), filtros = nomes(ler('estilos.py'), /^ESTILOS = \{([^}]+)\}/m), js = ler('cena3d.js');
+    assertE.deepStrictEqual(h.ESTILOS_HISTORIA.filter(x => x !== 'normal').sort(), tresD.concat(filtros).sort());
+    tresD.forEach(x => assertE.ok(js.includes("EST === '" + x + "'"), x));
+    // todo cenário e todo objeto do catálogo tem desenho em 3D (a pista tem função própria), e todo cenário tem móvel da frente no 2D
+    const pedaco = (a, b) => js.slice(js.indexOf(a), js.indexOf(b)), lug = pedaco('const LUGARES = {', 'const CARA = {'), ob = pedaco('const OBJETOS = {', 'function pista(');
+    Object.keys(h.CAT.cenarios).filter(x => x !== 'pista').forEach(x => assertE.ok(new RegExp('^  ' + x + '\\(', 'm').test(lug), 'sem 3D: ' + x));
+    Object.keys(h.CAT.objetos).forEach(x => assertE.ok(new RegExp('^  ' + x + '\\(', 'm').test(ob), 'objeto sem 3D: ' + x));
+    const pp = ler('desenho.py').split('_PP = {')[1]; Object.keys(h.CAT.cenarios).forEach(x => assertE.ok(pp.includes('"' + x + '"'), x));
+  });
+  t('estilos: a história usa só os estilos ligados no config, em rodízio, e mantém o já escolhido', () => {
+    const h = require('./historias'), cfg = e => ({ historias: { estilos: e } });
+    assertE.strictEqual(h.estiloDaHistoria({ id: 'T-1' }, cfg(['massinha'])), 'massinha');
+    assertE.strictEqual(h.estiloDaHistoria({ id: 'T-1' }, cfg(['inventado'])), 'normal');
+    assertE.strictEqual(h.estiloDaHistoria({ id: 'T-1', estilo_historia: 'plastico' }, cfg(['massinha'])), 'plastico');
+    assertE.strictEqual(h.estiloDaHistoria({ id: 'T-1' }, Object.assign({ estilos: { ativo: false } }, cfg(['massinha']))), 'normal');
+    [].concat(require('./comum').lerConfig().historias.estilos).forEach(x => assertE.ok(h.ESTILOS_HISTORIA.includes(x), x));
   });
 }
 

@@ -35,9 +35,10 @@ async function main() {
     cfg.historias = Object.assign({}, cfg.historias, extra);
     const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'hist-' + motor + '-'));
     const pauta = { id: 'TESTE-' + motor, tipo: 'historia', roteiro: JSON.parse(JSON.stringify(roteiro)) };
+    if (hs.ESTILOS_HISTORIA.includes((process.env.ESTILO_HISTORIA || '').trim())) pauta.estilo_historia = process.env.ESTILO_HISTORIA.trim();
     c.log('=== teste com a voz: ' + motor);
     const res = await hs.produzirHistoria(pauta, pasta, cfg);
-    const legenda = '🧪 TESTE de voz da história — não publica\nPedido: ' + motor + '\nSaiu com: ' + res.voz +
+    const legenda = '🧪 TESTE de voz da história — não publica\nPedido: ' + motor + '\nSaiu com: ' + res.voz + '\nDesenho: ' + pauta.estilo_historia +
       '\nDuração: ' + res.checagem.duracao.toFixed(1) + ' s' + (res.checagem.problemas.length ? '\nProblemas: ' + res.checagem.problemas.join('; ') : '');
     c.log(legenda.replace(/\n/g, ' | '));
     await c.telegramArquivo('sendVideo', { caption: legenda.slice(0, 1000), supports_streaming: true, width: 1080, height: 1920,

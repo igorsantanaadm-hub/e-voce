@@ -29,6 +29,8 @@ vale aqui no que couber: nada de pessoa/marca real, preconceito, crime ou polít
 **Pergunta do dia a dia (26/12/2026):** dia sim, dia não, o vídeo das 19h troca a notícia por uma pergunta do cotidiano
 (`perguntas_dia.yml`), com SIM e NÃO na tela o vídeo todo (`robo/diaadia.js`, pauta `tipo: "dia_a_dia"`, `config.yml → dia_a_dia`).
 Sem fonte porque não tem fato: o código barra número, lei e pesquisa. Falhou, sai notícia. Não entra nos debates da semana.
+**Estilos das histórias (26/12/2026):** rodízio em `config.yml → historias.estilos`: `normal` (2D), `plastico`, `massinha`, `cenario3d`. Os 3D: `historias/cena3d.js`
+(desenho, Three.js) filmado por `historias/filmar3d.js`; `render.py` decide elenco e plano e põe legenda por cima; falhou, sai em 2D. Cenário novo = catálogo + `desenho.py` + `cena3d.js`.
 **Bonecos das histórias (26/12/2026):** `historias/bonecos.py` (corpo, braços, gestos); `historias.bonecos: antigo` volta aos de antes.
 
 **Debates da semana (16/12/2026, vídeo longo):** todo domingo às 12h27, um vídeo LONGO e DEITADO (16:9, 4 a 9 min) para o

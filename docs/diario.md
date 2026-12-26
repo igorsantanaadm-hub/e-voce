@@ -257,3 +257,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Às 19h, dia sim, dia não, pergunta do cotidiano com SIM e NÃO fixos (`robo/diaadia.js`, `perguntas_dia.yml`). Motivo: 21 debates de notícia deram 1 comentário; 14 histórias, 20.
 - Sem fonte, então o código barra número, lei e pesquisa; se a IA errar 3 vezes, sai notícia. Debates da semana não mudam. Nas métricas aparece como "dia a dia".
 - "Teste de voz da história" agora testa também a pergunta (`pergunta`), com voz e revisor de verdade, sem publicar. Comparar os comentários em 09/01.
+
+## 26/12/2026 — histórias em 3 estilos novos e cenários variados
+- Pedido do Igor: além do 2D, histórias em `plastico` (bonequinho), `massinha` e `cenario3d` (desenho num lugar 3D), em rodízio (`historias.estilos`). Saíram do rodízio gibi, papel, lápis, TV e pixel (continuam no código).
+- `historias/cena3d.js` desenha e `filmar3d.js` filma no Chrome do servidor; o `render.py` manda elenco, plano e a boca pela voz, e põe legenda e título por cima. Falhou = história inteira em 2D.
+- 5 lugares novos (praça, quintal, portaria, loja, posto de saúde), em 2D e 3D. Cada história sorteia cores, móveis e lado; a IA recebe os lugares das últimas histórias para variar.
+- Demora: a filmagem leva alguns minutos por história (limite de 25 min). `robo/encena/bonecos.js` ganhou 3 opções: copiar para a fábrica.

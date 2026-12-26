@@ -272,14 +272,26 @@ const INSTRUCAO_LEI = 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tu
   + 'na dúvida sobre o artigo ou o valor, escolha outra situação. NUNCA copie o texto do artigo palavra por palavra: explique com as suas palavras, '
   + 'em linguagem de conversa (cópia literal de lei faz a resposta ser bloqueada). Sem "fato_real". Pergunta final: "E você, X ou Y? Comenta." com as 2 opções.';
 
+// Os lugares das últimas histórias, para a IA variar (26/12/2026: 64 de 117 cenas eram na sala ou na cozinha)
+function lugaresRecentes(quantas = 4) {
+  try { return [...new Set(todasAsPautas().filter(p => p.tipo === 'historia' && p.roteiro).sort((a, b) => a.id < b.id ? 1 : -1).slice(0, quantas).flatMap(p => (p.roteiro.cenas || []).map(x => x.cenario)).filter(Boolean))]; } catch (e) { return []; }
+}
+// O jeito do desenho desta história: os da lista do config.yml → historias.estilos, sem repetir os últimos
+const ESTILOS_HISTORIA = ['normal', 'plastico', 'massinha', 'cenario3d', 'gibi', 'papel', 'lapis', 'tv', 'pixel'];
+function estiloDaHistoria(pauta, cfg) {
+  const est = require('./estilos'), lista = [].concat(cfgHist(cfg).estilos || []).filter(x => ESTILOS_HISTORIA.includes(x));
+  if ((cfg.estilos || {}).ativo === false) return 'normal';
+  return pauta.estilo_historia || est.rodizio(lista.length ? lista : ['normal'], est.usadosNasPautas(c.ARQ.pautas, pauta.id, 'estilo_historia'), pauta.id);
+}
+
 // O que a IA recebe: o template da vez, o catálogo, a premissa do banco (se houver) e os assuntos que já saíram
-function pedidoDaHistoria(template, usados = [], ideia = null) {
+function pedidoDaHistoria(template, usados = [], ideia = null, lugares = lugaresRecentes()) {
   const t = CAT.templates[template];
   return ['TEMPLATE: ' + t.nome + ' (id ' + template + ')', 'COMO É: ' + t.como,
     ...(t.abertura ? ['ABERTURA (obrigatório, conferido pelo código): ' + t.abertura + ' A pergunta termina em até ' + (t.abertura_palavras || 6) + ' palavras.'] : []),
     '', EXEMPLOS[template], '',
     'CATÁLOGO', 'Personagens (id: como é):', ...PERSONAGENS.map(p => '- ' + p + ': ' + CAT.personagens[p].descricao),
-    'Cenários (id: o que é):', ...CENARIOS.map(x => '- ' + x + ': ' + CAT.cenarios[x]),
+    'Cenários (id: o que é; varie: escolha o que combina com a história, não caia sempre em sala ou cozinha' + (lugares.length ? '. Os das últimas histórias foram ' + lugares.join(', ') + ': prefira outros' : '') + '):', ...CENARIOS.map(x => '- ' + x + ': ' + CAT.cenarios[x]),
     'Expressões: ' + CAT.expressoes.join(', '),
     'Objetos (id: o que é; use em 1 ou 2 cenas com "plano": "objeto" quando a história gira em torno de um deles):', ...OBJETOS.map(x => '- ' + x + ': ' + CAT.objetos[x].descricao), '',
     template === 'quem_esta_errado' ? 'Elenco: 2 ou 3 personagens. De 8 a 12 falas (cada uma com até 20 palavras), 2 cartelas: uma de contexto no meio e a da virada ("Só que tinha um detalhe..."), seguida da revelação. Sem narração no meio. Em cada fala, preencha "expressoes" de TODOS os presentes.'
@@ -751,9 +763,7 @@ function normalizarVolume(mp4) {
 async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   const roteiro = path.join(pasta, 'roteiro.json');
   // estilo do desenho (24/12/2026, historias/estilos.py): roda sem repetir os últimos; "normal" é o de sempre
-  const est = require('./estilos');
-  pauta.estilo_historia = ((c.lerConfig().estilos || {}).ativo === false) ? 'normal'
-    : pauta.estilo_historia || est.rodizio(['normal', 'gibi', 'papel', 'lapis', 'tv', 'pixel'], est.usadosNasPautas(c.ARQ.pautas, pauta.id, 'estilo_historia'), pauta.id);
+  pauta.estilo_historia = estiloDaHistoria(pauta, cfg);
   fs.writeFileSync(roteiro, JSON.stringify(Object.assign({}, pauta.roteiro, { estilo: pauta.estilo_historia, bonecos: cfgHist(cfg).bonecos || 'novo' })));
   const destino = path.join(pasta, pauta.id + '.mp4');
   const py = process.env.PYTHON || 'python3';
@@ -765,7 +775,8 @@ async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   if (vozes) { fs.writeFileSync(arqVozes, JSON.stringify(vozes)); args.push(arqVozes); }
   c.log('desenhando a história (historias/render.py)');
   const saida = execFileSync(py, args,
-    { encoding: 'utf8', env: Object.assign({}, process.env, { HISTORIAS_CACHE: path.join(pasta, 'cache') }), maxBuffer: 20 * 1024 * 1024, timeout: 30 * 60000 });
+    { encoding: 'utf8', env: Object.assign({}, process.env, { HISTORIAS_CACHE: path.join(pasta, 'cache') }), maxBuffer: 20 * 1024 * 1024, timeout: 50 * 60000 });   // até 25 min são da filmagem 3D
+  if (saida.includes('AVISO: as cenas 3D falharam')) { c.log(saida.split('\n').find(l => l.startsWith('AVISO'))); pauta.estilo_historia = 'normal'; }
   c.log(saida.trim().split('\n').slice(-2).join(' | '));
   const vol = normalizarVolume(destino);
   c.log('volume: ' + vol.antes.toFixed(1) + ' LUFS → ' + vol.alvo + ' LUFS');
@@ -862,7 +873,7 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
+module.exports = { ESTILOS_HISTORIA, estiloDaHistoria, lugaresRecentes, normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
   numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, encurtarPena,
   cortarNaPalavra, dilemaNoComeco, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, audioDemais };

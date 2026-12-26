@@ -155,6 +155,11 @@
     "rua_chuva": "avenida à noite com chuva e carros parados",
     "escola": "sala de aula (lousa, carteiras)",
     "mercado": "supermercado (prateleiras, caixa)",
+    "praca": "praça de bairro (banco, árvores, poste, parquinho ou chafariz)",
+    "quintal": "quintal de casa (churrasqueira, varal, muro)",
+    "portaria": "entrada do prédio (elevador, balcão do porteiro, caixas de correio)",
+    "loja": "loja de roupas (araras, espelho, placa de promoção)",
+    "posto_saude": "recepção de posto de saúde (cadeiras de espera, balcão, painel de senha)",
     "pista": "pista vista de CIMA, à noite (faixas brancas, carros coloridos; o carro azul é o seu). Só para trânsito; ninguém aparece"
   },
   "objetos": {

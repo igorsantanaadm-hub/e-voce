@@ -14,14 +14,14 @@ Como a tela é montada (09/12/2026, depois de ver "O envelope esquecido no ônib
 - Planos: aberto (o lugar, todo mundo pequeno), dupla (todos de meio corpo), close (só quem fala),
   reacao (close em quem ESCUTA, enquanto o outro fala) e objeto (o objeto da história em close).
 """
-import json, math, os, re, sys
+import json, math, os, re, shutil, subprocess, sys, tempfile, zlib
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import motor
 from motor import *            # noqa: F401,F403  (W, H, F, txt, box_text, cap_words, build, tone, place...)
 from desenho import *          # noqa: F401,F403  (sprite, boneco, camera, CENARIOS, chuva, legenda_tito, FG_Y...)
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from functools import lru_cache
 from estilos import estilizada
 import bonecos as novos
@@ -68,10 +68,29 @@ def colar(img, nome, x, hy, esc, expr="neutro", falando=False, gt=0.0, olhar=0):
         s = spr(nome, expr, b, piscar(gt, len(nome)), olhar, esc); cx, cy = CABECA_PESSOA; k = esc
     img.paste(s, (int(x - cx * k), int(hy - cy * k)), s)
 
+# Variação do cenário (26/12/2026, pedido do Igor): cada história sorteia, pelo título, o lado e o tom das cores do lugar.
+VARIANTE = {"n": 0}
+COM_LETREIRO = {"restaurante", "escola", "mercado", "loja", "portaria", "posto_saude"}   # tem texto: não pode espelhar
+AO_AR_LIVRE = {"rua", "rua_chuva", "praca", "quintal", "pista"}                         # céu e grama não mudam de cor
+def variar(img, cenario, espelha=False):
+    n = VARIANTE["n"]
+    if cenario == "pista": return img
+    if espelha and n % 2 and cenario not in COM_LETREIRO: img = ImageOps.mirror(img)
+    giro = 0 if cenario in AO_AR_LIVRE else (0, 10, -10, -16)[(n >> 1) % 4]
+    if not giro: return img
+    alfa = img.getchannel("A") if img.mode == "RGBA" else None
+    h, s, v = img.convert("RGB").convert("HSV").split()
+    img = Image.merge("HSV", (h.point(lambda x: (x + giro) % 256), s, v)).convert("RGB")
+    if alfa: img.putalpha(alfa)
+    return img
+
+@lru_cache(maxsize=16)
+def frente_de(cenario): return variar(primeiro_plano(cenario), cenario)
+
 @lru_cache(maxsize=48)
 def fundo(cenario, plano):
     """O cenário já enquadrado para o plano (guardado: é o mesmo em todos os quadros da cena)."""
-    w = CENARIOS.get(cenario, CENARIOS["sala"])()
+    w = variar(CENARIOS.get(cenario, CENARIOS["sala"])(), cenario, True)
     luz = novos.luz if NOVO["ligado"] and cenario != "pista" else (lambda f: f)   # fundo mais suave: a pessoa se destaca
     if plano == "aberto": return luz(camera(w, 1.0))
     if plano == "dupla": return luz(camera(w, 1.2, WW / 2, 1250))
@@ -96,8 +115,13 @@ def destaque(img, c, tpl, gt):
     t = str(c["destaque"]).upper()
     box_text(ImageDraw.Draw(img), (W / 2, 300), t, fit(t, "black", 72, 900), BLACK, YEL)
 
-def cena_pessoas(c, falante, tpl, voce=False):
-    """Cenário + personagens presentes no plano pedido; o falante mexe a boca."""
+def sinal_de(img, ex, t):
+    """Um "?" ou "!" ao lado de quem escuta (plano de reação)."""
+    k = ease(t / 0.3)
+    if k > 0: txt(ImageDraw.Draw(img), (870, 520), "!" if ex in ("surpreso", "bravo") else "?", F("black", int(190 * k) + 1), YEL, stroke=12, sf=INK)
+
+def quadro(c, falante, voce=False):
+    """Quem aparece e em que plano (vale para o 2D e para o 3D): (plano, presentes, expressões, ouvinte)."""
     presentes = [p for p in (c.get("presentes") or []) if p in P][:3]
     if falante in P and falante not in presentes: presentes = (presentes + [falante])[-3:]
     expr = {e["personagem"]: e["expressao"] for e in (c.get("expressoes") or []) if e.get("personagem") in P}
@@ -107,6 +131,11 @@ def cena_pessoas(c, falante, tpl, voce=False):
     ouvinte = ouvintes[len(c.get("texto", "")) % len(ouvintes)] if ouvintes else None
     if plano == "reacao" and not ouvinte: plano = "close"
     if plano in ("close", "reacao") and not presentes: plano = "aberto"
+    return plano, presentes, expr, ouvinte
+
+def cena_pessoas(c, falante, tpl, voce=False):
+    """Cenário + personagens presentes no plano pedido; o falante mexe a boca."""
+    plano, presentes, expr, ouvinte = quadro(c, falante, voce)
     def sc(img, d, t, T, gt):
         img.paste(fundo(c.get("cenario"), "close" if plano == "reacao" else plano))
         empurra = 1 + (0.05 if plano in ("close", "reacao") else 0.03) * t / T      # câmera chegando devagar
@@ -115,10 +144,7 @@ def cena_pessoas(c, falante, tpl, voce=False):
             esc, hy, xs = LUGARES["close"][1]
             ex = expr.get(alvo, "neutro")
             colar(img, alvo, xs[0], hy, esc * empurra, ex, alvo == falante, gt)
-            if plano == "reacao":       # um "?" ou "!" ao lado de quem escuta
-                sinal = "!" if ex in ("surpreso", "bravo") else "?"
-                k = ease(t / 0.3)
-                if k > 0: txt(ImageDraw.Draw(img), (870, 520), sinal, F("black", int(190 * k) + 1), YEL, stroke=12, sf=INK)
+            if plano == "reacao": sinal_de(img, ex, t)
             CUR["quem"] = falante if falante in P else None       # a etiqueta diz de quem é a VOZ
         else:
             gente = (["voce"] if voce else []) + presentes
@@ -130,7 +156,7 @@ def cena_pessoas(c, falante, tpl, voce=False):
                     colar(img, nome, x, hy, esc * empurra, expr.get(nome, "neutro"), nome == falante, gt, olhar)
             CUR["quem"] = falante if falante in presentes else None
         if c.get("clima") == "chuva": chuva(ImageDraw.Draw(img), t, 120, W, H)
-        frente = primeiro_plano(c.get("cenario")); img.paste(frente, (0, 0), frente)
+        frente = frente_de(c.get("cenario")); img.paste(frente, (0, 0), frente)
         destaque(img, c, tpl, gt)
     return sc
 
@@ -140,7 +166,7 @@ def cena_objeto(c, falante, tpl):
     def sc(img, d, t, T, gt):
         CUR["quem"] = None
         img.paste(fundo(c.get("cenario"), "objeto"))
-        frente = primeiro_plano(c.get("cenario")); img.paste(frente, (0, 0), frente)
+        frente = frente_de(c.get("cenario")); img.paste(frente, (0, 0), frente)
         o = objeto(nome)
         k = 1.2 * (0.88 + 0.12 * ease(t / 0.45)) * (1 + 0.04 * t / T)
         o = o.resize((int(o.width * k), int(o.height * k)), Image.BILINEAR)
@@ -148,6 +174,74 @@ def cena_objeto(c, falante, tpl):
         img.paste(o, (int(W / 2 - o.width / 2), int(base - o.height * 0.92)), o)
         destaque(img, c, tpl, gt)
     return sc
+
+# ------------------------------------------------------------------ cenas em 3D (26/12/2026): plastico, massinha e cenario3d
+# Aqui só se decide QUEM aparece, o plano, a expressão e a abertura da boca. Quem desenha é o historias/cena3d.js, no Chrome.
+# Voz, legenda, título, etiqueta e votação são os mesmos. Se a filmagem falhar, a história inteira sai no desenho 2D.
+TRES_D = ("plastico", "massinha", "cenario3d")
+def aparencia(nome, expr, fala, olha):
+    if nome == "voce": return {"voce": 1, "olha": olha}
+    p, cor = PESSOAS[nome], lambda c: "#%02x%02x%02x" % tuple(c)
+    return {"pele": cor(p["pele"]), "cabelo": cor(p["cabelo"]), "cabeloClaro": sum(p["cabelo"]) > 500, "estilo": p["estilo"], "roupa": cor(p["roupa"]),
+            "oculos": bool(p.get("oculos")), "barba": bool(p.get("barba")), "gravata": bool(p.get("gravata")), "mulher": P[nome]["genero"] == "f",
+            "crianca": P[nome]["faixa"] == "crianca", "expr": expr, "fala": fala, "olha": olha}
+
+def hora_do_dia(k):
+    """Fim de tarde só em metade das histórias, e nunca se o texto fala em outra hora do dia."""
+    texto = " ".join(c.get("texto", "") for c in k["cenas"]).lower()
+    return "tarde" if VARIANTE["n"] % 2 and not re.search(r"manhã|madrugada|noite|meio-dia|almoço|chuva", texto) else "dia"
+
+def cena_3d(c, falante, tpl, estilo, cena2d, ident, hora, voce=False, n_pista=0):
+    """Devolve (pedido para a filmagem, função da cena). Sem quadros filmados, a função é a cena 2D de sempre."""
+    plano, presentes, expr, ouvinte = quadro(c, falante, voce); alvo = None
+    ped = {"id": ident, "estilo": estilo, "cenario": c.get("cenario"), "variante": VARIANTE["n"], "hora": hora, "gente": []}
+    if c.get("cenario") == "pista": ped.update(plano="pista", jeito=n_pista % 3)
+    elif c.get("plano") == "objeto": ped.update(plano="objeto", objeto=c.get("objeto"))
+    else:
+        if plano in ("close", "reacao"):
+            alvo = falante if (plano == "close" and falante in presentes) else (ouvinte if plano == "reacao" else presentes[0]); gente = [alvo]
+        else: gente = ((["voce"] if voce else []) + presentes)[:4]
+        meio = (len(gente) - 1) / 2
+        ped.update(plano=plano, gente=[aparencia(p, expr.get(p, "neutro"), p == falante, 0 if alvo or i == meio else (1 if i < meio else -1)) for i, p in enumerate(gente)])
+    pessoas = ped["plano"] not in ("pista", "objeto")
+    def sc(img, d, t, T, gt):
+        q = ped.get("quadros")
+        if not q: return cena2d(img, d, t, T, gt)
+        img.paste(filmado(q[min(len(q) - 1, int(t * ped["fps"]))]))
+        # sem etiqueta na reação: no 3D ela cairia no peito de quem escuta, com o nome de quem fala
+        CUR["quem"] = falante if pessoas and falante in presentes and alvo in (None, falante) else None
+        if plano == "reacao" and alvo: sinal_de(img, expr.get(alvo, "neutro"), t)
+        destaque(img, c, tpl, gt)
+    return ped, sc
+
+@lru_cache(maxsize=4)
+def filmado(arq): return Image.open(arq).convert("RGB").resize((W, H), Image.LANCZOS)
+
+def filmar(timeline, pasta):
+    """Filma as cenas 3D da história (historias/filmar3d.js). Tudo ou nada: erro = história inteira em 2D."""
+    peds = []
+    for st, en, s in timeline:
+        ped = s.get("ped3d")
+        if not ped: continue
+        fps = 8 if ped["estilo"] == "massinha" else 15        # a massinha é "travadinha" de propósito
+        ped.update(fps=fps, dur=en - st)
+        n = max(1, math.ceil((en - st) * fps))
+        # a boca de cada quadro é o volume da voz naquele pedacinho de tempo
+        ped["boca"] = [round(boca(st + i / fps), 2) for i in range(n)]
+        peds.append(ped)
+    if not peds: return
+    arq = os.path.join(pasta, "pedido.json")
+    json.dump({"cenas": peds}, open(arq, "w", encoding="utf-8"))
+    try:
+        r = subprocess.run(["node", os.path.join(AQUI, "filmar3d.js"), arq, pasta], capture_output=True, text=True, timeout=25 * 60)
+        if r.returncode: raise RuntimeError(r.stderr.strip()[-300:])
+        for ped in peds:
+            ped["quadros"] = [os.path.join(pasta, "%s-%04d.jpg" % (ped["id"], i)) for i in range(len(ped["boca"]))]
+            if not all(os.path.exists(a) for a in ped["quadros"]): raise RuntimeError("faltou quadro da cena " + ped["id"])
+        print(r.stdout.strip())
+    except Exception as e:  # noqa: BLE001 — o estilo é extra: nunca derruba o vídeo
+        for ped in peds: ped.pop("quadros", None)
+        print("AVISO: as cenas 3D falharam; a história sai no desenho 2D. Motivo:", e)
 
 def cena_cartela(c):
     def sc(img, d, t, T, gt):
@@ -398,7 +492,7 @@ def dirigir(k):
     return k
 
 def segmentos(k):
-    dirigir(k)
+    dirigir(k); VARIANTE["n"] = zlib.crc32(k.get("titulo", "").encode("utf-8")) % 9973; hora = hora_do_dia(k)
     tpl = k["template"]; segs = []; ultimo_cenario = None; n_pista = 0
     narrador = k["elenco"][0]["personagem"] if tpl == "na_minha_cidade" and k.get("elenco") else None
     for i, c in enumerate(k["cenas"]):
@@ -410,10 +504,13 @@ def segmentos(k):
             continue
         quem = c.get("quem") if c["tipo"] == "fala" else None
         falante = quem or narrador   # a criança narradora mexe a boca quando aparece
+        n3 = n_pista; voce = tpl in ("e_se_fosse_voce", "sou_obrigado") and c.get("voce", True)
         if c.get("cenario") == "pista": cena = cena_pista(c, tpl, n_pista); n_pista += 1
         elif c.get("plano") == "objeto": cena = cena_objeto(c, falante, tpl)
-        else: cena = cena_pessoas(c, falante, tpl, voce=(tpl in ("e_se_fosse_voce", "sou_obrigado") and c.get("voce", True)))
-        segs.append(dict(say=c["texto"], scene=estilizada(cena, k.get("estilo")), pad=0.1, sfx=sfx, **voz_de(quem, k)))
+        else: cena = cena_pessoas(c, falante, tpl, voce=voce)
+        cena, ped = estilizada(cena, k.get("estilo")), None
+        if k.get("estilo") in TRES_D: ped, cena = cena_3d(c, falante, tpl, k["estilo"], cena, "c%02d" % i, hora, voce, n3)
+        segs.append(dict(say=c["texto"], scene=cena, ped3d=ped, pad=0.1, sfx=sfx, **voz_de(quem, k)))
     f = k.get("fato_real")
     if f and f.get("texto"):
         segs.append(dict(say=f["texto"], scene=cena_fato(f), sfx=[("whoosh", 0)], **voz_de(None, k)))
@@ -433,7 +530,7 @@ def renderizar(k, saida, vozes=None):
     """vozes (opcional): um áudio já gravado para cada trecho de falas(k), na mesma ordem: [{"destino": wav}].
     Sem vozes, cada trecho é gravado aqui com a voz do Edge (como era até 09/12/2026)."""
     NOMES.clear(); NOMES.update({e["personagem"]: e["nome"] for e in k.get("elenco", [])})
-    NOVO["ligado"] = k.get("bonecos") != "antigo"; spr.cache_clear(); fundo.cache_clear()
+    NOVO["ligado"] = k.get("bonecos") != "antigo"; spr.cache_clear(); fundo.cache_clear(); frente_de.cache_clear(); filmado.cache_clear()
     tpl = k["template"]
     if tpl == "quem_esta_errado": cap = (cap_novela, 3, 18)
     elif tpl == "na_minha_cidade": cap = (cap_tito, 3, 18)
@@ -446,8 +543,9 @@ def renderizar(k, saida, vozes=None):
         faladas = [s for s in segs if s.get("say")]
         if len(vozes) != len(faladas): raise RuntimeError("vozes: %d áudios para %d trechos falados" % (len(vozes), len(faladas)))
         for s, v in zip(faladas, vozes): s["wav"] = v["destino"]
-    out = build(os.path.splitext(nome)[0], segs, caption=cap, overlay=overlay_de(k), bed=sons)
-    return out
+    quadros = tempfile.mkdtemp(prefix="cena3d-")
+    try: return build(os.path.splitext(nome)[0], segs, caption=cap, overlay=overlay_de(k), bed=sons, antes=lambda linha: filmar(linha, quadros))
+    finally: shutil.rmtree(quadros, ignore_errors=True)
 
 if __name__ == "__main__":
     # python render.py --falas roteiro.json falas.json   → só lista os trechos falados (para gravar as vozes)
