@@ -263,3 +263,8 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - A abertura nasce com o título na tela (quadro 0), em vez de ele entrar depois.
 - Tela parada: notícia sem foto vira só texto e nada se mexia. Agora uma luz suave atravessa o fundo (`robo/visual.js` → `CSS_LUZ`).
 - As histórias desenhadas (`historias/render.py`) não mudaram aqui: ainda podem ter trecho parado.
+
+## 25/12/2026 — melhorias que vêm da fábrica
+- Conserto (`fabrica/robos/conserto`): tela preta, imagem parada e volume são arrumados no vídeo pronto. O que sobrar refaz o vídeo 1 vez; depois ele sai com aviso.
+- Aprender (`fabrica/robos/aprender`, `config.yml` → `aprender`): a escolha do assunto e a abertura recebem o que rendeu mais e menos. Só desempata. Horário não muda sozinho.
+- Métricas com fila própria: na dos giros a coleta era cancelada quando outra tarefa entrava na espera (Giro 60, de 23 a 25/12).

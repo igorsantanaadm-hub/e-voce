@@ -440,7 +440,7 @@ async function principal() {
     pauta.video = {
       produzido_em: new Date().toISOString(), duracao: res.checagem.duracao, tamanho_mb: res.checagem.tamanho_mb,
       file_id: msg.video && msg.video.file_id, telegram_msg: msg.message_id, prompts: res.prompts,
-      minutos_producao: Number(minutos), voz: res.voz, trilha: res.trilha || null, problemas: res.checagem.problemas, avisos_fabrica: res.checagem.avisos || [], versao: (pauta.video ? pauta.video.versao : 0) + 1,
+      minutos_producao: Number(minutos), voz: res.voz, trilha: res.trilha || null, problemas: res.checagem.problemas, avisos_fabrica: res.checagem.avisos || [], consertos_fabrica: res.checagem.consertos || [], versao: (pauta.video ? pauta.video.versao : 0) + 1,
     };
     if (msg.message_id) (pauta.mensagens = pauta.mensagens || []).push(msg.message_id);
     (pauta.historico = pauta.historico || []).push({ ts: new Date().toISOString(), acao: 'vídeo produzido' });
