@@ -1,0 +1,131 @@
+{
+  "id": "E261226-2",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Preço da prateleira ou do caixa: qual você deve pagar?",
+  "template": "sou_obrigado",
+  "criada_em": "2026-12-26T18:03:36.720Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-26T18:03:36.720Z",
+  "producao_pedida": "2026-12-26T18:03:36.720Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-27T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-27T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Preço da prateleira ou do caixa: qual você deve pagar?",
+    "capa": "PREÇO DIFERENTE NO CAIXA",
+    "elenco": [
+      {
+        "personagem": "garcom",
+        "nome": "Atendente"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Você tá no mercado, vê um produto etiquetado por vinte reais na prateleira e coloca no carrinho.",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto",
+        "destaque": "PREÇO NA PRATELEIRA"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Só que na hora de passar no caixa, o leitor marca trinta reais. Você é obrigado a aceitar o valor mais alto ou pode exigir o valor da prateleira?",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "dupla",
+        "destaque": "DIVERGÊNCIA NO CAIXA"
+      },
+      {
+        "tipo": "fala",
+        "texto": "A promoção venceu ontem, amigo. No sistema tá trinta e não consigo alterar.",
+        "quem": "garcom",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "close"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Muita gente acha que erro de etiqueta acontece e que não vale a pena fazer confusão por pouca coisa.",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "dupla",
+        "destaque": "NÃO QUER CONFUSÃO"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Outros defendem que a loja tem a obrigação de manter o preço que exibiu nas prateleiras pro cliente.",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "dupla",
+        "destaque": "DIREITO DO CLIENTE"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Pelo Código de Defesa do Consumidor, se houver divergência entre o valor anunciado na prateleira e o cobrado no caixa, o consumidor tem o direito de pagar o menor preço. O estabelecimento é obrigado a cumprir a oferta anunciada.",
+        "cenario": "mercado",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto",
+        "destaque": "MENOR VALOR VALE"
+      }
+    ],
+    "pergunta": {
+      "fala": "E você, exige o preço da prateleira ou deixa pra lá? Comenta.",
+      "opcoes": [
+        "EXIJO O MENOR PREÇO",
+        "DEIXO PRA LÁ"
+      ]
+    },
+    "descricao": "O produto passou mais caro no caixa do mercado do que estava na prateleira. Descubra o que o Código de Defesa do Consumidor garante nessa situação!",
+    "hashtags": [
+      "direitodoconsumidor",
+      "mercado",
+      "compras",
+      "cdc"
+    ],
+    "lei": {
+      "codigo": "CDC",
+      "artigo": "Art. 35, I",
+      "resumo": "Consumidor tem direito de pagar o menor preço anunciado",
+      "pena": "Direito de exigir o menor valor cobrado",
+      "texto": "Pelo Código de Defesa do Consumidor, se houver divergência entre o valor anunciado na prateleira e o cobrado no caixa, o consumidor tem o direito de pagar o menor preço. O estabelecimento é obrigado a cumprir a oferta anunciada.",
+      "busca": "CDC artigo 35 divergencia preco prateleira caixa",
+      "fonte": "stj.jus.br",
+      "url": "https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?num_registro=202504643994&dt_publicacao=01%2F06%2F2026"
+    },
+    "capa_caixa": "COBRA OU ACEITA?",
+    "template": "sou_obrigado",
+    "gancho_fala": "Você tá no mercado, vê um produto etiquetado por vinte reais na prateleira e coloca no carrinho.",
+    "duracao_estimada": 65
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-26T18:03:36.720Z",
+      "acao": "história escrita pela IA (sou_obrigado) e aprovada pelo editor"
+    }
+  ]
+}
