@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       motores:
-        description: 'O que testar, separado por vírgula: gemini, gemini-lite, kokoro, edge (história) ou pergunta (pergunta do dia a dia)'
+        description: 'O que testar, separado por vírgula: gemini, gemini-lite, kokoro, edge (história), pergunta (do dia a dia), voz (só confere a fala, sem vídeo) ou ouvir:ID (transcreve um vídeo pronto)'
         default: 'gemini,pergunta'
       pergunta:
         description: 'Pergunta do dia a dia para testar (vazio = a primeira do perguntas_dia.yml)'
