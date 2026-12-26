@@ -257,3 +257,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Pedido do Igor: o filtro só pegava morte e tragédia; "homem é baleado" ou "casos de câncer" podiam sair com bonecos coloridos.
 - `estilos.assuntoSerio` agora pega também violência, crime, doença, preconceito, desaparecimento, demissão em massa e fome. Nesses, só os estilos sóbrios da lista do canal.
 - Ficam de fora de propósito: "tiro de meta", "presa" (bicho), técnico demitido. Mesmo `robo/estilos.js` nos cinco canais. Teste novo.
+
+## 25/12/2026 — sem tela preta e sem tela parada
+- Causa da tela preta: a montagem escurecia 0,25 s no começo e no fim (`robo/video.js`). O Giro 60 já tinha tirado. O 1º quadro é a capa nas redes.
+- A abertura nasce com o título na tela (quadro 0), em vez de ele entrar depois.
+- Tela parada: notícia sem foto vira só texto e nada se mexia. Agora uma luz suave atravessa o fundo (`robo/visual.js` → `CSS_LUZ`).
+- As histórias desenhadas (`historias/render.py`) não mudaram aqui: ainda podem ter trecho parado.
