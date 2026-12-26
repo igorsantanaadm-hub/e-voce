@@ -159,29 +159,39 @@
     {
       "ts": "2026-12-25T19:09:11.316Z",
       "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-26T02:40:40.204Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-26T02:40:40.208Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-26T02:40:40.210Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "estilo_historia": "lapis",
   "video": {
-    "produzido_em": "2026-12-25T19:08:12.384Z",
-    "duracao": 90.3,
-    "tamanho_mb": 8.4,
-    "file_id": "BAACAgEAAxkDAAIBY2suvxu0GqtsZ84n2mx7-nwXmcrBAAKrBwAC9hV5RYwpA9kF7_hOPQQ",
-    "telegram_msg": 355,
+    "produzido_em": "2026-12-26T02:40:40.203Z",
+    "duracao": 56.9,
+    "tamanho_mb": 5.7,
+    "file_id": "BAACAgEAAxkDAAIBc2svKSevVtMBXbBphb2RjEGI4o2LAAIlCAAC9hV5RedpajmADmVJPQQ",
+    "telegram_msg": 371,
     "prompts": [],
-    "minutos_producao": 3.4,
+    "minutos_producao": 2,
     "voz": "Gemini (gemini-3.8-flash-tts, 1 vozes)",
     "trilha": null,
     "problemas": [],
-    "avisos_fabrica": [
-      "imagem parada por 5,3 s (a partir de 3,0 s)",
-      "imagem parada por 5,3 s (a partir de 41,5 s)"
-    ],
-    "versao": 1,
-    "aprovado_em": "2026-12-25T19:08:12.387Z"
+    "avisos_fabrica": [],
+    "versao": 2,
+    "aprovado_em": "2026-12-26T02:40:40.208Z"
   },
   "mensagens": [
-    355
+    355,
+    371
   ],
   "agendado": "2026-12-26T15:00:00.000Z",
   "buffer_auto": {
@@ -197,5 +207,6 @@
       "conta": "canalevoce",
       "criado_em": "2026-12-25T19:09:11.316Z"
     }
-  }
+  },
+  "revisor_agendar": "2026-12-26T02:40:40.210Z"
 }
