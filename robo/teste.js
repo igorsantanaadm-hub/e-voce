@@ -1452,6 +1452,8 @@ t('histórias: toda voz do catálogo tem Gemini e Kokoro (com tom de criança ma
   // ...e áudio comprido demais para o texto (falou a instrução) é barrado
   assert.ok(hs.audioDemais(['Moço, entrega logo pro motorista! É o certo a fazer.'], 14));
   assert.ok(!hs.audioDemais(['Moço, entrega logo pro motorista! É o certo a fazer.'], 5));
+  const cem = [Array(101).fill('oi').join(' ')];   // E261224-2: 101 palavras em uns 80 s, com a instrução lida no começo
+  assert.ok(hs.audioDemais(cem, 80) && !hs.audioDemais(cem, 45));
   assert.deepStrictEqual(hs.agruparFalas([{ texto: 'a', chave: 'narrador' }, { texto: 'b', chave: 'cida' }, { texto: 'c', chave: 'narrador' }]),
     [{ chave: 'narrador', itens: [{ i: 0, texto: 'a' }, { i: 2, texto: 'c' }] }, { chave: 'cida', itens: [{ i: 1, texto: 'b' }] }]);
 });

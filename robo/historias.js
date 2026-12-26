@@ -667,11 +667,11 @@ function estiloGemini(chave) {
 }
 // Para os modelos que recebem o estilo num campo à parte (3.8 em diante): curto, como o guia do Google pede
 function estiloCurto(chave) { return 'português do Brasil, ' + (vozDaChave(chave).gemini_jeito || 'narrador') + ', natural e expressivo'; }
-// Áudio longo demais para o texto = o Gemini falou mais do que devia (leu a instrução, repetiu). Ninguém fala menos de
-// 1,5 palavra por segundo; 3 s de folga para as pausas. Barrado, a história passa para a próxima voz da fila.
+// Áudio longo demais para o texto = o Gemini falou mais do que devia (leu a instrução, repetiu). As vozes do robô falam
+// de 2,2 a 3 palavras por segundo; 3 s de folga para as pausas. Barrado, a história passa para a próxima voz da fila.
 function audioDemais(textos, duracaoTotal) {
   const palavras = textos.join(' ').split(/\s+/).filter(Boolean).length;
-  return duracaoTotal > palavras / 1.5 + 3;
+  return duracaoTotal > palavras / 2 + 3;   // 26/12/2026: era 1,5; dois vídeos só com narrador passaram com a instrução lida
 }
 // Muda o tom sem mudar a duração (criança mais aguda, idoso mais grave)
 function ajustarTom(wav, tom) {

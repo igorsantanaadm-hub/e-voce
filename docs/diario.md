@@ -263,3 +263,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - `historias/cena3d.js` desenha e `filmar3d.js` filma no Chrome do servidor; o `render.py` manda elenco, plano e a boca pela voz, e põe legenda e título por cima. Falhou = história inteira em 2D.
 - 5 lugares novos (praça, quintal, portaria, loja, posto de saúde), em 2D e 3D. Cada história sorteia cores, móveis e lado; a IA recebe os lugares das últimas histórias para variar.
 - Demora: a filmagem leva alguns minutos por história (limite de 25 min). `robo/encena/bonecos.js` ganhou 3 opções: copiar para a fábrica.
+
+## 26/12/2026 — voz das histórias: o Gemini 3.8 lia a instrução em voz alta
+- Causa: o Gemini 3.8 fala tudo que está no texto, e o robô mandava "senhora de uns 70 anos, voz firme..." junto. Agora o jeito de falar vai em campo separado (`voz.js → partesGemini`).
+- Conferido com voz real e transcrição: Cida 33 s → 4,4 s, só com o texto dela (Flash e Flash-Lite).
+- Vídeos só com narrador passaram pela trava com a instrução lida: E261224-2 (no ar em 25/12) e E261225-2 (agendado para 26/12). Trava apertada de 1,5 para 2 palavras por segundo.
+- "Teste de voz da história" ganhou `voz` (confere a fala sem fazer vídeo) e `ouvir:ID` (transcreve um vídeo pronto).
