@@ -1,0 +1,180 @@
+{
+  "id": "E261226-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Quem está errado na hora de rachar a conta do restaurante?",
+  "template": "quem_esta_errado",
+  "criada_em": "2026-12-26T03:20:17.373Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-26T03:20:17.373Z",
+  "producao_pedida": "2026-12-26T03:20:17.373Z",
+  "edicao": {
+    "nome": "reserva",
+    "texto": "reserva",
+    "publicar_em": null
+  },
+  "reserva": true,
+  "vence_em": "2027-02-09T03:20:17.373Z",
+  "roteiro": {
+    "titulo": "Quem está errado na hora de rachar a conta do restaurante?",
+    "capa": "RACHAR A CONTA?",
+    "elenco": [
+      {
+        "personagem": "bia",
+        "nome": "Bia"
+      },
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "fala",
+        "texto": "Você pediu picanha e três cervejas, Marcos! Por que eu tenho que pagar metade se só comi salada?",
+        "quem": "bia",
+        "cenario": "cozinha",
+        "presentes": [
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Eles sempre dividiram todas as contas igualmente.",
+        "cenario": "cozinha",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Só que tinha um detalhe...",
+        "cenario": "cozinha",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Bia, a gente combina desde o começo do namoro que a conta do restaurante é sempre dividida meio a meio.",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Sim, mas hoje a sua parte deu quatro vezes o valor da minha! Não vou pagar cinquenta reais numa salada.",
+        "quem": "bia",
+        "cenario": "cozinha",
+        "presentes": [
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Se a gente for somar item por item toda vez, acaba a praticidade da nossa parceria, amor.",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Eles sempre dividiram todas as contas igualmente.",
+        "cenario": "cozinha",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Nas outras vezes a diferença era pouca! Hoje você exagerou no pedido sozinho e quer que eu cubra.",
+        "quem": "bia",
+        "cenario": "cozinha",
+        "presentes": [
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Regra é regra. Se semana que vem você pedir um prato caro, eu divido sem reclamar.",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Só que tinha um detalhe...",
+        "cenario": "cozinha",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "No fim de semana passado no sushi caro, você disse que tava sem dinheiro e eu paguei tudo sozinha!",
+        "quem": "bia",
+        "cenario": "cozinha",
+        "presentes": [
+          "bia"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Poxa Bia, aquilo foi um favor de namorada, não vale colocar nessa conta!",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "Quem está errado? Comenta, e não vale mentir.",
+      "opcoes": [
+        "Bia",
+        "Marcos"
+      ]
+    },
+    "descricao": "Bia e Marcos foram jantar, mas a conta gerou um grande impasse entre dividir meio a meio ou pagar individual.",
+    "hashtags": [
+      "relacionamento",
+      "restaurante",
+      "dinheiro",
+      "debate"
+    ],
+    "template": "quem_esta_errado",
+    "capa_caixa": "",
+    "gancho_fala": "Você pediu picanha e três cervejas, Marcos! Por que eu tenho que pagar metade se só comi salada?",
+    "duracao_estimada": 66
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-26T03:20:17.373Z",
+      "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    }
+  ]
+}
