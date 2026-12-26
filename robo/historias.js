@@ -67,9 +67,10 @@ const cfgCurta = cfg => Object.assign({}, cfg, { historias: Object.assign({}, cf
 const AVISO_CURTA = `
 
 VERSÃO CURTA (vale no lugar das durações e quantidades ditas em outras partes): o vídeo inteiro tem de 30 a 40 segundos.
-- De 85 a 110 palavras no TOTAL, somando todas as falas, a fala da lei ou do fato real (se houver) e a pergunta final.
+- De 95 a 110 palavras no TOTAL, somando todas as falas, a fala da lei ou do fato real (se houver) e a pergunta final.
 - De 5 a 7 cenas curtas (no "Quem está errado?": 5 ou 6 falas de até 12 palavras + 1 cartela, a da virada "Só que tinha um detalhe...").
 - Fala da lei: de 25 a 30 palavras. Fato real: até 18 palavras.
+- Cartela: até 8 palavras. Se o template pede a 1ª frase em forma de pergunta, ela tem até 6 palavras, já contando o "?".
 - Entre direto no conflito na 1ª frase. Mantenha os DOIS lados com motivo justo, 1 detalhe concreto e a virada: corte enfeite, não o sentido.`;
 const AVISO_CURTA_REVISOR = `
 
@@ -498,7 +499,8 @@ function cfgModeloHistoria(cfg, modelo) {
 }
 async function escreverHistoria(cfg, template, usados, correcao, ideia = null, anterior = null) {
   const s = require('./servicos');
-  const pedido = pedidoDaHistoria(template, usados, ideia) + pedidoDeCorrecao(correcao, anterior);
+  const proibidas = (cfg.palavras_proibidas || []).join(', ');   // 26/12/2026: a IA só descobria a lista depois de barrada
+  const pedido = pedidoDaHistoria(template, usados, ideia) + (proibidas ? '\n\nPALAVRAS PROIBIDAS (não use em lugar nenhum, nem na legenda): ' + proibidas : '') + pedidoDeCorrecao(correcao, anterior);
   const modelo = cfgHist(cfg).modelo;
   return s.gemini(cfgModeloHistoria(cfg, modelo), P.HISTORIA + (cfgHist(cfg).curta ? AVISO_CURTA : ''), pedido, schemaDaHistoria(template), 1, 'História (' + template + ')');
 }
@@ -588,13 +590,15 @@ const respostaRuim = e => /resposta vazia|não veio em JSON|RECITATION/.test(Str
 async function criarHistoria(cfg, template, usados, ideias = [], passos = {}, curta = false) {
   const cfgNormal = cfg;
   if (curta) cfg = cfgCurta(cfg);
+  const relogio = passos.relogio || Date.now, inicio = relogio();
   const { escrever, revisar, conferirLei } = Object.assign({ escrever: escreverHistoria, revisar: revisarHistoria, conferirLei: checarLei }, passos);
   let correcao = null, ultimo = [], anterior = null, qual = 0, leiBarrada = 0, limite = TENTATIVAS, metade = false;
   for (let tentativa = 1; tentativa <= limite; tentativa++) {
-    // 3 tentativas curtas barradas: escreve no tamanho normal, com mais 3 chances. O teste nunca pode deixar o dia sem história.
-    if (tentativa === 4 && cfgHist(cfg).curta) {
+    // 3 tentativas curtas barradas (ou 12 min gastos, com o Google sobrecarregado): escreve no tamanho normal, com mais 3 chances.
+    // O teste nunca pode deixar o dia sem história, e a rodada tem limite de 35 min (historias.yml).
+    if (cfgHist(cfg).curta && tentativa > 1 && (tentativa >= 4 || relogio() - inicio > 12 * 60000)) {
       c.log('a versão curta não passou: escrevendo no tamanho normal');
-      cfg = cfgNormal; correcao = null; anterior = null; limite = Math.max(limite, TENTATIVAS + 2 + (metade ? 1 : 0));
+      cfg = cfgNormal; correcao = null; anterior = null; limite = Math.max(limite, tentativa + 2);
     }
     const ideia = ideias[qual] || null;
     let bruta;
@@ -642,7 +646,9 @@ async function criarHistoria(cfg, template, usados, ideias = [], passos = {}, cu
       return { k, avisos, tentativas: tentativa, ideia };
     }
     c.log('história barrada (tentativa ' + tentativa + '): ' + todos.join(' | ').slice(0, 300));
-    correcao = todos; ultimo = todos; anterior = k;
+    correcao = todos; ultimo = todos;
+    // 26/12/2026: a IA desandou e mandou uma "história" de 49 min, que ia inteira como base da correção: essa não serve de base
+    anterior = k.duracao_estimada > 2 * cfgHist(cfg).duracao_max_seg ? null : k;
     if (trocar) {   // situação nova: a versão anterior não vai junto
       leiBarrada = 0; anterior = null;
       if (ideias[qual + 1]) { qual++; correcao = null; limite = TENTATIVAS + 2 + (metade ? 1 : 0); c.log('trocando de ideia: ' + ideias[qual]); }
@@ -911,11 +917,13 @@ async function principal() {
     const banco = lerBanco();
     const ideias = ideiasDoBanco(banco, template, registros).slice(0, template === 'sou_obrigado' ? 3 : 1);
     const t = h.teste_curtas, planejada = ehCurta(cfg, template, edicao.publicar_em, registros);
+    // a repescagem (a 1ª rodada falhou) vai direto no tamanho normal: aí o que importa é o dia não ficar sem história
+    const escreveCurta = planejada && process.env.REPESCAGEM !== 'true';
     // "emTeste": planejada curta ou normal; fora do período do teste (ou reserva) nada é anotado
     const emTeste = !!edicao.publicar_em && !!t && [0, 1].some(i => ehCurta(cfg, template, edicao.publicar_em, Array(i).fill({ template, teste_curta: false })));
-    if (emTeste) c.log('teste das histórias curtas: esta é ' + (planejada ? 'CURTA (30 a 40 s)' : 'normal'));
+    if (emTeste) c.log('teste das histórias curtas: esta é ' + (escreveCurta ? 'CURTA (30 a 40 s)' : planejada ? 'normal (era curta, mas é repescagem)' : 'normal'));
     c.log('história de ' + (edicao.publicar_em || 'reserva') + ': template ' + template + (ideias.length ? ' · ideia do banco: ' + ideias[0] : ' · sem ideia no banco (a IA inventa)'));
-    const { k, avisos, tentativas, ideia } = await criarHistoria(cfg, template, usados, ideias, {}, planejada);
+    const { k, avisos, tentativas, ideia } = await criarHistoria(cfg, template, usados, ideias, {}, escreveCurta);
     const id = c.novoId(require('./pautas').proximoNumero(agora), agora);
     const pauta = montarPauta(k, id, edicao, cfg, agora);
     if (avisos.length) pauta.alertas = avisos;
@@ -939,5 +947,5 @@ async function principal() {
 if (require.main === module) principal();
 module.exports = { ESTILOS_HISTORIA, estiloDaHistoria, lugaresRecentes, normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
-  numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, ehCurta, cfgCurta, pelaMetade, semRepetidas, encurtarPena,
+  numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, escreverHistoria, ehCurta, cfgCurta, pelaMetade, semRepetidas, encurtarPena,
   cortarNaPalavra, dilemaNoComeco, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, estiloCurto, audioDemais };

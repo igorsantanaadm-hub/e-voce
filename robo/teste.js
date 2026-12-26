@@ -2154,6 +2154,13 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
     revisar: async (cf, k) => k.curta ? ['rasa'] : [], conferirLei: async (cf, l) => ({ ok: l }) }, true).catch(e => e);
   assert.deepStrictEqual(usouCurta.slice(0, 4), [true, true, true, false], 'curta barrada 3 vezes: tenta no tamanho normal');
   assert.ok(virou.k && !virou.k.curta && virou.tentativas === 4);
+  // Google lento: 12 min gastos na curta já passam para o tamanho normal; roteiro que desandou não vira base da correção
+  let min = 0; const lento = [];
+  await hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { relogio: () => min * 60000, escrever: async (cf, a, b, d, e, anterior) => {
+    min += 13; lento.push([!!hs.cfgHist(cf).curta, anterior]); const h = historia(); if (lento.length === 2) h.cenas[0].texto = 'palavra '.repeat(900); return h; },
+  revisar: async (cf, k) => k.curta ? ['rasa'] : [], conferirLei: async (cf, l) => ({ ok: l }) }, true);
+  assert.deepStrictEqual(lento.map(x => x[0]), [true, false, false], 'demorou demais: tamanho normal');
+  assert.strictEqual(lento[2][1], null, 'história de 5 min não serve de base');
   const semFim = []; await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async () => { semFim.push(1); return { cenas: [{ texto: '...' }] }; } }), /5 tentativas.*pela metade/);
   assert.strictEqual(semFim.length, 5, 'só 1 tentativa a mais, nunca sem fim');
   n++; console.log('✅ histórias: roteiro pela metade não estraga a correção seguinte');

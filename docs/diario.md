@@ -285,3 +285,4 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Por quê: no Instagram as pessoas veem cerca de 1/3 da história seja qual for o tamanho; no YouTube as mais curtas foram melhor (poucos vídeos). O debate não muda: lá a pessoa sai em ~4 s, em qualquer duração.
 - A curta barrada 3 vezes vira normal na mesma rodada: o teste não pode deixar o dia sem história. `dados/historias.jsonl` anota `teste_curta` (planejada) e `saiu_curta` (como saiu), para comparar com as métricas.
 - "Teste de voz da história" ganhou `curta`: a IA escreve uma de cada template no log, sem vídeo.
+- 1º teste com a IA de verdade: Google sobrecarregado (503), só 1 de 4 saiu curta e a rodada estourou 30 min. Por isso: 12 min ou 3 tentativas na curta → tamanho normal; a repescagem nunca faz curta; roteiro que desandou (49 min!) não vira base da correção; a IA recebe a lista de palavras proibidas antes de escrever.
