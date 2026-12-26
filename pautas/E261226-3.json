@@ -5,7 +5,7 @@
   "tema": "Comeu menos no restaurante, racha a conta igual?",
   "pergunta_banco": "Comeu menos no restaurante, racha a conta igual?",
   "criada_em": "2026-12-26T22:59:03.675Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-26T22:59:03.675Z",
   "producao_pedida": "2026-12-26T22:59:03.675Z",
   "edicao": {
@@ -72,6 +72,50 @@
     {
       "ts": "2026-12-26T22:59:03.675Z",
       "acao": "pergunta do dia a dia escrita pela IA e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-26T23:02:07.221Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-26T23:02:07.225Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-26T23:02:07.228Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo": "natural",
+  "tema_visual": "neon",
+  "video": {
+    "produzido_em": "2026-12-26T23:02:07.221Z",
+    "duracao": 29.416667,
+    "tamanho_mb": 2.8,
+    "file_id": "BAACAgEAAxkDAAIBhWswR24Y-DM-d62GJl-poDvoLaCtAALeCgACsZeIRTO2bq2_2BG4PQQ",
+    "telegram_msg": 389,
+    "prompts": [],
+    "minutos_producao": 1.6,
+    "voz": "Gemini (Kore, Charon, Aoede)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "id": "propria-pulso",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "avisos_fabrica": [
+      "começa com a tela preta",
+      "termina com a tela preta"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-26T23:02:07.225Z"
+  },
+  "mensagens": [
+    389
+  ],
+  "revisor_agendar": "2026-12-26T23:02:07.228Z"
 }
