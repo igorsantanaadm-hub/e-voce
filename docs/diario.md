@@ -270,3 +270,4 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Vídeos só com narrador passaram pela trava com a instrução lida: E261224-2 (no ar em 25/12) e E261225-2 (agendado para 26/12). Trava apertada de 1,5 para 2 palavras por segundo.
 - "Teste de voz da história" ganhou `voz` (confere a fala sem fazer vídeo) e `ouvir:ID` (transcreve um vídeo pronto).
 - E261225-2 refeito a pedido do Igor: saiu a 1ª cena, que repetia a frase de abertura (o código ainda não barra cena repetida).
+- E261225-2 refeito outra vez: saiu a frase do Código Civil, que não foi confirmada. O robô avisa "saiu do vídeo", mas só apaga o campo `fato_real`; se a frase também está numa cena, ela fica (a corrigir).
