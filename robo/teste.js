@@ -2122,6 +2122,19 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
   assert.ok(pedidos[1].ideia === 'Carteira. É crime?' && /a pena é outra/.test(pedidos[1].correcao[0]) && pedidos[1].anterior, 'antes de trocar, a IA conserta sabendo o motivo');
   assert.ok(!pedidos[2].correcao && !pedidos[2].anterior, 'ideia nova começa do zero');
   await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?', 'B?'], { ...passos, conferirLei: async () => ({ motivo: 'nada' }) }), /6 tentativas/, 'sem lei confirmada, nunca sai');
+
+  // 26/12/2026: roteiro pela metade não gasta a tentativa nem vira base da correção
+  assert.ok(!hs.pelaMetade({ cenas: [{ texto: 'Mãe, Ju... era só um bolo.' }, { texto: 'Só que tinha um detalhe...' }] }), 'reticências normais passam');
+  assert.ok(hs.pelaMetade({ cenas: [{ texto: '...' }] }) && hs.pelaMetade({ cenas: [], pergunta: { fala: 'E você, [...]' } }) && hs.pelaMetade({ lei: { texto: '…' } }));
+  const vistos = [];
+  const metade = await hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], {
+    escrever: async (cf, tp, us, correcao, ideia, anterior) => { vistos.push({ correcao, anterior }); const h = historia(); if (vistos.length === 2) h.cenas[0].texto = '...'; return h; },
+    revisar: async () => vistos.length < 5 ? ['falta detalhe na cena 2'] : [], conferirLei: async (cf, l) => ({ ok: l }) });
+  assert.strictEqual(metade.tentativas, 5, 'a resposta pela metade ganha uma tentativa a mais');
+  assert.ok(!hs.pelaMetade(vistos[2].anterior) && vistos[2].anterior && vistos[2].correcao.length === 2 && /falta detalhe/.test(vistos[2].correcao[0]), 'segue corrigindo a versão boa');
+  const semFim = []; await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async () => { semFim.push(1); return { cenas: [{ texto: '...' }] }; } }), /5 tentativas.*pela metade/);
+  assert.strictEqual(semFim.length, 5, 'só 1 tentativa a mais, nunca sem fim');
+  n++; console.log('✅ histórias: roteiro pela metade não estraga a correção seguinte');
   n++; console.log('✅ histórias: lei não confirmada diz o motivo e, na 2ª vez, passa para a próxima ideia do banco');
 }
 

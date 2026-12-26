@@ -258,6 +258,8 @@ Liste em "problemas" só o que um editor cuidadoso barraria, cada um numa frase 
 - virada que não faz sentido, que ninguém entenderia de primeira, ou que não muda quem parece errado (05/12/2026: "o urso guarda a chave reserva" passou e não fazia sentido);
 - história curta e rasa: sem contexto, sem detalhe concreto, briga que se resolve em 3 falas;
 - texto confuso, erro de português, fala que não soa natural, ou história que não segue o template.
+Em cada problema, diga ONDE está (cite o trecho) e o que falta ou está errado, para o roteirista saber o que consertar;
+nunca copie a frase desta lista.
 Se estiver boa para ir ao ar, devolva a lista vazia. Não aponte questão de gosto.`;
 
 const REVISOR_VIDEO_HISTORIA = `Você é o editor-chefe do "E Você?" e vai assistir ao vídeo inteiro (imagem e som) de uma HISTÓRIA INVENTADA,

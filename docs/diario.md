@@ -271,3 +271,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - "Teste de voz da história" ganhou `voz` (confere a fala sem fazer vídeo) e `ouvir:ID` (transcreve um vídeo pronto).
 - E261225-2 refeito a pedido do Igor: saiu a 1ª cena, que repetia a frase de abertura (o código ainda não barra cena repetida).
 - E261225-2 refeito outra vez: saiu a frase do Código Civil, que não foi confirmada. O robô avisa "saiu do vídeo", mas só apaga o campo `fato_real`; se a frase também está numa cena, ela fica (a corrigir).
+
+## 26/12/2026 — história do dia: roteiro pela metade estragava a correção
+- A rodada das 14h49 falhou em 4 tentativas (preço da prateleira); a rodada automática seguinte (15h02) acertou de primeira (E261226-2).
+- Causa provável: na 2ª tentativa a IA mandou "..." no lugar das falas, e o robô usou essa versão como base das correções seguintes. O mesmo "..." apareceu na reserva de 26/12.
+- Agora (`pelaMetade`) essa resposta é descartada, a versão boa anterior continua valendo e há 1 tentativa a mais. A checagem não afrouxou.
+- O editor da história passa a dizer o trecho e o que está errado (antes copiava a frase da lista, e a IA não sabia o que consertar).
