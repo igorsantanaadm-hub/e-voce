@@ -268,3 +268,35 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Conserto (`fabrica/robos/conserto`): tela preta, imagem parada e volume são arrumados no vídeo pronto. O que sobrar refaz o vídeo 1 vez; depois ele sai com aviso.
 - Aprender (`fabrica/robos/aprender`, `config.yml` → `aprender`): a escolha do assunto e a abertura recebem o que rendeu mais e menos. Só desempata. Horário não muda sozinho.
 - Métricas com fila própria: na dos giros a coleta era cancelada quando outra tarefa entrava na espera (Giro 60, de 23 a 25/12).
+
+## 26/12/2026 — bonecos novos e pergunta do dia a dia às 19h
+- Pedido do Igor: bonecos das histórias com corpo, braços, gestos e luz (`historias/bonecos.py`); `bonecos: antigo` no config volta atrás.
+- Às 19h, dia sim, dia não, pergunta do cotidiano com SIM e NÃO fixos (`robo/diaadia.js`, `perguntas_dia.yml`). Motivo: 21 debates de notícia deram 1 comentário; 14 histórias, 20.
+- Sem fonte, então o código barra número, lei e pesquisa; se a IA errar 3 vezes, sai notícia. Debates da semana não mudam. Nas métricas aparece como "dia a dia".
+- "Teste de voz da história" agora testa também a pergunta (`pergunta`), com voz e revisor de verdade, sem publicar. Comparar os comentários em 09/01.
+
+## 26/12/2026 — histórias em 3 estilos novos e cenários variados
+- Pedido do Igor: além do 2D, histórias em `plastico` (bonequinho), `massinha` e `cenario3d` (desenho num lugar 3D), em rodízio (`historias.estilos`). Saíram do rodízio gibi, papel, lápis, TV e pixel (continuam no código).
+- `historias/cena3d.js` desenha e `filmar3d.js` filma no Chrome do servidor; o `render.py` manda elenco, plano e a boca pela voz, e põe legenda e título por cima. Falhou = história inteira em 2D.
+- 5 lugares novos (praça, quintal, portaria, loja, posto de saúde), em 2D e 3D. Cada história sorteia cores, móveis e lado; a IA recebe os lugares das últimas histórias para variar.
+- Demora: a filmagem leva alguns minutos por história (limite de 25 min). `robo/encena/bonecos.js` ganhou 3 opções: copiar para a fábrica.
+
+## 26/12/2026 — voz das histórias: o Gemini 3.8 lia a instrução em voz alta
+- Causa: o Gemini 3.8 fala tudo que está no texto, e o robô mandava "senhora de uns 70 anos, voz firme..." junto. Agora o jeito de falar vai em campo separado (`voz.js → partesGemini`).
+- Conferido com voz real e transcrição: Cida 33 s → 4,4 s, só com o texto dela (Flash e Flash-Lite).
+- Vídeos só com narrador passaram pela trava com a instrução lida: E261224-2 (no ar em 25/12) e E261225-2 (agendado para 26/12). Trava apertada de 1,5 para 2 palavras por segundo.
+- "Teste de voz da história" ganhou `voz` (confere a fala sem fazer vídeo) e `ouvir:ID` (transcreve um vídeo pronto).
+- E261225-2 refeito a pedido do Igor: saiu a 1ª cena, que repetia a frase de abertura (o código ainda não barra cena repetida).
+- E261225-2 refeito outra vez: saiu a frase do Código Civil, que não foi confirmada. O robô avisa "saiu do vídeo", mas só apaga o campo `fato_real`; se a frase também está numa cena, ela fica (a corrigir).
+
+## 26/12/2026 — história do dia: roteiro pela metade estragava a correção
+- A rodada das 14h49 falhou em 4 tentativas (preço da prateleira); a rodada automática seguinte (15h02) acertou de primeira (E261226-2).
+- Causa provável: na 2ª tentativa a IA mandou "..." no lugar das falas, e o robô usou essa versão como base das correções seguintes. O mesmo "..." apareceu na reserva de 26/12.
+- Agora (`pelaMetade`) essa resposta é descartada, a versão boa anterior continua valendo e há 1 tentativa a mais. A checagem não afrouxou.
+- O editor da história passa a dizer o trecho e o que está errado (antes copiava a frase da lista, e a IA não sabia o que consertar).
+- E261226-2: tirada a última cena, igual à fala da lei (seria dita 2 vezes). Agora `semRepetidas` corta sozinho a cena repetida de toda história nova.
+- Refazer vídeo já aprovado: o antigo e o horário dele só caem com o novo aprovado; reprovou, sai o antigo (pedido do Igor: não pode deixar de postar).
+
+## 26/12/2026 — vídeo com estilo pontilhado não passa mais do tamanho
+- No Giro 60, "risografia" e "jornal em retícula" deram 96 e 56 MB (o limite do Telegram é 50). O robô refazia no visual natural: perdia o estilo e gastava o dobro.
+- A montagem final agora tem teto de tamanho (`fabrica` → `tetoDeTamanho`). Vídeo leve sai igual.

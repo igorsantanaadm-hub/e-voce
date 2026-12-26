@@ -279,7 +279,7 @@ async function produzir(pauta, pasta, opcoes = {}) {
   if (balanca) pauta.tema_visual = (c.lerConfig().estilos || {}).ativo === false ? 'classico'
     : pauta.tema_visual || est.rodizio(Object.keys(require('./balanca').TEMAS), est.usadosNasPautas(c.ARQ.pautas, pauta.id, 'tema_visual'), pauta.id);
   const dadosBalanca = cena => ({ formato: 'balanca', tema: pauta.tema_visual, pergunta_curta: (cena && cena.pergunta_curta) || k.pergunta_curta || '', duracaoVideo,
-    fixa_rotulo: (cena && cena.fixa_rotulo) || k.fixa_rotulo || '', sobre: k.sobre || '', sem_botoes: !cena && !!k.sem_botoes,
+    sim_nao_fixo: !!k.dia_a_dia, fixa_rotulo: (cena && cena.fixa_rotulo) || k.fixa_rotulo || '', sobre: k.sobre || '', sem_botoes: !cena && !!k.sem_botoes,
     comenta: (cena && cena.comenta) || (!cena ? k.comenta || '' : ''),
     papel: cena ? cena.papel : '', marcos: cena ? cena.marcos || [] : [], rotulo_valor: cena ? cena.rotulo_valor || '' : '',
     quando_valor: cena ? cena.quando_valor || '' : '',
@@ -325,7 +325,8 @@ async function produzir(pauta, pasta, opcoes = {}) {
   }
   const todas = [].concat(...fotos);
   return { mp4, segs, frases, prompts, imagens: [...new Set(todas.filter(Boolean).map(f => f.arquivo))], semFoto: fotos.filter(l => !l[0]).length,
-    voz: narr.motor, trilha: trilha && trilha.info, animado, falhaAnimacao, checagem: video.conferir(mp4, cfg) };
+    voz: narr.motor, trilha: trilha && trilha.info, animado, falhaAnimacao, // pergunta do dia a dia: texto curto de propósito; com a voz reserva (mais rápida) dá uns 20 s
+    checagem: video.conferir(mp4, pauta.tipo === 'dia_a_dia' ? Object.assign({}, cfg, { duracao_min_seg: Math.min(18, cfg.duracao_min_seg || 18) }) : cfg) };
 }
 
 // ------------------------------------------------------------------ fila de produção
@@ -343,6 +344,16 @@ function filaDeProducao(pautas, agora = Date.now()) {
   // reserva sempre por último: nunca passa na frente do vídeo do dia
   return pautas.filter(p => precisaVideo(p, agora)).sort((a, b) => (a.reserva ? 1 : 0) - (b.reserva ? 1 : 0) || String(a.producao_pedida || a.aprovada_em || a.id)
     .localeCompare(String(b.producao_pedida || b.aprovada_em || b.id)));
+}
+// Refazer um vídeo que JÁ estava aprovado (26/12/2026): o antigo e o horário dele só saem de cena com o novo aprovado.
+// Novo reprovado → continua valendo o antigo (o horário nunca fica vazio por causa de um "refazer").
+const mantemAntigo = (pauta, decisao) => !!(pauta.video && pauta.status === 'video_aprovado' && decisao && decisao.acao !== 'aprovar');
+// Novo aprovado → solta o horário antigo, para os cliques agendarem de novo (e trocarem o post do Buffer) com o vídeo novo
+function soltarAgendamento(pauta, agora = Date.now()) {
+  if (!pauta.agendado || Date.parse(pauta.agendado) <= new Date(agora).getTime()) return false;
+  delete pauta.agendado;
+  for (const x of Object.values(pauta.buffer_auto || {})) if (x && x.quando) x.trocar = true;
+  return true;
 }
 function lerPautas() {
   if (!fs.existsSync(c.ARQ.pautas)) return [];
@@ -428,6 +439,12 @@ async function principal() {
       await c.dispararWorkflow('producao.yml', {});
       return;
     }
+    if (mantemAntigo(pauta, decisao)) {
+      c.log('vídeo novo reprovado: o antigo continua valendo');
+      await c.telegram('🤖 Editor: o vídeo novo de ' + pauta.id + ' não passou. Continua valendo o que já estava aprovado' +
+        (pauta.agendado ? ' (sai ' + ag.diaHoraBR(pauta.agendado) + ')' : '') + '.\n' + decisao.motivos.map(m => '• ' + m).join('\n').slice(0, 800));
+      return;
+    }
     const aprovaSozinho = modoRev === 'sozinho' && decisao.acao === 'aprovar';
     const notaRevisor = decisao ? '\n' + (decisao.acao === 'aprovar' && modoRev === 'sozinho'
       ? (pauta.reserva ? '🧯 Editor aprovou a reserva: fica guardada e só sai se um horário ficar vazio.' : '🤖 Editor aprovou o vídeo: agenda no horário da edição.') + ((decisao.avisos || []).length
@@ -458,6 +475,7 @@ async function principal() {
       const k = require('./cliques');
       const ap = k.aplicarAcao(pauta, 'va', c.horaBR(), new Date().toISOString());
       if (ap.salvar) {
+        soltarAgendamento(pauta);
         pauta.revisor_agendar = new Date().toISOString();
         pauta.historico.push({ ts: pauta.revisor_agendar, acao: 'vídeo aprovado pelo agente revisor' });
         c.salvarJson(path.join(c.ARQ.pautas, pauta.id + '.json'), pauta);
@@ -484,4 +502,4 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { garantirFormato, cortePercentual, encurtarRoteiro, planoDeFotos, SEGUNDOS_POR_FOTO, gruposDeBlocos, narrarEmPartes, montarFrases, montarBlocos, montarSegmentos, calcularZoom, produzir, precisaVideo, filaDeProducao, BOTOES_VIDEO };
+module.exports = { mantemAntigo, soltarAgendamento, garantirFormato, cortePercentual, encurtarRoteiro, planoDeFotos, SEGUNDOS_POR_FOTO, gruposDeBlocos, narrarEmPartes, montarFrases, montarBlocos, montarSegmentos, calcularZoom, produzir, precisaVideo, filaDeProducao, BOTOES_VIDEO };

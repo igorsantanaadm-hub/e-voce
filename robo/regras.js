@@ -392,6 +392,7 @@ function fontesDoGiro(pauta) {
 const semAsterisco = s => String(s || '').replace(/\*/g, '');
 function legendaRede(pauta, rede) {
   if (pauta.tipo === 'historia') return require('./historias').legendaHistoria(pauta, rede);   // 05/12/2026: história inventada
+  if (pauta.tipo === 'dia_a_dia') return require('./diaadia').legenda(pauta, rede);   // 26/12/2026: pergunta do dia a dia
   const k = pauta.roteiro || {};
   const linhas = [];
   if (rede !== 'youtube') linhas.push(String(k.titulo || '').trim(), '');

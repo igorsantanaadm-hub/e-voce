@@ -1443,9 +1443,17 @@ t('histórias: toda voz do catálogo tem Gemini e Kokoro (com tom de criança ma
   const ped = vz.pedidoGemini([{ texto: 'Oi, Rafa.' }, { texto: 'Tchau!' }], { voz_gemini_estilo: hs.estiloGemini('cida'), voz_gemini_roteiro: true });
   assert.ok(/NÃO leia/.test(ped) && /#### TRANSCRIPT\nOi, Rafa\.\n\nTchau!$/.test(ped), ped);
   assert.ok(/^Narre/.test(vz.pedidoGemini([{ texto: 'x' }], {})), 'o debate continua no formato antigo');
+  // 26/12/2026: no Gemini 3.8 tudo que está no texto é falado; o estilo vai num campo à parte e nunca no texto
+  for (const mod of ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-4.0-flash-tts']) {
+    const [p] = vz.partesGemini([{ texto: 'Oi, Rafa.' }, { texto: 'Tchau!' }], { voz_gemini_estilo: hs.estiloGemini('cida'), voz_gemini_estilo_curto: hs.estiloCurto('cida'), voz_gemini_roteiro: true }, mod);
+    assert.strictEqual(p.text.replace(/<short pause>/g, '').replace(/\s+/g, ' '), 'Oi, Rafa. Tchau!'); assert.ok(p.speech_metadata.style.includes('senhora'));
+  }
+  assert.deepStrictEqual(vz.partesGemini([{ texto: 'x' }], {}, 'gemini-2.5-flash-preview-tts'), [{ text: vz.pedidoGemini([{ texto: 'x' }], {}) }]);
   // ...e áudio comprido demais para o texto (falou a instrução) é barrado
   assert.ok(hs.audioDemais(['Moço, entrega logo pro motorista! É o certo a fazer.'], 14));
   assert.ok(!hs.audioDemais(['Moço, entrega logo pro motorista! É o certo a fazer.'], 5));
+  const cem = [Array(101).fill('oi').join(' ')];   // E261224-2: 101 palavras em uns 80 s, com a instrução lida no começo
+  assert.ok(hs.audioDemais(cem, 80) && !hs.audioDemais(cem, 45));
   assert.deepStrictEqual(hs.agruparFalas([{ texto: 'a', chave: 'narrador' }, { texto: 'b', chave: 'cida' }, { texto: 'c', chave: 'narrador' }]),
     [{ chave: 'narrador', itens: [{ i: 0, texto: 'a' }, { i: 2, texto: 'c' }] }, { chave: 'cida', itens: [{ i: 1, texto: 'b' }] }]);
 });
@@ -2103,7 +2111,7 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
 
   const cfgCurto = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { duracao_min_seg: 5 }) });
   const historia = () => ({ titulo: 'T', capa: 'C', capa_caixa: 'X', descricao: 'D', hashtags: [], elenco: [],
-    cenas: Array.from({ length: 5 }, () => ({ tipo: 'narracao', texto: 'Você achou uma coisa na rua. Pode ficar com ela?', cenario: 'sala' })),
+    cenas: Array.from({ length: 5 }, (_, i) => ({ tipo: 'narracao', texto: 'Você achou a coisa ' + (i + 1) + ' na rua. Pode ficar com ela?', cenario: 'sala' })),
     lei: { ...lei, texto: 'Pelo Código Penal, ficar com coisa achada é crime, e a pena vai de um mês a um ano de detenção, ou então multa.' },
     pergunta: { fala: 'E você, devolve ou fica? Comenta.', opcoes: ['DEVOLVO', 'FICO'] } });
   const pedidos = [];
@@ -2114,6 +2122,26 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
   assert.ok(pedidos[1].ideia === 'Carteira. É crime?' && /a pena é outra/.test(pedidos[1].correcao[0]) && pedidos[1].anterior, 'antes de trocar, a IA conserta sabendo o motivo');
   assert.ok(!pedidos[2].correcao && !pedidos[2].anterior, 'ideia nova começa do zero');
   await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?', 'B?'], { ...passos, conferirLei: async () => ({ motivo: 'nada' }) }), /6 tentativas/, 'sem lei confirmada, nunca sai');
+
+  // 26/12/2026: roteiro pela metade não gasta a tentativa nem vira base da correção
+  assert.ok(!hs.pelaMetade({ cenas: [{ texto: 'Mãe, Ju... era só um bolo.' }, { texto: 'Só que tinha um detalhe...' }] }), 'reticências normais passam');
+  assert.ok(hs.pelaMetade({ cenas: [{ texto: '...' }] }) && hs.pelaMetade({ cenas: [], pergunta: { fala: 'E você, [...]' } }) && hs.pelaMetade({ lei: { texto: '…' } }));
+  const vistos = [];
+  const metade = await hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], {
+    escrever: async (cf, tp, us, correcao, ideia, anterior) => { vistos.push({ correcao, anterior }); const h = historia(); if (vistos.length === 2) h.cenas[0].texto = '...'; return h; },
+    revisar: async () => vistos.length < 5 ? ['falta detalhe na cena 2'] : [], conferirLei: async (cf, l) => ({ ok: l }) });
+  assert.strictEqual(metade.tentativas, 5, 'a resposta pela metade ganha uma tentativa a mais');
+  assert.ok(!hs.pelaMetade(vistos[2].anterior) && vistos[2].anterior && vistos[2].correcao.length === 2 && /falta detalhe/.test(vistos[2].correcao[0]), 'segue corrigindo a versão boa');
+  // 26/12/2026: cena igual à fala da lei (ou a outra cena) não é narrada 2 vezes
+  assert.deepStrictEqual(hs.semRepetidas({ cenas: [{ texto: 'Oi, tudo bem?' }, { texto: 'oi tudo bem' }, { texto: 'Outra.' }, { texto: 'Pelo CDC, vale o menor.' }], lei: { texto: 'Pelo CDC, vale o menor!' } }).map(x => x.texto), ['Oi, tudo bem?', 'Outra.']);
+  // refazer vídeo já aprovado: o antigo só cai com o novo aprovado
+  const pr = require('./producao'), velho = () => ({ status: 'video_aprovado', video: { versao: 1 }, agendado: '2026-12-27T15:00:00.000Z', buffer_auto: { youtube: { id: 'a', quando: '2026-12-27T15:00:00.000Z' }, tiktok: { id: 'b', quando: null } } });
+  assert.ok(pr.mantemAntigo(velho(), { acao: 'descartar' }) && !pr.mantemAntigo(velho(), { acao: 'aprovar' }) && !pr.mantemAntigo({ status: 'aprovada' }, { acao: 'descartar' }));
+  const solto = velho(); assert.ok(pr.soltarAgendamento(solto, '2026-12-26T20:00:00Z') && !solto.agendado && solto.buffer_auto.youtube.trocar && !solto.buffer_auto.tiktok.trocar);
+  assert.ok(!pr.soltarAgendamento(velho(), '2026-12-27T16:00:00Z'), 'horário que já passou não se mexe');
+  const semFim = []; await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async () => { semFim.push(1); return { cenas: [{ texto: '...' }] }; } }), /5 tentativas.*pela metade/);
+  assert.strictEqual(semFim.length, 5, 'só 1 tentativa a mais, nunca sem fim');
+  n++; console.log('✅ histórias: roteiro pela metade não estraga a correção seguinte');
   n++; console.log('✅ histórias: lei não confirmada diz o motivo e, na 2ª vez, passa para a próxima ideia do banco');
 }
 
@@ -2222,10 +2250,25 @@ async function testesNuvem() {
     for (const tema of Object.keys(b.TEMAS)) { assertE.strictEqual(semCss(h(tema)), semCss(h('classico')), tema); assertE.ok(h(tema).includes(b.TEMAS[tema])); }
     assertE.ok(Object.keys(b.TEMAS).length >= 6);
   });
-  t('estilos: os nomes dos estilos da história existem no historias/estilos.py', () => {
-    const fsE = require('fs'), nomes = (x, r) => x.match(r)[1].match(/['"](\w+)['"]/g).map(y => y.slice(1, -1)).sort();
-    const js = nomes(fsE.readFileSync(__dirname + '/historias.js', 'utf8'), /rodizio\(\[([^\]]+)\]/).filter(x => x !== 'normal');
-    assertE.deepStrictEqual(js, nomes(fsE.readFileSync(__dirname + '/../historias/estilos.py', 'utf8'), /^ESTILOS = \{([^}]+)\}/m));
+  t('estilos: os nomes dos estilos da história existem no historias/estilos.py ou no 3D (historias/cena3d.js)', () => {
+    const fsE = require('fs'), h = require('./historias'), ler = a => fsE.readFileSync(__dirname + '/../historias/' + a, 'utf8');
+    const nomes = (x, r) => x.match(r)[1].match(/['"](\w+)['"]/g).map(y => y.slice(1, -1));
+    const tresD = nomes(ler('render.py'), /^TRES_D = \(([^)]+)\)/m), filtros = nomes(ler('estilos.py'), /^ESTILOS = \{([^}]+)\}/m), js = ler('cena3d.js');
+    assertE.deepStrictEqual(h.ESTILOS_HISTORIA.filter(x => x !== 'normal').sort(), tresD.concat(filtros).sort());
+    tresD.forEach(x => assertE.ok(js.includes("EST === '" + x + "'"), x));
+    // todo cenário e todo objeto do catálogo tem desenho em 3D (a pista tem função própria), e todo cenário tem móvel da frente no 2D
+    const pedaco = (a, b) => js.slice(js.indexOf(a), js.indexOf(b)), lug = pedaco('const LUGARES = {', 'const CARA = {'), ob = pedaco('const OBJETOS = {', 'function pista(');
+    Object.keys(h.CAT.cenarios).filter(x => x !== 'pista').forEach(x => assertE.ok(new RegExp('^  ' + x + '\\(', 'm').test(lug), 'sem 3D: ' + x));
+    Object.keys(h.CAT.objetos).forEach(x => assertE.ok(new RegExp('^  ' + x + '\\(', 'm').test(ob), 'objeto sem 3D: ' + x));
+    const pp = ler('desenho.py').split('_PP = {')[1]; Object.keys(h.CAT.cenarios).forEach(x => assertE.ok(pp.includes('"' + x + '"'), x));
+  });
+  t('estilos: a história usa só os estilos ligados no config, em rodízio, e mantém o já escolhido', () => {
+    const h = require('./historias'), cfg = e => ({ historias: { estilos: e } });
+    assertE.strictEqual(h.estiloDaHistoria({ id: 'T-1' }, cfg(['massinha'])), 'massinha');
+    assertE.strictEqual(h.estiloDaHistoria({ id: 'T-1' }, cfg(['inventado'])), 'normal');
+    assertE.strictEqual(h.estiloDaHistoria({ id: 'T-1', estilo_historia: 'plastico' }, cfg(['massinha'])), 'plastico');
+    assertE.strictEqual(h.estiloDaHistoria({ id: 'T-1' }, Object.assign({ estilos: { ativo: false } }, cfg(['massinha']))), 'normal');
+    [].concat(require('./comum').lerConfig().historias.estilos).forEach(x => assertE.ok(h.ESTILOS_HISTORIA.includes(x), x));
   });
 }
 
@@ -2352,11 +2395,51 @@ function testeMelhorias() {
   n++; console.log('✅ melhorias: defeito que sobra refaz uma vez, e a IA recebe o que rendeu no canal');
 }
 
+// ------------------------------------------------------------------ pergunta do dia a dia (26/12/2026, robo/diaadia.js)
+async function testeDiaADia() {
+  const d = require('./diaadia'), regras = require('./regras');
+  const cfg = { revisor: 'sozinho', dia_a_dia: { ativo: true }, formato: 'balanca', palavras_proibidas: ['vergonha'], validade_horas: 9 };
+  const ed = dia => ({ nome: 'dia', publicar_em: '2026-12-' + dia + 'T22:00:00.000Z' });
+  const pt = (dia, tipo, status = 'video_aprovado') => ({ tipo, status, edicao: ed(dia), criada_em: ed(dia).publicar_em, pergunta_banco: 'A?' });
+  // reveza: depois de notícia vem pergunta, depois de pergunta vem notícia; história e pauta descartada não contam
+  assert.strictEqual(d.eDiaDePergunta(cfg, [pt(26)], ed(27)), true);
+  assert.strictEqual(d.eDiaDePergunta(cfg, [pt(26), pt(27, 'dia_a_dia'), pt(27, 'historia')], ed(28)), false);
+  assert.strictEqual(d.eDiaDePergunta(cfg, [pt(26, 'dia_a_dia'), pt(27, undefined, 'descartada')], ed(28)), false);
+  assert.strictEqual(d.eDiaDePergunta(cfg, [pt(26), pt(27, 'dia_a_dia', 'descartada')], ed(27)), false, 'pergunta descartada hoje: vai notícia');
+  assert.strictEqual(d.eDiaDePergunta({ dia_a_dia: { ativo: false } }, [pt(26)], ed(27)), false);
+  assert.strictEqual(d.escolherPergunta(['A?', 'B?'], [pt(26, 'dia_a_dia')]), 'B?');
+  const banco = d.lerPerguntas(); assert.ok(banco.length >= 20 && banco.every(q => q.endsWith('?') && q.length <= 64) && new Set(banco).size === banco.length);
+  const boa = { gancho_fala: 'A conta chegou e você só comeu a salada. Racha igual?', gancho_tela: 'Comeu menos, *racha* igual?', pergunta_curta: 'Racha a conta igual?',
+    sim_fala: 'Quem diz sim lembra que todo mundo combinou de sair junto. Ficar somando prato por prato estraga o clima da mesa.', sim_tela: 'Somar prato *estraga* o clima',
+    nao_fala: 'Quem diz não acha justo pagar só o que pediu. Quem comeu pouco não precisa bancar a sobremesa dos outros.', nao_tela: 'Cada um paga o que *pediu*',
+    titulo: 'Comeu menos, racha a conta igual?', descricao: 'A conta chegou. E agora?', hashtags: ['conta', 'amigos', 'restaurante'] };
+  const k = d.arrumar(boa); assert.deepStrictEqual(d.validar(k, cfg), []);
+  const ruim = x => d.validar(d.arrumar(Object.assign({}, boa, x)), cfg).join(' ');
+  assert.ok(/não use número/.test(ruim({ sim_tela: '70% racham a *conta*' }))); assert.ok(/não use número/.test(ruim({ descricao: 'A lei manda pagar.' })));
+  assert.ok(/desequilibrados/.test(ruim({ nao_fala: 'Quem diz não acha justo pagar só o que pediu na mesa, sem bancar os outros.' }))); assert.ok(/proibida/.test(ruim({ descricao: 'Que vergonha.' })));
+  // barrada pelo código → a IA recebe o motivo e conserta; errou sempre → erro (e o pautas.js segue com a notícia)
+  const pedidos = []; const ia = async (c0, sis, ped, esq, t, nome) => { if (/Revisor/.test(nome)) return { problemas: [] }; pedidos.push(ped); return pedidos.length === 1 ? Object.assign({}, boa, { sim_tela: '70% racham' }) : boa; };
+  assert.strictEqual((await d.escrever(cfg, 'X?', '', ia)).cenas[0].papel, 'a'); assert.ok(/BARRADA/.test(pedidos[1]));
+  await assert.rejects(d.escrever(cfg, 'X?', '', async (c0, s0, p0, e0, t0, nome) => /Revisor/.test(nome) ? { problemas: ['lado fraco'] } : boa), /3 tentativas/);
+  // pauta: segue o caminho normal da produção, e não entra no compilado de domingo (só debate com fato checado)
+  const p = d.montarPauta(k, 'A?', 'E261227-1', ed(27), cfg, new Date('2026-12-27T19:40:00Z'));
+  assert.ok(require('./producao').precisaVideo(p, Date.parse('2026-12-27T20:00:00Z'))); assert.strictEqual(regras.foraDoFormato(p.roteiro, cfg), false);
+  assert.deepStrictEqual(require('./producao').montarBlocos(k).map(b => b.voz || ''), ['', 'a', 'b', '']);
+  assert.strictEqual(require('./semana').debatesDaSemana([Object.assign({}, p, { status: 'video_aprovado' })], new Date('2026-12-28T12:00:00Z')).length, 0);
+  const leg = regras.legendaRede(p, 'instagram'); assert.ok(/SIM: /.test(leg) && /opiniões comuns/.test(leg) && !/2 veículos|Fontes/.test(leg));
+  // tela: SIM e NÃO em todas as partes, com o lado de quem fala aceso; a balança das notícias não muda
+  const tela = (tipo, papel, fixo) => require('./balanca').htmlBalanca({ tipo, duracao: 3, inicioGlobal: 0, legendas: [], dados: { formato: 'balanca', papel, tela: 'Oi *você*', pergunta_curta: 'A?', sim_nao_fixo: fixo } }, true);
+  for (const [t, x] of [['gancho', ''], ['cena', 'a'], ['cena', 'b'], ['fechamento', '']]) { const h = tela(t, x, true); assert.ok(h.includes('class="fixo"') && h.includes('id="fxa"') && h.includes('data-lado="' + x + '"')); }
+  assert.ok(/id="fxb" class="on"/.test(tela('cena', 'b', true))); assert.ok(!/<div class="fx"/.test(tela('cena', 'a', false)));
+  n++; console.log('✅ pergunta do dia a dia: reveza com a notícia, texto conferido, SIM e NÃO na tela toda');
+}
+
 // 22/12/2026: vídeo pronto e aprovado não se perde porque o Telegram caiu
 async function testeVideoSemTelegram() {
   testeMelhorias();
   await testeTelaViva();
   await testeLongo();
+  await testeDiaADia();
   await testeCenasSemIA();
   const caiu = async () => { throw new Error('Telegram (sendVideo): sem conexão (fetch failed)'); };
   assert.deepStrictEqual(await c.videoNoTelegram({}, 'v.mp4', true, caiu), {}, 'aprovado pelo editor: o vídeo segue');

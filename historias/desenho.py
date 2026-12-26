@@ -308,6 +308,64 @@ def mercado(d):
     d.rounded_rectangle((200, 1450, 1420, 1600), 20, fill=(60, 60, 70), outline=INK, width=12)   # caixa
     d.text((810, 1525), "CAIXA 3", font=F("black", 70), fill=(255, 255, 255), anchor="mm")
 
+# ---------------- lugares novos (26/12/2026, pedido do Igor: variar os cenários) ----------------
+def _arvore(d, x, y, r=190):
+    d.rectangle((x - 28, y - 330, x + 28, y), fill=(130, 85, 55), outline=INK, width=8)
+    for a, b, k in ((-120, -400, .7), (120, -400, .7), (0, -500, 1)): d.ellipse((x + a - r * k, y + b - r * k, x + a + r * k, y + b + r * k), fill=(90, 170, 90), outline=INK, width=10)
+    d.ellipse((x - 130, y - 560, x + 130, y - 340), fill=(90, 170, 90))
+
+@_bg
+def praca(d):
+    d.rectangle((0, 0, WW, 1500), fill=(150, 210, 250)); d.ellipse((1250, 150, 1450, 350), fill=(255, 220, 80))
+    for x in range(-100, WW, 330): d.ellipse((x, 1230, x + 520, 1700), fill=(130, 195, 110))
+    _chao(d, 1500, (120, 185, 95)); d.rectangle((0, 1750, WW, 2150), fill=(225, 205, 165))
+    _arvore(d, 220, 1560); _arvore(d, 1420, 1560)
+    d.line((800, 760, 800, 1520), fill=(70, 75, 90), width=26); d.ellipse((730, 640, 870, 780), fill=(255, 240, 190), outline=INK, width=10)
+    for y in (1330, 1430): d.rounded_rectangle((420, y, 1200, y + 70), 16, fill=(180, 115, 70), outline=INK, width=10)
+    for x in (480, 1100): d.rectangle((x, 1500, x + 40, 1660), fill=(80, 85, 100), outline=INK, width=8)
+    d.rounded_rectangle((390, 1520, 1230, 1590), 16, fill=(200, 135, 85), outline=INK, width=10)
+
+@_bg
+def quintal(d):
+    d.rectangle((0, 0, WW, 900), fill=(150, 210, 250)); _arvore(d, 260, 900)
+    d.rectangle((0, 760, WW, 1750), fill=(235, 175, 120)); d.rectangle((0, 730, WW, 790), fill=(250, 245, 230), outline=INK, width=8); _chao(d, 1750, (130, 190, 105))
+    d.line((40, 930, 960, 960), fill=(250, 250, 250), width=8)
+    for i, cor in enumerate(((225, 90, 80), (250, 250, 250), (75, 135, 205), (245, 195, 70))): d.rectangle((90 + i * 215, 938 + i * 7, 250 + i * 215, 1190 + i * 7), fill=cor, outline=INK, width=8)
+    d.rectangle((1050, 1000, 1520, 1760), fill=(185, 90, 65), outline=INK, width=12); d.rectangle((1160, 560, 1410, 1010), fill=(170, 80, 58), outline=INK, width=12)   # churrasqueira
+    d.rectangle((1110, 1120, 1460, 1400), fill=(60, 35, 30), outline=INK, width=10); d.rectangle((1120, 1330, 1450, 1390), fill=(255, 130, 50))
+    for x in range(1130, 1450, 60): d.line((x, 1290, x + 40, 1290), fill=(200, 205, 215), width=14)
+
+@_bg
+def portaria(d):
+    d.rectangle((0, 0, WW, WH), fill=(235, 225, 208)); _chao(d, 1800, (200, 190, 175))
+    d.rectangle((180, 520, 800, 1800), fill=(140, 150, 165), outline=INK, width=14)                                    # elevador
+    for x in (220, 494): d.rectangle((x, 570, x + 266, 1795), fill=(200, 207, 217), outline=INK, width=10)
+    d.rounded_rectangle((390, 400, 590, 490), 14, fill=(35, 37, 46), outline=INK, width=8); d.text((490, 446), "3", font=F("black", 64), fill=(255, 140, 95), anchor="mm")
+    for i in range(3):
+        for j in range(3): d.rectangle((960 + i * 190, 520 + j * 130, 1140 + i * 190, 640 + j * 130), fill=(190, 125, 70), outline=INK, width=8); d.line((1000 + i * 190, 560 + j * 130, 1100 + i * 190, 560 + j * 130), fill=INK, width=10)
+    d.rounded_rectangle((900, 1290, 1640, 1370), 14, fill=(245, 242, 235), outline=INK, width=10); d.rectangle((930, 1370, 1640, 1800), fill=(140, 92, 55), outline=INK, width=10)
+
+@_bg
+def loja(d):
+    d.rectangle((0, 0, WW, WH), fill=(248, 222, 226)); _chao(d, 1800, (215, 180, 140))
+    d.rounded_rectangle((420, 240, 1200, 430), 24, fill=(225, 70, 65), outline=INK, width=12); d.text((810, 336), "PROMOÇÃO", font=F("black", 110), fill=(255, 255, 255), anchor="mm")
+    d.rectangle((640, 600, 980, 1700), fill=(205, 230, 242), outline=(185, 120, 65), width=26)                          # espelho
+    cores = [(225, 90, 80), (245, 195, 70), (80, 160, 95), (75, 135, 205), (185, 115, 195)]
+    for x0 in (40, 1060):
+        d.line((x0, 820, x0 + 520, 820), fill=(95, 105, 125), width=18)
+        for i in range(5): d.line((x0 + 60 + i * 100, 820, x0 + 60 + i * 100, 860), fill=INK, width=6); d.rounded_rectangle((x0 + 20 + i * 100, 860, x0 + 105 + i * 100, 1330), 22, fill=cores[(i + x0) % 5], outline=INK, width=8)
+        for k in (10, 510): d.line((x0 + k, 820, x0 + k, 1800), fill=(95, 105, 125), width=16)
+
+@_bg
+def posto_saude(d):
+    d.rectangle((0, 0, WW, WH), fill=(218, 240, 236)); _chao(d, 1800, (222, 230, 232)); d.rectangle((0, 1120, WW, 1190), fill=(80, 175, 158))
+    d.rounded_rectangle((160, 230, 1460, 430), 24, fill=(63, 157, 140), outline=INK, width=12); d.text((810, 332), "POSTO DE SAÚDE", font=F("black", 116), fill=(255, 255, 255), anchor="mm")
+    d.rounded_rectangle((980, 600, 1480, 790), 18, fill=(35, 37, 46), outline=INK, width=10); d.text((1230, 698), "SENHA 27", font=F("black", 84), fill=(255, 140, 95), anchor="mm")
+    d.rectangle((190, 560, 560, 1020), fill=(255, 255, 255), outline=INK, width=10); d.ellipse((290, 640, 460, 810), fill=(225, 90, 80))
+    for y in (870, 930): d.line((240, y, 510, y), fill=(190, 200, 205), width=16)
+    for x in (60, 440): d.rounded_rectangle((x, 1330, x + 330, 1600), 30, fill=(75, 135, 205), outline=INK, width=10); d.rounded_rectangle((x, 1580, x + 330, 1660), 20, fill=(95, 155, 225), outline=INK, width=10)
+    d.rounded_rectangle((900, 1340, 1640, 1420), 14, fill=(80, 175, 158), outline=INK, width=10); d.rectangle((930, 1420, 1640, 1800), fill=(250, 250, 253), outline=INK, width=10)
+
 # ---------------- pista vista de CIMA (15/12/2026, template "Sou obrigado? É multa?") ----------------
 # Base: @organize.io (rua escura vista de cima, carrinhos coloridos). Aqui não aparece gente: só a pista e os carros.
 # O asfalto e as faixas são desenhados a cada quadro em render.py (as faixas correm para dar a sensação de movimento);
@@ -357,7 +415,8 @@ def pista(d):
 
 # nome do cenário (o que a IA escolhe) → função que desenha
 CENARIOS = {"cozinha": cozinha, "sala": sala, "restaurante": restaurante, "escritorio": escritorio,
-            "onibus": onibus, "rua": rua, "rua_chuva": marginal, "escola": escola, "mercado": mercado, "pista": pista}
+            "onibus": onibus, "rua": rua, "rua_chuva": marginal, "escola": escola, "mercado": mercado, "pista": pista,
+            "praca": praca, "quintal": quintal, "portaria": portaria, "loja": loja, "posto_saude": posto_saude}
 
 
 # ---------------- primeiro plano (09/12/2026) ----------------
@@ -372,6 +431,9 @@ _PP = {  # cenário → (cor do móvel, cor da borda de cima, tipo)
     "rua_chuva": ((45, 45, 55), (90, 90, 105), "carro"), "escola": ((210, 160, 100), (230, 185, 125), "mesa"),
     "mercado": ((60, 60, 70), (150, 150, 160), "balcao"),
     "pista": ((22, 24, 32), (22, 24, 32), "nada"),
+    "praca": ((170, 110, 70), (205, 145, 95), "mesa"), "quintal": ((165, 105, 65), (215, 155, 105), "mesa"),
+    "portaria": ((140, 92, 55), (235, 230, 220), "mesa"), "loja": ((120, 95, 135), (235, 215, 235), "balcao"),
+    "posto_saude": ((63, 157, 140), (235, 245, 243), "mesa"),
 }
 
 @lru_cache(maxsize=32)

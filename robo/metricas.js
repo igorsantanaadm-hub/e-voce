@@ -85,7 +85,7 @@ function postsPublicados(pautas, agora = Date.now()) {
       const quando = info.quando || p.criada_em;
       if (agora - Date.parse(quando) > DIAS_COLETA * 86400000) continue;
       lista.push({ id: p.id, rede, post: String(info.id), via: info.via || 'meta', quando, link: info.permalink || '',
-        edicao: (p.edicao && p.edicao.nome) || '', editoria: ((p.noticias || [])[0] || {}).editoria || '',
+        edicao: (p.edicao && p.edicao.nome) || '', editoria: p.tipo === 'dia_a_dia' ? 'dia a dia' : ((p.noticias || [])[0] || {}).editoria || '',
         titulo: (p.roteiro || {}).titulo || '', abertura: (p.roteiro || {}).gancho_fala || '', duracao: (p.video && p.video.duracao) || null });
     }
   }

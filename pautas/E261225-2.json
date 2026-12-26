@@ -44,16 +44,6 @@
       },
       {
         "tipo": "narracao",
-        "texto": "Esqueceu de devolver o pote? Na minha cidade, quem não devolve o pote da vizinha em três dias paga multa em bolo.",
-        "cenario": "rua",
-        "presentes": [
-          "biel"
-        ],
-        "expressoes": [],
-        "plano": "aberto"
-      },
-      {
-        "tipo": "narracao",
         "texto": "Dona Cida é a maior defensora dessa regra. Ela vive fiscalizando a devolução dos potes do bairro todo.",
         "cenario": "rua",
         "presentes": [
@@ -102,16 +92,6 @@
           "biel",
           "lu",
           "cida"
-        ],
-        "expressoes": [],
-        "plano": "aberto"
-      },
-      {
-        "tipo": "narracao",
-        "texto": "Aqui no mundo de verdade, segundo o Código Civil, quem pega algo emprestado tem a obrigação de devolver no prazo combinado.",
-        "cenario": "sala",
-        "presentes": [
-          "biel"
         ],
         "expressoes": [],
         "plano": "aberto"
@@ -169,43 +149,103 @@
     {
       "ts": "2026-12-25T19:09:11.316Z",
       "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-26T02:40:40.204Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-26T02:40:40.208Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-26T02:40:40.210Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-26T11:58:17.000Z",
+      "acao": "agendamento antigo cancelado e vídeo a refazer (pedido do Igor)"
+    },
+    {
+      "ts": "2026-12-26T12:01:34.402Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-26T12:01:34.404Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-26T12:01:34.405Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-26T12:02:02.648Z",
+      "acao": "agendado para 2026-12-26T15:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-26T12:02:08.475Z",
+      "acao": "youtube agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-26T12:02:09.192Z",
+      "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-26T15:00:45.073Z",
+      "acao": "publicado no instagram pela Cloudflare"
+    },
+    {
+      "ts": "2026-12-26T15:00:45.073Z",
+      "acao": "publicado no facebook pela Cloudflare"
     }
   ],
   "estilo_historia": "lapis",
   "video": {
-    "produzido_em": "2026-12-25T19:08:12.384Z",
-    "duracao": 90.3,
-    "tamanho_mb": 8.4,
-    "file_id": "BAACAgEAAxkDAAIBY2suvxu0GqtsZ84n2mx7-nwXmcrBAAKrBwAC9hV5RYwpA9kF7_hOPQQ",
-    "telegram_msg": 355,
+    "produzido_em": "2026-12-26T12:01:34.402Z",
+    "duracao": 53.3,
+    "tamanho_mb": 5.1,
+    "file_id": "BAACAgEAAxkDAAIBd2svrJ1kBxB2dvs_hAtzaTatwiBOAALnCAACsZeARawV-ky3nenYPQQ",
+    "telegram_msg": 375,
     "prompts": [],
-    "minutos_producao": 3.4,
+    "minutos_producao": 1.5,
     "voz": "Gemini (gemini-3.8-flash-tts, 1 vozes)",
     "trilha": null,
     "problemas": [],
-    "avisos_fabrica": [
-      "imagem parada por 5,3 s (a partir de 3,0 s)",
-      "imagem parada por 5,3 s (a partir de 41,5 s)"
-    ],
-    "versao": 1,
-    "aprovado_em": "2026-12-25T19:08:12.387Z"
+    "avisos_fabrica": [],
+    "versao": 3,
+    "aprovado_em": "2026-12-26T12:01:34.404Z"
   },
   "mensagens": [
-    355
+    355,
+    371,
+    375
   ],
-  "agendado": "2026-12-26T15:00:00.000Z",
   "buffer_auto": {
     "youtube": {
-      "id": "6b2ebf559150bd720a5d4346",
+      "id": "6b2facc01190b2fe8402b2ca",
       "quando": "2026-12-26T15:00:00.000Z",
       "conta": "E Você?",
-      "criado_em": "2026-12-25T19:09:10.013Z"
+      "criado_em": "2026-12-26T12:02:08.475Z"
     },
     "tiktok": {
-      "id": "6b2ebf572b0a871074ef7472",
+      "id": "6b2facc19150bd720aaa20f5",
       "quando": "2026-12-26T15:00:00.000Z",
       "conta": "canalevoce",
-      "criado_em": "2026-12-25T19:09:11.316Z"
+      "criado_em": "2026-12-26T12:02:09.192Z"
+    }
+  },
+  "redes": {
+    "instagram": {
+      "id": "17917873161668634",
+      "permalink": "https://www.instagram.com/reel/Dhan89JBTdy/",
+      "quando": "2026-12-26T15:00:45.073Z",
+      "via": "cloudflare"
+    },
+    "facebook": {
+      "id": "2442867433145445",
+      "permalink": "https://www.facebook.com/reel/2442867433145445/",
+      "quando": "2026-12-26T15:00:45.073Z",
+      "via": "cloudflare"
     }
   }
 }

@@ -430,7 +430,7 @@ async function bufferAutomatico(pauta, quandoIso, auto) {
   const pendentes = [];
   for (const a of auto) {
     const atual = pauta.buffer_auto[a.servico];
-    if (atual && quandoIso && atual.quando === quandoIso) continue;              // já está agendado nesse horário
+    if (atual && quandoIso && atual.quando === quandoIso && !atual.trocar) continue;   // já está agendado nesse horário (trocar = vídeo refeito)
     // já foi como "publicar agora" (quando = null): já saiu, nunca refaz. Sem isto, um novo 📤 (para tentar de novo
     // só o Instagram) apagava e recriava o post, duplicando no TikTok e no YouTube (achado em 25/11/2026)
     if (atual && atual.quando === null) continue;
