@@ -215,6 +215,9 @@ buffer_auto:
   youtube: "E Você?"
   tiktok: "canalevoce"             # @canalevoce, conectado no Buffer pelo Igor em 07/12/2026
 # redes que vão no pacote manual (você sobe no Buffer e toca em "✅ Agendado no Buffer")
+# YouTube direto (26/12/2026): o Buffer grátis só aceita 1 vídeo por dia no YouTube. true = os vídeos curtos sobem pela API
+# oficial do YouTube, assim que os 3 segredos estiverem no GitHub (docs/youtube-automatico.md). Sem eles, continua no Buffer.
+youtube_direto: true
 youtube_categoria: "25"           # categoria do vídeo no YouTube (obrigatória no Buffer): 25 = Notícias e política
 buffer_manual: []                 # vazio: YouTube e TikTok vão no automático, no mesmo horário do Instagram
 

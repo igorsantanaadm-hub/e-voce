@@ -271,3 +271,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - "Teste de voz da história" ganhou `voz` (confere a fala sem fazer vídeo) e `ouvir:ID` (transcreve um vídeo pronto).
 - E261225-2 refeito a pedido do Igor: saiu a 1ª cena, que repetia a frase de abertura (o código ainda não barra cena repetida).
 - E261225-2 refeito outra vez: saiu a frase do Código Civil, que não foi confirmada. O robô avisa "saiu do vídeo", mas só apaga o campo `fato_real`; se a frase também está numa cena, ela fica (a corrigir).
+
+## 26/12/2026 — vídeos curtos direto no YouTube (o Buffer só aceita 1 por dia)
+- Causa: o Buffer grátis recusa o 2º vídeo do dia no YouTube, e a recusa derrubava também o TikTok. Desde 18/12, quase todo dia saía só 1 dos 2.
+- `config.yml → youtube_direto`: com os 3 segredos do `docs/youtube-automatico.md`, o vídeo sobe pela API oficial logo depois do horário (`cliques.js → enviarYoutube`). Sem eles, segue no Buffer.
+- Uma rede recusada não impede mais a outra: o TikTok sai mesmo quando o YouTube é recusado.
+- Falta: o Igor criar os 3 segredos e ver o primeiro envio de verdade. Depois, levar para o Sabia Não? e o Giro 60.

@@ -17,7 +17,8 @@ com o Jararaca e o Sabia Não? tudo o que usa a mesma conta ou a mesma chave. Es
 | Google News e feeds RSS | grátis, sem chave | o Google recusa muitos pedidos juntos (por isso o robô espera 1,5 s entre os feeds) | 12 feeds × 2 | 24/11/2026 |
 | Meta Graph API (Reels) | grátis, app do Jararaca | 50 publicações por 24 h por conta | 2 por dia | 24/11/2026 |
 | Cloudflare Workers (recepção) | grátis, mesma conta | 100 mil chamadas/dia | algumas dezenas | 24/11/2026 |
-| Buffer (YouTube e TikTok) | Free | 3 canais por organização; 10 posts na fila por canal | 2 posts por dia por rede | 24/11/2026 |
+| Buffer (YouTube e TikTok) | Free | 3 canais por organização; 10 posts na fila por canal | 2 posts por dia por rede; **YouTube: só 1 por dia** (recusa do Buffer vista em 25/12/2026) | 26/12/2026 |
+| Envio direto ao YouTube (YouTube Data API) | grátis, sem cartão | 100 envios por dia | vídeos curtos (2 por dia) e o longo de domingo | 26/12/2026 |
 | YouTube Data API v3 (inscritos do canal) | grátis, sem cartão (chave YOUTUBE_API_KEY) | 10.000 unidades/dia | 1 consulta por dia | 04/12/2026 |
 | YouTube Data API v3 (envio dos debates da semana, OAuth) | grátis, sem cartão (app próprio no Google Cloud, `YOUTUBE_CLIENT_*` e `YOUTUBE_REFRESH_TOKEN`) | 100 envios/dia; 10.000 unidades/dia (cada envio ~1.600) | 1 envio por semana + 2 consultas; no domingo também 2 a 5 chamadas de texto ao Gemini e 3 pedidos de voz (a voz do dia já gasta 3 dos ~10) | 16/12/2026 |
 | Vídeo longo em tela cheia (`semana.montagem: palco`, Gemini texto) | mesma chave do Gemini, grátis | cota do dia do gemini-3.6-flash (pequena; acabou, usa o modelo de sempre) | ~20 a 30 pedidos por domingo; ~70 min de Actions; não usa foto nem imagem da Cloudflare | 25/12/2026 |

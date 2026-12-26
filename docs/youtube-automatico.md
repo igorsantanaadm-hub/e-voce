@@ -7,6 +7,9 @@ O Buffer só publica **Shorts** (até 3 min, vertical). Os debates da semana do 
 
 Enquanto os 3 segredos abaixo não estiverem no GitHub, o robô manda o vídeo e o pacote (título, descrição, capa) para você subir à mão.
 
+**Vídeos curtos também (26/12/2026):** o Buffer grátis passou a aceitar só 1 vídeo por dia no YouTube. Com estes mesmos 3 segredos e
+`config.yml → youtube_direto: true`, os vídeos das 12h e das 19h sobem direto, logo depois do horário. Sem os segredos, seguem no Buffer.
+
 ## 1. Criar o app no Google Cloud (uma vez só, ~10 min)
 1. Abra **console.cloud.google.com**, com a conta Google que administra o canal do E Você? (evocecanal@gmail.com).
    Pode usar o projeto `robos-metricas` (o da chave de métricas) ou criar um novo.
