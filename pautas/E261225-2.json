@@ -189,6 +189,14 @@
     {
       "ts": "2026-12-26T12:02:09.192Z",
       "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-26T15:00:45.073Z",
+      "acao": "publicado no instagram pela Cloudflare"
+    },
+    {
+      "ts": "2026-12-26T15:00:45.073Z",
+      "acao": "publicado no facebook pela Cloudflare"
     }
   ],
   "estilo_historia": "lapis",
@@ -226,5 +234,18 @@
       "criado_em": "2026-12-26T12:02:09.192Z"
     }
   },
-  "agendado": "2026-12-26T15:00:00.000Z"
+  "redes": {
+    "instagram": {
+      "id": "17917873161668634",
+      "permalink": "https://www.instagram.com/reel/Dhan89JBTdy/",
+      "quando": "2026-12-26T15:00:45.073Z",
+      "via": "cloudflare"
+    },
+    "facebook": {
+      "id": "2442867433145445",
+      "permalink": "https://www.facebook.com/reel/2442867433145445/",
+      "quando": "2026-12-26T15:00:45.073Z",
+      "via": "cloudflare"
+    }
+  }
 }
