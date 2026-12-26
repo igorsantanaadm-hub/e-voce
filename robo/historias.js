@@ -303,6 +303,13 @@ function pedidoDaHistoria(template, usados = [], ideia = null, lugares = lugares
 }
 
 // ------------------------------------------------------------------ conferência pelo CÓDIGO (pura, testável)
+// 26/12/2026: cena com o MESMO texto da lei, do fato real, da pergunta ou de outra cena era narrada 2 vezes (E261225-2 e
+// E261226-2). Fica a 1ª; da lei, do fato e da pergunta fica a tela própria deles (puro, testável)
+function semRepetidas(k) {
+  const chave = t => r.norm(String(t || '')).replace(/[^a-z0-9]+/g, ' ').trim();
+  const vistos = new Set([(k.lei || {}).texto, (k.fato_real || {}).texto, (k.pergunta || {}).fala].map(chave).filter(Boolean));
+  return (k.cenas || []).filter(x => { const t = chave(x.texto); if (!t) return true; if (vistos.has(t)) return false; vistos.add(t); return true; });
+}
 // Conserta o que dá (tira espaços, corta o que passou do limite, completa o elenco nos presentes) e lista o que não dá.
 function palavrasDe(k) {
   return [].concat((k.cenas || []).filter(x => x.tipo !== 'cartela').map(x => x.texto), [(k.fato_real || {}).texto, (k.lei || {}).texto, (k.pergunta || {}).fala])
@@ -426,6 +433,8 @@ function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}
     if (!temDuvida() && duvida && abre) abre.texto = abre.texto.replace(/([^.!…])$/, '$1.') + ' ' + duvida.trim();
     if (!/\?/.test(k.cenas.slice(0, 3).map(x => x.texto).join(' '))) problemas.push('a dúvida ("é obrigado?", "dá multa?") tem que aparecer nas 3 primeiras cenas');
   } else delete k.lei;
+  k.cenas = semRepetidas(k);
+  if (k.cenas.length < 5 && !problemas.some(x => /5 a 14 cenas/.test(x))) problemas.push('sobraram só ' + k.cenas.length + ' cenas depois de tirar as repetidas (mínimo 5): não repita nas cenas a fala da lei, do fato real ou da pergunta');
   const dur = estimarDuracao(k);
   if (dur < h.duracao_min_seg) problemas.push('curta demais: uns ' + Math.round(dur) + ' s (mínimo ' + h.duracao_min_seg + ')');
   const maximo = ultima ? h.duracao_max_seg : h.duracao_max_seg - 5;
@@ -538,13 +547,19 @@ async function checarLei(cfg, lei, serv = require('./servicos')) {
 
 // Escreve, confere e revisa (até TENTATIVAS vezes; eram 3, viraram 4 em 08/12). Devolve { k, avisos } ou lança erro com os motivos.
 const TENTATIVAS = 4;
+// 26/12/2026: roteiro pela metade ("..." ou "[...]" no lugar da fala). Gastava uma tentativa e ainda virava a "versão anterior"
+// da correção seguinte, que piorava em cima dela. Reticências no meio de uma fala de verdade ("Mãe, Ju... era só") são normais (puro, testável)
+function pelaMetade(k) {
+  const x = k || {}, vazio = t => typeof t === 'string' && (/\[\s*(\.{3}|…)\s*\]/.test(t) || /^[\s.…]*(\.{3}|…)[\s.…]*$/.test(t));
+  return [...(x.cenas || []).map(y => (y || {}).texto), (x.lei || {}).texto, (x.fato_real || {}).texto, (x.pergunta || {}).fala].some(vazio);
+}
 const respostaRuim = e => /resposta vazia|não veio em JSON|RECITATION/.test(String((e && e.message) || ''));
 // 21/12/2026: lei não confirmada 2 vezes com a mesma ideia → passa para a ideia seguinte do banco, com 2 tentativas a mais
 // (antes o aviso mandava "escolha OUTRA situação", mas a ideia do banco continuava no pedido: a IA repetia a mesma lei).
 // ideias: as próximas do banco, em ordem (só o "Sou obrigado?" usa mais de uma). passos: trocáveis nos testes.
 async function criarHistoria(cfg, template, usados, ideias = [], passos = {}) {
   const { escrever, revisar, conferirLei } = Object.assign({ escrever: escreverHistoria, revisar: revisarHistoria, conferirLei: checarLei }, passos);
-  let correcao = null, ultimo = [], anterior = null, qual = 0, leiBarrada = 0, limite = TENTATIVAS;
+  let correcao = null, ultimo = [], anterior = null, qual = 0, leiBarrada = 0, limite = TENTATIVAS, metade = false;
   for (let tentativa = 1; tentativa <= limite; tentativa++) {
     const ideia = ideias[qual] || null;
     let bruta;
@@ -558,6 +573,14 @@ async function criarHistoria(cfg, template, usados, ideias = [], passos = {}) {
         : 'a resposta veio vazia ou fora do formato (' + e.message.slice(0, 80) + '): mande a história completa no formato pedido';
       c.log('história barrada (tentativa ' + tentativa + '): ' + motivo);
       correcao = (correcao || []).filter(x => !/^a resposta (foi bloqueada|veio vazia)/.test(x)).concat(motivo); ultimo = [motivo];
+      continue;
+    }
+    if (pelaMetade(bruta)) {   // a versão boa anterior e a correção dela continuam valendo; a 1ª vez ganha uma tentativa a mais
+      if (!metade) { metade = true; limite++; }
+      ultimo = ['a IA mandou o roteiro pela metade ("..." no lugar das falas)'];
+      c.log('história barrada (tentativa ' + tentativa + '): ' + ultimo[0]);
+      const aviso = 'a resposta veio vazia ou pela metade: escreva TODAS as falas por inteiro, nunca "..." no lugar do texto';
+      correcao = (correcao || []).filter(x => !/^a resposta (foi bloqueada|veio vazia)/.test(x)).concat(aviso);
       continue;
     }
     const { k, problemas } = validarHistoria(bruta, template, cfg, { ultima: tentativa === limite, ideia });
@@ -587,7 +610,7 @@ async function criarHistoria(cfg, template, usados, ideias = [], passos = {}) {
     correcao = todos; ultimo = todos; anterior = k;
     if (trocar) {   // situação nova: a versão anterior não vai junto
       leiBarrada = 0; anterior = null;
-      if (ideias[qual + 1]) { qual++; correcao = null; limite = TENTATIVAS + 2; c.log('trocando de ideia: ' + ideias[qual]); }
+      if (ideias[qual + 1]) { qual++; correcao = null; limite = TENTATIVAS + 2 + (metade ? 1 : 0); c.log('trocando de ideia: ' + ideias[qual]); }
       else { if (ideia) qual++; correcao = [todos[0] + '. Escolha OUTRA situação, com artigo e pena que você tem certeza']; }
     }
   }
@@ -877,5 +900,5 @@ async function principal() {
 if (require.main === module) principal();
 module.exports = { ESTILOS_HISTORIA, estiloDaHistoria, lugaresRecentes, normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
-  numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, encurtarPena,
+  numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, pelaMetade, semRepetidas, encurtarPena,
   cortarNaPalavra, dilemaNoComeco, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, estiloCurto, audioDemais };
