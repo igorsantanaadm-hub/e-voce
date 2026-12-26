@@ -23,6 +23,12 @@ edicoes:
 largadas: ["16:37"]
 validade_horas: 24                # tema de debate dura mais que notícia, mas não publica depois de 1 dia
 
+# ---------------------------------------------------------------- pergunta do dia a dia (26/12/2026)
+# Dia sim, dia não, o vídeo das 19h troca a notícia por uma pergunta do cotidiano, com SIM e NÃO na tela o vídeo todo.
+# As perguntas ficam em perguntas_dia.yml. Se a IA não acertar o texto, naquele dia sai notícia.
+dia_a_dia:
+  ativo: true                     # false = volta a ser notícia todo dia
+
 # ---------------------------------------------------------------- histórias desenhadas (05/12/2026)
 # 2º vídeo do dia: uma história INVENTADA do cotidiano, desenhada pelo próprio robô (sem imagem de IA), em rodízio entre 4 templates:
 #   quem_esta_errado = briga de família/vizinho com virada no fim e voto (ex.: sogra x nora e o bolo)
@@ -33,6 +39,7 @@ validade_horas: 24                # tema de debate dura mais que notícia, mas n
 # Se mudar "publica", mude também o cron do .github/workflows/historias.yml (o robô começa umas 2 h e meia antes).
 historias:
   ativo: true                     # false = para de fazer histórias (o debate das 19h continua)
+  bonecos: novo                   # 26/12: novo (corpo, braços e gestos) ou antigo (como era antes)
   publica: "12:00"                # horário de publicação nas 4 redes
   validade_horas: 6               # se a produção atrasar, publica até 6 h depois; depois disso, não sai
   templates: [quem_esta_errado, e_se_fosse_voce, na_minha_cidade, sou_obrigado]   # tire um da lista para ele parar de sair

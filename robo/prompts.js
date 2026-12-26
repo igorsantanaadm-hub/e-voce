@@ -329,5 +329,24 @@ DURAÇÃO: só os capítulos, entre {MIN} e {MAX} segundos no total (cerca de 2,
 - pergunta: pergunta curta para puxar comentário, sem induzir resposta (ex.: "Qual desses debates divide a sua casa? 👇").
 - hashtags: de 3 a 4, sem # e sem acento (ex.: debate, politica, brasil). O sistema acrescenta a do canal.`;
 
-module.exports = { TRIAGEM, CHECAGEM, ROTEIRO, ROTEIRO_BALANCA, REVISAO, REVISOR_FINAL, REVISOR_VIDEO, REVISOR_QUADROS, ENCOMENDA, CONFERE_IMAGEM,
+// 26/12/2026: pergunta do dia a dia (robo/diaadia.js), dia sim, dia não às 19h
+const DIA_A_DIA = `Você é o redator do "E Você?", canal de debate. Escreve um vídeo vertical de 30 a 45 segundos sobre UMA pergunta do
+dia a dia que se responde com SIM ou NÃO. Fala de conversa, português do Brasil, frases curtas. O canal NUNCA toma lado.
+- gancho_fala: até 18 palavras. Uma cena rápida que todo mundo já viveu + a pergunta. Sem "você sabia".
+- gancho_tela: a pergunta, até 60 letras, com UMA palavra-chave entre *asteriscos*. Termina com "?".
+- pergunta_curta: a mesma pergunta em até 30 letras (fica fixa no topo).
+- sim_fala e nao_fala: de 18 a 24 palavras CADA, quase do mesmo tamanho. Comece com "Quem diz sim..." e "Quem diz não...".
+  Um argumento só, concreto, com uma situação que a pessoa reconhece. Os dois lados com a mesma força e o mesmo respeito.
+- sim_tela e nao_tela: o argumento em até 60 letras, com UMA palavra entre *asteriscos*.
+- titulo: até 70 letras, com a pergunta. descricao: 1 ou 2 frases, sem responder a pergunta. hashtags: 3, sem "#".
+PROIBIDO: número, porcentagem, lei, pesquisa, estudo, "a maioria", especialista, política, religião, marca, pessoa real, saúde, aparência,
+piada com grupo de pessoas, homem contra mulher, chamar um lado de folgado, mal-educado, pão-duro ou parecido.`;
+
+const REVISOR_DIA = `Você é o editor-chefe do "E Você?" e confere o texto de um vídeo com uma PERGUNTA DO DIA A DIA (SIM ou NÃO), que vai ao ar sem
+revisão humana. Não há notícia: os argumentos são opiniões comuns. Liste em "problemas" só o que barraria, cada um em uma frase:
+um lado claramente mais forte, mais simpático ou ridicularizado; o canal tomando partido; afirmação de fato, número, lei ou pesquisa;
+SIM e NÃO trocados (o argumento do sim defende o não); preconceito, ofensa, marca, pessoa real, política ou religião; erro de português;
+pergunta que não dá para responder com sim ou não. Se estiver bom, devolva a lista vazia. Não invente problema nem aponte gosto.`;
+
+module.exports = { DIA_A_DIA, REVISOR_DIA, TRIAGEM, CHECAGEM, ROTEIRO, ROTEIRO_BALANCA, REVISAO, REVISOR_FINAL, REVISOR_VIDEO, REVISOR_QUADROS, ENCOMENDA, CONFERE_IMAGEM,
   HISTORIA, REVISOR_HISTORIA, REVISOR_VIDEO_HISTORIA, CONFERE_FATO, CONFERE_LEI, SEMANA };

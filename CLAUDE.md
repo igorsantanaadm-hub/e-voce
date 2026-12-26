@@ -26,6 +26,11 @@ só último recurso). O Edge saiu (termos sem uso comercial claro). A legenda ma
 tempos saem das pausas do áudio (`motor.tempos_alinhados`). Teste sem publicar: `historia_teste.yml` (manda no Telegram). Liga/desliga em `config.yml → historias`. A linha editorial do debate
 vale aqui no que couber: nada de pessoa/marca real, preconceito, crime ou política; fato do mundo real só no `fato_real`, checado.
 
+**Pergunta do dia a dia (26/12/2026):** dia sim, dia não, o vídeo das 19h troca a notícia por uma pergunta do cotidiano
+(`perguntas_dia.yml`), com SIM e NÃO na tela o vídeo todo (`robo/diaadia.js`, pauta `tipo: "dia_a_dia"`, `config.yml → dia_a_dia`).
+Sem fonte porque não tem fato: o código barra número, lei e pesquisa. Falhou, sai notícia. Não entra nos debates da semana.
+**Bonecos das histórias (26/12/2026):** `historias/bonecos.py` (corpo, braços, gestos); `historias.bonecos: antigo` volta aos de antes.
+
 **Debates da semana (16/12/2026, vídeo longo):** todo domingo às 12h27, um vídeo LONGO e DEITADO (16:9, 4 a 9 min) para o
 YouTube com os debates que foram ao ar na semana; histórias (ficção) não entram (`robo/semana.js`, `robo/horizontal.js`,
 `semana.yml`). Sobe direto pela API do YouTube (`robo/youtube_envio.js`; o Buffer só publica Shorts).

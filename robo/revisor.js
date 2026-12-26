@@ -181,7 +181,8 @@ function faixasDasCenas(segs) {
 async function assistirVideo(cfg, pauta, mp4, segs) {
   const { blocoNoticias } = require('./pautas');
   const k = pauta.roteiro || {};
-  const pedido = ['FATOS CHECADOS:', blocoNoticias(pauta.noticias), '', 'ROTEIRO:',
+  const pedido = [pauta.tipo === 'dia_a_dia' ? 'NÃO HÁ NOTÍCIA NEM FONTE: é uma pergunta do dia a dia, e os argumentos são opiniões comuns. SIM e NÃO ficam na tela o vídeo todo, ' +
+    'com o lado de quem fala aceso; não há cartão de fato nem balança. Confira legibilidade, português, voz e equilíbrio entre os lados.' : 'FATOS CHECADOS:\n' + blocoNoticias(pauta.noticias), '', 'ROTEIRO:',
     'ABERTURA: "' + k.gancho_fala + '" | tela "' + k.gancho_tela + '"']
     .concat((k.cenas || []).map((x, i) => 'NOTÍCIA ' + (i + 1) + ': "' + x.fala + '" | tela "' + x.tela + '"' + (x.destaque ? ' | destaque "' + x.destaque + '"' : '')))
     .concat(['', require('./estilos').avisoAoRevisor(pauta.estilo), 'LINHA DO TEMPO:'], linhaDoTempo(segs, k)).join('\n');

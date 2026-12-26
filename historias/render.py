@@ -24,6 +24,8 @@ from desenho import *          # noqa: F401,F403  (sprite, boneco, camera, CENAR
 from PIL import Image, ImageDraw, ImageFilter
 from functools import lru_cache
 from estilos import estilizada
+import bonecos as novos
+NOVO = {"ligado": True}         # bonecos novos (26/12/2026); o roteiro traz "bonecos": "antigo" para voltar aos de antes
 
 CAT = json.load(open(os.path.join(AQUI, "catalogo.json"), encoding="utf-8"))
 P = CAT["personagens"]
@@ -33,7 +35,7 @@ AZUL, LARANJA, AMARELO, FUNDO = (58, 134, 255), (247, 127, 0), (255, 209, 102), 
 # ------------------------------------------------------------------ peças
 @lru_cache(maxsize=160)
 def spr(nome, expr, b, pisc, olhar, esc):
-    s = sprite(nome, expr, b, pisc, olhar)
+    s = (novos.sprite if NOVO["ligado"] else sprite)(nome, expr, b, pisc, olhar)
     return s.resize((int(s.width * esc), int(s.height * esc)), Image.LANCZOS) if esc != 1 else s
 
 @lru_cache(maxsize=16)
@@ -57,7 +59,9 @@ def colar(img, nome, x, hy, esc, expr="neutro", falando=False, gt=0.0, olhar=0):
     esc = round(esc, 2)
     if nome != "voce" and P[nome]["faixa"] == "crianca":       # criança: menor e com a cabeça mais baixa
         hy += 70 * esc; esc *= 0.84
-    if nome == "voce":
+    if nome == "voce" and NOVO["ligado"]:
+        s = spr("voce", "neutro", 0, False, 0, esc); cx, cy = CABECA_PESSOA; k = esc
+    elif nome == "voce":
         s = spr_voce(round(esc * 1.5, 2)); cx, cy = CABECA_VOCE; k = esc * 1.5
     else:
         b = boca_de(boca(gt)) if falando else 0
@@ -68,8 +72,9 @@ def colar(img, nome, x, hy, esc, expr="neutro", falando=False, gt=0.0, olhar=0):
 def fundo(cenario, plano):
     """O cenário já enquadrado para o plano (guardado: é o mesmo em todos os quadros da cena)."""
     w = CENARIOS.get(cenario, CENARIOS["sala"])()
-    if plano == "aberto": return camera(w, 1.0)
-    if plano == "dupla": return camera(w, 1.2, WW / 2, 1250)
+    luz = novos.luz if NOVO["ligado"] and cenario != "pista" else (lambda f: f)   # fundo mais suave: a pessoa se destaca
+    if plano == "aberto": return luz(camera(w, 1.0))
+    if plano == "dupla": return luz(camera(w, 1.2, WW / 2, 1250))
     fr = camera(w, 1.5, WW / 2, 1050).filter(ImageFilter.GaussianBlur(6))       # close: fundo desfocado
     if plano == "objeto": fr = Image.blend(fr, Image.new("RGB", fr.size, (20, 14, 30)), 0.45)
     return fr
@@ -428,6 +433,7 @@ def renderizar(k, saida, vozes=None):
     """vozes (opcional): um áudio já gravado para cada trecho de falas(k), na mesma ordem: [{"destino": wav}].
     Sem vozes, cada trecho é gravado aqui com a voz do Edge (como era até 09/12/2026)."""
     NOMES.clear(); NOMES.update({e["personagem"]: e["nome"] for e in k.get("elenco", [])})
+    NOVO["ligado"] = k.get("bonecos") != "antigo"; spr.cache_clear(); fundo.cache_clear()
     tpl = k["template"]
     if tpl == "quem_esta_errado": cap = (cap_novela, 3, 18)
     elif tpl == "na_minha_cidade": cap = (cap_tito, 3, 18)

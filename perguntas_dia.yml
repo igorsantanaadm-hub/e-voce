@@ -1,0 +1,38 @@
+# 💬 PERGUNTAS DO DIA A DIA (26/12/2026, pedido do Igor)
+# Dia sim, dia não, o vídeo das 19h troca a notícia por uma pergunta destas, com SIM e NÃO na tela o vídeo todo.
+# O robô usa a que está há mais tempo sem sair (nunca usada vem primeiro, de cima para baixo). A IA escreve os dois lados.
+#
+# Como mexer (pelo site do GitHub, no lápis ✏️): uma por linha, começando com "  - ".
+#   - Tem que dar para responder só com SIM ou NÃO, e os dois lados precisam ter razão em alguma coisa.
+#   - Até 60 letras. Nada de política, religião, crime, marca, pessoa real, saúde ou aparência.
+perguntas:
+  - Comeu menos no restaurante, racha a conta igual?
+  - Visita pode pedir a senha do Wi-Fi logo que chega?
+  - Pode reclinar o banco do ônibus sem avisar quem está atrás?
+  - Filho adulto que trabalha tem que pagar conta em casa?
+  - Pode pegar comida da geladeira na casa do sogro sem pedir?
+  - Convidado pode levar mais uma pessoa sem avisar?
+  - Emprestou dinheiro para amigo, pode cobrar?
+  - Pode mandar áudio de cinco minutos?
+  - Quem cozinhou deve lavar a louça?
+  - Pode ligar sem mandar mensagem antes?
+  - Casal deve saber a senha do celular um do outro?
+  - Pode guardar lugar na fila para outra pessoa?
+  - Quem chega atrasado na festa pode reclamar que a comida acabou?
+  - Pode responder mensagem de trabalho no domingo?
+  - Presente repetido, pode passar para outra pessoa?
+  - Pode sair do grupo da família sem avisar?
+  - Vizinho pode fazer obra no sábado de manhã?
+  - Pode ver a mensagem e responder só no dia seguinte?
+  - Quem convida para jantar deve pagar a conta?
+  - Pode levar comida de fora para a casa de quem convidou?
+  - Pode pedir para a visita tirar o sapato?
+  - Pode assistir ao próximo episódio da série sem o outro?
+  - Quem está com poucas compras pode pedir para passar na frente?
+  - Pode dar opinião no nome do bebê dos outros?
+  - Criança pode escolher se quer dar abraço em parente?
+  - Pode ouvir vídeo sem fone no ônibus?
+  - Amigo que vende produto tem que dar desconto?
+  - Pode chegar na casa dos outros sem avisar?
+  - Dá para ser amigo de ex?
+  - Casal deve juntar todo o dinheiro numa conta só?

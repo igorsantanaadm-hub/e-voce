@@ -10,6 +10,12 @@ on:
   repository_dispatch:      # 🏁 largada: a recepção da Cloudflare chama no minuto certo (02/12/2026); o cron acima fica de reserva
     types: [largada]
   workflow_dispatch:        # botão "Run workflow" para gerar um giro agora (vale para a próxima edição)
+    inputs:
+      tipo:
+        description: 'Vazio = a vez de quem for (notícia ou pergunta do dia a dia)'
+        type: choice
+        options: ['', noticia, dia_a_dia]
+        default: ''
 
 permissions:
   contents: write           # para salvar o giro e a memória de assuntos no repositório
@@ -54,6 +60,7 @@ jobs:
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TIPO_DEBATE: ${{ inputs.tipo }}
           FORCAR: ${{ github.event_name == 'workflow_dispatch' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}                # agente revisor: chamar a produção do vídeo
         run: node robo/pautas.js

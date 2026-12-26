@@ -330,6 +330,7 @@ async function revisar(cfg, roteiro, noticias) {
 // Ajuste pedido pelo Telegram (novo gancho, mais curto, instrução livre): reescreve e reconfere.
 // Os fatos e as fontes nunca mudam: só o texto.
 async function refazerRoteiro(cfg, pauta, instrucao) {
+  if (pauta.tipo === 'dia_a_dia') return require('./diaadia').refazer(cfg, pauta, instrucao);
   const todas = (pauta.noticias || []).concat(pauta.noticias_fora || []);   // pode trazer de volta uma que ficou de fora
   const novo = await escrever(cfg, todas, pauta.edicao,
     'ROTEIRO ATUAL (JSON):\n' + JSON.stringify(pauta.roteiro) + '\n\nPEDIDO DE AJUSTE DO DONO DO CANAL: ' + instrucao +
@@ -405,6 +406,7 @@ function descartarPeloEditor(pauta) {
 
 // ------------------------------------------------------------------ mensagem do Telegram
 function formatarPauta(p) {
+  if (p.tipo === 'dia_a_dia') return require('./diaadia').texto(p);
   const k = p.roteiro;
   const l = [];
   l.push('📰 E VOCê? — ' + (k.serie || 'edição da ' + p.edicao.nome) + ' (' + ag.diaHoraBR(p.edicao.publicar_em) + ') · ' + p.id);
@@ -440,6 +442,8 @@ async function principal() {
   // As rodadas de repescagem só trabalham se a principal não entregou o giro desta edição.
   // Rodando pelo botão (Run workflow), FORCAR=true e sempre gera.
   if (process.env.FORCAR !== 'true' && jaTemGiro(lerPautas(), edicao)) { c.log('já tem giro da edição ' + edicao.nome + '; nada a fazer'); return; }
+  // 26/12/2026: dia sim, dia não, uma pergunta do dia a dia no lugar da notícia (robo/diaadia.js); se falhar, vai notícia
+  if (await require('./diaadia').rodada(cfg, lerPautas(), edicao, agora)) return;
   let passo = 'coleta';
   try {
     // 1 e 2. coleta e triagem

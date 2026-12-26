@@ -2316,9 +2316,49 @@ async function testeLongo() {
   n++; console.log('✅ vídeo longo em tela cheia: capítulos, cenas, regras do canal e página');
 }
 
+// ------------------------------------------------------------------ pergunta do dia a dia (26/12/2026, robo/diaadia.js)
+async function testeDiaADia() {
+  const d = require('./diaadia'), regras = require('./regras');
+  const cfg = { revisor: 'sozinho', dia_a_dia: { ativo: true }, formato: 'balanca', palavras_proibidas: ['vergonha'], validade_horas: 9 };
+  const ed = dia => ({ nome: 'dia', publicar_em: '2026-12-' + dia + 'T22:00:00.000Z' });
+  const pt = (dia, tipo, status = 'video_aprovado') => ({ tipo, status, edicao: ed(dia), criada_em: ed(dia).publicar_em, pergunta_banco: 'A?' });
+  // reveza: depois de notícia vem pergunta, depois de pergunta vem notícia; história e pauta descartada não contam
+  assert.strictEqual(d.eDiaDePergunta(cfg, [pt(26)], ed(27)), true);
+  assert.strictEqual(d.eDiaDePergunta(cfg, [pt(26), pt(27, 'dia_a_dia'), pt(27, 'historia')], ed(28)), false);
+  assert.strictEqual(d.eDiaDePergunta(cfg, [pt(26, 'dia_a_dia'), pt(27, undefined, 'descartada')], ed(28)), false);
+  assert.strictEqual(d.eDiaDePergunta(cfg, [pt(26), pt(27, 'dia_a_dia', 'descartada')], ed(27)), false, 'pergunta descartada hoje: vai notícia');
+  assert.strictEqual(d.eDiaDePergunta({ dia_a_dia: { ativo: false } }, [pt(26)], ed(27)), false);
+  assert.strictEqual(d.escolherPergunta(['A?', 'B?'], [pt(26, 'dia_a_dia')]), 'B?');
+  const banco = d.lerPerguntas(); assert.ok(banco.length >= 20 && banco.every(q => q.endsWith('?') && q.length <= 64) && new Set(banco).size === banco.length);
+  const boa = { gancho_fala: 'A conta chegou e você só comeu a salada. Racha igual?', gancho_tela: 'Comeu menos, *racha* igual?', pergunta_curta: 'Racha a conta igual?',
+    sim_fala: 'Quem diz sim lembra que todo mundo combinou de sair junto. Ficar somando prato por prato estraga o clima da mesa.', sim_tela: 'Somar prato *estraga* o clima',
+    nao_fala: 'Quem diz não acha justo pagar só o que pediu. Quem comeu pouco não precisa bancar a sobremesa dos outros.', nao_tela: 'Cada um paga o que *pediu*',
+    titulo: 'Comeu menos, racha a conta igual?', descricao: 'A conta chegou. E agora?', hashtags: ['conta', 'amigos', 'restaurante'] };
+  const k = d.arrumar(boa); assert.deepStrictEqual(d.validar(k, cfg), []);
+  const ruim = x => d.validar(d.arrumar(Object.assign({}, boa, x)), cfg).join(' ');
+  assert.ok(/não use número/.test(ruim({ sim_tela: '70% racham a *conta*' }))); assert.ok(/não use número/.test(ruim({ descricao: 'A lei manda pagar.' })));
+  assert.ok(/desequilibrados/.test(ruim({ nao_fala: 'Quem diz não acha justo pagar só o que pediu na mesa, sem bancar os outros.' }))); assert.ok(/proibida/.test(ruim({ descricao: 'Que vergonha.' })));
+  // barrada pelo código → a IA recebe o motivo e conserta; errou sempre → erro (e o pautas.js segue com a notícia)
+  const pedidos = []; const ia = async (c0, sis, ped, esq, t, nome) => { if (/Revisor/.test(nome)) return { problemas: [] }; pedidos.push(ped); return pedidos.length === 1 ? Object.assign({}, boa, { sim_tela: '70% racham' }) : boa; };
+  assert.strictEqual((await d.escrever(cfg, 'X?', '', ia)).cenas[0].papel, 'a'); assert.ok(/BARRADA/.test(pedidos[1]));
+  await assert.rejects(d.escrever(cfg, 'X?', '', async (c0, s0, p0, e0, t0, nome) => /Revisor/.test(nome) ? { problemas: ['lado fraco'] } : boa), /3 tentativas/);
+  // pauta: segue o caminho normal da produção, e não entra no compilado de domingo (só debate com fato checado)
+  const p = d.montarPauta(k, 'A?', 'E261227-1', ed(27), cfg, new Date('2026-12-27T19:40:00Z'));
+  assert.ok(require('./producao').precisaVideo(p, Date.parse('2026-12-27T20:00:00Z'))); assert.strictEqual(regras.foraDoFormato(p.roteiro, cfg), false);
+  assert.deepStrictEqual(require('./producao').montarBlocos(k).map(b => b.voz || ''), ['', 'a', 'b', '']);
+  assert.strictEqual(require('./semana').debatesDaSemana([Object.assign({}, p, { status: 'video_aprovado' })], new Date('2026-12-28T12:00:00Z')).length, 0);
+  const leg = regras.legendaRede(p, 'instagram'); assert.ok(/SIM: /.test(leg) && /opiniões comuns/.test(leg) && !/2 veículos|Fontes/.test(leg));
+  // tela: SIM e NÃO em todas as partes, com o lado de quem fala aceso; a balança das notícias não muda
+  const tela = (tipo, papel, fixo) => require('./balanca').htmlBalanca({ tipo, duracao: 3, inicioGlobal: 0, legendas: [], dados: { formato: 'balanca', papel, tela: 'Oi *você*', pergunta_curta: 'A?', sim_nao_fixo: fixo } }, true);
+  for (const [t, x] of [['gancho', ''], ['cena', 'a'], ['cena', 'b'], ['fechamento', '']]) { const h = tela(t, x, true); assert.ok(h.includes('class="fixo"') && h.includes('id="fxa"') && h.includes('data-lado="' + x + '"')); }
+  assert.ok(/id="fxb" class="on"/.test(tela('cena', 'b', true))); assert.ok(!/<div class="fx"/.test(tela('cena', 'a', false)));
+  n++; console.log('✅ pergunta do dia a dia: reveza com a notícia, texto conferido, SIM e NÃO na tela toda');
+}
+
 // 22/12/2026: vídeo pronto e aprovado não se perde porque o Telegram caiu
 async function testeVideoSemTelegram() {
   await testeLongo();
+  await testeDiaADia();
   await testeCenasSemIA();
   const caiu = async () => { throw new Error('Telegram (sendVideo): sem conexão (fetch failed)'); };
   assert.deepStrictEqual(await c.videoNoTelegram({}, 'v.mp4', true, caiu), {}, 'aprovado pelo editor: o vídeo segue');

@@ -251,3 +251,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Pedido do Igor: o filtro só pegava morte e tragédia; "homem é baleado" ou "casos de câncer" podiam sair com bonecos coloridos.
 - `estilos.assuntoSerio` agora pega também violência, crime, doença, preconceito, desaparecimento, demissão em massa e fome. Nesses, só os estilos sóbrios da lista do canal.
 - Ficam de fora de propósito: "tiro de meta", "presa" (bicho), técnico demitido. Mesmo `robo/estilos.js` nos cinco canais. Teste novo.
+
+## 26/12/2026 — bonecos novos e pergunta do dia a dia às 19h
+- Pedido do Igor: bonecos das histórias com corpo, braços, gestos e luz (`historias/bonecos.py`); `bonecos: antigo` no config volta atrás.
+- Às 19h, dia sim, dia não, pergunta do cotidiano com SIM e NÃO fixos (`robo/diaadia.js`, `perguntas_dia.yml`). Motivo: 21 debates de notícia deram 1 comentário; 14 histórias, 20.
+- Sem fonte, então o código barra número, lei e pesquisa; se a IA errar 3 vezes, sai notícia. Debates da semana não mudam. Nas métricas aparece como "dia a dia".
+- "Teste de voz da história" agora testa também a pergunta (`pergunta`), com voz e revisor de verdade, sem publicar. Comparar os comentários em 09/01.
