@@ -5,7 +5,7 @@
   "tema": "Quem está errado na hora de rachar a conta do restaurante?",
   "template": "quem_esta_errado",
   "criada_em": "2026-12-26T03:20:17.373Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-26T03:20:17.373Z",
   "producao_pedida": "2026-12-26T03:20:17.373Z",
   "edicao": {
@@ -175,6 +175,38 @@
     {
       "ts": "2026-12-26T03:20:17.373Z",
       "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-26T03:35:33.647Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-26T03:35:33.650Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-26T03:35:33.652Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo_historia": "massinha",
+  "video": {
+    "produzido_em": "2026-12-26T03:35:33.647Z",
+    "duracao": 71.5,
+    "tamanho_mb": 20.8,
+    "file_id": "BAACAgEAAxkDAAIBdWsvNgUO7Jdm6wvUbvjQykWa9dJcAAIzCAAC9hV5RfB8w5z-cuunPQQ",
+    "telegram_msg": 373,
+    "prompts": [],
+    "minutos_producao": 11.3,
+    "voz": "Gemini (gemini-3.8-flash-lite-tts, 3 vozes) — reserva: gemini-3.8-flash-tts: acabou a cota grátis de voz do Gemini de hoje (HTTP 429 {\n  \"error\": {\n    \"code",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-26T03:35:33.650Z"
+  },
+  "mensagens": [
+    373
+  ],
+  "revisor_agendar": "2026-12-26T03:35:33.652Z"
 }
