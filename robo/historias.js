@@ -754,7 +754,7 @@ async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   const est = require('./estilos');
   pauta.estilo_historia = ((c.lerConfig().estilos || {}).ativo === false) ? 'normal'
     : pauta.estilo_historia || est.rodizio(['normal', 'gibi', 'papel', 'lapis', 'tv', 'pixel'], est.usadosNasPautas(c.ARQ.pautas, pauta.id, 'estilo_historia'), pauta.id);
-  fs.writeFileSync(roteiro, JSON.stringify(Object.assign({}, pauta.roteiro, { estilo: pauta.estilo_historia })));
+  fs.writeFileSync(roteiro, JSON.stringify(Object.assign({}, pauta.roteiro, { estilo: pauta.estilo_historia, bonecos: cfgHist(cfg).bonecos || 'novo' })));
   const destino = path.join(pasta, pauta.id + '.mp4');
   const py = process.env.PYTHON || 'python3';
   const arqFalas = path.join(pasta, 'falas.json'), arqVozes = path.join(pasta, 'vozes.json');

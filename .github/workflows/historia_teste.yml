@@ -10,8 +10,11 @@ on:
   workflow_dispatch:
     inputs:
       motores:
-        description: 'Vozes para testar, separadas por vírgula: gemini, gemini-lite, kokoro, edge'
-        default: 'gemini,kokoro'
+        description: 'O que testar, separado por vírgula: gemini, gemini-lite, kokoro, edge (história) ou pergunta (pergunta do dia a dia)'
+        default: 'gemini,pergunta'
+      pergunta:
+        description: 'Pergunta do dia a dia para testar (vazio = a primeira do perguntas_dia.yml)'
+        default: ''
 
 permissions:
   contents: read
@@ -65,5 +68,6 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PERGUNTA: ${{ inputs.pergunta }}
           MOTORES: ${{ inputs.motores || 'gemini' }}   # ao mudar a branch: só a voz principal (3 pedidos); outras pelo botão
         run: node ferramentas/historia_teste.js

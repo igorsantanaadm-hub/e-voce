@@ -279,7 +279,7 @@ async function produzir(pauta, pasta, opcoes = {}) {
   if (balanca) pauta.tema_visual = (c.lerConfig().estilos || {}).ativo === false ? 'classico'
     : pauta.tema_visual || est.rodizio(Object.keys(require('./balanca').TEMAS), est.usadosNasPautas(c.ARQ.pautas, pauta.id, 'tema_visual'), pauta.id);
   const dadosBalanca = cena => ({ formato: 'balanca', tema: pauta.tema_visual, pergunta_curta: (cena && cena.pergunta_curta) || k.pergunta_curta || '', duracaoVideo,
-    fixa_rotulo: (cena && cena.fixa_rotulo) || k.fixa_rotulo || '', sobre: k.sobre || '', sem_botoes: !cena && !!k.sem_botoes,
+    sim_nao_fixo: !!k.dia_a_dia, fixa_rotulo: (cena && cena.fixa_rotulo) || k.fixa_rotulo || '', sobre: k.sobre || '', sem_botoes: !cena && !!k.sem_botoes,
     comenta: (cena && cena.comenta) || (!cena ? k.comenta || '' : ''),
     papel: cena ? cena.papel : '', marcos: cena ? cena.marcos || [] : [], rotulo_valor: cena ? cena.rotulo_valor || '' : '',
     quando_valor: cena ? cena.quando_valor || '' : '',
@@ -325,7 +325,8 @@ async function produzir(pauta, pasta, opcoes = {}) {
   }
   const todas = [].concat(...fotos);
   return { mp4, segs, frases, prompts, imagens: [...new Set(todas.filter(Boolean).map(f => f.arquivo))], semFoto: fotos.filter(l => !l[0]).length,
-    voz: narr.motor, trilha: trilha && trilha.info, animado, falhaAnimacao, checagem: video.conferir(mp4, cfg) };
+    voz: narr.motor, trilha: trilha && trilha.info, animado, falhaAnimacao, // pergunta do dia a dia: texto curto de propósito; com a voz reserva (mais rápida) dá uns 20 s
+    checagem: video.conferir(mp4, pauta.tipo === 'dia_a_dia' ? Object.assign({}, cfg, { duracao_min_seg: Math.min(18, cfg.duracao_min_seg || 18) }) : cfg) };
 }
 
 // ------------------------------------------------------------------ fila de produção

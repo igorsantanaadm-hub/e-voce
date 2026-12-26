@@ -82,6 +82,10 @@ const CSS = `
    argumento tinha 3 linhas. Agora ela vem DEPOIS do rótulo (no fluxo do cartão), empurrada para baixo só se sobrar espaço. */
 .bz-cfonte{position:relative;margin-top:auto;padding-top:14px;font-size:27px;font-weight:700;color:rgba(255,255,255,.9);opacity:0}
 .bz-bal{position:absolute;left:0;top:1090px}
+/* 26/12/2026: pergunta do dia a dia (robo/diaadia.js): SIM e NÃO na tela o vídeo todo, no lugar da balança e dos botões */
+.fx{position:absolute;left:60px;right:60px;top:1130px;display:flex;gap:30px}.fx div{flex:1;text-align:center;font-size:92px;font-weight:900;padding:40px 0;border-radius:32px;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.fx .off{opacity:.35}.fx .on{outline:9px solid #fff}body.fixo .bz-bal,body.fixo .bz-bts,body.fixo .bz-cfonte{display:none}
+body.fixo .bz-arg{font-size:118px;line-height:1.08;margin-top:70px}
 .bz-chamada{position:absolute;left:60px;right:60px;top:420px;text-align:center;font-size:108px;font-weight:900;line-height:1.02;opacity:0}
 .bz-comenta{position:absolute;left:0;right:0;top:930px;text-align:center;font-size:62px;font-weight:900;opacity:0}
 .legenda{top:1470px;height:200px}
@@ -211,7 +215,7 @@ function htmlBalanca(cena, parado = false) {
     const cor = papel === 'b' ? LADO_B : LADO_A;
     h += `<div class="bz-outro" style="${papel === 'b' ? 'left' : 'right'}:0;background:${papel === 'b' ? LADO_A : LADO_B}"></div>
       <div class="bz-card" id="card" style="background:${cor}"><div class="bz-listras"></div>
-      <div class="bz-pill" style="color:${cor}">${papel === 'b' ? 'Quem critica' : 'Quem defende'}</div>
+      <div class="bz-pill" style="color:${cor}">${papel === 'b' ? (d.sim_nao_fixo ? 'Quem diz não' : 'Quem critica') : (d.sim_nao_fixo ? 'Quem diz sim' : 'Quem defende')}</div>
       ${palavrasHtml(d.tela, 'bz-arg')}
       ${d.destaque ? `<div class="bz-valor" id="val">${esc(d.destaque)}</div><div class="bz-vrot" id="vrot">${esc(d.rotulo_valor || '')}</div>` : ''}
       ${d.fonte ? `<div class="bz-cfonte">Fonte: ${esc(d.fonte)}</div>` : ''}</div>` + balancaSvg(papel);
@@ -219,6 +223,11 @@ function htmlBalanca(cena, parado = false) {
     h += `<div class="bz-chamada" id="ch">Agora é com <span class="bz-mark">você</span></div>` + botoes(730) +
       `<div class="bz-comenta" id="co">${d.comenta ? esc(d.comenta).replace(/\*([^*]+)\*/g, `<b style="color:${AMARELO}">$1</b>`)
         : `Comenta <b style="color:${LADO_A}">SIM</b> ou <b style="color:${LADO_B}">NÃO</b>`}</div>` + balancaSvg('');
+  }
+  if (d.sim_nao_fixo) {
+    const lado = papel === 'a' || papel === 'b' ? papel : '';
+    h = h.replace('<body', '<body class="fixo"') + `<div class="fx" data-lado="${lado}"><div id="fxa" class="${lado === 'a' ? 'on' : lado ? 'off' : ''}" style="background:${LADO_A}">SIM</div>` +
+      `<div id="fxb" class="${lado === 'b' ? 'on' : lado ? 'off' : ''}" style="background:${LADO_B}">NÃO</div></div>`;
   }
   h += `<div class="bz-logo"><b>E</b><span>VOCÊ?</span></div>
     <div class="bz-fixa" id="fixa"><small>${esc(d.fixa_rotulo || 'O DEBATE')}</small>${esc(d.pergunta_curta || '')}</div><div class="bz-prog"><i id="prog"></i></div>
@@ -307,6 +316,9 @@ window.setT=function(t){
     let g=molaG(10,0,.2,t); for(const te of A.extras) g+=balanco(t,te,4);
     balanca(g);
   }
+  // SIM e NÃO fixos: o lado de quem fala pulsa a cada frase; na abertura e no fim os dois pulsam, um de cada vez
+  const doisLados=$('.fx'); if(doisLados){ const l=doisLados.dataset.lado; if(l) pulsa($('#fx'+l),[.3].concat(A.batidas,A.extras),t);
+    else ['a','b'].forEach((x,i)=>{ $('#fx'+x).style.transform='scale('+(1+.035*Math.max(0,Math.sin(t*3.4+i*Math.PI))).toFixed(4)+')'; }); }
   legenda(t);
 };
 window.addEventListener('load',()=>{
