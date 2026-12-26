@@ -5,7 +5,7 @@
   "tema": "Preço da prateleira ou do caixa: qual você deve pagar?",
   "template": "sou_obrigado",
   "criada_em": "2026-12-26T18:03:36.720Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-26T18:03:36.720Z",
   "producao_pedida": "2026-12-26T18:03:36.720Z",
   "edicao": {
@@ -126,6 +126,42 @@
     {
       "ts": "2026-12-26T18:03:36.720Z",
       "acao": "história escrita pela IA (sou_obrigado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-26T18:10:11.201Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-26T18:10:11.204Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-26T18:10:11.205Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo_historia": "plastico",
+  "video": {
+    "produzido_em": "2026-12-26T18:10:11.201Z",
+    "duracao": 65.9,
+    "tamanho_mb": 16.4,
+    "file_id": "BAACAgEAAxkDAAIBfWswAwPTH-OKrToengMcvoU5lyEVAAKDCgACsZeIRT2Q9jwC2DKXPQQ",
+    "telegram_msg": 381,
+    "prompts": [],
+    "minutos_producao": 5,
+    "voz": "Gemini (gemini-3.8-flash-tts, 2 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [
+      "imagem parada por 6,2 s (a partir de 47,3 s)",
+      "imagem parada por 7,7 s (a partir de 53,8 s)",
+      "volume em -15,1 LUFS (o certo é -14)"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-26T18:10:11.204Z"
+  },
+  "mensagens": [
+    381
+  ],
+  "revisor_agendar": "2026-12-26T18:10:11.205Z"
 }
