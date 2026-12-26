@@ -268,7 +268,8 @@ Liste em "problemas" só o que um editor cuidadoso barraria, cada um em uma fras
 - personagem cortado de um jeito estranho, tela preta ou travada, final cortado;
 - falta o selo "HISTÓRIA FICTÍCIA" (no "Sou obrigado?": "SITUAÇÃO FICTÍCIA") ou algo que pareça ofensivo;
 - no "Sou obrigado?": o cartão da lei com artigo ou pena cortados ou diferentes do que a voz diz.
-O desenho é simples de propósito: não aponte isso. Se o vídeo estiver bom, devolva a lista vazia. Não invente problema.`;
+O desenho é simples de propósito e muda de vídeo para vídeo (desenho 2D, bonequinhos de plástico, massinha com movimento
+"travadinho" quadro a quadro, desenho recortado num lugar 3D), e o boneco branco sem rosto é "você": não aponte nada disso. Se o vídeo estiver bom, devolva a lista vazia. Não invente problema.`;
 
 const CONFERE_FATO = `Você é o checador do "E Você?". Recebe UMA frase que diz um fato do mundo real e matérias numeradas.
 Use SOMENTE as matérias. "confirmado" = true só se pelo menos uma matéria diz claramente a mesma coisa, sem exagero.

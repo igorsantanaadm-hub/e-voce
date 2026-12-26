@@ -93,20 +93,22 @@ window.BONECOS = (function () {
     forma(g, v.pele, O(0, cy, r, r * 1.02)); g.save(); g.beginPath(); g.ellipse(0, cy, r - .015, r, 0, 0, 7); g.clip();
     if (v.barba) { g.fillStyle = v.corCabelo; g.beginPath(); g.moveTo(-r, cy + .05); g.quadraticCurveTo(-.18, cy + .1, 0, cy + .07); g.quadraticCurveTo(.18, cy + .1, r, cy + .05); g.lineTo(r, cy + .5); g.lineTo(-r, cy + .5); g.fill(); }
     if (v.cabelo !== 'careca') { g.fillStyle = v.corCabelo; g.beginPath(); g.moveTo(-r - .02, cy - .02); g.quadraticCurveTo(-r * .8, cy - .2, v.mulher ? .05 : -.12, cy - .17); g.quadraticCurveTo(r * .7, cy - .19, r + .02, cy - .02); g.lineTo(r + .1, cy - .5); g.lineTo(-r - .1, cy - .5); g.fill(); }
-    g.fillStyle = 'rgba(255,90,90,.2)'; [-.2, .2].forEach(x => { g.beginPath(); g.ellipse(x, cy + .1, .06, .04, 0, 0, 7); g.fill(); }); g.restore();
+    g.fillStyle = v.sem_rosto ? 'rgba(0,0,0,0)' : 'rgba(255,90,90,.2)'; [-.2, .2].forEach(x => { g.beginPath(); g.ellipse(x, cy + .1, .06, .04, 0, 0, 7); g.fill(); }); g.restore();
     if (v.cabelo !== 'careca') [[.72, 3.75, 4.35], [.84, 4.5, 4.95]].forEach(([k, a, b]) => { g.beginPath(); g.arc(0, cy, r * k, a, b); traco(g, claro(v.corCabelo, .32), .022); });   // brilho: mostra que é cabelo
     if (longo && v.cabelo !== 'rabo') [-1, 1].forEach(l => { g.beginPath(); g.moveTo(l * (r + .01), cy + .02); g.quadraticCurveTo(l * (r + .035), cy + .14, l * (r + .005), cy + .27); traco(g, claro(v.corCabelo, .32), .02); });
     if (v.cabelo === 'topete') forma(g, v.corCabelo, g => { g.moveTo(-.2, cy - r + .06); g.quadraticCurveTo(-.05, cy - r - .22, .24, cy - r - .08); g.quadraticCurveTo(.26, cy - r + .02, .16, cy - r + .1); g.closePath(); });
     if (v.cabelo === 'coque') forma(g, v.corCabelo, O(0, cy - r - .08, .13, .12));
     // rosto: olhos (piscam), sobrancelhas e boca
+    if (!v.sem_rosto) {   // o "você" das histórias não tem rosto (26/12/2026)
     const pisca = ((t + v.n * 1.7) % 3.4) < .11 ? .1 : 1, ox = lim(P.olho, -1.4, 1.4) * .025, oy = (P.olhoY || 0) * .022;
     [-1, 1].forEach(l => { const x = l * .125; forma(g, '#fff', O(x, cy - .015, .068 * Math.min(1.1, H[4]), .08 * H[4] * pisca), .022); if (pisca === 1) { g.fillStyle = TRACO; g.beginPath(); g.arc(x + ox, cy - .012 + oy, .033, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + ox + .011, cy - .024 + oy, .011, 0, 7); g.fill(); }
       g.save(); g.translate(x, cy - .135 - H[1]); g.rotate(l * H[0]); g.beginPath(); g.moveTo(-.06, 0); g.quadraticCurveTo(0, -.022, .06, 0); traco(g, v.corCabelo === '#e6e6ea' ? '#9a9aa5' : TRACO, .03); g.restore(); });
     if (v.oculos) { g.lineWidth = .024; [-1, 1].forEach(l => { g.beginPath(); g.arc(l * .125, cy - .01, .1, 0, 7); traco(g, '#33333d', .024); }); g.beginPath(); g.moveTo(-.03, cy - .02); g.lineTo(.03, cy - .02); traco(g, '#33333d', .024); }
-    const abre = P.fala ? .35 + .35 * Math.sin(t * 17) + .2 * Math.sin(t * 29) : H[3], by = cy + .155;
+    const abre = P.abre != null ? P.abre : P.fala ? .35 + .35 * Math.sin(t * 17) + .2 * Math.sin(t * 29) : H[3], by = cy + .155;
     if (abre > .18) { const w = .07 + .02 * Math.max(0, H[2]), h = .025 + abre * .055; forma(g, '#7a2230', g => { if (H[2] > .3) { g.moveTo(-w * 1.4, by - .02); g.quadraticCurveTo(0, by, w * 1.4, by - .02); g.quadraticCurveTo(0, by + h * 2.4, -w * 1.4, by - .02); } else g.ellipse(0, by + .01, w, h, 0, 0, 7); }, .024); }
     else { g.beginPath(); g.moveTo(-.09, by - H[2] * .02); g.quadraticCurveTo(0, by + H[2] * .075, .09, by - H[2] * .02); traco(g, TRACO, .028); }
     if (v.bigode) forma(g, v.corCabelo, g => { g.moveTo(0, by - .055); g.quadraticCurveTo(-.1, by - .1, -.16, by - .02); g.quadraticCurveTo(-.07, by - .02, 0, by - .03); g.quadraticCurveTo(.07, by - .02, .16, by - .02); g.quadraticCurveTo(.1, by - .1, 0, by - .055); }, .015);
+    }
     chapeu(g, v, cy, r); g.restore();
     // braço da frente, com o que a pessoa segura
     const m = membro(g, .24, ombro + .1, P.bD, .25, P.bD + P.cD, .23, .115, manga, mao);
@@ -282,5 +284,5 @@ window.BONECOS = (function () {
       cam.position.set(cx, cy, cz); cam.lookAt(0, 1.18, 0); RR.render(cena, cam);
     };
   }
-  return { criar, LUGARES: Object.keys(LUGARES), PAPEIS: Object.keys(PAPEIS), ACOES: Object.keys(ACOES), HUMOR: Object.keys(HUMOR) };
+  return { criar, desenhar, fazer: ACOES, LUGARES: Object.keys(LUGARES), PAPEIS: Object.keys(PAPEIS), ACOES: Object.keys(ACOES), HUMOR: Object.keys(HUMOR) };
 })();

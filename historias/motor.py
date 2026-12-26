@@ -269,8 +269,9 @@ def cap_box(d, y, words, size=110, bg=YEL, fg=BLACK):
     box_text(d, (W / 2, y), line, f, fg=fg, bg=bg, pad=(30, 14), r=10)
 
 # ---------- montagem ----------
-def build(name, segs, caption=None, overlay=None, bed=None, tail=0.6):
-    """segs: dicts com scene e (say, voice, rate, pitch) ou dur. caption(d, words, t)."""
+def build(name, segs, caption=None, overlay=None, bed=None, tail=0.6, antes=None):
+    """segs: dicts com scene e (say, voice, rate, pitch) ou dur. caption(d, words, t).
+    antes(timeline): chamado com os tempos e a voz (ENV) prontos, antes do 1º quadro (é onde as cenas 3D são filmadas)."""
     pcm = array.array("h"); timeline = []; allwords = []; t = 0.0
     for s in segs:
         pad = s.get("pad", 0.18)
@@ -299,6 +300,7 @@ def build(name, segs, caption=None, overlay=None, bed=None, tail=0.6):
         env.append(math.sqrt(sum(v * v for v in blk) / max(len(blk), 1)))
     ref = sorted(env)[int(len(env) * 0.95)] or 1
     ENV = [min(1.0, e / ref) for e in env]
+    if antes: antes(timeline)
     if bed:
         import inspect
         if len(inspect.signature(bed).parameters) >= 3: bed(pcm, total, timeline)
