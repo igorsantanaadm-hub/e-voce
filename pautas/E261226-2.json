@@ -78,17 +78,6 @@
         "expressoes": [],
         "plano": "dupla",
         "destaque": "DIREITO DO CLIENTE"
-      },
-      {
-        "tipo": "narracao",
-        "texto": "Pelo Código de Defesa do Consumidor, se houver divergência entre o valor anunciado na prateleira e o cobrado no caixa, o consumidor tem o direito de pagar o menor preço. O estabelecimento é obrigado a cumprir a oferta anunciada.",
-        "cenario": "mercado",
-        "presentes": [
-          "garcom"
-        ],
-        "expressoes": [],
-        "plano": "aberto",
-        "destaque": "MENOR VALOR VALE"
       }
     ],
     "pergunta": {

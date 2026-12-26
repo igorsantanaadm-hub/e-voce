@@ -2111,7 +2111,7 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
 
   const cfgCurto = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { duracao_min_seg: 5 }) });
   const historia = () => ({ titulo: 'T', capa: 'C', capa_caixa: 'X', descricao: 'D', hashtags: [], elenco: [],
-    cenas: Array.from({ length: 5 }, () => ({ tipo: 'narracao', texto: 'Você achou uma coisa na rua. Pode ficar com ela?', cenario: 'sala' })),
+    cenas: Array.from({ length: 5 }, (_, i) => ({ tipo: 'narracao', texto: 'Você achou a coisa ' + (i + 1) + ' na rua. Pode ficar com ela?', cenario: 'sala' })),
     lei: { ...lei, texto: 'Pelo Código Penal, ficar com coisa achada é crime, e a pena vai de um mês a um ano de detenção, ou então multa.' },
     pergunta: { fala: 'E você, devolve ou fica? Comenta.', opcoes: ['DEVOLVO', 'FICO'] } });
   const pedidos = [];
@@ -2132,6 +2132,13 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
     revisar: async () => vistos.length < 5 ? ['falta detalhe na cena 2'] : [], conferirLei: async (cf, l) => ({ ok: l }) });
   assert.strictEqual(metade.tentativas, 5, 'a resposta pela metade ganha uma tentativa a mais');
   assert.ok(!hs.pelaMetade(vistos[2].anterior) && vistos[2].anterior && vistos[2].correcao.length === 2 && /falta detalhe/.test(vistos[2].correcao[0]), 'segue corrigindo a versão boa');
+  // 26/12/2026: cena igual à fala da lei (ou a outra cena) não é narrada 2 vezes
+  assert.deepStrictEqual(hs.semRepetidas({ cenas: [{ texto: 'Oi, tudo bem?' }, { texto: 'oi tudo bem' }, { texto: 'Outra.' }, { texto: 'Pelo CDC, vale o menor.' }], lei: { texto: 'Pelo CDC, vale o menor!' } }).map(x => x.texto), ['Oi, tudo bem?', 'Outra.']);
+  // refazer vídeo já aprovado: o antigo só cai com o novo aprovado
+  const pr = require('./producao'), velho = () => ({ status: 'video_aprovado', video: { versao: 1 }, agendado: '2026-12-27T15:00:00.000Z', buffer_auto: { youtube: { id: 'a', quando: '2026-12-27T15:00:00.000Z' }, tiktok: { id: 'b', quando: null } } });
+  assert.ok(pr.mantemAntigo(velho(), { acao: 'descartar' }) && !pr.mantemAntigo(velho(), { acao: 'aprovar' }) && !pr.mantemAntigo({ status: 'aprovada' }, { acao: 'descartar' }));
+  const solto = velho(); assert.ok(pr.soltarAgendamento(solto, '2026-12-26T20:00:00Z') && !solto.agendado && solto.buffer_auto.youtube.trocar && !solto.buffer_auto.tiktok.trocar);
+  assert.ok(!pr.soltarAgendamento(velho(), '2026-12-27T16:00:00Z'), 'horário que já passou não se mexe');
   const semFim = []; await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async () => { semFim.push(1); return { cenas: [{ texto: '...' }] }; } }), /5 tentativas.*pela metade/);
   assert.strictEqual(semFim.length, 5, 'só 1 tentativa a mais, nunca sem fim');
   n++; console.log('✅ histórias: roteiro pela metade não estraga a correção seguinte');

@@ -303,6 +303,13 @@ function pedidoDaHistoria(template, usados = [], ideia = null, lugares = lugares
 }
 
 // ------------------------------------------------------------------ conferência pelo CÓDIGO (pura, testável)
+// 26/12/2026: cena com o MESMO texto da lei, do fato real, da pergunta ou de outra cena era narrada 2 vezes (E261225-2 e
+// E261226-2). Fica a 1ª; da lei, do fato e da pergunta fica a tela própria deles (puro, testável)
+function semRepetidas(k) {
+  const chave = t => r.norm(String(t || '')).replace(/[^a-z0-9]+/g, ' ').trim();
+  const vistos = new Set([(k.lei || {}).texto, (k.fato_real || {}).texto, (k.pergunta || {}).fala].map(chave).filter(Boolean));
+  return (k.cenas || []).filter(x => { const t = chave(x.texto); if (!t) return true; if (vistos.has(t)) return false; vistos.add(t); return true; });
+}
 // Conserta o que dá (tira espaços, corta o que passou do limite, completa o elenco nos presentes) e lista o que não dá.
 function palavrasDe(k) {
   return [].concat((k.cenas || []).filter(x => x.tipo !== 'cartela').map(x => x.texto), [(k.fato_real || {}).texto, (k.lei || {}).texto, (k.pergunta || {}).fala])
@@ -426,6 +433,8 @@ function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}
     if (!temDuvida() && duvida && abre) abre.texto = abre.texto.replace(/([^.!…])$/, '$1.') + ' ' + duvida.trim();
     if (!/\?/.test(k.cenas.slice(0, 3).map(x => x.texto).join(' '))) problemas.push('a dúvida ("é obrigado?", "dá multa?") tem que aparecer nas 3 primeiras cenas');
   } else delete k.lei;
+  k.cenas = semRepetidas(k);
+  if (k.cenas.length < 5 && !problemas.some(x => /5 a 14 cenas/.test(x))) problemas.push('sobraram só ' + k.cenas.length + ' cenas depois de tirar as repetidas (mínimo 5): não repita nas cenas a fala da lei, do fato real ou da pergunta');
   const dur = estimarDuracao(k);
   if (dur < h.duracao_min_seg) problemas.push('curta demais: uns ' + Math.round(dur) + ' s (mínimo ' + h.duracao_min_seg + ')');
   const maximo = ultima ? h.duracao_max_seg : h.duracao_max_seg - 5;
@@ -891,5 +900,5 @@ async function principal() {
 if (require.main === module) principal();
 module.exports = { ESTILOS_HISTORIA, estiloDaHistoria, lugaresRecentes, normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
-  numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, pelaMetade, encurtarPena,
+  numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, pelaMetade, semRepetidas, encurtarPena,
   cortarNaPalavra, dilemaNoComeco, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, estiloCurto, audioDemais };

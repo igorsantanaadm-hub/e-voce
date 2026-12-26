@@ -277,3 +277,5 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Causa provável: na 2ª tentativa a IA mandou "..." no lugar das falas, e o robô usou essa versão como base das correções seguintes. O mesmo "..." apareceu na reserva de 26/12.
 - Agora (`pelaMetade`) essa resposta é descartada, a versão boa anterior continua valendo e há 1 tentativa a mais. A checagem não afrouxou.
 - O editor da história passa a dizer o trecho e o que está errado (antes copiava a frase da lista, e a IA não sabia o que consertar).
+- E261226-2: tirada a última cena, igual à fala da lei (seria dita 2 vezes). Agora `semRepetidas` corta sozinho a cena repetida de toda história nova.
+- Refazer vídeo já aprovado: o antigo e o horário dele só caem com o novo aprovado; reprovou, sai o antigo (pedido do Igor: não pode deixar de postar).
