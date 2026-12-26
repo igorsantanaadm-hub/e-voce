@@ -2139,6 +2139,21 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
   assert.ok(pr.mantemAntigo(velho(), { acao: 'descartar' }) && !pr.mantemAntigo(velho(), { acao: 'aprovar' }) && !pr.mantemAntigo({ status: 'aprovada' }, { acao: 'descartar' }));
   const solto = velho(); assert.ok(pr.soltarAgendamento(solto, '2026-12-26T20:00:00Z') && !solto.agendado && solto.buffer_auto.youtube.trocar && !solto.buffer_auto.tiktok.trocar);
   assert.ok(!pr.soltarAgendamento(velho(), '2026-12-27T16:00:00Z'), 'horário que já passou não se mexe');
+  // teste das histórias curtas: metade curta, cada template reveza, fora do período e na reserva é sempre normal
+  const cfgT = Object.assign({}, cfgReal, { palavras_proibidas: [], historias: Object.assign({}, cfgReal.historias, { templates: hs.TEMPLATES, teste_curtas: { de: '2026-12-28', ate: '2027-01-10' } }) });
+  const regs = [], saiu = {};
+  for (let i = 0; i < 14; i++) {
+    const t = hs.TEMPLATES[i % 4], iso = new Date(Date.UTC(2026, 11, 28 + i, 15)).toISOString(), x = hs.ehCurta(cfgT, t, iso, regs);
+    regs.push({ template: t, teste_curta: x }); (saiu[t] = saiu[t] || []).push(x);
+  }
+  assert.strictEqual(regs.filter(x => x.teste_curta).length, 7, 'metade das 14');
+  for (const l of Object.values(saiu)) assert.ok(l.every((x, i) => !i || x !== l[i - 1]), 'cada template reveza');
+  assert.ok(!hs.TEMPLATES.some(t => hs.ehCurta(cfgT, t, '2026-12-27T15:00:00Z') || hs.ehCurta(cfgT, t, '2027-01-11T15:00:00Z') || hs.ehCurta(cfgT, t, null)));
+  const usouCurta = [];
+  const virou = await hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async cf => { usouCurta.push(!!hs.cfgHist(cf).curta); return historia(); },
+    revisar: async (cf, k) => k.curta ? ['rasa'] : [], conferirLei: async (cf, l) => ({ ok: l }) }, true).catch(e => e);
+  assert.deepStrictEqual(usouCurta.slice(0, 4), [true, true, true, false], 'curta barrada 3 vezes: tenta no tamanho normal');
+  assert.ok(virou.k && !virou.k.curta && virou.tentativas === 4);
   const semFim = []; await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async () => { semFim.push(1); return { cenas: [{ texto: '...' }] }; } }), /5 tentativas.*pela metade/);
   assert.strictEqual(semFim.length, 5, 'só 1 tentativa a mais, nunca sem fim');
   n++; console.log('✅ histórias: roteiro pela metade não estraga a correção seguinte');

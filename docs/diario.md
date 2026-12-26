@@ -279,3 +279,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - O editor da história passa a dizer o trecho e o que está errado (antes copiava a frase da lista, e a IA não sabia o que consertar).
 - E261226-2: tirada a última cena, igual à fala da lei (seria dita 2 vezes). Agora `semRepetidas` corta sozinho a cena repetida de toda história nova.
 - Refazer vídeo já aprovado: o antigo e o horário dele só caem com o novo aprovado; reprovou, sai o antigo (pedido do Igor: não pode deixar de postar).
+
+## 26/12/2026 — teste das histórias curtas (30 a 40 s)
+- Pedido do Igor: de 28/12 a 10/01 (`historias.teste_curtas`), metade das histórias sai curta; cada template reveza curta e normal. Reserva fica fora do teste.
+- Por quê: no Instagram as pessoas veem cerca de 1/3 da história seja qual for o tamanho; no YouTube as mais curtas foram melhor (poucos vídeos). O debate não muda: lá a pessoa sai em ~4 s, em qualquer duração.
+- A curta barrada 3 vezes vira normal na mesma rodada: o teste não pode deixar o dia sem história. `dados/historias.jsonl` anota `teste_curta` (planejada) e `saiu_curta` (como saiu), para comparar com as métricas.
+- "Teste de voz da história" ganhou `curta`: a IA escreve uma de cada template no log, sem vídeo.
