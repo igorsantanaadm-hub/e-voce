@@ -24,11 +24,50 @@ async function testarPergunta(cfg) {
   supports_streaming: true, width: 1080, height: 1920, duration: Math.round(res.checagem.duracao) }, { video: res.mp4 });
 }
 
+// 26/12/2026: confere a VOZ sem desenhar nada. A IA escuta e escreve tudo o que foi falado: se aparecer "português do Brasil,
+// senhora de uns 70 anos..." é porque a voz leu a instrução.
+//   voz            = grava as falas da história de exemplo nos modelos 3.8 e transcreve
+//   ouvir:<id>     = transcreve um vídeo já pronto (ex.: ouvir:E261225-2)
+async function transcrever(cfg, arquivo, mime) {
+  const s = require('../robo/servicos'), a = await s.enviarArquivo(arquivo, mime, path.basename(arquivo));
+  try {
+    const v = await s.gemini(cfg, 'Você transcreve áudio em português. Escreva EXATAMENTE tudo o que é falado, do primeiro ao último segundo, sem corrigir, sem resumir e sem pular instruções, repetições ou palavras fora de lugar.',
+      'Transcreva o áudio inteiro.', { type: 'OBJECT', properties: { fala: { type: 'STRING' } }, required: ['fala'] }, 0, 'Transcrição', [a]);
+    return v.fala;
+  } finally { await s.apagarArquivo(a); }
+}
+async function testarVoz(cfg, roteiro) {
+  const vz = require('../robo/voz'), pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'voz-')), arq = path.join(pasta, 'r.json'), saida = path.join(pasta, 'f.json');
+  fs.writeFileSync(arq, JSON.stringify(roteiro));
+  require('child_process').execFileSync(process.env.PYTHON || 'python3', [path.join(__dirname, '..', 'historias', 'render.py'), '--falas', arq, saida]);
+  const grupos = hs.agruparFalas(JSON.parse(fs.readFileSync(saida, 'utf8')));
+  for (const [modelo, quais] of [['gemini-3.8-flash-tts', grupos], ['gemini-3.8-flash-lite-tts', grupos.filter(g => g.chave === 'cida')]]) {
+    for (const g of quais) {
+      const sub = path.join(pasta, modelo + g.chave), textos = g.itens.map(x => x.texto); fs.mkdirSync(sub);
+      try {
+        const a = await vz.gerarGemini(textos.map(texto => ({ texto })), Object.assign({}, cfg, { voz_gemini_modelo: modelo, voz_gemini_estilo: hs.estiloGemini(g.chave), voz_gemini_estilo_curto: hs.estiloCurto(g.chave), voz_gemini_roteiro: true }), sub, hs.vozDaChave(g.chave).gemini);
+        const total = a.reduce((s, x) => s + x.duracao, 0);
+        c.log('VOZ ' + modelo + ' ' + g.chave + ': ' + total.toFixed(1) + ' s para ' + textos.join(' ').split(/\s+/).length + ' palavras (trechos: ' + a.map(x => x.duracao.toFixed(1)).join(' ') + ')' + (hs.audioDemais(textos, total) ? ' ⚠️ LONGO DEMAIS' : ''));
+        c.log('FALOU: ' + await transcrever(cfg, path.join(sub, 'gemini.wav'), 'audio/wav'));
+      } catch (e) { c.log('VOZ ' + modelo + ' ' + g.chave + ' FALHOU: ' + e.message.slice(0, 400)); }
+    }
+  }
+}
+async function ouvir(cfg, id) {
+  const pauta = c.lerJson(path.join(c.ARQ.pautas, id + '.json'), null), mp4 = path.join(os.tmpdir(), id + '.mp4');
+  await require('../robo/guardado').buscarVideo(pauta, mp4);
+  const wav = mp4.replace('.mp4', '.wav');
+  require('child_process').execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', mp4, '-vn', '-ac', '1', '-ar', '16000', wav]);
+  c.log('OUVIR ' + id + ': ' + await transcrever(cfg, wav, 'audio/wav'));
+}
+
 async function main() {
   const roteiro = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'historias', 'exemplos', 'envelope.json'), 'utf8'));
   const motores = (process.env.MOTORES || 'gemini,kokoro').split(',').map(x => x.trim()).filter(Boolean);
   for (const motor of motores) {
     const cfg = c.lerConfig();
+    if (motor === 'voz') { await testarVoz(cfg, roteiro); continue; }
+    if (/^ouvir:E\d{6}-\d+$/.test(motor)) { await ouvir(cfg, motor.slice(6)); continue; }
     if (motor === 'pergunta') { await testarPergunta(cfg); continue; }
     // gemini = a ordem normal (Flash, Flash-Lite, Kokoro); gemini-lite = só o Flash-Lite (e o Kokoro se falhar); kokoro; edge
     const extra = motor === 'gemini-lite' ? { voz_motor: 'gemini', voz_gemini_modelo: '', voz_gemini_modelos: ['gemini-3.8-flash-lite-tts'] } : { voz_motor: motor };

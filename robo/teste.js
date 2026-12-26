@@ -1443,9 +1443,17 @@ t('histórias: toda voz do catálogo tem Gemini e Kokoro (com tom de criança ma
   const ped = vz.pedidoGemini([{ texto: 'Oi, Rafa.' }, { texto: 'Tchau!' }], { voz_gemini_estilo: hs.estiloGemini('cida'), voz_gemini_roteiro: true });
   assert.ok(/NÃO leia/.test(ped) && /#### TRANSCRIPT\nOi, Rafa\.\n\nTchau!$/.test(ped), ped);
   assert.ok(/^Narre/.test(vz.pedidoGemini([{ texto: 'x' }], {})), 'o debate continua no formato antigo');
+  // 26/12/2026: no Gemini 3.8 tudo que está no texto é falado; o estilo vai num campo à parte e nunca no texto
+  for (const mod of ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-4.0-flash-tts']) {
+    const [p] = vz.partesGemini([{ texto: 'Oi, Rafa.' }, { texto: 'Tchau!' }], { voz_gemini_estilo: hs.estiloGemini('cida'), voz_gemini_estilo_curto: hs.estiloCurto('cida'), voz_gemini_roteiro: true }, mod);
+    assert.strictEqual(p.text.replace(/<short pause>/g, '').replace(/\s+/g, ' '), 'Oi, Rafa. Tchau!'); assert.ok(p.speech_metadata.style.includes('senhora'));
+  }
+  assert.deepStrictEqual(vz.partesGemini([{ texto: 'x' }], {}, 'gemini-2.5-flash-preview-tts'), [{ text: vz.pedidoGemini([{ texto: 'x' }], {}) }]);
   // ...e áudio comprido demais para o texto (falou a instrução) é barrado
   assert.ok(hs.audioDemais(['Moço, entrega logo pro motorista! É o certo a fazer.'], 14));
   assert.ok(!hs.audioDemais(['Moço, entrega logo pro motorista! É o certo a fazer.'], 5));
+  const cem = [Array(101).fill('oi').join(' ')];   // E261224-2: 101 palavras em uns 80 s, com a instrução lida no começo
+  assert.ok(hs.audioDemais(cem, 80) && !hs.audioDemais(cem, 45));
   assert.deepStrictEqual(hs.agruparFalas([{ texto: 'a', chave: 'narrador' }, { texto: 'b', chave: 'cida' }, { texto: 'c', chave: 'narrador' }]),
     [{ chave: 'narrador', itens: [{ i: 0, texto: 'a' }, { i: 2, texto: 'c' }] }, { chave: 'cida', itens: [{ i: 1, texto: 'b' }] }]);
 });
