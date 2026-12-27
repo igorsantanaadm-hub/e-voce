@@ -48,8 +48,8 @@ const TIRAR = /(light|medium|dark)(-|$)|^flag|flag$|keycap|button|clock|-thirty|
 function figuras() {
   if (cacheFig) return cacheFig;
   let arq; try { arq = path.join(path.dirname(require.resolve('@iconify-json/fluent-emoji/package.json')), 'icons.json'); } catch (e) { arq = null; }
-  // robôs que já guardam os desenhos no próprio repositório (robo/encena e robo/longo): usa esses, sem instalar nada
-  const guardadas = [path.join(__dirname, '..', 'encena', 'figuras.json.br'), path.join(__dirname, 'figuras-extra.json.br')].filter(a => !arq && fs.existsSync(a));
+  // robôs que já guardam os desenhos (peça da fábrica + robo/longo): usa esses, sem instalar nada
+  const guardadas = [require.resolve('fabrica/robos/encena/figuras.json.br'), path.join(__dirname, 'figuras-extra.json.br')].filter(a => !arq && fs.existsSync(a));
   if (guardadas.length === 2) { const out = {}; guardadas.forEach(a => Object.entries(JSON.parse(require('zlib').brotliDecompressSync(fs.readFileSync(a)))).forEach(([k, v]) => { if (!TIRAR.test(k)) out[k] = v; })); return cacheFig = out; }
   // sem o pacote de figuras instalado (testes): só os nomes, para conferir receitas. Desenhar precisa do pacote.
   if (!arq) return cacheFig = Object.fromEntries(fs.readFileSync(path.join(__dirname, 'palco-figuras.txt'), 'utf8').trim().split(/\s+/).map(n => [n, '<g/>']));

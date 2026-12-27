@@ -85,6 +85,7 @@ async function triagem(cfg, candidatos, usados) {
     id: { type: 'INTEGER' }, nota: { type: 'INTEGER' }, assunto: { type: 'STRING' }, editoria: { type: 'STRING', enum: cfg.editorias },
     violencia: { type: 'BOOLEAN' },
   }, required: ['id', 'nota', 'assunto', 'editoria', 'violencia'] } } }, required: ['itens'] };
+  const rendeu = require('fabrica/robos/aprender').licoesDoRobo(c, 'tema', { ativo: cfg.aprender !== false });   // o que o público mais viu: só desempata
   const notas = new Map();
   const LOTE = 60;
   let lotes = 0, falhas = 0;
@@ -92,6 +93,7 @@ async function triagem(cfg, candidatos, usados) {
     const parte = candidatos.slice(i, i + LOTE); lotes++;
     const pedido = 'EDITORIAS: ' + cfg.editorias.join(', ') +
       (usados.length ? '\n\nASSUNTOS JÁ USADOS NOS ÚLTIMOS GIROS:\n' + usados.slice(-40).map(u => '- ' + u.slice(0, 140)).join('\n') : '') +
+      rendeu +
       '\n\nMANCHETES:\n' + parte.map(x => '[' + x.id + '] (' + x.veiculo + ') ' + x.titulo).join('\n');
     try {
       const resp = await s.gemini(cfg, P.TRIAGEM, pedido, schema, 0.2, 'Triagem ' + lotes);
@@ -227,7 +229,7 @@ async function escrever(cfg, noticias, edicao, extra) {
   }, required: ['gancho_fala', 'gancho_tela', 'cenas', 'titulo', 'descricao', 'pergunta', 'hashtags'] };
   const serie = r.serieDaEdicao(edicao && edicao.nome);
   const pedido = 'SÉRIE: ' + serie.nome + ' de ' + c.dataBR(edicao ? new Date(edicao.publicar_em) : new Date()) +
-    '\nFECHAMENTO FIXO (já incluído pelo sistema, conte no tempo): "' + serie.fala + '"\n\n' + blocoNoticias(noticias) + (extra ? '\n\n' + extra : '');
+    '\nFECHAMENTO FIXO (já incluído pelo sistema, conte no tempo): "' + serie.fala + '"\n\n' + blocoNoticias(noticias) + require('fabrica/robos/aprender').licoesDoRobo(c, 'abertura', { ativo: cfg.aprender !== false }) + (extra ? '\n\n' + extra : '');
   const nmax = Math.min(noticias.length, cfg.noticias_por_giro || 5);
   const sistema = P.ROTEIRO.replace('{MIN}', cfg.duracao_min_seg || 30).replace('{MAX}', cfg.duracao_max_seg || 75)
     .replace('{NMIN}', Math.min(cfg.noticias_minimo || 3, nmax)).replace('{NMAX}', nmax);
@@ -247,7 +249,7 @@ async function escreverBalanca(cfg, noticias, edicao, extra) {
     lado_a: lado, lado_b: lado, voto_fala: S,
     titulo: S, descricao: S, pergunta: S, hashtags: { type: 'ARRAY', items: S },
   }, required: ['noticia', 'gancho_fala', 'gancho_tela', 'pergunta_curta', 'fato', 'lado_a', 'lado_b', 'voto_fala', 'titulo', 'descricao', 'pergunta', 'hashtags'] };
-  const pedido = 'DEBATE DO DIA de ' + c.dataBR(edicao ? new Date(edicao.publicar_em) : new Date()) + '\n\n' + blocoNoticias(noticias) + (extra ? '\n\n' + extra : '');
+  const pedido = 'DEBATE DO DIA de ' + c.dataBR(edicao ? new Date(edicao.publicar_em) : new Date()) + '\n\n' + blocoNoticias(noticias) + require('fabrica/robos/aprender').licoesDoRobo(c, 'abertura', { ativo: cfg.aprender !== false }) + (extra ? '\n\n' + extra : '');
   const max = cfg.duracao_max_seg || 50;
   const sistema = P.ROTEIRO_BALANCA.replace('{MIN}', cfg.duracao_min_seg || 30).replace('{MAX}', max)
     .replace('{PALAVRAS}', r.palavrasQueCabem(max, r.PALAVRAS_POR_SEG_BALANCA));

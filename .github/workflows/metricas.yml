@@ -17,7 +17,9 @@ permissions:
   contents: write            # para salvar dados/metricas.jsonl
 
 concurrency:
-  group: giro-dados
+  # 25/12/2026: fila própria. Na dos giros, o GitHub guarda só 1 em espera e a próxima derrubava a coleta (Giro 60 ficou sem números de 23 a 25/12).
+  # Ela só acrescenta em dados/metricas.jsonl e dados/seguidores.jsonl, e o "Salvar" já tenta de novo se outro robô gravar no meio.
+  group: metricas
   cancel-in-progress: false
 
 jobs:

@@ -127,7 +127,8 @@ function cortarNoticias(pauta, numeros, motivos) {
 // Devolve { acao, motivos, ... }: aprovar (avisos) · refazer (trocas | semImagem) · falhou (vídeo quebrado) · descartar · chamar (sombra)
 function decidirVideo(pauta, res, cfg, agora = new Date(), visao = null) {
   if (vencido(pauta, agora)) return { acao: 'descartar', motivos: ['o giro já venceu (notícia velha)'] };
-  const tecnicos = ((res.checagem && res.checagem.problemas) || []).slice();
+  const tecnicos = ((res.checagem && res.checagem.problemas) || []).slice()
+    .concat(require('fabrica/robos/conserto').motivosParaRefazer(res.checagem, (pauta.revisor_video && pauta.revisor_video.refeitos) || 0));
   if (res.falhaAnimacao) tecnicos.push('a animação falhou e o vídeo saiu com telas paradas');
   const vistos = ((visao && visao.problemas) || []).filter(m => !NAO_ASSISTIU.test(m));
   const avisos = ((visao && visao.avisos) || []).concat(((visao && visao.problemas) || []).filter(m => NAO_ASSISTIU.test(m)));

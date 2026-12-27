@@ -11,7 +11,7 @@ async function filmar(pedido, pasta) {
   fs.mkdirSync(pasta, { recursive: true });
   fs.writeFileSync(html, '<!doctype html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="720" height="1280"></canvas>' +
     '<script type="importmap">{"imports":{"three":"' + url(three + '/build/three.module.js') + '","three/addons/":"' + url(three + '/examples/jsm') + '/"}}</script>' +
-    '<script src="' + url(path.join(__dirname, '..', 'robo', 'encena', 'bonecos.js')) + '"></script><script type="module" src="' + url(path.join(__dirname, 'cena3d.js')) + '"></script>');
+    '<script src="' + url(require.resolve('fabrica/robos/encena/bonecos.js')) + '"></script><script type="module" src="' + url(path.join(__dirname, 'cena3d.js')) + '"></script>');
   const nav = await require('../robo/visual').abrirNavegador(['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']);
   const fila = pedido.cenas.slice(); let total = 0;
   // duas cenas por vez: o servidor tem mais de um processador
