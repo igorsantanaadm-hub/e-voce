@@ -283,6 +283,14 @@
     {
       "ts": "2026-12-27T23:16:44.919Z",
       "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-27T23:17:17.804Z",
+      "acao": "agendado para 2026-12-28T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-27T23:17:22.038Z",
+      "acao": "tiktok agendado pelo Buffer"
     }
   ],
   "descartes_edicao": 0,
@@ -339,5 +347,13 @@
     "versao": 1,
     "aprovado_em": "2026-12-27T23:16:44.918Z"
   },
-  "revisor_agendar": "2026-12-27T23:16:44.919Z"
+  "agendado": "2026-12-28T22:00:00.000Z",
+  "buffer_auto": {
+    "tiktok": {
+      "id": "6b319c8131208f43e1be161e",
+      "quando": "2026-12-28T22:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-27T23:17:22.038Z"
+    }
+  }
 }
