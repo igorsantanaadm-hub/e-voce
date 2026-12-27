@@ -1,0 +1,303 @@
+{
+  "id": "E261227-2",
+  "criada_em": "2026-12-27T23:11:55.257Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-28T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-28T23:11:55.257Z",
+  "tema": "Fim da escala 6x1 faz restaurantes elevarem preços e reduzirem funcionamento",
+  "noticias": [
+    {
+      "manchete": "Fim da escala 6x1 faz maioria dos restaurantes elevar preços e 18% reduzirem funcionamento",
+      "veiculo": "GZH",
+      "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQeXUtaTZhNWJ2akJsMUVHVlJHbTAwam5ubThxeV9fQ24wZUFPSzNHSkJ3azVaREd3QWJ3M1FqWEtOal9rRXd6YXZaTmc0SjdkQVVraEIyUW5laG0xSXVCcnZyMWdEQVFhdDBBc0NKcXNEd2lzSVNSeHFxTzlzdEV4WTlhcHFtQTNTNE4xZmdMY1o0SVpEczNoenhyazJLRDgwZmNRSnRtSzVSTWRISW9OZDRIWG5KM3NYWkJxM3dpV2tiWnlqLUtqRFNoaXhOTDdtMVBMZzEtNDI1M1dick9TOHJic1gzd3ZleDk4OVBWNVhrMjlONTJDdmRaamlEa1I5VDBpVVhRUWNHV25tSWYxT0xSOUV3SGVFdHVsZA?oc=5",
+      "assunto": "Fim da escala 6x1 faz restaurantes elevarem preços e reduzirem funcionamento",
+      "editoria": "trabalho",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "Segundo pesquisa da Abrasel, 70% dos restaurantes já elevaram ou decidiram aumentar os preços do cardápio após o fim da escala 6x1.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              6
+            ],
+            "independentes": 4,
+            "oficial": false,
+            "veiculos": [
+              "abcdoabc.com.br",
+              "correiodamanha.com.br",
+              "n4news.com.br",
+              "clicrbs.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "O levantamento aponta que 19% dos estabelecimentos reduziram os dias de funcionamento devido à adaptação.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1,
+              2,
+              3
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "abcdoabc.com.br",
+              "correiodamanha.com.br",
+              "n4news.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "A pesquisa ouviu 1.711 empresários de todos os estados e do Distrito Federal entre 14 e 21 de dezembro.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1,
+              2,
+              3
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "abcdoabc.com.br",
+              "correiodamanha.com.br",
+              "n4news.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "Segundo pesquisa da Abrasel com 1.711 empresários, 70% dos restaurantes elevaram ou decidiram aumentar os preços do cardápio e 19% reduziram os dias de funcionamento após o fim da escala 6x1.",
+        "ressalvas": "A pesquisa retrata as respostas da amostra e não uma estimativa de aumento efetivo em todos os bares e restaurantes do Brasil, além de não isolar totalmente outros fatores econômicos.",
+        "lados": "O setor empresarial e entidades como a Abrasel apontam que a proibição da escala 6x1 gera pressão de custos na folha de pagamento e menor oferta, resultando em alta de preços. Por outro lado, economistas e especialistas apontam que ainda há divisão sobre o tamanho exato desse efeito e o peso de outros fatores sazonais e inflacionários.",
+        "lado_a": {
+          "quem": "Abrasel (Associação Brasileira de Bares e Restaurantes)",
+          "argumento": "A proibição da escala 6x1 traz menos oferta e preços mais altos.",
+          "dado": "70% dos estabelecimentos elevaram ou decidiram aumentar os preços.",
+          "fontes": [
+            1,
+            2,
+            3,
+            6
+          ]
+        },
+        "lado_b": {
+          "quem": "especialistas e economistas ouvidos nas matérias",
+          "argumento": "O tamanho exato do impacto da jornada reduzida sobre os preços ainda divide opiniões.",
+          "dado": "",
+          "fontes": [
+            4,
+            5
+          ]
+        },
+        "data_do_fato": "23/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado pelas matérias com base na pesquisa oficial da Abrasel divulgada em dezembro de 2026.",
+        "ajustes": [
+          "rebaixei \"O levantamento aponta que 19% dos estabelecimentos…\" (só 0 veículo reconhecido entre abcdoabc.com.br, correiodamanha.com.br, n4news.com.br)",
+          "rebaixei \"A pesquisa ouviu 1.711 empresários de todos os est…\" (só 0 veículo reconhecido entre abcdoabc.com.br, correiodamanha.com.br, n4news.com.br)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "20% dos restaurantes já aumentaram preços após fim da escala 6x1",
+          "url": "https://www.abcdoabc.com.br/fim-escala-6x1-restaurantes-aumentam-precos",
+          "dominio": "abcdoabc.com.br",
+          "data": "Wed, 23 Dec 2026 11:44:55 GMT",
+          "trecho": "20% dos restaurantes já aumentaram preços após fim da escala 6x1 A primeira semana sob a proibição da escala 6×1, em vigor no Brasil desde 16 de dezembro, já provoca repasses ao consumidor e redução na oferta de serviços no setor de alimentação fora do lar. Levantamento da Associação Brasileira de Bares e Restaurantes (Abrasel) com 1.711 empresários de todos os estados e do Distrito Federal aponta que 70% dos estabelecimentos já elevaram ou decidiram aumentar os preços do cardápio. [...] Adaptação ao fim da escala 6×1 expõe gargalos na operação Reorganizar turnos da equipe existente foi a saída adotada por 72% dos empresários. O ajuste também atingiu o calendário de atendimento: 19% dos estabelecimentos reduziram os dias de funcionamento, 78% mantiveram a programação semanal e 3% ampliaram os dias abertos. Em relação à carga horária diária, 12% encurtaram o expediente e 11% estenderam o ",
+          "completo": "20% dos restaurantes já aumentaram preços após fim da escala 6x1 Pesquisa da Abrasel com 1.711 empresários revela dificuldade para adaptar turnos, corte de dias e forte pressão sobre o cardápio. - Publicado: 23/12/2026 08:44 - Alterado: 23/12/2026 08:45 - Autor: Thiago Antunes Siga-nos pelo Google News Siga-nos pelo Google News 20% dos restaurantes já aumentaram preços após fim da escala 6x1 Crédito: Imagem gerada por IA A primeira semana sob a proibição da escala 6×1 , em vigor no Brasil desde 16 de dezembro , já provoca repasses ao consumidor e redução na oferta de serviços no setor de alimentação fora do lar. Levantamento da Associação Brasileira de Bares e Restaurantes (Abrasel) com 1.711 empresários de todos os estados e do Distrito Federal aponta que 70% dos estabelecimentos já elevaram ou decidiram aumentar os preços do cardápio. No detalhamento dos reajustes, 20% das empresas aplicaram o aumento logo na entrada em vigor da norma , enquanto 50% já tomaram a decisão de subir valores nos próximos dias. Outros 21% ainda avaliam qual medida adotar , 5% não discutiram o tema internamente e apenas 4% optaram por manter os preços inalterados . Entre os negócios que definiram o repasse, 46% projetam alta entre 5% e 10% no cardápio. O levantamento indica que 32% estimam reajustes acima de 10% , 13% planejam aumentos de até 5% e 9% ainda não conseguem calcular o percentual exato . Adaptação ao fim da escala 6×1 expõe gargalos na operação A transição operacional imposta pelo fim da escala 6×1 concentra obstáculos práticos para a maioria das casas. Os dados mostram que 67% dos estabelecimentos já alteraram os turnos de trabalho , sendo 56% em toda a equipe e 11% de forma parcial . Dentro desse grupo que iniciou a mudança, 64% relatam dificuldade moderada ou muita dificuldade para fechar a operação, 33% apontam pouca ou nenhuma dificuldade e 3% não conseguiram se adaptar . Uma fatia relevante do mercado ainda não colocou o novo modelo em prática. Um em cada quatro negócios, ou 25% dos entrevistados, não começou a ajustar as escalas . Desse total, 18% sabem qual formato adotar , mas não iniciaram a troca, e 7% ainda não definiram o caminho . Apenas 7% das casas já operavam dentro das exigências atuais antes da mudança legal. Reorganizar turnos da equipe existente foi a saída adotada por 72% dos empresários . O ajuste também atingiu o calendário de atendimento: 19% dos estabelecimentos reduziram os dias de funcionamento , 78% mantiveram a programação semanal e 3% ampliaram os dias abertos . Em relação à carga horária diária, 12% encurtaram o expediente e 11% estenderam o horário de atendimento . Impacto nas contratações e no atendimento No quadro de funcionários, a resposta à proibição da escala 6×1 dividiu o setor. Enquanto 52% das empresas mantiveram o número de empregados , 25% precisaram contratar para cobrir as folgas adicionais, 8% reduziram o quadro e 15% ainda não decidiram como ajustar a equipe. “Alertamos que a proibição da 6×1 traria menos oferta e preço mais alto, e é isso que o país começa a ver. O trabalhador também sente, porque muda de horário e de folga sem ter escolhido, sem contar a perda de poder aquisitivo, que virá apesar da manutenção do salário” , afirmou o presidente-executivo da Abrasel, Paulo Solmucci . Margens apertadas e dívidas agravam o cenário do setor A reestruturação das jornadas provocada pelo encerramento da escala 6×1 chega em um momento de fragilidade financeira para o segmento. Em novembro, 40% dos negócios registraram lucro , 38% operaram em equilíbrio e 22% fecharam o mês no prejuízo . A pressão inflacionária já limitava a margem de manobra antes da mudança trabalhista. Diante da alta de 7,54% nos preços de alimentos e bebidas nos 12 meses encerrados em novembro , medida pelo Índice Nacional de Preços ao Consumidor Amplo (IPCA) , 31% dos empresários afirmam não conseguir reajustar o cardápio e 25% aplicam correções abaixo do índice oficial . Outros 34% acompanham a inflação e 10% conseguem reajustar acima dela . O caixa restrito reflete diretamente na inadimplência. Segundo a pesquisa, 37% das empresas acumulam pagamentos em atraso , contra 63% que seguem em dia . Entre os negócios endividados, 77% atrasaram impostos federais , 49% devem tributos estaduais e 37% têm parcelas vencidas de empréstimos bancários . “Mais da metade dos empresários já não conseguia repassar a inflação inteira, e agora com aumento de custos na folha, aumentos dos fornecedores e a maior inflação de alimentos e bebidas desde 2022, a pressão sobre as margens é enorme. E isso em um quadro de endividamento da população, que tem a menor renda disponível para consumo dos últimos 15 anos” , avaliou Paulo Solmucci . Incerteza domina a percepção dos empresários O ambiente de negócios após o fim da escala 6×1 gera apreensão entre os donos de bares e restaurantes. Questionados sobre o futuro das próprias operações, 46% declaram ter dúvidas, mas seguem tentando manter a atividade, e 27% afirmam estar desanimados",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Fim da escala 6x1: 70% de bares e restaurantes sobem preços, diz Abrasel",
+          "url": "https://www.correiodamanha.com.br/nacional/sao-paulo/campinas/correio-de-campinas/2026/12/346017-fim-da-escala-6x1-70-de-bares-e-restaurantes-sobem-precos-diz-abrasel.html",
+          "dominio": "correiodamanha.com.br",
+          "data": "Wed, 23 Dec 2026 21:47:00 GMT",
+          "trecho": "Pesquisa da Abrasel (Associação de Bares e Restaurantes), incluindo estabelecimentos de Campinas, a respeito do fim da escala 6x1, aponta que na primeira semana de alteração, 70% das empresas subiram ou decidiram subir os preços dos cardápios. Destes, 46% relatam alta de 5% a 10%, 32% em mais de 10% e 13% em até 5%. Os demais 9% ainda não conseguem estimar. A pesquisa foi feita com 1.711 empresários dos 26 estados brasileiros e do Distrito Federal entre 14 e 21 de dezembro. [...] O presidente-executivo da Abrasel (nacional), Paulo Solmucci, declara: \"alertamos que a proibição da 6x1 traria menos oferta e preço mais alto, e é isso que o país começa a ver. O trabalhador também sente, porque muda de horário e de folga sem ter escolhido, sem contar a perda de poder aquisitivo, que virá apesar da manutenção do salário\". [...] A medida mais comum foi reorganizar escalas e turnos da equipe atua",
+          "completo": "Pesquisa da Abrasel (Associação de Bares e Restaurantes), incluindo estabelecimentos de Campinas, a respeito do fim da escala 6x1, aponta que na primeira semana de alteração, 70% das empresas subiram ou decidiram subir os preços dos cardápios. Destes, 46% relatam alta de 5% a 10%, 32% em mais de 10% e 13% em até 5%. Os demais 9% ainda não conseguem estimar. A pesquisa foi feita com 1.711 empresários dos 26 estados brasileiros e do Distrito Federal entre 14 e 21 de dezembro. “Com relação ao aumento de preços, os dados da pesquisa reforçam o que já estávamos prevendo desde a aprovação da mudança”, afirma o empresário André Mandetta, presidente da Abrasel na RMC (Região Metropolitana de Campinas). O presidente-executivo da Abrasel (nacional), Paulo Solmucci, declara: \"alertamos que a proibição da 6x1 traria menos oferta e preço mais alto, e é isso que o país começa a ver. O trabalhador também sente, porque muda de horário e de folga sem ter escolhido, sem contar a perda de poder aquisitivo, que virá apesar da manutenção do salário\". Ainda de acordo com a pesquisa, quatro em dez estabelecimentos tiveram lucro em novembro, 38% mantiveram-se equilibrados e 22% fecharam no prejuízo. Quanto às dívidas, 37% têm pagamentos em atraso e 63% estão em dia. Entre as que devem, 77% têm impostos federais pendentes, 49% impostos estaduais e 37% empréstimos em bancos. \"Mais da metade dos empresários já não conseguia repassar a inflação inteira, e agora com aumento de custos na folha, aumentos dos fornecedores e a maior inflação de alimentos e bebidas desde 2022, a pressão sobre as margens é enorme. E isso em um quadro de endividamento da população, que tem a menor renda disponível para consumo dos últimos 15 anos\", acrescenta Solmucci. Previsão para 2027 Questionados sobre o futuro do próprio negócio, 46% têm dúvidas, mas seguem tentando, 27% estão desanimados e não sabem se devem continuar, 20% estão otimistas, 5% indiferentes e 2% já decidiram fechar as portas. RH O levantamento dá conta de que 67% dos empresários já mexeram nas escalas e 64% deles enfrentam dificuldade em fazê-lo, 56% as ajustou integralmente e 11% mudaram parte delas. Outros 18% dizem que sabem como farão para se adaptar, mas ainda não começaram, 7% não definiram o que fazer e outros 7% já atendiam às novas regras. A medida mais comum foi reorganizar escalas e turnos da equipe atual, adotada por 72%. Além dos 19% que cortaram dias de funcionamento, 3% ampliaram e 78% não mexeram nos dias. No horário de atendimento, 12% encurtaram o expediente e 11% o estenderam. No quadro de pessoal, 52% mantiveram o número de empregados, 25% contrataram, 8% reduziram e 15% não tomaram nenhuma decisão. Como fazer A Abrasel lançou um simulador para mostrar como as mudanças ocorrem na prática. A ferramenta é gratuita e está disponível no site abrasel.com.br",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Fim da escala 6x1: 70% dos empresários da alimentação preveem reajustes",
+          "url": "https://n4news.com.br/fim-escala-6x1-abrasel-reajustes-restaurantes",
+          "dominio": "n4news.com.br",
+          "data": "Wed, 23 Dec 2026 15:30:29 GMT",
+          "trecho": "Sete em cada dez empresários do setor de alimentação fora do lar consultados pela Associação Brasileira de Bares e Restaurantes (Abrasel) já elevaram os preços dos cardápios ou decidiram fazer reajustes em razão das novas regras de jornada de trabalho. O levantamento, divulgado nesta terça-feira (22), reuniu 1.711 empresários de todos os estados e do Distrito Federal. [...] A pesquisa foi realizada por questionário on-line de 14 a 21 de dezembro. Os resultados retratam as respostas da amostra, não uma estimativa de aumento efetivo de preços em todos os bares e restaurantes do Brasil. A entidade também mediu a situação econômica das empresas em novembro, antes da adaptação à nova jornada. [...] Adaptação das escalas e mudanças no funcionamento Entre os estabelecimentos em processo de adaptação, 72% reorganizaram escalas e turnos; 19% reduziram os dias de funcionamento e 3% os ampliaram. A",
+          "completo": "Sete em cada dez empresários do setor de alimentação fora do lar consultados pela Associação Brasileira de Bares e Restaurantes (Abrasel) já elevaram os preços dos cardápios ou decidiram fazer reajustes em razão das novas regras de jornada de trabalho. O levantamento, divulgado nesta terça-feira (22), reuniu 1.711 empresários de todos os estados e do Distrito Federal. A pesquisa foi realizada por questionário on-line de 14 a 21 de dezembro. Os resultados retratam as respostas da amostra, não uma estimativa de aumento efetivo de preços em todos os bares e restaurantes do Brasil. A entidade também mediu a situação econômica das empresas em novembro, antes da adaptação à nova jornada. Quanto os bares e restaurantes pretendem aumentar os preços? Dos entrevistados, 20% afirmaram que já reajustaram os cardápios e 50% disseram que decidiram aumentar os preços. Outros 21% ainda avaliavam a medida, 5% não haviam discutido o assunto e 4% decidiram não reajustar. Entre os estabelecimentos que informaram reajustes aplicados ou definidos, a faixa mais frequente foi de mais de 5% até 10%, citada por 46%. Outros 22% indicaram aumentos superiores a 10% e de até 15%. Em 9% dos casos, ainda não era possível estimar o percentual. Faixas de reajuste aplicado ou definido 13% 46% 22% 8% 2% 9% Percentual das respostas à pergunta sobre o valor do reajuste Pesquisa mensal Abrasel, dezembro de 2026. Adaptação das escalas e mudanças no funcionamento A pesquisa aponta que 56% já tinham adaptado as escalas de toda a equipe e 11% haviam feito alterações em parte da equipe ou em alguns setores. Outros 18% definiram como fariam a mudança, mas ainda não a haviam iniciado; 7% não começaram nem definiram o processo, 7% não precisaram mudar e 1% não soube informar. Entre os que passaram pelo processo de adaptação, 33% relataram nenhuma ou pouca dificuldade, 32% dificuldade moderada, 32% muita dificuldade e 3% não conseguiram realizar a adaptação. A proporção de empresários que disseram conhecer bem as mudanças e suas principais regras subiu de 29% em novembro para 46% em dezembro. Entre os estabelecimentos em processo de adaptação, 72% reorganizaram escalas e turnos; 19% reduziram os dias de funcionamento e 3% os ampliaram. Além disso, 12% encurtaram o horário de atendimento, enquanto 11% o estenderam. Nessa pergunta, era possível indicar mais de uma medida. Emprego: 25% ampliaram o quadro de funcionários O levantamento também indica diferentes estratégias de contratação. Entre os estabelecimentos em adaptação, 52% mantiveram o número de funcionários, 25% ampliaram o quadro, 8% reduziram e 15% ainda não haviam decidido. Os percentuais dizem respeito às empresas respondentes, e não ao número total de empregos criados ou perdidos. O que mudou no número de funcionários 52% 25% 8% 15% Estabelecimentos em processo de adaptação Pesquisa mensal Abrasel, dezembro de 2026. Faturamento caiu em 40% das empresas em novembro Antes das mudanças na escala, o setor já apresentava sinais de pressão financeira. Em novembro, 40% das empresas operaram com lucro, 38% ficaram em equilíbrio e 22% registraram prejuízo. A proporção de negócios lucrativos e deficitários permaneceu estável em comparação com outubro. Na comparação entre novembro e outubro, 40% registraram queda no faturamento, 31% tiveram aumento e 28% mantiveram estabilidade. Na edição anterior, 25% haviam apontado queda e 44% crescimento. A parcela de empresas com retração avançou 15 pontos percentuais, enquanto a de negócios com alta recuou 13 pontos. Inflação e dívidas pressionam o setor Segundo a Abrasel, 31% dos empresários não conseguiam reajustar os preços do cardápio na sondagem econômica; 34% reajustaram conforme a inflação, 25% abaixo dela e 10% acima. O infográfico utiliza como referência o IPCA geral acumulado em 12 meses até novembro, de 4,82%. Essa pergunta sobre inflação é distinta da que trata das decisões de reajuste em razão da jornada. Além disso, 37% dos negócios tinham pagamentos em atraso. Entre os endividados, as principais pendências eram impostos federais (77%), impostos estaduais (49%), empréstimos bancários (37%) e encargos trabalhistas (26%). Como os participantes podiam informar mais de um tipo de dívida, o total ultrapassa 100%. Expectativas para os próximos meses Entre os empresários em processo de adaptação, 46% declararam ter dúvidas sobre o futuro do negócio, mas seguem tentando; 27% estão desanimados, 20% continuam otimistas, 5% estão indiferentes e 2% afirmaram que pretendem descontinuar a atividade. Paulo Solmucci, presidente-executivo da Abrasel, avalia que a redução da oferta e a pressão sobre os preços podem ser consequências da mudança nas escalas. Essa é a avaliação da entidade empresarial; a pesquisa não permite isolar o efeito da jornada de outros fatores econômicos nem projetar automaticamente os resultados para todo o setor. O que muda com a nova jornada A Emenda Constitucional nº 141/2026 estabelece a redução progressiva do limite semanal e amplia o repous",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Inflação de 2026 teve “choques\" nos setores alimentício e de serviços, diz economista | CNN Brasil",
+          "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/inflacao-de-2026-teve-choques-nos-setores-alimenticio-e-de-servicos-diz-economista",
+          "dominio": "cnnbrasil.com.br",
+          "data": "Wed, 23 Dec 2026 22:32:29 GMT",
+          "trecho": "Inflação de 2026 teve “choques\" nos setores alimentício e de serviços, diz economista Fim da escala 6x1 e reforma tributária como novos choques Andréa Angelo apontou ainda dois outros vetores de pressão inflacionária para os próximos meses. O primeiro é o impacto do fim da escala de trabalho 6x1, cujos efeitos já começam a aparecer nos preços de serviços, especialmente na alimentação fora de casa. \"A gente já vê que foge um pouco do padrão da sazonalidade\", disse. Ela citou altas acima de 1% tanto no IPCA de novembro quanto no IPCA-15 de dezembro. [...] O segundo vetor é a reforma tributária, cuja vigência está prevista para 1º de março. Para alguns setores, como o de energia, a elevação da carga tributária pode representar um aumento médio de 5% nos preços. [...] Perspectivas e papel do Banco Central Diante desse cenário, Andréa avaliou que há pouco espaço para ações do governo que aten",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 5,
+          "titulo": "Por que a inflação do fim do ano também é sobre a escala 6x1 | TV Sim Brasil",
+          "url": "https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/24/por-que-inflacao-fim-ano-tambem-e-sobre-escala-6x1",
+          "dominio": "tvsimbrasil.com.br",
+          "data": "Thu, 24 Dec 2026 09:09:51 GMT",
+          "trecho": "O que a escala 6x1 tem a ver com isso Parte do resultado é discutida à luz do fim da escala 6x1: o novo modelo de jornada reduz a carga semanal e eleva o custo da mão de obra em setores de serviço, o que pressiona preços. Publicidade A indústria já havia alertado para esse risco antes de a mudança valer. Setores produtivos chegaram a projetar alta de até 13% em alguns preços por causa da medida, embora o tamanho exato do efeito ainda divida economistas. [...] Isso não significa que a escala 6x1 seja a única causa: alimentação, câmbio e custo de produção também empurraram o indicador neste mês. O próprio tamanho do efeito da jornada reduzida sobre os preços ainda divide especialistas. O ponto em aberto Ainda não há consenso de quanto do resultado de dezembro é mesmo efeito da jornada reduzida e quanto é sazonalidade de fim de ano. A próxima leitura do IPCA-15, em janeiro, deve ajudar a se",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "Fim da escala 6x1 faz maioria dos restaurantes elevar preços e 18% reduzirem funcionamento",
+          "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQeXUtaTZhNWJ2akJsMUVHVlJHbTAwam5ubThxeV9fQ24wZUFPSzNHSkJ3azVaREd3QWJ3M1FqWEtOal9rRXd6YXZaTmc0SjdkQVVraEIyUW5laG0xSXVCcnZyMWdEQVFhdDBBc0NKcXNEd2lzSVNSeHFxTzlzdEV4WTlhcHFtQTNTNE4xZmdMY1o0SVpEczNoenhyazJLRDgwZmNRSnRtSzVSTWRISW9OZDRIWG5KM3NYWkJxM3dpV2tiWnlqLUtqRFNoaXhOTDdtMVBMZzEtNDI1M1dick9TOHJic1gzd3ZleDk4OVBWNVhrMjlONTJDdmRaamlEa1I5VDBpVVhRUWNHV25tSWYxT0xSOUV3SGVFdHVsZA?oc=5",
+          "dominio": "gauchazh.clicrbs.com.br",
+          "data": "2026-12-27",
+          "trecho": "Fim da escala 6x1 faz maioria dos restaurantes elevar preços e 18% reduzirem funcionamento",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "A proposta do fim da escala seis por um mexe com os preços. Foi a decisão certa? Escolhe um lado.",
+    "gancho_tela": "Fim da escala 6x1 foi *certa*?",
+    "pergunta_curta": "Fim da escala 6x1 foi certa?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "Pesquisa mostra que estabelecimentos elevaram valores. O setor aponta reflexos na folha de pagamento.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Abrasel",
+        "marcos": [
+          {
+            "data": "23/12",
+            "texto": "Pesquisa Abrasel",
+            "quando": "Pesquisa"
+          },
+          {
+            "data": "26/12",
+            "texto": "Novos preços",
+            "quando": "estabelecimentos"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende aponta que a restrição traz alta de custos e preços maiores no setor.",
+        "tela": "Gera alta nos preços",
+        "destaque": "70%",
+        "rotulo_valor": "dos estabelecimentos elevaram ou decidiram aumentar os preços",
+        "quando_valor": "setenta",
+        "fonte_tela": "Abrasel"
+      },
+      {
+        "noticia": 1,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que o tamanho exato desse impacto ainda divide opiniões entre especialistas.",
+        "tela": "Falta consenso sobre impacto",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Especialistas"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. O fim da escala foi certo? Comenta sim ou não.",
+    "fechamento_tela": "Fim da escala 6x1 foi certa?",
+    "serie": "Debate do dia",
+    "titulo": "Fim da escala 6x1 foi certo nos restaurantes? | E Você?",
+    "descricao": "Pesquisa mostra alta de preços em restaurantes após debate sobre o fim da escala 6x1. O debate está aberto.",
+    "pergunta": "O fim da escala 6x1 nos restaurantes foi certo? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "trabalho",
+      "escala6por1",
+      "economia"
+    ]
+  },
+  "duracao_estimada": 50,
+  "alertas": [
+    "abertura longa (20 palavras; o ideal é até 17)"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-27T23:11:55.257Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-27T23:13:28.978Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- detalhe "
+    },
+    {
+      "ts": "2026-12-27T23:13:45.847Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- abertura"
+    },
+    {
+      "ts": "2026-12-27T23:13:50.531Z",
+      "acao": "revisor: aprovar depois de 2 correção(ões)"
+    },
+    {
+      "ts": "2026-12-27T23:13:51.060Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-27T23:13:51.060Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [
+      "revisor: abertura: Na abertura, troque \"Escolhe um lado.\" por uma frase neutra que convide o público a participar sem direcionar a atitude."
+    ],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [
+      "ficou assim (forma, não conteúdo): abertura longa (20 palavras; o ideal é até 17)",
+      "ficou assim (forma, não conteúdo): revisor: abertura: Na abertura, troque \"Escolhe um lado.\" por uma frase neutra que convide o público a participar sem direcionar a atitude."
+    ],
+    "tentativas": 2,
+    "passos": [
+      "ajustar (3 problemas)",
+      "ajustar (2 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-27T23:13:50.531Z"
+  },
+  "versao": 3,
+  "telegram_msg": 410,
+  "mensagens": [
+    410
+  ],
+  "aprovada_em": "2026-12-27T23:13:51.060Z",
+  "producao_pedida": "2026-12-27T23:13:51.060Z"
+}
