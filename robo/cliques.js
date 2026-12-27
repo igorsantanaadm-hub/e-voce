@@ -176,7 +176,7 @@ function acaoPublicar(pauta, acao, agora, ctx = {}) {
   if (acao === 'ah') return { pedirHorario: true, aviso: 'responda a mensagem com o dia e a hora' };
   if (acao === 'a0') {
     if (!pauta.agendado) return { botoes: 'pronta', aviso: 'não havia agendamento' };
-    delete pauta.agendado; (pauta.historico = pauta.historico || []).push({ ts: agora, acao: 'agendamento cancelado' });
+    delete pauta.youtube_pendente; delete pauta.agendado; (pauta.historico = pauta.historico || []).push({ ts: agora, acao: 'agendamento cancelado' });
     return { salvar: true, botoes: 'pronta', agenda: null, mensagem: '✖️ Agendamento de ' + pauta.id + ' cancelado.' };
   }
   if (acao === 'a1' || acao === 'a2') {
@@ -409,11 +409,18 @@ async function pacoteBuffer(pauta, quandoIso) {
 async function enviarAoBuffer(pauta, quandoIso) {
   const cfg = c.lerConfig();
   const b = require('./buffer');
-  const auto = process.env.BUFFER_API_KEY ? b.redesAutomaticas(cfg) : [];
+  let auto = process.env.BUFFER_API_KEY ? b.redesAutomaticas(cfg) : [];
+  if (youtubeDireto(cfg) && await marcarYoutube(pauta, quandoIso, b.apagarPost)) { salvarPauta(pauta); auto = auto.filter(a => a.servico !== 'youtube'); }
   const manuais = (cfg.buffer_manual || []).filter(r => !auto.some(a => a.servico === r));
   if (auto.length) {
-    try { await bufferAutomatico(pauta, quandoIso, auto); }
-    catch (e) {
+    try {
+      // 26/12/2026: uma rede recusada (o Buffer só aceita 1 vídeo por dia no YouTube) não derruba mais a outra
+      const recusadas = await bufferAutomatico(pauta, quandoIso, auto);
+      if (recusadas.length) {
+        await c.telegram('⚠️ ' + pauta.id + ': o Buffer recusou ' + recusadas.map(x => x.servico + ' (' + x.motivo.slice(0, 200) + ')').join(' e ') + '. Segue o pacote para subir à mão.');
+        recusadas.forEach(x => manuais.includes(x.servico) || manuais.push(x.servico));
+      }
+    } catch (e) {
       // o automático falhou: não deixa o vídeo sem TikTok — manda o pacote manual dessas redes
       await c.telegram('⚠️ ' + pauta.id + ': não consegui agendar sozinho no Buffer (' + e.message.slice(0, 200) + '). Segue o pacote para agendar à mão.');
       auto.forEach(a => manuais.includes(a.servico) || manuais.push(a.servico));
@@ -424,8 +431,9 @@ async function enviarAoBuffer(pauta, quandoIso) {
 
 // Agenda sozinho pelo Buffer (API): guarda o vídeo na Cloudflare (link público) e cria um post por rede.
 // Horário mudou: apaga o post antigo no Buffer e cria outro. quandoIso = null → publica agora.
-async function bufferAutomatico(pauta, quandoIso, auto) {
-  const b = require('./buffer');
+// Devolve as redes que o Buffer recusou: [{ servico, motivo }].
+async function bufferAutomatico(pauta, quandoIso, auto, m = {}) {
+  const b = m.buffer || require('./buffer'), recusadas = [];
   pauta.buffer_auto = pauta.buffer_auto || {};
   const pendentes = [];
   for (const a of auto) {
@@ -438,10 +446,10 @@ async function bufferAutomatico(pauta, quandoIso, auto) {
     delete pauta.buffer_auto[a.servico];
     pendentes.push(a);
   }
-  if (!pendentes.length) return;
+  if (!pendentes.length) return recusadas;
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'buffer-'));
   try {
-    const { buscarVideo } = require('./guardado');
+    const buscarVideo = m.buscarVideo || require('./guardado').buscarVideo;
     const arq = (await buscarVideo(pauta, path.join(pasta, pauta.id + '.mp4'))).arquivo;
     const url = await b.linkPublico(arq, pauta.id + '-v' + ((pauta.video && pauta.video.versao) || 1) + '.mp4');
     const lista = await b.canais();
@@ -454,23 +462,78 @@ async function bufferAutomatico(pauta, quandoIso, auto) {
     try {
     for (const a of pendentes.filter(a => !faltam.includes(a))) {
       const ch = lista.find(x => b.mesmaConta(x, a.servico, a.nome));
-      const post = await b.criarPost(Object.assign({ canalId: ch.id, servico: a.servico, texto: r.legendaRede(pauta, a.servico),
+      let post;
+      try { post = await b.criarPost(Object.assign({ canalId: ch.id, servico: a.servico, texto: r.legendaRede(pauta, a.servico),
         titulo: pauta.roteiro.titulo, videoUrl: url, quando: quandoIso },
         // 05/12/2026: história no YouTube vai como Entretenimento (24), não Notícias (25)
         pauta.tipo === 'historia' ? { categoria: require('./historias').cfgHist(c.lerConfig()).youtube_categoria } : {}));
+      } catch (e) { c.log('Buffer recusou ' + a.servico + ' de ' + pauta.id + ': ' + e.message); recusadas.push({ servico: a.servico, motivo: e.message }); continue; }
       pauta.buffer_auto[a.servico] = { id: post.id, quando: quandoIso, conta: a.nome, criado_em: new Date().toISOString() };
       (pauta.historico = pauta.historico || []).push({ ts: new Date().toISOString(), acao: a.servico + ' agendado pelo Buffer' });
       c.acrescentarJsonl(c.ARQ.videos, { video_id: pauta.id, data: new Date().toISOString(), status: quandoIso ? 'agendado' : 'publicando',
         via: 'buffer_api', rede: a.servico, publica_em: quandoIso, titulo: pauta.roteiro.titulo });
       feitos.push(a.servico);
     }
-    } finally { salvarPauta(pauta); }
+    } finally { (m.salvar || salvarPauta)(pauta); }
     const redes = feitos.map(r => r === 'tiktok' ? 'TikTok' : r === 'youtube' ? 'YouTube' : r).join(' e ');
-    if (feitos.length) await c.telegram('📲 ' + pauta.id + ': ' + redes + (quandoIso ? ' agendado pelo Buffer para ' + ag.diaHoraBR(quandoIso) : ' publicando agora pelo Buffer') +
+    if (feitos.length) await (m.avisar || c.telegram)('📲 ' + pauta.id + ': ' + redes + (quandoIso ? ' agendado pelo Buffer para ' + ag.diaHoraBR(quandoIso) : ' publicando agora pelo Buffer') +
       ', com a marcação de conteúdo feito com IA.');
     if (faltam.length) await c.telegram('⚠️ ' + pauta.id + ': não achei no Buffer ' + faltam.map(a => a.servico + ' "' + a.nome + '"').join(', ') +
       '. Essa rede ficou de fora. Confira buffer_auto no config.yml e rode o Teste do Buffer.');
+    return recusadas;
   } finally { fs.rmSync(pasta, { recursive: true, force: true }); }
+}
+
+// ------------------------------------------------------------------ YouTube direto (26/12/2026)
+// O Buffer grátis passou a aceitar só 1 vídeo por dia no YouTube. Com config.yml → youtube_direto e os 3 segredos
+// (docs/youtube-automatico.md), o vídeo curto sobe pela API oficial, como o vídeo longo de domingo.
+// O Google não aceita mais agendar por aqui (vídeo de app não auditado não pode ficar privado até a hora), então a pauta
+// ganha a marca "youtube_pendente" com o horário, e a rodada dos cliques que passa depois dele envia.
+const youtubeDireto = cfg => !!cfg.youtube_direto && require('./youtube_envio').configurado();
+// → true: o YouTube desta pauta não vai pelo Buffer · false: já está no Buffer nesse horário (deixa lá)
+async function marcarYoutube(pauta, quandoIso, apagar) {
+  const y = (pauta.buffer_auto || {}).youtube;
+  if (y && (y.quando === null || (quandoIso && y.quando === quandoIso))) return false;
+  // só troca o Buffer pelo envio direto se o post antigo saiu mesmo de lá: na dúvida, o YouTube fica com o Buffer (não duplica)
+  if (y) { try { await apagar(y.id); } catch (e) { c.log('não apaguei o post antigo do YouTube (' + e.message + '): segue no Buffer'); return false; } delete pauta.buffer_auto.youtube; }
+  if (!(pauta.redes || {}).youtube) pauta.youtube_pendente = { quando: quandoIso || new Date().toISOString() };
+  return true;
+}
+// m = peças trocáveis no teste; no robô, as de verdade
+async function enviarYoutube(cfg, agora = new Date(), m = {}) {
+  const yt = require('./youtube_envio'), salvar = m.salvar || salvarPauta, avisar = m.avisar || (t => c.telegram(t));
+  for (const p of m.pautas || todasPautas()) {
+    const pend = p.youtube_pendente;
+    if (!pend || !p.video || !PODE_PUBLICAR.includes(p.status) || Date.parse(pend.quando) > agora.getTime() + 60000) continue;
+    if (vencida(p, agora)) {
+      delete p.youtube_pendente; salvar(p);
+      await avisar('⚠️ Não entrou no YouTube: ' + p.id + ' passou da validade.' + (pend.erro ? '\nMotivo: ' + pend.erro : ''));
+      continue;
+    }
+    const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'youtube-'));
+    try {
+      const arquivo = (await (m.buscarVideo || require('./guardado').buscarVideo)(p, path.join(pasta, p.id + '.mp4'))).arquivo;
+      const v = await (m.publicar || yt.publicar)({ arquivo, titulo: p.roteiro.titulo, descricao: r.legendaRede(p, 'youtube'),
+        categoria: p.tipo === 'historia' ? require('./historias').cfgHist(cfg).youtube_categoria : cfg.youtube_categoria,
+        tags: p.roteiro.hashtags, canalEsperado: (cfg.semana || {}).canal || 'e voce' });
+      const ts = agora.toISOString();
+      (p.redes = p.redes || {}).youtube = { id: v.id, permalink: v.url, quando: ts, via: 'youtube' };
+      delete p.youtube_pendente;
+      (p.historico = p.historico || []).push({ ts, acao: 'publicado no youtube' });
+      salvar(p);
+      (m.registrar || (d => c.acrescentarJsonl(c.ARQ.videos, d)))({ video_id: p.id, data: ts, status: 'publicado', rede: 'youtube', url: v.url, via: 'youtube_api', titulo: p.roteiro.titulo });
+      c.log('▶️ ' + p.id + ' no YouTube: ' + v.url);
+    } catch (e) {
+      // fica marcado: as próximas rodadas tentam de novo. Avisa na 1ª falha e, na 5ª, desiste.
+      pend.falhas = (pend.falhas || 0) + 1; pend.erro = e.message.slice(0, 300);
+      c.log('⚠️ YouTube de ' + p.id + ' falhou (' + pend.falhas + 'ª vez): ' + e.message);
+      const desiste = pend.falhas >= 5;
+      if (desiste) delete p.youtube_pendente;
+      salvar(p);
+      if (pend.falhas === 1 || desiste) await avisar('⚠️ Não entrou no YouTube: ' + p.id + ' — ' + p.roteiro.titulo + '\nMotivo: ' + pend.erro +
+        (desiste ? '\nTentei 5 vezes e parei.' : '\nTento de novo sozinho nas próximas rodadas.'));
+    } finally { fs.rmSync(pasta, { recursive: true, force: true }); }
+  }
 }
 
 // Cancelou o agendamento: apaga os posts automáticos no Buffer
@@ -739,6 +802,7 @@ async function principal() {
 
   // publicações agendadas cujo horário chegou
   await agendadasVencidas();
+  try { await enviarYoutube(cfg); } catch (e) { await c.avisarErro('envio ao YouTube', e); process.exitCode = 1; }
 
   // pede a produção dos vídeos (ela começa depois que esta leitura salvar tudo no repositório).
   // Rede de segurança: se há pauta esperando vídeo e nenhuma produção rodando (o GitHub cancelou), pede de novo.
@@ -779,5 +843,5 @@ if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal())
     .catch(async e => { await c.avisarErro('cliques', e); process.exit(1); });
 }
-module.exports = { lerCallback, lerComando, aplicarAcao, trocarImagem, registrosNoticias, resumoFila, pautaDaMensagem, lerHorarioEscrito,
+module.exports = { bufferAutomatico, marcarYoutube, enviarYoutube, lerCallback, lerComando, aplicarAcao, trocarImagem, registrosNoticias, resumoFila, pautaDaMensagem, lerHorarioEscrito,
   motivoNaoPublica, vencida, horarioDaEdicao, textoBuffer, planoDoRevisor, cobrirHorarios, nuvemPublicando, gravarPendentes, principal, confirmar, BOTOES, SUBMENU, PRONTA, AGENDA, BUFFER };
