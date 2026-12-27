@@ -1,0 +1,152 @@
+{
+  "id": "E261227-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "E se você visse seu colega colando na prova de promoção do trabalho?",
+  "template": "e_se_fosse_voce",
+  "criada_em": "2026-12-27T18:13:02.136Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-27T18:13:02.136Z",
+  "producao_pedida": "2026-12-27T18:13:02.136Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-28T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-28T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "E se você visse seu colega colando na prova de promoção do trabalho?",
+    "capa": "COLEGA COLOU NA PROVA",
+    "elenco": [
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "chefe",
+        "nome": "Chefe"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Quarta-feira, cinco da tarde, na sala de reuniões do escritório. Hoje é a prova final pro cargo de supervisor.",
+        "cenario": "escritorio",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você passou um mês inteiro estudando todas as noites. Do seu lado tá o Marcos, que disputa essa mesma vaga.",
+        "cenario": "escritorio",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O chefe avisa que precisa atender um cliente importante na recepção e deixa a sala sozinha por cinco minutos.",
+        "cenario": "escritorio",
+        "presentes": [
+          "marcos",
+          "chefe"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você olha pro lado e vê o Marcos tirando o celular debaixo da mesa, consultando uma cola completa do teste.",
+        "cenario": "escritorio",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O Marcos percebe o seu olhar, fica pálido e sussurra desesperado pro seu lado.",
+        "cenario": "escritorio",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Por favor, não me entrega. O meu filho acabou de nascer e eu preciso demais dessa vaga.",
+        "quem": "marcos",
+        "cenario": "escritorio",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você sabe que se ficar calado, a trapaça dele pode tirar a promoção que você batalhou tanto pra conseguir.",
+        "cenario": "escritorio",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Voltei, pessoal. Tudo correndo de forma justa e correta por aqui na prova?",
+        "quem": "chefe",
+        "cenario": "escritorio",
+        "presentes": [
+          "marcos",
+          "chefe"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O chefe olha fixamente pra você esperando a resposta, enquanto o Marcos te encara apavorado.",
+        "cenario": "escritorio",
+        "presentes": [
+          "marcos",
+          "chefe"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, você denuncia a cola do colega ou fica quieto e foca na sua prova? Comenta.",
+      "opcoes": [
+        "DENUNCIA A COLA",
+        "FICA QUIETO"
+      ]
+    },
+    "descricao": "Você pegou seu colega de trabalho colando na prova de promoção interna. O que você faria nessa situação?",
+    "hashtags": [
+      "dilema",
+      "trabalho",
+      "carreira",
+      "escola"
+    ],
+    "capa_caixa": "DENUNCIA OU CALA?",
+    "template": "e_se_fosse_voce",
+    "gancho_fala": "Quarta-feira, cinco da tarde, na sala de reuniões do escritório. Hoje é a prova final pro cargo de supervisor.",
+    "duracao_estimada": 61
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-27T18:13:02.136Z",
+      "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    }
+  ]
+}
