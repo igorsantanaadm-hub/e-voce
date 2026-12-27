@@ -279,3 +279,14 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - O editor da história passa a dizer o trecho e o que está errado (antes copiava a frase da lista, e a IA não sabia o que consertar).
 - E261226-2: tirada a última cena, igual à fala da lei (seria dita 2 vezes). Agora `semRepetidas` corta sozinho a cena repetida de toda história nova.
 - Refazer vídeo já aprovado: o antigo e o horário dele só caem com o novo aprovado; reprovou, sai o antigo (pedido do Igor: não pode deixar de postar).
+
+## 26/12/2026 — teste das histórias curtas (30 a 40 s)
+- Pedido do Igor: de 28/12 a 10/01 (`historias.teste_curtas`), metade das histórias sai curta; cada template reveza curta e normal. Reserva fica fora do teste.
+- Por quê: no Instagram as pessoas veem cerca de 1/3 da história seja qual for o tamanho; no YouTube as mais curtas foram melhor (poucos vídeos). O debate não muda: lá a pessoa sai em ~4 s, em qualquer duração.
+- A curta barrada 3 vezes vira normal na mesma rodada: o teste não pode deixar o dia sem história. `dados/historias.jsonl` anota `teste_curta` (planejada) e `saiu_curta` (como saiu), para comparar com as métricas.
+- "Teste de voz da história" ganhou `curta`: a IA escreve uma de cada template no log, sem vídeo.
+- 1º teste com a IA de verdade: Google sobrecarregado (503), só 1 de 4 saiu curta e a rodada estourou 30 min. Por isso: 12 min ou 3 tentativas na curta → tamanho normal; a repescagem nunca faz curta; roteiro que desandou (49 min!) não vira base da correção; a IA recebe a lista de palavras proibidas antes de escrever.
+
+## 27/12/2026 — histórias: lixo no "quem" e JSON quebrado derrubavam a história do dia
+- 2º teste das curtas: a IA encheu o campo "quem" de letras sem sentido e a correção mandava o mesmo lixo de volta (3 vezes). Agora "quem" só aceita id do catálogo, e versão com lixo não vira base.
+- JSON quebrado no meio derrubava o robô na hora; agora conta como tentativa barrada. Vale para as histórias normais também.

@@ -237,7 +237,7 @@ Regras:
   do dia a dia (trânsito, consumo, vizinhança, trabalho, dinheiro achado ou recebido por engano).
 - Não repita os temas da lista ASSUNTOS JÁ USADOS.
 - Cada cena: "tipo" (fala = personagem falando; narracao = narrador; cartela = texto na tela, sem voz, até 8 palavras),
-  "quem" (só em fala: o id do personagem), "texto", "cenario" (id do catálogo), "presentes" (ids que aparecem, até 3),
+  "quem" (só em fala: o id do personagem), "texto" (em fala, SÓ as palavras que o personagem diz; "ele pisca e sussurra" é narracao), "cenario" (id do catálogo), "presentes" (ids que aparecem, até 3),
   "expressoes" (a cara de cada presente), "plano" (aberto = o lugar; dupla = todos; close = quem fala; reacao = a cara de quem
   escuta; objeto = o objeto da história em close, com "objeto" = id do catálogo), "destaque" (opcional: até 4 palavras em letra grande),
   "clima" ("chuva" ou vazio). Entre 6 e 12 cenas.

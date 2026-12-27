@@ -49,6 +49,34 @@ function escolherTemplate(cfg, registros = []) {
   return h.templates.slice().sort((a, b) => ultimo(a) - ultimo(b))[0];
 }
 
+// ------------------------------------------------------------------ teste das histórias curtas (26/12/2026, pedido do Igor)
+// Entre teste_curtas.de e .ate (dia em que o vídeo sai), histórias de 30 a 40 s se alternam com as de tamanho normal, para
+// comparar. Cada template reveza por conta própria (com 4 templates, um "dia sim, dia não" puro deixaria sempre os mesmos 2 curtos).
+// A 1ª de cada template também se alterna pela ordem do config. Reserva fica de fora (pode sair semanas depois). Puro, testável.
+function ehCurta(cfg, template, publicarEm, registros = []) {
+  const h = cfgHist(cfg), t = h.teste_curtas;
+  if (!t || !t.de || !t.ate || !publicarEm) return false;
+  const dia = new Date(Date.parse(publicarEm) - 3 * 3600000).toISOString().slice(0, 10);   // Brasília
+  if (dia < String(t.de) || dia > String(t.ate)) return false;
+  // conta pelo que foi PLANEJADO: a curta que não passou e virou normal não emperra o rodízio
+  const feitas = registros.filter(x => x.template === template && x.teste_curta !== undefined).length;
+  return (h.templates.indexOf(template) + feitas) % 2 === 0;
+}
+// A config com os limites da curta. A folga de cima (até 45 s) e a de baixo na produção existem para um segundo a mais ou a menos não derrubar o vídeo do dia
+const cfgCurta = cfg => Object.assign({}, cfg, { historias: Object.assign({}, cfgHist(cfg), { curta: true, duracao_min_seg: 28, duracao_max_seg: 45 }) });
+const AVISO_CURTA = `
+
+VERSÃO CURTA (vale no lugar das durações e quantidades ditas em outras partes): o vídeo inteiro tem de 30 a 40 segundos.
+- De 95 a 110 palavras no TOTAL, somando todas as falas, a fala da lei ou do fato real (se houver) e a pergunta final.
+- De 5 a 7 cenas curtas (no "Quem está errado?": 5 ou 6 falas de até 12 palavras + 1 cartela, a da virada "Só que tinha um detalhe...").
+- Fala da lei: de 25 a 30 palavras. Fato real: até 18 palavras.
+- Cartela: até 8 palavras. Se o template pede a 1ª frase em forma de pergunta, ela tem até 6 palavras, já contando o "?".
+- Entre direto no conflito na 1ª frase. Mantenha os DOIS lados com motivo justo, 1 detalhe concreto e a virada: corte enfeite, não o sentido.`;
+const AVISO_CURTA_REVISOR = `
+
+Esta é uma VERSÃO CURTA de propósito (30 a 40 s): ter poucas cenas, só 1 cartela ou frases curtas NÃO é problema. Continue barrando
+se faltar o motivo de um dos lados, se não houver nenhum detalhe concreto ou se ninguém entender de primeira.`;
+
 // Horário de hoje (ou de amanhã, se o de hoje já passou ou está a menos de 2 h): publicar_em em ISO
 function edicaoDaHistoria(cfg, agora = new Date()) {
   const [hh, mm] = String(cfgHist(cfg).publica).split(':').map(Number);
@@ -78,6 +106,10 @@ const SCHEMA = { type: 'OBJECT', properties: {
 function schemaDaHistoria(template) {
   const s = JSON.parse(JSON.stringify(SCHEMA));
   Object.assign(s.properties.cenas, { minItems: 5, maxItems: 14 });
+  // 27/12/2026: "quem" só pode ser um id do catálogo. Sem isto a IA às vezes escrevia centenas de letras sem sentido ali
+  // ("rafaaferdafrdrafsd..."), ou nomes que não existem ("lu001"), e a história do dia era barrada.
+  s.properties.cenas.items.properties.quem = { type: 'STRING', enum: PERSONAGENS };
+  s.properties.elenco.items.properties.personagem = { type: 'STRING', enum: PERSONAGENS };
   if (template === 'sou_obrigado') {
     s.properties.lei.required = ['codigo', 'artigo', 'resumo', 'pena', 'texto', 'busca'];
     s.required = s.required.concat('lei');
@@ -261,6 +293,8 @@ async function reabastecerBanco(cfg, registros = [], { metricas = c.lerJsonl(pat
 // não cabia em 6 palavras, e a IA se perdia tentando encurtar)
 const MAX_PENA = 42;
 const INSTRUCAO_LEI = 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tudo "narracao" em 2ª pessoa; personagens podem ter 1 fala curta cada. '
+  + 'O protagonista é "você" e NUNCA vira "fala": o que você pensa ou pergunta vai na "narracao". Cada personagem só fala pelo lado dele (o garçom fala como garçom, nunca como cliente). '
+  + 'Ponha 1 detalhe concreto (um valor, um horário, um objeto). '
   + 'A 1ª cena já traz a DÚVIDA (obrigado? multa? crime?). Use "destaque" em 3 ou mais cenas. Trânsito: cenário "pista" (vista de cima). '
   + 'De 5 a 8 cenas ANTES da lei; NÃO conte a resposta nas cenas: ela vem só no campo "lei". '
   + 'Obrigatório o campo "lei": "codigo" (sigla ou nome curto da lei FEDERAL, até 30 letras: CTB, CDC, Código Civil, Código Penal), '
@@ -344,6 +378,7 @@ function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}
   const problemas = [];
   const h = cfgHist(cfg);
   k.template = template;
+  if (h.curta) k.curta = true; else delete k.curta;
   const limpa = x => String(x || '').replace(/\s+/g, ' ').trim();
   k.titulo = limpa(k.titulo).slice(0, 90); k.capa = limpa(k.capa).slice(0, 30); k.capa_caixa = limpa(k.capa_caixa).slice(0, 22);
   k.elenco = (k.elenco || []).filter((e, i, l) => PERSONAGENS.includes(e.personagem) && l.findIndex(x => x.personagem === e.personagem) === i)
@@ -470,13 +505,14 @@ function cfgModeloHistoria(cfg, modelo) {
 }
 async function escreverHistoria(cfg, template, usados, correcao, ideia = null, anterior = null) {
   const s = require('./servicos');
-  const pedido = pedidoDaHistoria(template, usados, ideia) + pedidoDeCorrecao(correcao, anterior);
+  const proibidas = (cfg.palavras_proibidas || []).join(', ');   // 26/12/2026: a IA só descobria a lista depois de barrada
+  const pedido = pedidoDaHistoria(template, usados, ideia) + (proibidas ? '\n\nPALAVRAS PROIBIDAS (não use em lugar nenhum, nem na legenda): ' + proibidas : '') + pedidoDeCorrecao(correcao, anterior);
   const modelo = cfgHist(cfg).modelo;
-  return s.gemini(cfgModeloHistoria(cfg, modelo), P.HISTORIA, pedido, schemaDaHistoria(template), 1, 'História (' + template + ')');
+  return s.gemini(cfgModeloHistoria(cfg, modelo), P.HISTORIA + (cfgHist(cfg).curta ? AVISO_CURTA : ''), pedido, schemaDaHistoria(template), 1, 'História (' + template + ')');
 }
 async function revisarHistoria(cfg, k) {
   const s = require('./servicos');
-  const v = await s.gemini(cfg, P.REVISOR_HISTORIA, 'TEMPLATE: ' + CAT.templates[k.template].nome + '\n\nROTEIRO:\n' + JSON.stringify(k, null, 1),
+  const v = await s.gemini(cfg, P.REVISOR_HISTORIA + (k.curta ? AVISO_CURTA_REVISOR : ''), 'TEMPLATE: ' + CAT.templates[k.template].nome + '\n\nROTEIRO:\n' + JSON.stringify(k, null, 1),
     { type: 'OBJECT', properties: { problemas: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['problemas'] }, 0, 'Revisor da história');
   return (v.problemas || []).map(String).filter(Boolean);
 }
@@ -553,14 +589,24 @@ function pelaMetade(k) {
   const x = k || {}, vazio = t => typeof t === 'string' && (/\[\s*(\.{3}|…)\s*\]/.test(t) || /^[\s.…]*(\.{3}|…)[\s.…]*$/.test(t));
   return [...(x.cenas || []).map(y => (y || {}).texto), (x.lei || {}).texto, (x.fato_real || {}).texto, (x.pergunta || {}).fala].some(vazio);
 }
-const respostaRuim = e => /resposta vazia|não veio em JSON|RECITATION/.test(String((e && e.message) || ''));
+// 27/12/2026: JSON quebrado no meio ("Expected ',' ... in JSON at position 303") derrubava o robô na hora; agora conta como tentativa barrada
+const respostaRuim = e => /resposta vazia|não veio em JSON|in JSON|JSON input|RECITATION/.test(String((e && e.message) || ''));
 // 21/12/2026: lei não confirmada 2 vezes com a mesma ideia → passa para a ideia seguinte do banco, com 2 tentativas a mais
 // (antes o aviso mandava "escolha OUTRA situação", mas a ideia do banco continuava no pedido: a IA repetia a mesma lei).
 // ideias: as próximas do banco, em ordem (só o "Sou obrigado?" usa mais de uma). passos: trocáveis nos testes.
-async function criarHistoria(cfg, template, usados, ideias = [], passos = {}) {
+async function criarHistoria(cfg, template, usados, ideias = [], passos = {}, curta = false) {
+  const cfgNormal = cfg;
+  if (curta) cfg = cfgCurta(cfg);
+  const relogio = passos.relogio || Date.now, inicio = relogio();
   const { escrever, revisar, conferirLei } = Object.assign({ escrever: escreverHistoria, revisar: revisarHistoria, conferirLei: checarLei }, passos);
   let correcao = null, ultimo = [], anterior = null, qual = 0, leiBarrada = 0, limite = TENTATIVAS, metade = false;
   for (let tentativa = 1; tentativa <= limite; tentativa++) {
+    // 3 tentativas curtas barradas (ou 12 min gastos, com o Google sobrecarregado): escreve no tamanho normal, com mais 3 chances.
+    // O teste nunca pode deixar o dia sem história, e a rodada tem limite de 35 min (historias.yml).
+    if (cfgHist(cfg).curta && tentativa > 1 && (tentativa >= 4 || relogio() - inicio > 12 * 60000)) {
+      c.log('a versão curta não passou: escrevendo no tamanho normal');
+      cfg = cfgNormal; correcao = null; anterior = null; limite = Math.max(limite, tentativa + 2);
+    }
     const ideia = ideias[qual] || null;
     let bruta;
     try { bruta = await escrever(cfg, template, usados, correcao, ideia, anterior); }
@@ -607,7 +653,11 @@ async function criarHistoria(cfg, template, usados, ideias = [], passos = {}) {
       return { k, avisos, tentativas: tentativa, ideia };
     }
     c.log('história barrada (tentativa ' + tentativa + '): ' + todos.join(' | ').slice(0, 300));
-    correcao = todos; ultimo = todos; anterior = k;
+    correcao = todos; ultimo = todos;
+    // 26/12/2026: a IA desandou e mandou uma "história" de 49 min, que ia inteira como base da correção: essa não serve de base
+    // 27/12/2026: idem com lixo em "quem": ia na correção e a IA repetia o mesmo lixo 3 vezes
+    const lixo = k.duracao_estimada > 2 * cfgHist(cfg).duracao_max_seg || k.cenas.some(x => String(x.quem || '').length > 25);
+    anterior = lixo ? null : k;
     if (trocar) {   // situação nova: a versão anterior não vai junto
       leiBarrada = 0; anterior = null;
       if (ideias[qual + 1]) { qual++; correcao = null; limite = TENTATIVAS + 2 + (metade ? 1 : 0); c.log('trocando de ideia: ' + ideias[qual]); }
@@ -805,7 +855,7 @@ async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   c.log(saida.trim().split('\n').slice(-2).join(' | '));
   const vol = normalizarVolume(destino);
   c.log('volume: ' + vol.antes.toFixed(1) + ' LUFS → ' + vol.alvo + ' LUFS');
-  const h = cfgHist(cfg);
+  const h = cfgHist(pauta.roteiro.curta ? cfgCurta(cfg) : cfg);
   const checagem = require('./video').conferir(destino, Object.assign({}, cfg, { duracao_min_seg: h.duracao_min_seg - 1,   // 1 s de folga (21/12/2026: um vídeo de 44,8 s foi barrado com mínimo de 45)
     duracao_max_seg: h.duracao_max_seg, duracao_folga_seg: 5 }));
   return { mp4: destino, segs: [], frases: [], prompts: [], imagens: [], semFoto: 0, voz: motor, trilha: null,
@@ -875,13 +925,19 @@ async function principal() {
     } catch (e) { c.log('reabastecer o banco de histórias falhou (a história segue): ' + e.message.slice(0, 200)); }
     const banco = lerBanco();
     const ideias = ideiasDoBanco(banco, template, registros).slice(0, template === 'sou_obrigado' ? 3 : 1);
+    const t = h.teste_curtas, planejada = ehCurta(cfg, template, edicao.publicar_em, registros);
+    // a repescagem (a 1ª rodada falhou) vai direto no tamanho normal: aí o que importa é o dia não ficar sem história
+    const escreveCurta = planejada && process.env.REPESCAGEM !== 'true';
+    // "emTeste": planejada curta ou normal; fora do período do teste (ou reserva) nada é anotado
+    const emTeste = !!edicao.publicar_em && !!t && [0, 1].some(i => ehCurta(cfg, template, edicao.publicar_em, Array(i).fill({ template, teste_curta: false })));
+    if (emTeste) c.log('teste das histórias curtas: esta é ' + (escreveCurta ? 'CURTA (30 a 40 s)' : planejada ? 'normal (era curta, mas é repescagem)' : 'normal'));
     c.log('história de ' + (edicao.publicar_em || 'reserva') + ': template ' + template + (ideias.length ? ' · ideia do banco: ' + ideias[0] : ' · sem ideia no banco (a IA inventa)'));
-    const { k, avisos, tentativas, ideia } = await criarHistoria(cfg, template, usados, ideias);
+    const { k, avisos, tentativas, ideia } = await criarHistoria(cfg, template, usados, ideias, {}, escreveCurta);
     const id = c.novoId(require('./pautas').proximoNumero(agora), agora);
     const pauta = montarPauta(k, id, edicao, cfg, agora);
     if (avisos.length) pauta.alertas = avisos;
     c.salvarJson(path.join(c.ARQ.pautas, id + '.json'), pauta);
-    c.acrescentarJsonl(ARQ_HIST, { data: agora.toISOString(), id, template, titulo: k.titulo, resumo: k.descricao.slice(0, 120), tentativas, ...(ideia ? { ideia_banco: ideia } : {}) });
+    c.acrescentarJsonl(ARQ_HIST, { data: agora.toISOString(), id, template, titulo: k.titulo, resumo: k.descricao.slice(0, 120), tentativas, ...(emTeste ? { teste_curta: planejada, saiu_curta: !!k.curta } : {}), ...(ideia ? { ideia_banco: ideia } : {}) });
     fs.writeFileSync(ARQ_ULTIMA, id);
     if (pauta.status === 'aprovada') {
       await c.telegram((paraReserva ? '🧯 História de reserva escrita e aprovada pelo editor. O vídeo fica guardado e só sai se um horário ficar vazio.\n\n'
@@ -900,5 +956,5 @@ async function principal() {
 if (require.main === module) principal();
 module.exports = { ESTILOS_HISTORIA, estiloDaHistoria, lugaresRecentes, normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
-  numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, pelaMetade, semRepetidas, encurtarPena,
+  numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, escreverHistoria, ehCurta, cfgCurta, pelaMetade, semRepetidas, encurtarPena,
   cortarNaPalavra, dilemaNoComeco, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, estiloCurto, audioDemais };

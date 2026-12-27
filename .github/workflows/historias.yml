@@ -45,6 +45,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       FORCAR: ${{ github.event_name == 'workflow_dispatch' }}
       TEMPLATE: ${{ inputs.template }}
+      REPESCAGEM: ${{ github.event.schedule == '17 13 * * *' }}   # a 2ª rodada não arrisca história curta (teste_curtas)
       RESERVA: ${{ github.event.schedule == '37 23 * * *' || github.event.client_payload.reserva == 'sim' || inputs.reserva == true }}
     steps:
       - name: Baixar o código (sempre a versão mais nova)

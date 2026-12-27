@@ -61,6 +61,21 @@ async function ouvir(cfg, id) {
   c.log('OUVIR ' + id + ': ' + await transcrever(cfg, wav, 'audio/wav'));
 }
 
+// 26/12/2026: curta = a IA escreve uma história CURTA (30 a 40 s) de cada template e o texto sai no log. Sem vídeo, sem Telegram.
+// curta:quem_esta_errado = só esse. No máximo 3 pedidos por template (a cota do modelo que escreve é pequena), todos ao mesmo tempo.
+// A lei NÃO é conferida aqui (só no caminho de verdade): serve para ver se a versão curta cabe e passa no editor.
+async function testarCurtas(cfg, so) {
+  await Promise.all(hs.TEMPLATES.filter(t => !so || t === so).map(async t => {
+    const ideia = hs.ideiaDoBanco(hs.lerBanco(), t, c.lerJsonl(path.join(c.RAIZ, 'dados', 'historias.jsonl')));
+    const escrever = (cf, ...resto) => { if (!hs.cfgHist(cf).curta) throw new Error('não passou nas tentativas curtas'); return hs.escreverHistoria(cf, ...resto); };
+    try {
+      const { k, tentativas } = await hs.criarHistoria(cfg, t, [], ideia ? [ideia] : [], { escrever, conferirLei: async (_, l) => ({ ok: l }) }, true);
+      c.log('CURTA ' + t + ': passou na tentativa ' + tentativas + ', uns ' + k.duracao_estimada + ' s\n' +
+        k.cenas.map(x => '  [' + (x.quem || x.tipo) + '] ' + x.texto).concat(k.lei ? '  [lei, não conferida] ' + k.lei.texto : [], k.fato_real ? '  [fato] ' + k.fato_real.texto : [], '  [pergunta] ' + k.pergunta.fala).join('\n'));
+    } catch (e) { c.log('CURTA ' + t + ' FALHOU: ' + e.message.slice(0, 300)); }
+  }));
+}
+
 async function main() {
   const roteiro = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'historias', 'exemplos', 'envelope.json'), 'utf8'));
   const motores = (process.env.MOTORES || 'gemini,kokoro').split(',').map(x => x.trim()).filter(Boolean);
@@ -68,6 +83,7 @@ async function main() {
     const cfg = c.lerConfig();
     if (motor === 'voz') { await testarVoz(cfg, roteiro); continue; }
     if (/^ouvir:E\d{6}-\d+$/.test(motor)) { await ouvir(cfg, motor.slice(6)); continue; }
+    if (/^curta(:\w+)?$/.test(motor)) { await testarCurtas(cfg, motor.split(':')[1]); continue; }
     if (motor === 'pergunta') { await testarPergunta(cfg); continue; }
     // gemini = a ordem normal (Flash, Flash-Lite, Kokoro); gemini-lite = só o Flash-Lite (e o Kokoro se falhar); kokoro; edge
     const extra = motor === 'gemini-lite' ? { voz_motor: 'gemini', voz_gemini_modelo: '', voz_gemini_modelos: ['gemini-3.8-flash-lite-tts'] } : { voz_motor: motor };
