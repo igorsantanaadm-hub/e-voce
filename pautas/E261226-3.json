@@ -92,6 +92,14 @@
     {
       "ts": "2026-12-27T01:30:00.000Z",
       "acao": "agendar de novo, agora com o TikTok (pedido do Igor)"
+    },
+    {
+      "ts": "2026-12-27T01:28:26.419Z",
+      "acao": "agendado para 2026-12-27T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-27T01:28:30.194Z",
+      "acao": "tiktok agendado pelo Buffer"
     }
   ],
   "estilo": "natural",
@@ -125,6 +133,13 @@
   "mensagens": [
     389
   ],
-  "buffer_auto": {},
-  "revisor_agendar": "2026-12-27T01:30:00.000Z"
+  "buffer_auto": {
+    "tiktok": {
+      "id": "6b3069be08ffecf39eb728b6",
+      "quando": "2026-12-27T22:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-27T01:28:30.194Z"
+    }
+  },
+  "agendado": "2026-12-27T22:00:00.000Z"
 }
