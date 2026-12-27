@@ -293,6 +293,8 @@ async function reabastecerBanco(cfg, registros = [], { metricas = c.lerJsonl(pat
 // não cabia em 6 palavras, e a IA se perdia tentando encurtar)
 const MAX_PENA = 42;
 const INSTRUCAO_LEI = 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tudo "narracao" em 2ª pessoa; personagens podem ter 1 fala curta cada. '
+  + 'O protagonista é "você" e NUNCA vira "fala": o que você pensa ou pergunta vai na "narracao". Cada personagem só fala pelo lado dele (o garçom fala como garçom, nunca como cliente). '
+  + 'Ponha 1 detalhe concreto (um valor, um horário, um objeto). '
   + 'A 1ª cena já traz a DÚVIDA (obrigado? multa? crime?). Use "destaque" em 3 ou mais cenas. Trânsito: cenário "pista" (vista de cima). '
   + 'De 5 a 8 cenas ANTES da lei; NÃO conte a resposta nas cenas: ela vem só no campo "lei". '
   + 'Obrigatório o campo "lei": "codigo" (sigla ou nome curto da lei FEDERAL, até 30 letras: CTB, CDC, Código Civil, Código Penal), '
