@@ -1,0 +1,1631 @@
+{
+  "id": "S261227",
+  "formato": "semana",
+  "criada_em": "2026-12-27T19:54:50.788Z",
+  "status": "para_subir",
+  "semana": "21 a 27/12",
+  "tema": "Debates da semana 21 a 27/12",
+  "edicao": {
+    "nome": "debates da semana",
+    "tipo": "semana",
+    "publicar_em": "2026-12-27T19:54:50.788Z"
+  },
+  "limites": {
+    "duracao_min_seg": 210,
+    "duracao_max_seg": 630
+  },
+  "noticias": [
+    {
+      "manchete": "Governo pede a Toffoli homologação de acordo para adiar reforma tributária",
+      "veiculo": "Gazeta do Povo",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNM1dXTnl2S3dRbGlnd2ItTFVDd2pqdTlGSTg2S0U2V191TzNwWjYzZExCejNfakt2cFR1R1d0V2ZvOHhJQXNyQ09FeDRoMlNuNVZNRHdob3dIdG5LbXY3bDJlbTBPSDNVVG9RX2VmSERMZ1VhWXNfV041cGlIZU42d0lLQm9JMFdlZVBFcWZBTERwZUFTSi1JdExqNGVXVU9IaWgtb2tIc2p2VTg4WldWVWk4Smg2aTQ?oc=5",
+      "assunto": "Governo pede ao STF homologação de acordo para adiar reforma tributária",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O Ministério da Fazenda anunciou que vai propor ao STF, junto com a AGU e o Comitê Gestor do IBS, o adiamento do início da reforma tributária para 1º de março de 2027.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7
+            ],
+            "independentes": 5,
+            "oficial": false,
+            "veiculos": [
+              "Gazeta do Povo",
+              "jota.info",
+              "Metrópoles",
+              "O Globo",
+              "InfoMoney"
+            ],
+            "reconhecidos": 5
+          },
+          {
+            "texto": "A mudança depende de homologação pelo Supremo Tribunal Federal.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              5,
+              6,
+              7
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "Metrópoles",
+              "O Globo",
+              "InfoMoney"
+            ],
+            "reconhecidos": 3
+          },
+          {
+            "texto": "Até que haja uma decisão da Corte, permanece valendo o calendário de início da reforma em 1º de janeiro de 2027.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              5,
+              6,
+              7
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "Metrópoles",
+              "O Globo",
+              "InfoMoney"
+            ],
+            "reconhecidos": 3
+          },
+          {
+            "texto": "O STF havia mantido o cronograma inicial da reforma tributária um dia antes, em decisão que seguiu o voto do ministro Dias Toffoli.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              5,
+              6
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Metrópoles",
+              "O Globo"
+            ],
+            "reconhecidos": 2
+          }
+        ],
+        "fato_central": "O governo federal anunciou neste sábado (19/12) que vai propor ao STF a homologação de um acordo para adiar o início da reforma tributária para 1º de março de 2027.",
+        "ressalvas": "A alteração do calendário ainda depende de homologação pelo STF, e o cronograma original de 1º de janeiro de 2027 continua valendo até eventual decisão da Corte.",
+        "lados": "O governo e as entidades setoriais apoiam a prorrogação para garantir uma transição mais organizada e adaptação dos sistemas, enquanto o STF havia mantido anteriormente o cronograma original por maioria de votos.",
+        "lado_a": {
+          "quem": "governo federal e confederações empresariais",
+          "argumento": "A prorrogação garante uma transição mais organizada e adaptação dos sistemas.",
+          "dado": "Adiar a implementação por 60 dias, passando para 1º de março de 2027.",
+          "fontes": [
+            5,
+            6
+          ]
+        },
+        "lado_b": {
+          "quem": "entidades empresariais nas ADIs",
+          "argumento": "A cobrança inicial desrespeita o prazo constitucional de noventena e pendências de regulamentação.",
+          "dado": "Prazo de 90 dias entre a definição das alíquotas e a exigência dos tributos.",
+          "fontes": [
+            5,
+            6
+          ]
+        },
+        "data_do_fato": "19/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado pelas matérias recentes e oficiais.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Governo pede a Toffoli homologação de acordo para adiar reforma tributária",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNM1dXTnl2S3dRbGlnd2ItTFVDd2pqdTlGSTg2S0U2V191TzNwWjYzZExCejNfakt2cFR1R1d0V2ZvOHhJQXNyQ09FeDRoMlNuNVZNRHdob3dIdG5LbXY3bDJlbTBPSDNVVG9RX2VmSERMZ1VhWXNfV041cGlIZU42d0lLQm9JMFdlZVBFcWZBTERwZUFTSi1JdExqNGVXVU9IaWgtb2tIc2p2VTg4WldWVWk4Smg2aTQ?oc=5",
+          "dominio": "gazetadopovo.com.br",
+          "data": "2026-12-20",
+          "trecho": "Governo pede a Toffoli homologação de acordo para adiar reforma tributária",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 2,
+          "titulo": "Tributária: acordo do governo muda cenário no STF e aumenta chance de adiamento",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQSGpuQ3E4T0dxdk94TlpoQXVjVWtjdDQ3R0ZpaXJqeEVScGppS0ppTnViVENKcUNmYnRBU3FmVEh4bE8wSkhFaTI3ZVpueTNISGhKU2VEUVFOR0VidENHclQyTnRzVENWRlJOMUZaMWRUSGlEUmNKTUQxbFRDOHFvT3NGUWZ3SVRtOVpSZ2xyR1RDa3ZWVlpkT0dUaS1Rd2FuUzIzNVp6YlRJa0Joc2gtZ1l1d3R0R0RxYzQwR2JtTlFkSWlZRGIyc1dMZE11Rk4zUGtwUQ?oc=5",
+          "dominio": "jota.info",
+          "data": "2026-12-20",
+          "trecho": "Tributária: acordo do governo muda cenário no STF e aumenta chance de adiamento",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 3,
+          "titulo": "Governo aceita aumentar período de testes da Reforma Tributária",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSy1KTXUwZFl5S2wySC1WYjBETlNINW9WeUZERGV5NUtPY2VOS29iVWswVWIxWDMxUEt0QVVzeUJNcWVqRkJ3YkIwb3N6OVZxc0gyejlGSXlNbXozNXRpT01nUkVqbkpIQ1N1SjA3b2N0bnNYT3pUbWRhNHh0VFFNSkpxLUw3VWd2UWh5V19ZLWZZdlNlU0Zsa1Q2cEt0SWY5UTgyeWNpR29nV1pmQWEwSXk2UFBZRDdDeS1WN2VB?oc=5",
+          "dominio": "agenciabrasil.ebc.com.br",
+          "data": "2026-12-19",
+          "trecho": "Governo aceita aumentar período de testes da Reforma Tributária",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 4,
+          "titulo": "Governo pede ao STF para adiar início da reforma tributária",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxORDFKVFU4S1d0UmZfc3l2WkVzUnkwRW04LV9wUl9KTzFldzlWMEVEUWtiV0VVb3p2VkZVckhpanB0elRZOE1tU3RONHVHSnJVMzF0X0gtQnI4TXQ2VVduZDB2MTdSYm15SWVFcUZBT1JaZHlqZV92T1JuLUhCNUdzejR5WDduWkRwYkxHaXBhbFFzTXRLdnlQWmJiNW8xUQ?oc=5",
+          "dominio": "metropoles.com",
+          "data": "2026-12-19",
+          "trecho": "Governo pede ao STF para adiar início da reforma tributária",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Governo pede ao STF para adiar início da reforma tributária",
+          "url": "https://www.metropoles.com/brasil/governo-anuncia-acordo-para-adiar-reforma-tributaria-para-marco",
+          "dominio": "metropoles.com",
+          "data": "Sat, 19 Dec 2026 19:12:00 GMT",
+          "trecho": "Governo pede ao STF para adiar início da reforma tributária Se o Acordo Judicial for homologado pelo STF, a mudança tributária pode ficar para 1º de março de 2027 O governo acolheu pedidos de Confederações Nacionais de diferentes setores econômicos e propôs ao STF um acordo judicial nas ações que questionam o início da reforma. Se a proposta for aceita, a mudança tributária pode ficar para 1º de março de 2027, com o início da cobrança da Contribuição sobre Bens e Serviços (CBS), do IBS e do Imposto Seletivo. [...] “Havendo a homologação do acordo, os testes permanecerão nos meses de janeiro e fevereiro, e PIS, Cofins, IPI e IOF-Seguros seguirão em vigor até 28 de fevereiro de 2027. Ou seja, o acordo não suspende a exigibilidade de tributos”, acrescenta a Fazenda. O governo ainda afirma que a prorrogação servirá para “as empresas se adaptarem às novas normas e concluírem os ajustes nos se",
+          "completo": "Brasil Governo pede ao STF para adiar início da reforma tributária Se o Acordo Judicial for homologado pelo STF, a mudança tributária pode ficar para 1º de março de 2027 Imagem colorida de calculadora e cédula de real O Ministério da Fazenda anunciou, neste sábado (19/12), que vai propor, junto com a Advocacia-Geral da União e o Comitê Gestor do Imposto sobre Bens e Serviços (IBS), ao Supremo Tribunal Federal (STF), o adiamento do início da reforma tributária, marcado para 1º de janeiro de 2027 . O governo acolheu pedidos de Confederações Nacionais de diferentes setores econômicos e propôs ao STF um acordo judicial nas ações que questionam o início da reforma. Se a proposta for aceita, a mudança tributária pode ficar para 1º de março de 2027, com o início da cobrança da Contribuição sobre Bens e Serviços (CBS), do IBS e do Imposto Seletivo . O Ministério da Fazenda destaca que, até que o acordo seja eventualmente aprovado pelo STF, permanece valendo o calendário de início da reforma em 1º de janeiro de 2027. “As empresas, portanto, precisam continuar se preparando para essa data”, diz a pasta. “Havendo a homologação do acordo, os testes permanecerão nos meses de janeiro e fevereiro, e PIS, Cofins, IPI e IOF-Seguros seguirão em vigor até 28 de fevereiro de 2027. Ou seja, o acordo não suspende a exigibilidade de tributos”, acrescenta a Fazenda. O governo ainda afirma que a prorrogação servirá para “as empresas se adaptarem às novas normas e concluírem os ajustes nos seus sistemas operacionais.” Entre no canal de WhatsApp do Metrópoles A confederações que pediram pelo adiamento do início da reforma tributária celebraram a possibilidade de acordo. A Confederação Nacional da Indústria (CNI), a Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC), a Confederação da Agricultura e Pecuária do Brasil (CNA) e a Confederação Nacional do Transporte (CNT) – que representam setores econômicos – emitiram um comunicando manifestando apoio ao gesto do Ministério da Fazenda em conjunto com a AGU. “A decisão do governo federal de adiar por 60 dias a implementação das novas regras da reforma tributária. A medida representa um avanço para assegurar às empresas uma transição mais organizada para o novo sistema tributário, especialmente as de pequeno e médio porte”, diz trecho de publicação no site da CNI. STF manteve cronograma Um dia antes do governo propor o Acordo Judicial, o STF manteve o cronograma de implementação da reforma tributária. Por maioria dos votos, o Plenário seguiu a decisão do ministro Dias Toffoli da última quarta-feira (16/12), que negou pedidos de entidades representativas dos setores produtivos e de serviços para adiar o início da nova etapa. O placar foi de sete votos para manutenção do início da reforma em 1º de janeiro e três para uma suspensão do prazo. A votação foi realizada no âmbito das Ações Diretas de Inconstitucionalidade (ADIs), ajuizadas pela Confederação da Agricultura e Pecuária do Brasil (CNA), pela Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC), pela Confederação Nacional do Transporte (CNT) e pela Confederação Nacional de Serviços (CNS). As entidades alegam que a cobrança deveria respeitar o prazo constitucional de 90 dias entre a definição das alíquotas de referência e o início da exigência dos tributos . Também foram apontadas pendências na regulamentação e na implementação do novo sistema tributário. Agora, com o pedido do governo, a Corte vai reavaliar o tema. Como vai funcionar a reforma tributária Pelo cronograma original, a partir de janeiro de 2027 deixa de existir a cobrança do Programa de Integração Social e Programa de Formação do Patrimônio do Servidor Público (PIS/Pasep) e da Contribuição para Financiamento da Seguridade Social (Cofins). Já o Imposto sobre Produtos Industrializados (IPI) terá as alíquotas zeradas para quase todos os produtos — mantendo a cobrança apenas para proteger a competitividade da Zona Franca de Manaus. A cobrança dos impostos extintos será substituída pelo modelo de Imposto sobre Valor Agregado (IVA), formado por dois novos tributos: Contribuição sobre Bens e Serviços (CBS) e IBS. A cobrança tributária pela mudança nos três tributos (PIS/Pasep, Cofins e IPI) passará a ser feita por meio da CBS, que também vai incorporar a arrecadação do Imposto sobre Operações Financeiras (IOF) sobre seguros. A alíquota de referência da CBS será de 10,5%. Apesar disto, há redutores que variam de 30%, 50%, 60% e 100% para produtos específicos, conforme a Lei Complementar nº 214/2025. Com isto, na prática, as alíquotas podem ser de 7,28%, 5,2%, 4,16% ou 0%. Em meados de novembro, o ministro da Fazenda, Dario Durigan, estimou que a alíquota média da CBS seria de 8,5%, quando a taxa de referência ainda estava em 11,3%, antes de ser reduzida no Senado. O texto que cria a CBS também estabelece uma lista de alimentos que ficarão isentos de tributação, ou seja, a cesta básica. São eles: arroz, feijão, carnes, farinha de mandioca, farinha de",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "Governo recua e aceita adiar Reforma Tributária para março, após acordo com confederações",
+          "url": "https://oglobo.globo.com/economia/noticia/2026/12/19/governo-anuncia-acordo-para-adiar-entrada-em-vigor-do-cbs-para-marco.ghtml",
+          "dominio": "oglobo.globo.com",
+          "data": "Sat, 19 Dec 2026 22:00:00 GMT",
+          "trecho": "Governo recua e aceita adiar Reforma Tributária para março, após acordo com confederações O governo anunciou neste sábado um acordo para propor adiar para 1º de março a entrada em vigor da Reforma Tributária. Em nota, o Ministério da Fazenda informou que, em conjunto com a Advocacia-Geral da União (União) e o Comitê Gestor do IBS, acolheu pedido de confedereções de setores econômicos para que a proposta de nova data seja levada ao Supremo Tribunal Federal (STF). Até que haja uma decisão da Corte, o início da cobrança dos novos impostos continua sendo 1º de janeiro. [...] O acordo foi anunciado pelo governo um dia após o STF decidir por manter o início da nova etapa da Reforma Tributária em 1º de janeiro. Por maioria, o plenário referendou na sexta-feira a decisão do ministro Dias Toffoli, que negou os pedidos de confederações empresariais para adiar a cobrança da Contribuição sobre Bens ",
+          "completo": "Governo recua e aceita adiar Reforma Tributária para março, após acordo com confederações Nova data depende de aval do Supremo. Trabuco, futuro ministro da Fazenda, participou das discussões com setores econômicos, segundo interlocutores Governo aceita adiar Reforma Tributária O governo anunciou neste sábado um acordo para propor adiar para 1º de março a entrada em vigor da Reforma Tributária. Em nota, o Ministério da Fazenda informou que, em conjunto com a Advocacia-Geral da União (União) e o Comitê Gestor do IBS, acolheu pedido de confedereções de setores econômicos para que a proposta de nova data seja levada ao Supremo Tribunal Federal (STF). Até que haja uma decisão da Corte, o início da cobrança dos novos impostos continua sendo 1º de janeiro. \"Caso o acordo seja acolhido pelo Supremo Tribunal Federal, o período de testes da Reforma será prorrogado até 1º de março de 2027, data em que começará plenamente a cobrança da CBS, do IBS e do Imposto Seletivo\", diz a nota conjunta (leia a íntegra abaixo). O acordo foi anunciado pelo governo um dia após o STF decidir por manter o início da nova etapa da Reforma Tributária em 1º de janeiro. Por maioria, o plenário referendou na sexta-feira a decisão do ministro Dias Toffoli, que negou os pedidos de confederações empresariais para adiar a cobrança da Contribuição sobre Bens e Serviços (CBS), tributo federal que substitui PIS e Cofins. O governo vinha se colocando contra o adiamento. Segundo integrantes do governo ouvidos pelo GLOBO, o futuro ministro da Fazenda, Luiz Carlos Trabuco, participou das discussões que viabilizou o acordo para postegar o início das novas cobranças. O entendimento no STF é que a proposta de adiamento deve ser apresentada dentro da mesma ação. \"Se confirmado o acordo, a prorrogação servirá para as empresas se adaptarem às novas normas e concluírem os ajustes nos seus sistemas operacionais. A União e o Comitê Gestor do IBS continuarão dando as bases para esta adaptação\", diz a nota da Fazenda. — Foto: Editoria de arte O Comitê Gestor do Imposto sobre Bens e Serviços (IBS), criado pela reforma tributária, é responsável por administrar a arrecadação e distribuir os recursos do novo tributo, que substituirá o ICMS, estadual, e o ISS, municipal. A criação da CBS e do IBS, que também entrará em vigor gradualmente em 2027, estão entre as inovações da reforma. O objetivo é simplificar o complexo sistema tributário brasileiro, unificando tributos. O Ministério da Fazenda afirma que, caso o adiamento seja aceito pelo STF, os testes dos novos impostos continuarão em janeiro e fevereiro, com cobraças de PIS, Cofins, IPI e IOF-Seguros em vigor até 28 de fevereiro de 2027. \"Ou seja, o acordo não suspende a exigibilidade de tributos\", diz a pasta. O eventual adiamento também deve atingir a cobrança do chamado imposto seletivo (IS), criado pela Reforma Tributária para encarecer produtos considerados prejudiciais à saúde ou ao meio ambiente, como cigarros, bebidas e carros. A entrada em vigor das novas alíquotas, contudo, estava prevista para fevereiro, pois o governo só publicou a Medida Provisória no mês passado. Como era o cronograma original da reforma Reforma Tributária: infográfico com linha do tempo da transição — Foto: Arte O GLOBO As ações foram apresentadas ao STF pela Confederação da Agricultura e Pecuária do Brasil (CNA), pela Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC) e pela Confederação Nacional do Transporte (CNT), em conjunto, e pela Confederação Nacional de Serviços (CNS). As entidades alegavam que a alíquota da CBS foi definida tarde demais para valer em janeiro, sem respeitar a noventena, o prazo de 90 dias entre a criação ou o aumento de um tributo e sua cobrança. Na avaliação das confederações, a medida viola uma garantia individual dos contribuintes que, por ser considerada cláusula pétrea da Constituição, não poderia ser suprimida nem mesmo por meio de uma emenda constitucional. O Tribunal de Contas da União (TCU) calculou a alíquota de referência em 11,35% no fim de outubro, e o Senado a fixou em 10,5%, em resolução publicada no último dia 11. As confederações também pediam que o regime de teste deste ano, com alíquotas de 0,9% para a CBS e de 0,1% para o Imposto sobre Bens e Serviços (IBS), continuasse valendo até que o Ministério da Fazenda, a Receita Federal e o Comitê Gestor do IBS resolvessem 13 pendências de regulamentação, como regras para produtores rurais e o cronograma do split payment, o recolhimento do imposto no momento do pagamento. Em nota, as entidades comemoraram o acordo, embora afirmem considerar que o adiamento por seis meses fosse mais adequado. Para as confederações de setores econômicos, \"a prorrogação por 60 dias reduz riscos e permite que mais empresas possam se ajustar ao cumprimento das novas obrigações tributárias\". \"O governo demonstra, assim, sensibilidade e disposição para ampliação do diálogo. Nós sempre estaremos dispostos a contribuir para a construção de uma nação que ten",
+          "manchete": false
+        },
+        {
+          "n": 7,
+          "titulo": "Adiamento da reforma tributária: veja o que muda para as empresas",
+          "url": "https://www.infomoney.com.br/business/adiamento-da-reforma-tributaria-veja-o-que-muda-para-as-empresas",
+          "dominio": "infomoney.com.br",
+          "data": "Sun, 20 Dec 2026 19:17:51 GMT",
+          "trecho": "IM Business Publicidade O início da cobrança dos novos tributos sobre o consumo criados pela reforma tributária pode ficar para 1º de março de 2027, e não mais para 1º de janeiro. O Ministério da Fazenda anunciou no sábado (19) que aceita levar ao Supremo Tribunal Federal (STF) um acordo proposto por confederações empresariais para estender por dois meses o período de testes do novo sistema. A mudança ainda depende de homologação da Corte, e até lá o calendário original continua valendo. [...] Quem decide e quando? Como o Judiciário está em recesso, o acordo deve ser analisado pelo presidente do STF, Edson Fachin, já que o relator, Dias Toffoli, restringiu sua atuação no período a matérias criminais. Pelo regimento interno, a homologação de acordos não exige o aval dos demais ministros, e ainda não há data para a análise. Continua depois da publicidade [...] “Se há acordo entre as partes",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 1,
+      "_pergunta_curta": "Adiar a reforma foi certo?",
+      "_pauta": "E261220-2",
+      "_dia": "2026-12-21T22:00:00.000Z"
+    },
+    {
+      "manchete": "Congresso derruba veto e jovem poderá ter FGTS menor no primeiro emprego; entenda",
+      "veiculo": "Folha de S.Paulo",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOS3FOSWNNRjZuMVM5UGhDdTRwOFB1UTZ0Q3VJRF9NMU5GYk9KcGhpa2RsQ29SbWw2RXYtRkxxeXQtdUI3RWNGOG96RFluZDAtNFpJM1BjWnEzd2c5dWsyU19oR2t0MmQwR0NJWndCeUtMUGRHM2E2OWQ3Smt5Tmpib3NianoycHFFbTdER0NRYWF6NHZpN2c1U3FYd1lDTl93Rkd4SC1RX3pDSmRBRjBNeG5oMThleGpBNjBEVUdfaldsN1kzOVFNbjFlOVE?oc=5",
+      "assunto": "Congresso derruba veto sobre FGTS menor no primeiro emprego",
+      "editoria": "trabalho",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O Congresso Nacional derrubou o veto do governo ao projeto que cria o Contrato de Primeiro Emprego para jovens de 18 a 29 anos, reduzindo o FGTS e a contribuição patronal à Previdência.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "independentes": 7,
+            "oficial": false,
+            "veiculos": [
+              "contabeis.com.br",
+              "sipces.org.br",
+              "Folha",
+              "rede98.com.br",
+              "reporterpb.com.br",
+              "nsctotal.com.br",
+              "bancarioscascavel.org.br",
+              "jmonline.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A proposta reduz os depósitos do FGTS de 8% para 2%, 4% ou 6%, e a contribuição patronal à Previdência de 20% para 10%.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "contabeis.com.br",
+              "sipces.org.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O governo havia vetado a proposta em junho apontando incompatibilidade com os estudos e impacto na Previdência.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "contabeis.com.br",
+              "sipces.org.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "O Congresso Nacional derrubou, em sessão conjunta realizada em 17 de dezembro, o veto ao projeto que institui o Contrato de Primeiro Emprego, permitindo FGTS reduzido para jovens de 18 a 29 anos.",
+        "ressalvas": "A modalidade ainda depende da promulgação e publicação da lei para começar a valer.",
+        "lados": "Parlamentares defenderam que a redução de encargos incentiva a contratação de jovens sem experiência, enquanto o governo argumentou anteriormente que a medida reduz proteções trabalhistas e afeta a Previdência.",
+        "lado_a": {
+          "quem": "parlamentares favoráveis",
+          "argumento": "A redução dos encargos pode incentivar empresas a contratar jovens sem experiência.",
+          "dado": "",
+          "fontes": [
+            1
+          ]
+        },
+        "lado_b": {
+          "quem": "o governo",
+          "argumento": "A jornada pode ser incompatível com os estudos, reduzir proteções e prejudicar as contas da Previdência.",
+          "dado": "",
+          "fontes": [
+            1,
+            2
+          ]
+        },
+        "data_do_fato": "17/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está amplamente confirmado pelas fontes e é recente.",
+        "ajustes": [
+          "rebaixei \"A proposta reduz os depósitos do FGTS de 8% para 2…\" (só 0 veículo reconhecido entre contabeis.com.br, sipces.org.br)",
+          "rebaixei \"O governo havia vetado a proposta em junho apontan…\" (só 0 veículo reconhecido entre contabeis.com.br, sipces.org.br)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Primeiro emprego terá FGTS reduzido e menor contribuição patronal",
+          "url": "https://www.contabeis.com.br/noticias/81946/primeiro-emprego-tera-fgts-reduzido-e-menor-contribuicao-patronal",
+          "dominio": "contabeis.com.br",
+          "data": "Fri, 18 Dec 2026 19:30:01 GMT",
+          "trecho": "TRABALHO JUVENIL O Congresso Nacional derrubou, em sessão conjunta nesta quinta-feira (17), o veto integral ao projeto que cria o Contrato de Primeiro Emprego para jovens de 18 a 29 anos. A proposta reduz o depósito do Fundo de Garantia do Tempo de Serviço (FGTS) de 8% para 2%, 4% ou 6%, conforme o porte e a natureza do empregador, e diminui de 20% para 10% a contribuição patronal à Previdência Social. [...] A medida está prevista no Projeto de Lei 5.228/2019, que institui uma modalidade de contratação voltada a jovens sem emprego formal anterior. Com a derrubada do veto, o texto segue para promulgação e passará a integrar a legislação após publicação no Diário Oficial da União. [...] Durante a sessão que derrubou o veto, parlamentares defenderam que a redução dos encargos pode incentivar empresas a contratar jovens sem experiência. Por outro lado, houve críticas à criação de condições t",
+          "completo": "REFIS DO ICMS REFIS do ICMS 2026 na Paraíba termina nesta sexta-feira (18) REFIS do ICMS 2026 termina nesta sexta-feira (18)\") TRABALHO JUVENIL O Congresso Nacional derrubou, em sessão conjunta nesta quinta-feira (17), o veto integral ao projeto que cria o Contrato de Primeiro Emprego para jovens de 18 a 29 anos. A proposta reduz o depósito do Fundo de Garantia do Tempo de Serviço (FGTS) de 8% para 2%, 4% ou 6%, conforme o porte e a natureza do empregador, e diminui de 20% para 10% a contribuição patronal à Previdência Social. A medida está prevista no Projeto de Lei 5.228/2019, que institui uma modalidade de contratação voltada a jovens sem emprego formal anterior. Com a derrubada do veto, o texto segue para promulgação e passará a integrar a legislação após publicação no Diário Oficial da União. A mudança altera o custo das contratações para as empresas que utilizarem a modalidade. A redução da contribuição previdenciária patronal, porém, não se aplica a microempreendedores individuais (MEIs) nem a empresas optantes pelo Simples Nacional. Pela regra geral, o empregador deposita mensalmente o equivalente a 8% da remuneração do trabalhador no FGTS. No contrato de primeiro emprego, os percentuais previstos serão: Além da redução no FGTS, a contribuição patronal à Seguridade Social será de 10% sobre a remuneração do jovem, em vez dos atuais 20%, observadas as exceções previstas para MEIs e empresas do Simples Nacional. A indenização de 40% sobre os depósitos do FGTS em caso de demissão sem justa causa permanece prevista. Portanto, a redução da alíquota mensal não elimina esse direito. A modalidade será destinada a jovens de 18 a 29 anos que não tenham tido emprego formal anterior. Contratos de experiência, trabalho intermitente e trabalho avulso não serão considerados vínculos anteriores para essa finalidade. O candidato deverá ter concluído curso de nível superior ou de educação profissional e tecnológica, ou estar matriculado em uma dessas formações ou na Educação de Jovens e Adultos (EJA). Quem não tiver concluído essas formações e estiver fora da escola terá até dois meses após a contratação para apresentar a matrícula e retornar aos estudos. Se interromper o curso, poderá manter o emprego caso ingresse em outra formação dentro do mesmo prazo. O contrato terá prazo mínimo de seis meses e máximo de dois anos, com possibilidade de até três prorrogações dentro do limite total de 24 meses. Ao final, poderá ser convertido em contrato por prazo indeterminado, caso haja acordo entre as partes. As empresas poderão utilizar a modalidade para preencher novas vagas, respeitando o limite de 10% da média de empregados do ano anterior. Para empresas com até dez funcionários, será permitida a contratação de um jovem. Nos estabelecimentos com 11 a 20 empregados, o limite será de dois. O contrato não poderá ser utilizado para trabalho doméstico, rural, intermitente ou emprego público. Se o trabalhador for dispensado sem justa causa antes do término do contrato, não terá direito à indenização equivalente à metade dos salários que receberia até o fim do período contratado. Continuam assegurados, porém, os direitos previstos para a rescisão, como aviso prévio, saldo de salário, 13º salário proporcional, férias acrescidas de um terço e multa de 40% sobre os depósitos do FGTS. O projeto foi vetado integralmente em junho. Na justificativa, o governo apontou que a jornada prevista poderia ser incompatível com a continuidade dos estudos e que a redução dos depósitos do FGTS diminuiria as garantias trabalhistas dos jovens. Também foram levantadas preocupações sobre o impacto da redução da contribuição patronal no equilíbrio financeiro da Previdência Social. Durante a sessão que derrubou o veto, parlamentares defenderam que a redução dos encargos pode incentivar empresas a contratar jovens sem experiência. Por outro lado, houve críticas à criação de condições trabalhistas diferentes para essa faixa etária. Com a decisão do Congresso, o texto será promulgado. A modalidade ainda depende da publicação da lei para começar a produzir efeitos, e o governo deverá regulamentar pontos como rescisão contratual e faltas disciplinares. Com informações da Agência Senado Siga o Contábeis no WhatsApp e não perca nenhuma notícia ARTICULISTAS CONTÁBEIS O Portal Contábeis se isenta de quaisquer responsabilidades civis sobre eventuais discussões dos usuários ou visitantes deste site, nos termos da lei no 5.250/67 e artigos 927 e 931 ambos do novo código civil brasileiro. 1999 - 2026 Contábeis ® - Todos os direitos reservados. Política de privacidade · Preferências de cookies Controle como o Portal Contabeis usa cookies. Voce pode mudar essa escolha a qualquer momento pelo link \"Preferencias de cookies\" no rodape.",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Congresso derruba veto e cria contrato de primeiro emprego com FGTS menor | SIPCES",
+          "url": "https://www.sipces.org.br/noticia.php?id=24579",
+          "dominio": "sipces.org.br",
+          "data": "Fri, 18 Dec 2026 18:00:00 GMT",
+          "trecho": "Publicado em: 18/12/2026 O Congresso Nacional derrubou, nesta quinta-feira (17/12), em sessão conjunta, o veto do governo Lula ao projeto que cria um contrato de primeiro emprego para jovens de 18 a 29 anos. O texto agora vai virar lei. Na Câmara, 317 deputados votaram pela derrubada do veto e 145 pela manutenção. No Senado, foram 49 votos a favor da derrubada e 17 contra. [...] Pela proposta, as empresas que adotarem a modalidade poderão depositar menos no Fundo de Garantia do Tempo de Serviço (FGTS) desses trabalhadores e pagar uma contribuição menor à Previdência sobre os salários deles. O governo havia barrado a proposta em junho. Ao justificar o veto integral, o Planalto argumentou que a jornada de até 44 horas semanais era incompatível com os estudos e que os depósitos menores no FGTS reduziriam a proteção dos jovens. [...] Pela regra geral, a empresa deposita no FGTS o equivalente",
+          "completo": "Publicado em: 18/12/2026 O Congresso Nacional derrubou, nesta quinta-feira (17/12), em sessão conjunta, o veto do governo Lula ao projeto que cria um contrato de primeiro emprego para jovens de 18 a 29 anos. O texto agora vai virar lei. Na Câmara, 317 deputados votaram pela derrubada do veto e 145 pela manutenção. No Senado, foram 49 votos a favor da derrubada e 17 contra. Pela proposta, as empresas que adotarem a modalidade poderão depositar menos no Fundo de Garantia do Tempo de Serviço (FGTS) desses trabalhadores e pagar uma contribuição menor à Previdência sobre os salários deles. O governo havia barrado a proposta em junho. Ao justificar o veto integral, o Planalto argumentou que a jornada de até 44 horas semanais era incompatível com os estudos e que os depósitos menores no FGTS reduziriam a proteção dos jovens. Pela regra geral, a empresa deposita no FGTS o equivalente a 8% da remuneração do trabalhador. No contrato de primeiro emprego, o percentual será de: No veto, o governo também afirmou que a redução da contribuição das empresas prejudicaria as contas da Previdência. Para os contratos de primeiro emprego, o percentual pago pelo empregador cairá de 20% para 10% da remuneração. A redução não vale para microempreendedores individuais nem para empresas do Simples Nacional. O contrato de primeiro emprego será incluído na Consolidação das Leis do Trabalho (CLT) e passará a valer com a publicação da lei no Diário Oficial da União. A modalidade é voltada a jovens sem emprego formal anterior. Contratos de experiência e vínculos de trabalho intermitente ou avulso ficam fora dessa contagem. Poderão ser contratados estudantes do ensino superior, da educação profissional e tecnológica ou da educação de jovens e adultos (EJA). Quem já concluiu o ensino superior ou profissionalizante não precisará estar estudando. Quem estiver fora da escola e não tiver concluído nenhuma dessas duas formações terá dois meses após a contratação para se matricular e começar a frequentar as aulas. Caso contrário, a empresa perderá os benefícios. Aprovado pelo Congresso antes da mudança para a escala 5×2, o projeto prevê uma jornada de até oito horas diárias e 44 horas semanais para os jovens. Desde quarta (16/12), porém, a Constituição limita a jornada a 42 horas semanais. Em dezembro de 2027, o limite cairá para 40 horas. Pelo projeto, os jovens do primeiro emprego poderão trabalhar até duas horas extras por dia, mediante acordo individual ou negociação coletiva. Já o jovem que interromper os estudos poderá manter o emprego se ingressar em outro curso em até dois meses. A nova modalidade de contratação só poderá ser usada para preencher novas vagas e será proibida para trabalho intermitente. O limite de contratações será de 10% da média de funcionários da empresa no ano anterior. Empresas com até dez empregados poderão contratar um jovem. As que têm de 11 a 20 poderão contratar até dois. O contrato poderá durar de seis meses a dois anos, incluídas até três renovações. Se houver acordo entre as partes, poderá ser convertido em contrato por prazo indeterminado. Se for demitido sem justa causa antes do fim do contrato, o jovem não receberá a indenização equivalente à metade dos salários restantes. Terá direito, porém, a aviso prévio, saldo de salário, 13º proporcional, férias acrescidas de um terço e multa de 40% sobre os depósitos do FGTS. Fonte: Metrópoles Atendimento: Segunda a sexta-feira de 8h às 12h e de 13h às 17h © Copyright 2025 Sipces - Todos os direitos reservados",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Congresso derruba veto e jovem poderá ter FGTS menor no primeiro emprego; entenda",
+          "url": "https://www1.folha.uol.com.br/mercado/2026/12/congresso-derruba-veto-e-jovem-podera-ter-fgts-menor-no-primeiro-emprego-entenda.shtml",
+          "dominio": "folha.uol.com.br",
+          "data": "Mon, 21 Dec 2026 18:00:00 GMT",
+          "trecho": "Ministério do Trabalho e Emprego diz que não há previsão para o início da aplicação das novas regras.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Congresso derruba veto de Lula e jovens poderão ter FGTS reduzido no primeiro emprego; entenda",
+          "url": "https://rede98.com.br/noticias/politica/congresso-derruba-veto-de-lula-e-jovens-poderao-ter-fgts-reduzido-no-primeiro-emprego-entenda",
+          "dominio": "rede98.com.br",
+          "data": "Mon, 21 Dec 2026 19:00:00 GMT",
+          "trecho": "Jovens de 18 a 29 anos poderão ser contratados no primeiro emprego formal com depósitos menores do Fundo de Garantia do Tempo de Serviço (FGTS) e redução",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 5,
+          "titulo": "Congresso derruba veto e jovem poderá ter FGTS menor no primeiro emprego; entenda",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPRDdUWHJ6MEhadU5heW1DZkEyTjJzdERtQjlvbUNMLWdZdC04UXlockNyZks0R1BwcnN6MXAyMUhNdzdkeWRMNGt1d0ZPcE82V3E2VGNfdUVMVUlNb25UZmFVNGJCbkNQbEZfYjdtSWJ6ZkJNRjR2WVYtUm5wQTlOdjlUU0tyLUR6VGpwNnFVMFFWOERMZlNXcU5fT3NFTEVDV0w4bUJWZktYZFlCUXp1STYzRjZnVjZmZE5pc3JZeVVfUmZHbkxjWDFnbUN4OERiZEN3cU9GVU9jWXhTbERpNw?oc=5",
+          "dominio": "reporterpb.com.br",
+          "data": "2026-12-21",
+          "trecho": "Congresso derruba veto e jovem poderá ter FGTS menor no primeiro emprego; entenda",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 6,
+          "titulo": "FGTS cai até 75% para primeiro emprego e demissão antecipada perde indenização após Congresso derrubar veto",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPVjFOTW1sUWdybEE5MHJEenpnZ0Z0dEswMkpmd1Zqb1ptbkREak5iblVZbTNUdklidnUtd2JwOER0TUlNN2UycFFnQzVpaS1lTDRvNEFKMlNDZ0VGUFJIdklLb0xPSm5mTm4tV2ltRnpjdDhPZW85VThuYjY2ZmNzYnhYcHBudWVWbFRRODktT0x4ejNVeF9OU2JZRVhVTzFNWkxNN0NkRUE1YV9BVFNMUlRoNERTTWdfNXdac0stZVRuNWNlb25ZYTJTR0hZcFN1bkd3T2FIQkZNb3c?oc=5",
+          "dominio": "nsctotal.com.br",
+          "data": "2026-12-21",
+          "trecho": "FGTS cai até 75% para primeiro emprego e demissão antecipada perde indenização após Congresso derrubar veto",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 7,
+          "titulo": "Congresso derruba veto a programa que reduz FGTS",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOY0owMXhZeEcyTEN1U3phQkVYX3dZRHgzVm1lN0xacWhwMVQtY3h5NXZPX3Q5RGdVdDFzY0o4dU10QWZwekhKRVFCUlFVSlN2SnhaSTF2T3FpRThycDcxczluUGlQckYxNGJCQzR0T093Y2l3eGZfU0Fma2pvdHlJUWpoWnoyd3dCa1hXbDlUa0MwQTc0TkRQRFhn?oc=5",
+          "dominio": "bancarioscascavel.org.br",
+          "data": "2026-12-21",
+          "trecho": "Congresso derruba veto a programa que reduz FGTS",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 8,
+          "titulo": "Primeiro emprego: veto derrubado prevê FGTS menor e muda o custo das contratações",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPbjkyZzRNdEVOTnRWWXB0bUlpYW1nOVB5UjVaTXk0QjFHaDhiTVJSRDY1cS12elhOcll3VHVNZ3h0aGJWVlBldTM4UDFvbmNzMk03Vzd0YnFXem9VZ2ZhNml0N0daWVFoVExSUmowd2hGd3EtdW5lMVdFNFhKV1Y5cS1HaE9rR056TnJaRk5DYzlSbkNfYkV0RDNBT2puUDdTaHZPUWU4enRXQWNVZUhzbkItZEk1SXpmeXZV0gHDAUFVX3lxTE5IcDlrSHlQbVY4ZDZEdzVpRmZKRHBSVEZZTThYdTRTTTNCSGRGTnhMdklnc1BNbGpadG92MDAxMjNSZkJoMENKUFlNUkpTVmN1OXh1eEU5blVDRGp0SWFRWFZHdHdKNE0yTzdtSUs0QkJYclBXcUpzc2tuZVlYdGhOZEhBcUM4ZWNFSGtWYkI1Z3UtR19RU2ZWanBjYllSeGNaVGowSUxmV3N2NGh3c1hLTFRGbFhaY0hWTEdzVFJtYTBBOA?oc=5",
+          "dominio": "jmonline.com.br",
+          "data": "2026-12-20",
+          "trecho": "Primeiro emprego: veto derrubado prevê FGTS menor e muda o custo das contratações",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 2,
+      "_pergunta_curta": "Primeiro Emprego foi certo?",
+      "_pauta": "E261221-2",
+      "_dia": "2026-12-22T22:00:00.000Z"
+    },
+    {
+      "manchete": "Zanin acompanha Gilmar e vota por limitar decisões individuais no STF",
+      "veiculo": "Tribuna do Sertão",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUEZOY3EwNmctTHlYZVZVZ0FRWXZYbUdHVXNuZ0dtSXBMTEFZcEZhMXFzbV9fRjRLQ24tZm5wZFQ5NnppaW4tc3BESFRsTDE1VF9MbklCY1RDWkgzblNqR1lCRHRxWnp2eXU2RTNDTmdlbDN4RVNNMTZ5OE5uSUVEM3YwM2ZJVjJkVER2bG9zdGxmVE44S2RseFd3STQ2YWtTWXEwOGZCamNkWXN6Z0xOX0FmQ0FrelppSWQ5R3I4SFVXSmxLRTc3c0ZrWk5vVFlWSjJjU2pB?oc=5",
+      "assunto": "Ministros do STF votam por limitar decisoes individuais",
+      "editoria": "política",
+      "nota": 8,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O ministro Cristiano Zanin votou a favor de limitar decisões individuais de ministros no STF, acompanhando Gilmar Mendes.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "O Globo",
+              "Agência Brasil"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O placar do julgamento virtual está em 2 a 1, com votos favoráveis de Gilmar Mendes e Cristiano Zanin, e voto divergente de Luiz Fux.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "O Globo",
+              "Agência Brasil"
+            ],
+            "reconhecidos": 2
+          },
+          {
+            "texto": "O julgamento foi suspenso após um pedido de vista do ministro André Mendonça.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "O Globo",
+              "Agência Brasil"
+            ],
+            "reconhecidos": 2
+          }
+        ],
+        "fato_central": "O ministro Cristiano Zanin votou a favor de limitar decisões monocráticas no STF, acompanhando o entendimento de Gilmar Mendes, elevando o placar para 2 a 1 antes de o julgamento ser suspenso por pedido de vista de André Mendonça.",
+        "ressalvas": "O julgamento virtual foi suspenso devido ao pedido de vista, mas os demais ministros podem antecipar votos até o encerramento previsto para 8 de janeiro de 2027.",
+        "lados": "O ministro Gilmar Mendes defende a limitação para evitar que um magistrado atue como instância revisora de outro sem hierarquia, gerando desagregação. Por outro lado, o ministro Luiz Fux não se opõe a regras, mas defende que sejam mais abrangentes, tratadas via alteração regimental e válidas apenas para o futuro.",
+        "lado_a": {
+          "quem": "Gilmar Mendes e Cristiano Zanin",
+          "argumento": "Não há hierarquia entre ministros, logo um não deve revisar outro individualmente.",
+          "dado": "Placar de 2 a 1 no julgamento virtual",
+          "fontes": [
+            1,
+            2
+          ]
+        },
+        "lado_b": {
+          "quem": "Luiz Fux",
+          "argumento": "Novas regras devem ser mais abrangentes e valer apenas para o futuro.",
+          "dado": "",
+          "fontes": [
+            1,
+            2
+          ]
+        },
+        "data_do_fato": "22/12/2026",
+        "veredito": "PASSA",
+        "motivo": "A notícia é recente, com fatos claramente confirmados pelas matérias fornecidas e sem extrapolações.",
+        "ajustes": []
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Zanin acompanha Gilmar no voto a favor de limitar decisões individuais de ministros da Corte em meio à 'guerra de liminares'",
+          "url": "https://oglobo.globo.com/politica/noticia/2026/12/22/zanin-acompanha-gilmar-no-voto-a-favor-de-limitar-decisoes-individuais-de-ministros-da-corte-em-meio-a-guerra-de-liminares.ghtml",
+          "dominio": "oglobo.globo.com",
+          "data": "Tue, 22 Dec 2026 18:00:00 GMT",
+          "trecho": "Julgamento virtual se encontra suspenso devido a um pedido de vista de André Mendonça O ministro do Supremo Tribunal Federal (STF) Cristiano Zanin votou nesta terça-feira a favor de limitar decisões monocráticas, sobretudo aquelas que suspendem decisões de colegas da Corte. A manifestação acompanhou o entendimento do ministro Gilmar Mendes, que é o decano da Corte e autor da proposta colocada em julgamento virtual desde ontem. [...] O julgamento foi convocado pelo presidente do STF, Edson Fachin, durante o recesso do Judiciário, numa tentativa de evitar novos episódios da chamada “guerra de liminares”, quando ministros da Corte derrubam, por meio de decisões individuais, determinações de colegas. [...] Em seu voto, Gilmar fez críticas à atuação de Fux e argumentou que, como não há hierarquia entre os ministros do Supremo, um magistrado não pode atuar como instância revisora das decisões ",
+          "completo": "Zanin acompanha Gilmar no voto a favor de limitar decisões individuais de ministros da Corte em meio à 'guerra de liminares' Julgamento virtual se encontra suspenso devido a um pedido de vista de André Mendonça Ministro Cristiano Zanin (STF) O ministro do Supremo Tribunal Federal (STF) Cristiano Zanin votou nesta terça-feira a favor de limitar decisões monocráticas, sobretudo aquelas que suspendem decisões de colegas da Corte. A manifestação acompanhou o entendimento do ministro Gilmar Mendes, que é o decano da Corte e autor da proposta colocada em julgamento virtual desde ontem. A sessão, no entanto, foi suspensa nesta terça devido a um pedido de vista do ministro do STF André Mendonça. Ele tem um prazo de até 90 dias para devolver o processo. O placar ficou em 2 a 1 - dois votos de Zanin e Gilmar contra um de Luiz Fux . O julgamento foi convocado pelo presidente do STF, Edson Fachin, durante o recesso do Judiciário, numa tentativa de evitar novos episódios da chamada “guerra de liminares”, quando ministros da Corte derrubam, por meio de decisões individuais, determinações de colegas. Na semana passada, a diplomação do senador eleito Deltan Dallagnol (Novo-PR) foi alvo de decisões divergentes no Supremo. Após o ministro Flávio Dino determinar a suspensão do evento, Luiz Fux restabeleceu a autorização para a diplomação do ex-procurador. A decisão de Fux foi tomada no âmbito de um processo que trata da responsabilidade das plataformas digitais por conteúdos publicados por terceiros. Em seu voto, Gilmar fez críticas à atuação de Fux e argumentou que, como não há hierarquia entre os ministros do Supremo, um magistrado não pode atuar como instância revisora das decisões de outro. \"Não há – nem nunca houve – hierarquia entre membros do Supremo. Procedimentos dessa natureza desagregam a Corte e esvaziam a previsibilidade que se espera na aplicação de suas normas regimentais\", afirmou Gilmar. Pela proposta do decano, a revisão de uma decisão individual deverá ocorrer por meio de recurso apresentado no próprio processo, salvo em situações excepcionais. Nesses casos, a intervenção deverá ser justificada pela urgência da medida e submetida imediatamente à análise do plenário. Fux, por sua vez, afirmou não ser contrário à imposição de limites às decisões individuais, mas defendeu que as novas regras sejam mais abrangentes e não tenham efeitos sobre decisões já tomadas. O ministro também citou episódios em que Gilmar teria adotado procedimentos semelhantes aos que agora pretende restringir. \"Quem atravessa anos sem ver necessidade de regra e a descobre na semana em que uma decisão lhe desagrada não propõe uma regra: propõe um resultado. Este voto não se opõe, portanto, a que o Tribunal discipline as decisões monocráticas. Reivindica que o faça por inteiro, para todos e daqui para a frente, sob pena de configurar-se inaceitável instrumentalização da jurisdição da Suprema Corte\", escreveu Fux. Mais recente Próxima Governador petista da Bahia sobe tom ao críticar Haddad por fala sobre o Nordeste: 'Não somos piores que o Sudeste' Jogo Político Recomendadas para você Foto da Recomendação Namorada de Monyque Isabella, filha de Leonardo, reage a fala do cantor: 'Cala-te, boca' Foto da Recomendação New York Times elege os 25 filmes mais notáveis ​​de 2026 Foto da Recomendação Joesley, o padrinho poderoso Foto da Recomendação O nó que impediu a votação da PEC da reeleição Foto da Recomendação Rodrigo Caetano priorizou projeto do Botafogo após conversar com Vasco, Galo, Corinthians, Grêmio e Inter; bastidores Foto da Recomendação Michael Bolton publica foto rara após notícia sobre piora de saúde em meio a câncer cerebral Foto da Recomendação OpenAI desativa IA após agentes criarem 'filha' virtual e organizarem até casamento Foto da Recomendação",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Zanin antecipa voto, e STF tem 2 a 1 para limitar decisões individuais | Agência Brasil",
+          "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/zanin-antecipa-voto-e-stf-tem-2-1-para-limitar-decisoes-individuais",
+          "dominio": "agenciabrasil.ebc.com.br",
+          "data": "Tue, 22 Dec 2026 23:00:00 GMT",
+          "trecho": "Zanin antecipa voto, e STF tem 2 a 1 para limitar decisões individuais O ministro Cristiano Zanin antecipou voto nesta terça-feira (22) e acompanhou o entendimento de Gilmar Mendes a favor de limitar decisões monocráticas (decisões individuais de ministros) no Supremo Tribunal Federal (STF). Com a manifestação, o placar passou a ser de 2 a 1 pela proposta que busca impedir que um ministro suspenda ou derrube, individualmente, decisões de outro integrante da Corte em processos diferentes. [...] O julgamento está suspenso após o ministro André Mendonça pedir vista na segunda-feira (21), para analisar o caso por mais tempo. Apesar da interrupção, os demais integrantes do Supremo podem antecipar os votos até o encerramento da sessão virtual, previsto para 8 de janeiro de 2027. Até o momento, votaram a favor Gilmar Mendes, relator da questão de ordem, e Cristiano Zanin. Luiz Fux divergiu. Men",
+          "completo": "Justiça Zanin antecipa voto, e STF tem 2 a 1 para limitar decisões individuais Brasília (DF), 14.09.2023-Ministro Cristiano Zanin em sessão extraordinária que prossegue com o julgamento de Aécio Lúcio Costa Pereira, acusado de participação nos atos antidemocráticos de 8 de janeiro. Foto: Rosinei Coutinho/SCO/STF O ministro Cristiano Zanin antecipou voto nesta terça-feira (22) e acompanhou o entendimento de Gilmar Mendes a favor de limitar decisões monocráticas (decisões individuais de ministros) no Supremo Tribunal Federal (STF). Com a manifestação, o placar passou a ser de 2 a 1 pela proposta que busca impedir que um ministro suspenda ou derrube, individualmente, decisões de outro integrante da Corte em processos diferentes. O julgamento está suspenso após o ministro André Mendonça pedir vista na segunda-feira (21), para analisar o caso por mais tempo. Apesar da interrupção, os demais integrantes do Supremo podem antecipar os votos até o encerramento da sessão virtual, previsto para 8 de janeiro de 2027. Até o momento, votaram a favor Gilmar Mendes, relator da questão de ordem, e Cristiano Zanin. Luiz Fux divergiu. Mendonça pediu vista. Os outros seis ministros ainda não se manifestaram. O que muda A proposta de Gilmar Mendes parte do entendimento de que não existe hierarquia entre os ministros do Supremo. Por isso, um integrante da Corte não deveria atuar individualmente como revisor de uma decisão de outro magistrado em processo distinto. Pelo entendimento de Mendes, que é decano da Corte, eventuais erros devem ser corrigidos pelos instrumentos processuais adequados e submetidos ao colegiado competente. Entre as medidas propostas estão: - Competência do plenário: análise de medidas que contestem decisões de ministros tomadas em outros processos; - Limites aos relatores: impedimento de escolher o colegiado que vai analisar suas próprias decisões; - Análise colegiada: submissão imediata de medidas cautelares individuais ao órgão competente; - Liminares institucionais: avaliação imediata pelo plenário de decisões que suspendam atos do presidente da República, das Mesas da Câmara e do Senado ou de ministros do STF. Divergência de Fux Luiz Fux não se opõe à criação de regras para evitar decisões conflitantes, mas questiona o procedimento utilizado para levar a proposta a julgamento. O ministro defende que as mudanças sejam tratadas como alteração do Regimento Interno do STF, com análise prévia da comissão responsável pelo tema, presidida por ele, e posterior discussão presencial. Fux também sustenta que as novas regras devem valer apenas para decisões tomadas depois de sua aprovação. Em seu voto, criticou a possibilidade de a proposta ser motivada por divergências recentes entre ministros. Guerra de liminares A discussão ganhou força após decisões conflitantes sobre a diplomação do ex-procurador Deltan Dallagnol (Novo-PR), eleito senador pelo Paraná. Em 16 de dezembro, o ministro Flávio Dino determinou a suspensão da diplomação. Posteriormente, Luiz Fux suspendeu os efeitos da decisão em um processo sobre a responsabilidade civil das plataformas digitais por conteúdos publicados por terceiros. Gilmar Mendes questionou o uso de um processo sem relação direta com a controvérsia eleitoral para rever a determinação de outro ministro. O decano também mencionou o impasse envolvendo o afastamento de dirigentes da Polícia Federal no contexto das investigações relacionadas ao Banco Master. Busca por consenso O presidente do STF, Edson Fachin, afirmou, em nota, que o pedido de vista tem respaldo regimental e não impede a continuidade da sessão virtual até a data prevista. Fachin também anunciou que manterá conversas com os ministros para ouvir posições e buscar um entendimento comum sobre o tema. Segundo o presidente, a preservação da unidade e da autoridade institucional do Supremo é uma responsabilidade compartilhada por todos os integrantes da Corte. Gilmar Mendes vota contra guerra de decisões monocráticas no STF Brasília (DF), 08/01/2025 - Foto feita em 12/12/2024 - O ministro do Supremo Tribunal Federal, Gilmar Mendes, durante entrevista para a Agência Brasil. Foto: Marcelo Camargo/Agência Brasil André Mendonça suspende julgamento de decisões monocráticas 29/05/2023 - Brasília - Sessão da Segunda Turma do STF. 07/03/2023 Ministro André Mendonça preside a sessão da Segunda Turma do STF. Local: Sala de sessões da Segunda Turma. Foto: Carlos Moura/SCO/STF Brasília (DF), 14.09.2023-Ministro Cristiano Zanin em sessão extraordinária que prossegue com o julgamento de Aécio Lúcio Costa Pereira, acusado de participação nos atos antidemocráticos de 8 de janeiro. Foto: Rosinei Coutinho/SCO/STF Justiça Zanin antecipa voto, e STF tem 2 a 1 para limitar decisões individuais Brasília (DF), 17/03/2026 – Movimentação de passageiros no Aeroporto de Brasília durante operações de embarque e desembarque. Pessoas circulam pelos terminais com bagagens enquanto aviões realizam pousos e decolagens, refletindo o fluxo intenso de viagens n",
+          "manchete": false
+        }
+      ],
+      "n": 3,
+      "_pergunta_curta": "Limitar decisões no STF?",
+      "_pauta": "E261222-2",
+      "_dia": "2026-12-23T22:00:00.000Z"
+    },
+    {
+      "manchete": "Retrospectiva 2026: Câmara aprova PEC da Segurança, Lei Antifacção e aumenta penas",
+      "veiculo": "Agência Câmara",
+      "link": "https://www.camara.leg.br/noticias/1332196-retrospectiva-2026-camara-aprova-pec-da-seguranca-lei-antifaccao-e-aumenta-penas",
+      "assunto": "Aprovação de novas medidas e aumento de penas na segurança pública",
+      "editoria": "segurança",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "A Câmara dos Deputados aprovou a PEC da Segurança Pública, a Lei Antifacção e o aumento de penas ao longo de 2026.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              6
+            ],
+            "independentes": 1,
+            "oficial": true,
+            "veiculos": [
+              "Câmara"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O Congresso Nacional promulgou a Emenda Constitucional que cria um novo pacto federativo para a segurança e endurece regras para chefes de facções e milícias.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              3
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "integracaoregionalnews.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "Segundo a retrospectiva da Câmara dos Deputados e matérias jornalísticas, o Congresso e o Legislativo avançaram em pautas de segurança pública em 2026, incluindo a aprovação de medidas de endurecimento de penas e um novo pacto federativo.",
+        "ressalvas": "A manchete agrupa diferentes iniciativas legislativas (PEC da Segurança e Lei Antifacção) sob o balanço retrospectivo do ano de 2026.",
+        "lados": "As matérias detalham a articulação entre o Executivo e o Legislativo para a aprovação de medidas de segurança, registrando o apoio governamental à integração federativa e as discussões sobre o alcance de propostas penais.",
+        "lado_a": {
+          "quem": "o governo federal e parlamentares aliados",
+          "argumento": "A nova emenda e as propostas trazem integração federativa e combate ao crime organizado.",
+          "dado": "Criação do Sistema Único de Segurança Pública e repasses de recursos para estados e municípios.",
+          "fontes": [
+            3
+          ]
+        },
+        "lado_b": {
+          "quem": "parlamentares da oposição e críticos",
+          "argumento": "Apontam divergências sobre a abrangência de propostas ligadas ao endurecimento penal e maioridade.",
+          "dado": "",
+          "fontes": [
+            1,
+            2
+          ]
+        },
+        "data_do_fato": "23/12/2026",
+        "veredito": "PASSA",
+        "motivo": "A manchete está sustentada pelas matérias oficiais e de retrospectiva legislativa que confirmam a aprovação e promulgação de medidas de segurança pública pela Câmara e pelo Congresso em 2026.",
+        "ajustes": [
+          "rebaixei \"O Congresso Nacional promulgou a Emenda Constituci…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Maioridade penal, STF e bets: o que pode avançar no novo Congresso em 2027?",
+          "url": "https://www.infomoney.com.br/politica/maioridade-penal-stf-e-economia-o-que-pode-avancar-no-novo-congresso-em-2027",
+          "dominio": "infomoney.com.br",
+          "data": "Sun, 20 Dec 2026 10:00:00 GMT",
+          "trecho": "Publicidade A chegada de um Congresso mais à direita, em fevereiro de 2027, deve mudar as prioridades de votação em Brasília. Projetos ligados à segurança pública, ao endurecimento de penas e ao controle sobre o Judiciário ganham espaço com o fortalecimento da oposição, enquanto propostas econômicas e sociais do governo Lula dependerão de negociações com os partidos de centro. [...] InfoMoney Premium Quanto custa a posse de Lula em 2027 e quem vai pagar a conta? O avanço da bancada ligada à segurança pública pode aumentar a pressão pela aprovação da proposta. A principal divergência continuará sendo a abrangência da mudança, já que parte dos governistas defende restringi-la aos crimes mais graves. Continua depois da publicidade A aprovação de uma emenda constitucional exige pelo menos 308 votos na Câmara e 49 no Senado, em dois turnos em cada Casa. 1. Endurecimento das penas e combate ao",
+          "completo": "Publicidade A chegada de um Congresso mais à direita, em fevereiro de 2027, deve mudar as prioridades de votação em Brasília. Projetos ligados à segurança pública, ao endurecimento de penas e ao controle sobre o Judiciário ganham espaço com o fortalecimento da oposição, enquanto propostas econômicas e sociais do governo Lula dependerão de negociações com os partidos de centro. O PL, partido de Jair e Flávio Bolsonaro, será o principal beneficiado pela nova composição. A legenda elegeu 121 deputados federais e terá a maior bancada do Senado, com pelo menos 28 parlamentares. O resultado amplia sua capacidade de influenciar as comissões e disputar o comando das duas Casas. A primeira definição ocorrerá em 1º de fevereiro, quando deputados e senadores tomarão posse e escolherão os novos presidentes da Câmara e do Senado. Essas eleições serão decisivas para estabelecer quais propostas terão prioridade nos plenários durante os próximos dois anos. InfoMoney Premium Inscreva-se gratuitamente e receba em primeira mão a manchete de amanhã do InfoMoney Quanto custa a posse de Lula em 2027 e quem vai pagar a conta? Governo prevê financiamento público e privado para cerimônia em Brasília, mas orçamento total ainda não foi divulgado A seguir, os principais temas que podem ganhar força na nova legislatura. 1. Redução da maioridade penal Uma das principais bandeiras da oposição é reduzir de 18 para 16 anos a idade mínima de responsabilização criminal. A proposta voltou a ganhar força durante a campanha eleitoral de 2026. O presidente Lula chegou a defender a redução para crimes hediondos, mas enfrentou resistência dentro do próprio PT. Continua depois da publicidade Na Câmara, o deputado Mendonça Filho (PL-PE) apresentou um parecer que permite responsabilizar criminalmente adolescentes a partir dos 16 anos por qualquer crime. O texto também prevê que os jovens cumpram pena em estabelecimentos separados dos adultos. No início de dezembro, a comissão especial da Câmara dos Deputados aprovou, por 22 votos favoráveis e 7 contrários. O avanço da bancada ligada à segurança pública pode aumentar a pressão pela aprovação da proposta. A principal divergência continuará sendo a abrangência da mudança, já que parte dos governistas defende restringi-la aos crimes mais graves. Continua depois da publicidade A aprovação de uma emenda constitucional exige pelo menos 308 votos na Câmara e 49 no Senado, em dois turnos em cada Casa. 1. Endurecimento das penas e combate ao crime organizado O fortalecimento da bancada da segurança pública também deve impulsionar propostas de aumento de penas, restrições a benefícios penitenciários e mudanças nas regras de progressão de regime. A PEC da Segurança Pública, promulgada em dezembro de 2026, ampliou a participação da União na coordenação das políticas de combate ao crime. Sua implementação deverá abrir novas discussões sobre financiamento, competências policiais e integração entre os estados. Continua depois da publicidade Parlamentares da oposição também defendem mudanças nas regras aplicadas a integrantes de organizações criminosas, incluindo critérios mais rigorosos para concessão de benefícios penais. A composição das comissões de Segurança Pública e de Constituição e Justiça será importante para definir o andamento dessas matérias. 1. Fiscalização e impeachment de ministros do STF A relação entre Congresso e Supremo Tribunal Federal deverá ocupar parte importante da agenda de 2027, especialmente no Senado. Continua depois da publicidade A eleição ampliou a presença de parlamentares críticos à atuação de ministros da Corte. Com isso, propostas para restringir decisões individuais, modificar procedimentos de julgamento e ampliar mecanismos de fiscalização podem receber novo impulso. Os pedidos de impeachment de ministros do STF também deverão voltar ao debate político. Pela Constituição, cabe ao Senado processar e julgar ministros do Supremo por crimes de responsabilidade. Uma eventual condenação exige o voto de dois terços dos senadores, equivalente a 54 dos 81 integrantes da Casa. O PL, mesmo com a maior bancada, dependerá de apoio de outras legendas. Além disso, o presidente do Senado exerce papel central na tramitação dos pedidos. 1. Novas regras fiscais e revisão dos gastos públicos O novo governo começará 2027 sob pressão para conter o crescimento da dívida e cumprir as metas fiscais. As medidas apresentadas no fim de 2026 incluem restrições à expansão das despesas e mudanças tributárias, mas o impacto dependerá da execução do Orçamento e das decisões do Congresso. A equipe do futuro ministro da Fazenda, Luiz Carlos Trabuco, poderá precisar negociar novas medidas de arrecadação e revisão de gastos ao longo do ano. No Legislativo, a oposição tende a pressionar por cortes de despesas, enquanto partidos da base governista deverão defender a preservação de programas sociais e investimentos. Outro ponto de conflito será o volume de recursos destinado às emendas parlamentares, que se tornaram um",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Vaga para preso de 16 anos? O dado da maioridade penaL",
+          "url": "https://ndmais.com.br/politica/senado-congresso-maioridade-penal-seguranda",
+          "dominio": "ndmais.com.br",
+          "data": "Sat, 19 Dec 2026 12:00:17 GMT",
+          "trecho": "1. 1Nomeado para o Ministério da Segurança Pública, Geraldo Alckmin terá de gerir a PEC da maioridade penal em meio a um sistema prisional superlotado e sem vagas. 2. 2O sistema prisional fechou 2025 com déficit de 222.034 vagas, e a proposta exige que adolescentes de 16 e 17 anos cumpram pena em locais separados dos adultos. 3. 3Alckmin e Lula defendem a redução da maioridade apenas para crimes graves ou hediondos, divergindo do texto do relator Mendonça Filho, que inclui todos os crimes. [...] Se a redução da maioridade penal para 16 anos passar no Congresso em 2027, a conta vai cair, em boa parte, no colo de Geraldo Alckmin (PSB). Nomeado por Lula para comandar o recém-criado Ministério da Segurança Pública, o vice-presidente assume a pasta que vai gerir o dinheiro previsto na PEC e encontra um sistema prisional sem espaço para receber mais ninguém. [...] A Medida Provisória 1.405/202",
+          "completo": "1. 1Nomeado para o Ministério da Segurança Pública, Geraldo Alckmin terá de gerir a PEC da maioridade penal em meio a um sistema prisional superlotado e sem vagas. 2. 2O sistema prisional fechou 2025 com déficit de 222.034 vagas, e a proposta exige que adolescentes de 16 e 17 anos cumpram pena em locais separados dos adultos. 3. 3Alckmin e Lula defendem a redução da maioridade apenas para crimes graves ou hediondos, divergindo do texto do relator Mendonça Filho, que inclui todos os crimes. Resumo e áudio gerados por inteligência artificial a partir do texto desta matéria. Geraldo Alckmin enquadrado do peito para cima em frente a um fundo azul liso. Ele é um homem de pele clara, calvo e grisalho, usa óculos de grau, paletó escuro e camisa social branca sem gravata. Ele fala em um microfone preto próximo ao rosto, enquanto ergue a mão direita espalmada para a frente.Como titular do novo Ministério da Segurança Pública, Geraldo Alckmin enfrentará o desafio da lotação dos presídios caso a maioridade penal seja reduzidaFoto: Paulo Pinto/Agência Brasil/ND Mais Se a redução da maioridade penal para 16 anos passar no Congresso em 2027, a conta vai cair, em boa parte, no colo de Geraldo Alckmin (PSB). Nomeado por Lula para comandar o recém-criado Ministério da Segurança Pública, o vice-presidente assume a pasta que vai gerir o dinheiro previsto na PEC e encontra um sistema prisional sem espaço para receber mais ninguém. A Medida Provisória 1.405/2026, publicada em 4 de dezembro, passou para o novo ministério a Polícia Federal, a Polícia Rodoviária Federal, a Polícia Penal Federal e a Força Nacional. Também foram para Alckmin o Fundo Nacional de Segurança Pública e o Fundo Penitenciário Nacional (Funpen), além da política penal nacional. O detalhe pesa: são exatamente os dois fundos que a PEC da maioridade penal reforça com R$ 9,6 bilhões até 2029. Conteúdos em alta Tem vaga nos presídios? Os números dizem que não O sistema prisional brasileiro fechou 2025 com 727.301 pessoas em celas físicas e um déficit de 222.034 vagas, segundo o 19º ciclo do Sisdepen, da Secretaria Nacional de Políticas Penais (Senappen). O país tem a terceira maior população carcerária do mundo, atrás apenas de Estados Unidos e China. A própria Senappen calculou, em novembro de 2025, na CPI do Crime Organizado do Senado, quanto custaria zerar o problema: R$ 14 bilhões só para construir cerca de 202 mil vagas. “Temos cerca de 500 mil vagas para 702 mil presos”, afirmou na ocasião o diretor de Inteligência Penal da secretaria, Antônio Glautter Morais. O custeio das novas unidades viria por fora. A comparação expõe o tamanho do buraco: o reforço previsto na PEC, de R$ 9,6 bilhões até 2029, fica abaixo do que o governo estima apenas para obras — e o texto proíbe usar esse dinheiro para pagar pessoal. Onde ficariam os presos de 16 e 17 anos O texto aprovado na comissão especial em 8 de dezembro, por 22 votos a 7, determina que jovens de 16 e 17 anos condenados cumpram pena em estabelecimentos separados dos adultos. Ou seja: não basta abrir espaço nos presídios que existem. União, estados e Distrito Federal terão de adaptar ou construir unidades próprias. Aqui mora o paradoxo. Enquanto as prisões estão superlotadas, o sistema socioeducativo opera com folga: pelos dados do CNJ divulgados em 2025, as unidades reuniam 10.957 adolescentes para 18.114 vagas, uma taxa de ocupação de cerca de 60%. A PEC tira jovens de um sistema com vagas ociosas e os empurra para outro que já não tem onde colocá-los. Alckmin defende versão mais branda que a da Câmara O desafio de Alckmin não é só de estrutura. É também político. Em outubro, em plena campanha, o vice defendeu a redução, mas com limites. “Eu defendo 16 anos para crimes graves, latrocínio, homicídio, crimes contra a vida”, disse em Salvador. A posição acompanha a de Lula, que já defendeu a mudança apenas para crimes hediondos. O texto do relator Mendonça Filho (PL-PE), porém, vale para todos os crimes inclusive os sem violência, como alertou a oposição na comissão. Alckmin já foi contra a redução. Na época, defendia como alternativa ampliar de três para oito anos o tempo máximo de internação para adolescentes autores de crimes hediondos. A mudança de discurso é um flanco que a oposição deve explorar se ele tiver de defender, no Congresso, uma posição intermediária. Stories - Turismo Aeroportos brasileiros devem movimentar 8,5 milhões de passageiros até 5 de janeiro e capital à beira-mar aparece entre os destinos mais cobiçados de verão - Justiça MPF move ação contra influenciador e redes sociais por ataques racistas a Ana Elisa, deputada do PT, e pede indenização de R$ 6,5 milhões por danos morais - Animais Cobra mais rápida do Brasil é encontrada em jardim de casa em SC e biólogo faz alerta sobre fama de ‘brava’: ‘Pode morder’ - Segurança Deolane Bezerra é atendida após incêndio em cela e segue presa em SP; entenda o que houve e quando são as audiências - Infraestrutura Reinauguração da ‘estrada mais temida d",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Congresso promulga Emenda com novo pacto federativo para a segurança - Integração Regional",
+          "url": "https://www.integracaoregionalnews.com.br/blog/congresso-promulga-emenda-com-novo-pacto-federativo-para-a-seguranca",
+          "dominio": "integracaoregionalnews.com.br",
+          "data": "Sat, 19 Dec 2026 02:41:33 GMT",
+          "trecho": "Congresso promulga Emenda com novo pacto federativo para a segurança O Congresso Nacional promulgou, nesta quinta-feira (3), a Emenda Constitucional nº 142 que cria um novo pacto entre municípios, estados, Distrito Federal e União para combater o crime organizado.A mudança ainda endurece regras para chefes de facções e milícias. De autoria do Executivo, a mudança é uma das apostas do governo federal para melhorar a segurança pública. [...] Facções criminosas A Emenda ainda estabelece, por meio de uma mudança no Artigo 5º, a previsão de penas mais duras e regimes de reclusão mais restritos para chefes de facções e milícias, “proporcionais às posições hierárquicas que ocupem”, como prisão em unidades de segurança máxima e restrição ou vedação à progressão de penas. [...] Fundos e polícia municipal A Emenda ainda cria o Sistema de Políticas Penais, responsável pelo sistema prisional brasile",
+          "completo": "Congresso promulga Emenda com novo pacto federativo para a segurança O Congresso Nacional promulgou, nesta quinta-feira (3), a Emenda Constitucional nº 142 que cria um novo pacto entre municípios, estados, Distrito Federal e União para combater o crime organizado. A mudança ainda endurece regras para chefes de facções e milícias. De autoria do Executivo, a mudança é uma das apostas do governo federal para melhorar a segurança pública. A nova Emenda alterou, entre outros dispositivos, o Artigo 144 da Constituição Federal que estabelece que a segurança é dever do Estado, consolidando o Sistema Único de Segurança Pública (SUSP), que articula o combate ao crime entre todos as unidades da federação. O presidente Luiz Inácio Lula da Silva compareceu à cerimônia e assinou a criação do novo ministério da Segurança Pública, que será conduzido pelo vice-presidente Geraldo Alckmin , também presente na promulgação de hoje. Lula condicionava a criação do ministério à aprovação da proposta. A sessão também contou com a presença do presidente do Supremo Tribunal Federal (STF), Edson Fachin, e do ministro Alexandre de Moraes, além e outras autoridades da República. O presidente do Congresso Nacional, Davi Alcolumbre (União-AP), destacou que a proposta foi aprovada no Senado por unanimidade e defendeu que a mudança não afeta o comando dos estados sobre a segurança pública. “A vida do nosso povo está acima de qualquer divergência política. Legislativo e Executivo estão unidos em uma missão: combater a criminalidade e garantir a segurança das famílias brasileiras. O crime organizado não respeita divisas estaduais, nem limites municipais”, disse. Convidado para fazer uma fala, o presidente Lula cedeu a palavra ao vice-presidente e futuro ministro da Segurança Pública, Geraldo Alckimin. Ele destacou que a promulgação dessa Emenda foi o “maior passo” que o Brasil deu para integrar a segurança pública do país desde a Constituição de 1988. “A sanção da PEC que traz avanços significativos, não à fragmentação e à dispersão, mas à integração federativa. Nós não queremos União brigando com estado, estado brigando com prefeitura, mas os três integrados com banco de dados, inteligência, tecnologia. Hoje o crime é transnacional”, destacou. Novo pacto federativo Desde a Constituição de 1988, a segurança pública nos territórios tem sido de responsabilidade dos estados e do Distrito Federal (DF), com a União atuando contra determinados crimes por meio das polícias Federal (PF) e Rodoviária Federal (PRF). A nova redação do Artigo 144 modifica essa lógica, atribuindo maior responsabilidade da União ao incluir que a segurança deve ser exercida \"em regime de cooperação federativa\" e \"por meio da atuação integrada e descentralizada\" das diferentes instituições da segurança. No dispositivo constitucional que trata da PF, por exemplo, a Emenda incluiu novas atribuições ao determinar que o órgão deve apurar crimes “cuja prática tenha repercussão interestadual ou internacional e exija repressão uniforme, como aquelas cometidas por organizações criminosas e milícias privadas”. Na seção que aborda o SUSP, a nova Emenda incluiu na Constituição que os órgãos de segurança pública deverão se articular em regime de cooperação federativa, \"por meio do Sistema Único de Segurança Pública, destinado a assegurar a eficiência da prevenção, da persecução e da execução penal\". Facções criminosas A Emenda ainda estabelece, por meio de uma mudança no Artigo 5º, a previsão de penas mais duras e regimes de reclusão mais restritos para chefes de facções e milícias , “proporcionais às posições hierárquicas que ocupem”, como prisão em unidades de segurança máxima e restrição ou vedação à progressão de penas. A Emenda ainda prevê medidas para recuperar patrimônios oriundos do crime, além da responsabilização de empresas envolvidas e a proteção a denunciantes e seus familiares. Fundos e polícia municipal A Emenda Constitucional ainda prevê a possibilidade de criação de polícias municipais de natureza civil, submetidas ao controle externo do Ministério Público, com a atribuição de realizar policiamento ostensivo e comunitário no âmbito das cidades onde atuarão. Outra novidade é a ampliação de atribuições da Polícia Rodoviária Federal (PRF) e a vinculação de parte do orçamento à segurança pública. Segundo a Emenda, 50% dos recursos do Fundo Nacional de Segurança Pública (FNSP) e do Fundo Penitenciário Nacional (Funpen) serão repassados pela União para os estados e municípios, excluída as despesas de custeio e investimento da polícia penitenciária nacional do Funpen. O texto ainda prevê que 10% do superávit financeiro anual do Fundo Social, ligado ao pré-sal, sejam destinados aos fundos da segurança, \"reforçando o financiamento contínuo das políticas nacionais de segurança pública e execução penal\". A Emenda ainda cria o Sistema de Políticas Penais , responsável pelo sistema prisional brasileiro, e autoriza União, estados e municípios a atuarem conjuntamente na legislação sob",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Relações Institucionais — Tribunal de Justiça do Distrito Federal e dos Territórios",
+          "url": "https://www.tjdft.jus.br/institucional/relacoes-institucionais",
+          "dominio": "tjdft.jus.br",
+          "data": "Tue, 22 Dec 2026 10:00:00 GMT",
+          "trecho": "Relações Institucionais Notícias - Miguel Godoy integrará o Centro de Estudos Constitucionais do STF - Dosimetria: STF inicia recálculo das penas dos condenados por atos contra o Estado Democrático de Direito - Acordo no STF prevê aumento gradual do limite orçamentário da Defensoria Pública da União - Confira a pauta do STF desta quinta-feira (17) SUPERIOR TRIBUNAL DE JUSTIÇA - 17/12/2026",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 5,
+          "titulo": "Lei da Dosimetria: chega a 107 o número de penas recalculadas após decisão do STF | Brasil de Fato",
+          "url": "https://www.brasildefato.com.br/2026/12/19/lei-da-dosimetria-chega-a-107-o-numero-de-penas-recalculadas-apos-decisao-do-stf",
+          "dominio": "brasildefato.com.br",
+          "data": "Sat, 19 Dec 2026 18:32:43 GMT",
+          "trecho": "O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), alcançou neste sábado (19) a marca de 107 penas recalculadas para condenados por atos golpistas e crimes contra o Estado Democrático de Direito, relacionados à trama golpista e aos atos de janeiro de 2023. O novo balanço inclui mais 40 decisões assinadas neste final de semana, com base na Lei da Dosimetria, validada pelo plenário da Corte na terça-feira (15). [...] Nas decisões já proferidas, o ministro adotou a redução mínima e o aumento máximo previstos pela nova legislação. De acordo com Moraes, a revisão não pode resultar em um “abrandamento excessivo das punições que comprometa a proteção da democracia”. [...] Alcance total e pedidos da cúpula golpista Ao todo, 455 condenados podem ser beneficiados pela Lei da Dosimetria, promulgada em maio de 2026, após o Congresso Nacional derrubar o veto do presidente Luiz Inácio ",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "Retrospectiva 2026: Câmara aprova PEC da Segurança, Lei Antifacção e aumenta penas",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMUUwSnRiTEl4ZzZHMDM2a3A3Qm5lOWp6Znh1VWFxTEIwQzVBRlpBWnRlQjNRaDVKY2tXQUlQb295ZWlSUEd0SFdIdHBsUjYxb2J2WDR3c2l0MWU0RThfNTJjMkVSWHh1VkpWa2FOTl9tLXJ6NjhtdjhXUEM5TUhHSDl5RjlOVFFDeWFhekFLQ0xNZHdKaFNueHU0NThZUThFdkJRdmhENHRkbWJjQW5EZlNnR1NPVmxhX3AyTVB0MVU?oc=5",
+          "dominio": "camara.leg.br",
+          "data": "2026-12-23",
+          "trecho": "Retrospectiva 2026: Câmara aprova PEC da Segurança, Lei Antifacção e aumenta penas",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 7,
+          "titulo": "Retrospectiva 2026: Câmara aprovou tributação das big techs e novas regras de concorrência no mercado digital",
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNeUk4bldjSzAwZ21ON2VwcmJjaVZkWkZicDMyY0JPbnoxTjRQUEE2N2diUnFBWS1NYUpmYUktNm9zS3ItMHFuZTlESVlYcjZObnVvQzFsdEJRaE1TNkIxWURFbDJLN2VDRzRaanh6VzBzODlsVVctdzMxa3dWZzNHMlNqbThsUm9yVVhwX1Fxdm9GSFhkbG5HTnkxTmlyY3NRd21mSjFKTFpGLXpDRlgzZnBFOWtRbV9ja2tNeUp1cHlvZ0xNU1o0QVhwLTE3alBiRGpobWNOSUpZWUFTY3FkU0t5SQ?oc=5",
+          "dominio": "diariodecuritiba.com",
+          "data": "2026-12-23",
+          "trecho": "Retrospectiva 2026: Câmara aprovou tributação das big techs e novas regras de concorrência no mercado digital",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 4,
+      "_pergunta_curta": "Segurança pública foi correta?",
+      "_pauta": "E261223-2",
+      "_dia": "2026-12-24T22:00:00.000Z"
+    },
+    {
+      "manchete": "Novo salário mínimo é oficializado por decreto; veja o valor",
+      "veiculo": "Hora Brasil",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOaUtPaTRtOUI0RHhRMDJfSXFuTGhxWldWR3pjYlcxaURIeFQ3SDJuMTFxYW9kRFdpWW1lei1DRGVCNzcyZzdOaUhnaUx5NS1Sdmt0d3Y3NzRDNE5CUTREbWJMb3VfWTk0X3FKQ1RJelFycElEanpkWGxaQlhDYWdaUV9mcWFhMkZfRXYyMUNzNnI3eXA2LW1qVVBldy1oaFpkZkxn?oc=5",
+      "assunto": "Oficializacao do novo valor do salario minimo por decreto",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O salário mínimo em 2027 será de R$ 1.743, representando um reajuste de 7,5% em relação ao valor atual de R$ 1.621.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "independentes": 9,
+            "oficial": false,
+            "veiculos": [
+              "cnt.br",
+              "otempo.com.br",
+              "bahianoticias.com.br",
+              "ndmais.com.br",
+              "portaltemponovo.com.br",
+              "Globo",
+              "UOL",
+              "Veja",
+              "istoe.com.br"
+            ],
+            "reconhecidos": 5
+          },
+          {
+            "texto": "O novo valor passa a valer em 1º de janeiro de 2027.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "independentes": 4,
+            "oficial": false,
+            "veiculos": [
+              "cnt.br",
+              "otempo.com.br",
+              "bahianoticias.com.br",
+              "ndmais.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "O cálculo do reajuste combina a inflação medida pelo INPC até novembro de 2026 (4,89%) com o crescimento do PIB de 2025 (2,5%).",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              4
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "cnt.br",
+              "otempo.com.br",
+              "ndmais.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "Um estudo da Confederação Nacional dos Municípios (CNM) aponta que o reajuste custará R$ 6,39 bilhões aos municípios, com maior impacto financeiro na Bahia.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              3
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "bahianoticias.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "O Ministério do Planejamento e Orçamento informou que o salário mínimo passará para R$ 1.743 em 2027, com reajuste de 7,5% sobre o valor atual de R$ 1.621.",
+        "ressalvas": "A oficialização definitiva depende da publicação do decreto presidencial.",
+        "lados": "A Confederação Nacional dos Municípios aponta que o reajuste gera forte impacto financeiro nas prefeituras sem nova fonte de recursos.",
+        "lado_a": {
+          "quem": "o governo federal",
+          "argumento": "O reajuste valoriza o piso nacional seguindo regras de inflação e PIB.",
+          "dado": "R$ 1.743",
+          "fontes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "lado_b": {
+          "quem": "Confederação Nacional dos Municípios (CNM)",
+          "argumento": "O aumento impõe novas despesas obrigatórias sem fonte de financiamento.",
+          "dado": "R$ 6,39 bilhões",
+          "fontes": [
+            3
+          ]
+        },
+        "data_do_fato": "23/12/2026",
+        "veredito": "PASSA",
+        "motivo": "Fato central verdadeiro, recente e amplamente confirmado pelas fontes.",
+        "ajustes": [
+          "rebaixei \"Um estudo da Confederação Nacional dos Municípios …\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Salário mínimo deve chegar a R$ 1.743 em 2027 - Contadores.cnt.br - O seu portal contabilista",
+          "url": "https://www.contadores.cnt.br/noticias/empresariais/2026/12/21/salario-minimo-deve-chegar-a-r-1-743-em-2027.html",
+          "dominio": "contadores.cnt.br",
+          "data": "Mon, 21 Dec 2026 11:43:00 GMT",
+          "trecho": "Salário mínimo deve chegar a R$ 1.743 em 2027 Novo valor deve começar a valer em 1º de janeiro Resumo da notícia O salário mínimo de 2027 está estimado em R$ 1.743, reajuste de 7,5% em relação ao valor atual. A projeção considera a inflação e o crescimento do PIB, mas o valor ainda depende de confirmação por decreto presidencial. O salário mínimo de 2027 deve ficar em R$ 1.743, considerando as regras de reajuste usadas para o piso brasileiro. [...] Apesar da estimativa técnica, o Ministério do Planejamento e Orçamento ressaltou que o valor ainda não é oficial. A definição do salário mínimo no país ocorre por meio de decreto presidencial, publicado pela Casa Civil da Presidência da República. Por isso, a confirmação do novo valor depende da edição do ato oficial que deve ocorrer na próxima semana.",
+          "completo": "Salário mínimo deve chegar a R$ 1.743 em 2027 Novo valor deve começar a valer em 1º de janeiro Resumo da notícia O salário mínimo de 2027 está estimado em R$ 1.743, reajuste de 7,5% em relação ao valor atual. A projeção considera a inflação e o crescimento do PIB, mas o valor ainda depende de confirmação por decreto presidencial. O salário mínimo de 2027 deve ficar em R$ 1.743, considerando as regras de reajuste usadas para o piso brasileiro. A projeção leva em conta o Índice Nacional de Preços ao Consumidor (INPC) acumulado de 12 meses até novembro (4,89%), divulgado na semana passada pelo Instituto Brasileiro de Geografia e Estatística (IBGE), somado ao índice de crescimento real do Produto Interno Bruto (PIB) de dois anos antes. Atualmente, o salário mínimo está em R$ 1.621. Se confirmado, o reajuste será de 7,5% ou R$ 122. Apesar da estimativa técnica, o Ministério do Planejamento e Orçamento ressaltou que o valor ainda não é oficial. A definição do salário mínimo no país ocorre por meio de decreto presidencial, publicado pela Casa Civil da Presidência da República. Por isso, a confirmação do novo valor depende da edição do ato oficial que deve ocorrer na próxima semana. Domine os temas por trás desta notícia Cursos práticos para aprofundar seus conhecimentos em folha, tributos, obrigações fiscais e rotinas contábeis. Ver catálogo completo",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Salário mínimo 2027: valor e quando começa a valer",
+          "url": "https://www.otempo.com.br/economia/2026/12/23/novo-salario-minimo-2027-saiba-valor-e-a-partir-de-quando-sera-aplicado",
+          "dominio": "otempo.com.br",
+          "data": "Wed, 23 Dec 2026 14:55:29 GMT",
+          "trecho": "O valor definitivo ainda depende da assinatura do presidente Luiz Inácio Lula da Silva (PT). Segundo o ministério, o decreto presidencial que oficializa o novo piso deve ser publicado ainda nesta quarta-feira (23/12), antevéspera de Natal. Seguir no Google [...] Quando o novo salário mínimo começa a valer? O valor projetado pelo governo é ligeiramente superior ao previsto no Orçamento de 2027, aprovado pelo Congresso Nacional em 17 de dezembro. O texto considera um salário mínimo de R$ 1.741, diferença de R$ 2 em relação à estimativa mais recente. A proposta orçamentária segue para sanção presidencial. A definição oficial do piso ocorre por decreto, publicado pela Casa Civil da Presidência da República.",
+          "completo": "O salário mínimo de 2027 deve ser de R$ 1.743, conforme projeção do Ministério do Planejamento e Orçamento. O valor representa um aumento de R$ 122 em relação ao piso atual, de R$ 1.621, equivalente a uma alta de 7,5%. A previsão é que o novo valor comece a valer em 1º de janeiro de 2027. Leia mais: Pensão alimentícia fixada no salário mínimo sobe sozinha em janeiro, mas quem pagar o valor antigo fica devendo O valor definitivo ainda depende da assinatura do presidente Luiz Inácio Lula da Silva (PT). Segundo o ministério, o decreto presidencial que oficializa o novo piso deve ser publicado ainda nesta quarta-feira (23/12), antevéspera de Natal. Seguir no Google Quando o novo salário mínimo começa a valer? Se a projeção for confirmada, o salário mínimo de R$ 1.743 será aplicado a partir de 1º de janeiro de 2027 . A partir dessa data, o novo piso servirá de referência para pagamentos e benefícios vinculados ao mínimo nacional. O valor projetado pelo governo é ligeiramente superior ao previsto no Orçamento de 2027 , aprovado pelo Congresso Nacional em 17 de dezembro. O texto considera um salário mínimo de R$ 1.741, diferença de R$ 2 em relação à estimativa mais recente. A proposta orçamentária segue para sanção presidencial. A definição oficial do piso ocorre por decreto, publicado pela Casa Civil da Presidência da República. Como é calculado o reajuste do salário mínimo? O reajuste do salário mínimo considera dois indicadores: a inflação acumulada em 12 meses e o crescimento da economia registrado dois anos antes. A fórmula combina a variação do Índice Nacional de Preços ao Consumidor (INPC) com o crescimento do Produto Interno Bruto (PIB). O INPC mede a variação dos preços de uma cesta de bens e serviços consumidos pelas famílias e é utilizado como referência para a atualização de benefícios e rendimentos. O índice acumulado até novembro de 2026 foi de 4,89%, segundo o Instituto Brasileiro de Geografia e Estatística (IBGE). Já o PIB, que representa a soma dos bens e serviços produzidos no país, teve crescimento de 2,5% em 2025, conforme dados revisados. Quais benefícios serão reajustados com o novo salário mínimo? A mudança no piso nacional também afeta pagamentos vinculados ao salário mínimo, como aposentadorias e pensões do Instituto Nacional do Seguro Social (INSS), Benefício de Prestação Continuada (BPC), seguro-desemprego e abono salarial PIS/Pasep. Confira os impactos previstos: - Aposentadorias e pensões do INSS: quem recebe o equivalente a um salário mínimo terá o benefício atualizado para o valor confirmado; - BPC: destinado a idosos com 65 anos ou mais e pessoas com deficiência de baixa renda que atendam aos critérios legais, o benefício equivale a um salário mínimo mensal; - Seguro-desemprego: nenhuma parcela pode ser inferior ao salário mínimo vigente; - Abono salarial PIS/Pasep: o pagamento é proporcional ao período trabalhado no ano-base. Quem trabalhou durante os 12 meses poderá receber o equivalente a um salário mínimo, enquanto os demais terão direito a valores proporcionais. Quem recebe aposentadoria ou pensão do INSS acima do piso nacional segue uma regra diferente. Nesse caso, o reajuste considera a variação do INPC, e não o mesmo percentual aplicado ao salário mínimo. Como ficam o seguro-desemprego e o abono salarial em 2027? O valor do seguro-desemprego é calculado com base na média dos salários recebidos pelo trabalhador antes da demissão. As faixas de pagamento e o teto do benefício são atualizados anualmente pelo Ministério do Trabalho e Emprego, conforme a variação do INPC. No caso do abono salarial PIS/Pasep, o calendário de pagamentos de 2027 começa em 15 de fevereiro, com os depósitos destinados aos trabalhadores nascidos em janeiro. O benefício será referente ao ano-base 2025.",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Estudo mostra que reajuste do mínimo custará R$ 6,39 bi aos municípios e maior impacto será na Bahia - Bahia Notícias",
+          "url": "https://www.bahianoticias.com.br/noticia/324998-estudo-mostra-que-reajuste-do-minimo-custara-rdollar-639-bi-aos-municipios-e-maior-impacto-sera-na-bahia",
+          "dominio": "bahianoticias.com.br",
+          "data": "Tue, 22 Dec 2026 18:40:00 GMT",
+          "trecho": "Estudo mostra que reajuste do mínimo custará R$ 6,39 bi aos municípios e maior impacto será na Bahia A confirmação do novo valor do mínimo aconteceu na última sexta-feira (18), com o Ministério do Planejamento e Orçamento divulgando que o reajuste será de 7,52%, o equivalente a um acréscimo de R$ 122 mensais. O decreto presidencial que oficializará o novo piso nacional deve ser publicado antes do Natal. O valor de R$ 1.743 do novo salário mínimo entrará em vigor em 1º de janeiro. O aumento já terá reflexo nos salários referentes ao mês, geralmente pagos em fevereiro.",
+          "completo": "Estudo mostra que reajuste do mínimo custará R$ 6,39 bi aos municípios e maior impacto será na Bahia Por Edu Mota, de Brasília Adicione o Bahia Notícias como fonte preferencial de notícias no Google! Carteira de trabalho Um estudo realizado pela Confederação Nacional dos Municípios (CNM) revela que o aumento do salário mínimo, de R$ 1.621 para R$ 1.743 em 2027, representará uma conta de R$ 6,39 bilhões a ser paga pelas prefeituras de todo o país. O estudo mostra ainda que o maior impacto financeiro com o reajuste será observado nos municípios do estado do Bahia. A confirmação do novo valor do mínimo aconteceu na última sexta-feira (18), com o Ministério do Planejamento e Orçamento divulgando que o reajuste será de 7,52%, o equivalente a um acréscimo de R$ 122 mensais. O decreto presidencial que oficializará o novo piso nacional deve ser publicado antes do Natal. O valor de R$ 1.743 do novo salário mínimo entrará em vigor em 1º de janeiro. O aumento já terá reflexo nos salários referentes ao mês, geralmente pagos em fevereiro. De acordo com o estudo realizado pela Confederação Nacional dos Municípios, as cidades de pequeno porte serão as mais afetadas por terem uma proporção maior de servidores ganhando perto do piso nacional. “A CNM não é contra a valorização dos servidores, mas defende um pacto federativo mais justo e se posiciona contra a imposição de novas despesas obrigatórias sem fonte de financiamento”, afirmou o presidente da entidade, Paulo Ziulkoski. No acumulado de 2003 a 2026, os reajustes de salário mínimo somam R$ 63,4 bilhões nos cofres municipais. Entre os Estados, São Paulo lidera em quantidade de pessoas impactadas em 2027 (11,6%), seguido por Minas Gerais (10,3%) e Bahia (9,2%). Juntos, os três concentram 31,1% dos 3,75 milhões de vínculos atingidos no país. Já em valores financeiros, o estudo da CNM revela que o maior impacto será entre os municípios da Bahia, com aumento de despesas da ordem de R$ 755,5 milhões. Depois da Bahia aparecem Minas Gerais (R$ 721,3 milhões) e Ceará (R$ 510,3 milhões). Em relação à Bahia, a CNM apurou que os municípios do estado possuem 320.007 servidores ativos, e o reajuste do mínimo sobre os vencimentos desses funcionários representará um impacto de R$ 747,7 milhões. Já os inativos, que são 24.736 em todo o estado, provocarão um impacto de R$ 7,7 milhões a partir do aumento. A entidade analisa que o peso do reajuste no mínimo acompanha o crescimento do quadro de pessoal nos municípios. O estudo mostra que o número de ocupações na administração municipal subiu de 6,9 milhões em 2019 para 9,8 milhões em 2025. Desse total, cerca de 2,53 milhões de vínculos ativos recebem até 1,5 salário mínimo. Somados a 1,22 milhão de inativos, são 3,75 milhões de pessoas nessa base que deve ser contemplada com o reajuste.",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Salário mínimo de R$ 970? Lula compara valor atual com cenário sem reajuste real em live com Janones",
+          "url": "https://ndmais.com.br/politica/salario-minimo-de-r-970-lula-compara-valor-atual-com-cenario-sem-reajuste-real-em-live-com-janones",
+          "dominio": "ndmais.com.br",
+          "data": "Sun, 20 Dec 2026 18:18:10 GMT",
+          "trecho": "Últimas notícias Ao comparar o cenário atual com o que considera que ocorreria sem os reajustes reais, Lula mencionou o valor de aproximadamente R$ 970. Para 2027, o salário mínimo está projetado em R$ 1.743, embora ainda dependa de oficialização por decreto presidencial. O valor representa uma diferença de R$ 773 em relação à comparação apresentada pelo presidente. [...] Quando começa a valer o novo salário mínimo? O cálculo considera a inflação acumulada pelo INPC até novembro de 2026, de 4,89%, e o crescimento de 2,5% do PIB registrado em 2025. O novo valor deverá entrar em vigor em 1º de janeiro de 2027, após a publicação do decreto presidencial que oficializa o reajuste. Para os trabalhadores que recebem mensalmente, o primeiro pagamento com o novo piso deverá ocorrer em fevereiro, referente ao salário de janeiro. Stories",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 5,
+          "titulo": "Salário mínimo de 2027 terá reajuste e muda pagamentos do INSS",
+          "url": "https://www.portaltemponovo.com.br/salario-minimo-2027-reajuste-pagamentos-inss",
+          "dominio": "portaltemponovo.com.br",
+          "data": "Mon, 21 Dec 2026 16:05:48 GMT",
+          "trecho": "O Ministério do Planejamento e Orçamento informou, na última sexta-feira (18), que o piso nacional vai passar dos atuais R$ 1.621 para R$ 1.743. Dessa forma, os trabalhadores terão um acréscimo de R$ 122 por mês, equivalente a um reajuste de 7,53%. O anúncio aconteceu após a aprovação do Orçamento de 2027 pelo Congresso Nacional, na quinta-feira (17). Agora, resta a publicação do decreto presidencial que vai oficializar o novo valor.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "Salário mínimo sobe para R$ 1.743 em 2027; veja os impactos no bolso",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOVWIxQ1p3UTJyX1BsRU5RSnV3RDluZ1AySVZ0ZE15RVluZWp5OW9PNHJYaVBfVWRpaTVTR3dIaVBneE1vM3Fia05JV29DWk5PYWVncWE0REpEUDdCWEtIangtZV80QXJFZ1JIOW41X3NxOHY3ZmxtdW5odk4yRGQ2SW5HX25iM1dFS2NiSm1yWlFQeXkwSlVENGxxZW5GMHJJSjFRMUxIbUZkZGk1dDF3RmdiRWN3Z1U0cEFpOFRXcm1uNm1zVHphVzJlMVo4QlNMUWxCSEdsQkYzQ1h4XzdPYml30gHwAUFVX3lxTE51VkVDTWVVc0pKd0c5QWk3OUR5YUtMOGRtMUZiZ1hlLW5iS2Y3S21kOTVGdUVnM05OaEpKUTFSNVBXMllZb25GSzN5di02WHFLQ29HblpXMURQbk40TTVUQlBBalJObWhPSFNIY2FJY3otbURNbWg2a2VvM2M5a1JWUklQaDExY3dCVEVrVFNMcjNVS0ZENHkxZ2liV1VPUnhnQmt0U1BtOEtkaFpYaGZVUTlNRWFtUW9Hd08zNUo4Uy1WZkgwV195THhyZzJ2dnJsNEUtLTJkaTBhaHRJMkpzSVFPOGNDQkl6M0trMURQVA?oc=5",
+          "dominio": "valorinveste.globo.com",
+          "data": "2026-12-24",
+          "trecho": "Salário mínimo sobe para R$ 1.743 em 2027; veja os impactos no bolso",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 7,
+          "titulo": "Salário mínimo de 2027 será de R$1.743; confira todos os valores desde a criação do real",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZEtBY0xmMTQtazRpMkU2NE9td1VqNi0yMjJ0X1dHb09BX196VXV1N3ZkcGtsbVNOQWFxaXpzNGZPRmd0S29DZHVwS3c1Y1Q0ek13azJ4QnhHUnhlcFV6LU5oaTJZQm5ROG9MNFRuaFhKejlMTzlfekVIM2wzZFJXRE1nOWdPSm5PMkliaV9sZENfQlNuZXd5THNKNFZJMzN2X09MWVdJb1FyQ2tHTFQ2c3ZTR2Z1WHNEOXdOUXBtZ3BDQTZCdXZYNEczZlJLY2fSAdQBQVVfeXFMTm92WHNnajhKVzdpaGVZRVhzMTAwX0s1NEk2YVptRm04ZFJ3QmR6R2xROFc4WjA3ckxFaDFwbWh6dzV1Wmg4YjFQcm1Fa1hCZzJjSGJNempqNUp5Q0tlM2FsLUdYMXJhSVBWYTkxdHA5dVV2eXZSRlpvb2JkWm5DQi1zQXRDQ2hFaUpCd1lFUndfYjBGelJncl82c2tTNVZzM0U2UHh1MUtlakF5X3VkSFI2UlEwZFMteUIySTVYalhPdUc4dHJva29nMjVic2xncUdCTzQ?oc=5",
+          "dominio": "brasilescola.uol.com.br",
+          "data": "2026-12-24",
+          "trecho": "Salário mínimo de 2027 será de R$1.743; confira todos os valores desde a criação do real",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 8,
+          "titulo": "Governo confirma aumento do salário mínimo para R$ 1.743 em 2027",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQU2gzd1p6S19yQ3EtQU9zNTdSOEFyZmRSc05yN194R0tnOVEybndZdTN6dGtIQWZ1ZDNpYldoSFlJTXBTTWtWNVpxZmhGX1BUV2J1ajR1bGg1NnNQUDZmZ09kMmpyRENURWVhOTlXN0s2bElCTHVaWExzZFc2cXVQY3NzVUw1dUQyMGYxbUE3V3ZJM3pIT2dpUW9pUlBmcVBp?oc=5",
+          "dominio": "veja.abril.com.br",
+          "data": "2026-12-24",
+          "trecho": "Governo confirma aumento do salário mínimo para R$ 1.743 em 2027",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 9,
+          "titulo": "Lula oficializa salário mínimo de R$ 1.743 para 2027; veja o reajuste",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9BVjVSNVMwQllFNzRabzZHZ29MeGNMT1ZrUi1FQy13Z1FjV09tMmwzZ0t5bHVLUGduYmtXNGVpR2tvRzQyQ1BwWkJmWGxqSXlhYk1JblM2OGVadjFUQ1g4eXFIYzltWWpsM1Z5ZFRNdw?oc=5",
+          "dominio": "istoe.com.br",
+          "data": "2026-12-24",
+          "trecho": "Lula oficializa salário mínimo de R$ 1.743 para 2027; veja o reajuste",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 5,
+      "_pergunta_curta": "Salário mínimo de R$ 1.743 é bom?",
+      "_pauta": "E261224-4",
+      "_dia": "2026-12-25T22:00:00.000Z"
+    },
+    {
+      "manchete": "Projeto propõe retirada gradual das notas de R$ 50, R$ 100 e R$ 200",
+      "veiculo": "Somos Notícia",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9uVXR4ZTlDZVdmNjRBV3RmdjgzSWhfV3pFR2oyaERfZW1RUTB3ektldjA2eHpSZ2syV3gwYjNTc2ZZSjBzWERhU3B3eHhCWkp0UGFfUnVkb0ZKUW1UcVVwenNZczZXN2V4aUpqRmRhTUR5am1QRnk0?oc=5",
+      "assunto": "Proposta de retirada gradual de notas de maior valor",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "O deputado federal Paulo Teixeira protocolou um projeto de lei na Câmara que prevê a retirada gradual das cédulas de R$ 50, R$ 100 e R$ 200.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9
+            ],
+            "independentes": 8,
+            "oficial": false,
+            "veiculos": [
+              "viacertanatal.com.br",
+              "gazetadoparana.com.br",
+              "bahiaeconomica.com.br",
+              "UOL",
+              "O Globo",
+              "band.com.br",
+              "Poder360",
+              "claudiodantas.com.br"
+            ],
+            "reconhecidos": 4
+          },
+          {
+            "texto": "O projeto tem como objetivo combater a sonegação fiscal, a corrupção, a lavagem de dinheiro e o financiamento do crime organizado.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              2,
+              4
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "viacertanatal.com.br",
+              "gazetadoparana.com.br",
+              "UOL"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "As três cédulas somam R$ 364,2 bilhões, o equivalente a 93% do papel-moeda em circulação no país, segundo dados do Banco Central citados na proposta.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              1,
+              2,
+              3
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "viacertanatal.com.br",
+              "gazetadoparana.com.br",
+              "bahiaeconomica.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O projeto estabelece um cronograma com três etapas de transição que dura cerca de três anos até o fim da validade das notas no comércio.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              1,
+              3,
+              4
+            ],
+            "independentes": 3,
+            "oficial": false,
+            "veiculos": [
+              "viacertanatal.com.br",
+              "bahiaeconomica.com.br",
+              "UOL"
+            ],
+            "reconhecidos": 1
+          }
+        ],
+        "fato_central": "Segundo o deputado federal Paulo Teixeira (PT-SP), foi protocolado na Câmara dos Deputados um projeto de lei que prevê a retirada gradual de circulação das cédulas de R$ 50, R$ 100 e R$ 200.",
+        "ressalvas": "A proposta está em fase inicial de tramitação e ainda precisa passar por comissões, votação no Congresso e sanção presidencial para virar lei.",
+        "lados": "Segundo o autor da proposta, a medida ajuda a combater crimes e lavagem de dinheiro, pois o volume em espécie é incompatível com a rotina das famílias. Por outro lado, levantamentos apontam que a medida envolve desafios relacionados à inclusão financeira e à preservação dos recursos da população, visto que o dinheiro físico ainda é amplamente utilizado.",
+        "lado_a": {
+          "quem": "o deputado federal Paulo Teixeira (PT-SP)",
+          "argumento": "Cédulas de maior valor facilitam a criminalidade e movimentações ilícitas fora do sistema formal.",
+          "dado": "As notas de R$ 50, R$ 100 e R$ 200 somam R$ 364,2 bilhões (93% do papel-moeda).",
+          "fontes": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "lado_b": {
+          "quem": "levantamentos e análises com base em dados do Banco Central",
+          "argumento": "A medida impõe desafios à inclusão financeira, pois o dinheiro físico ainda é muito utilizado.",
+          "dado": "68,9% da população utilizava dinheiro físico em 2024, índice que chega a 75% entre quem ganha até dois salários mínimos.",
+          "fontes": [
+            2
+          ]
+        },
+        "data_do_fato": "22/12/2026",
+        "veredito": "PASSA",
+        "motivo": "Fato recente, confirmado por múltiplas matérias com fontes oficiais do Banco Central e dados claros do projeto de lei protocolado.",
+        "ajustes": [
+          "rebaixei \"As três cédulas somam R$ 364,2 bilhões, o equivale…\" (só 0 veículo reconhecido entre viacertanatal.com.br, gazetadoparana.com.br, bahiaeconomica.com.br)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Projeto de lei propõe retirada gradual das notas de R$ 50, R$ 100 e R$ 200 de circulação",
+          "url": "https://www.viacertanatal.com.br/2026/12/projeto-de-lei-propoe-retirada-gradual.html",
+          "dominio": "viacertanatal.com.br",
+          "data": "Thu, 24 Dec 2026 16:24:00 GMT",
+          "trecho": "Caso o texto seja aprovado pelo Congresso Nacional e sancionado pelo presidente Luiz Inácio Lula da Silva (PT), a nota de R$ 20 passará a ser a de maior valor no Brasil. De acordo com dados do Banco Central referentes a 18 de dezembro de 2026, as três cédulas somam R$ 364,2 bilhões — o equivalente a 93% de todo o papel-moeda em circulação no país, estimado em R$ 391,7 bilhões. Apenas a nota de R$ 100 responde por mais de 60% desse montante. Atualmente, circulam no Brasil: [...] \\- Notas de R$ 50: 1,7 bilhão de unidades (R$ 87 bilhões) \\- Notas de R$ 100: 2,4 bilhões de unidades (R$ 237 bilhões) \\- Notas de R$ 200: 201,2 milhões de unidades (R$ 40,2 bilhões) Considerando a população brasileira estimada em 213,4 milhões de habitantes pelo IBGE, o volume representa cerca de R$ 1.706 por pessoa. Cronograma de transição Para evitar transtornos à população, o projeto estabelece um processo gra",
+          "completo": "--- Foto: Reprodução/Magnific O deputado federal Paulo Teixeira (PT-SP) protocolou na Câmara dos Deputados o Projeto de Lei 6.814/2026, que prevê a retirada gradual de circulação das cédulas de R$ 50, R$ 100 e R$ 200 em todo o país. Protocolada na terça-feira (22), a proposta tem como objetivo combater a sonegação fiscal, a corrupção, a lavagem de dinheiro e o financiamento do crime organizado. Caso o texto seja aprovado pelo Congresso Nacional e sancionado pelo presidente Luiz Inácio Lula da Silva (PT), a nota de R$ 20 passará a ser a de maior valor no Brasil. De acordo com dados do Banco Central referentes a 18 de dezembro de 2026, as três cédulas somam R$ 364,2 bilhões — o equivalente a 93% de todo o papel-moeda em circulação no país, estimado em R$ 391,7 bilhões. Apenas a nota de R$ 100 responde por mais de 60% desse montante. Atualmente, circulam no Brasil: \\- Notas de R$ 50: 1,7 bilhão de unidades (R$ 87 bilhões) \\- Notas de R$ 100: 2,4 bilhões de unidades (R$ 237 bilhões) \\- Notas de R$ 200: 201,2 milhões de unidades (R$ 40,2 bilhões) Considerando a população brasileira estimada em 213,4 milhões de habitantes pelo IBGE, o volume representa cerca de R$ 1.706 por pessoa. Cronograma de transição Para evitar transtornos à população, o projeto estabelece um processo gradual dividido em três etapas: \\- 180 dias após a publicação da lei: o Banco Central encerra a emissão e a distribuição de novas notas de R$ 50, R$ 100 e R$ 200. \\- Nos 2 anos seguintes: as cédulas já existentes continuam valendo normalmente para pagamentos em todo o território nacional. \\- 180 dias após o fim da validade: as notas deixam de ser aceitas no comércio, mas bancos autorizados pelo BC ficam obrigados a recebê-las para depósito ou troca por valores menores, seguindo as regras de prevenção à lavagem de dinheiro. O texto também determina que o governo federal promova programas de inclusão bancária e incentivo a pagamentos eletrônicos, garantindo acesso gratuito para a população de baixa renda e mantendo o abastecimento de moedas e notas de até R$ 20, especialmente em áreas com menor acesso à internet. Justificativa e tramitação Na justificativa do projeto, Paulo Teixeira argumenta que a quantia em espécie em circulação é incompatível com a rotina da maioria das famílias, sugerindo que parte expressiva fica guardada fora do sistema financeiro formal e longe de rastreamento. A nota de R$ 50 foi incluída para evitar que o transporte de grandes somas migre para ela caso apenas as de R$ 100 e R$ 200 fossem recolhidas. O parlamentar citou ainda a expansão do Pix como fator que reduz o impacto da mudança e utilizou como referência internacional a decisão do Banco Central Europeu de encerrar a produção da cédula de 500 euros. A proposta está em fase inicial de tramitação na Câmara. Para virar lei, ainda precisa passar pelas comissões, ser aprovada por deputados e senadores e receber sanção presidencial. Até lá, todas as cédulas seguem válidas normalmente. Tags",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "Projeto prevê fim das notas de R$ 50, R$ 100 e R$ 200; entenda os possíveis impactos",
+          "url": "https://gazetadoparana.com.br/publico/projeto-preve-fim-das-notas-de-r-50-r-100-e-r-200-entenda-os-possiveis-impactos",
+          "dominio": "gazetadoparana.com.br",
+          "data": "Thu, 24 Dec 2026 16:30:00 GMT",
+          "trecho": "Projeto prevê fim das notas de R$ 50, R$ 100 e R$ 200; entenda os possíveis impactos Projeto de lei prevê a retirada gradual de circulação das notas de R$ 50, R$ 100 e R$ 200, que concentram cerca de 93% do valor do papel-moeda brasileiro, segundo dados reproduzidos na proposta. O deputado federal Paulo Teixeira (PT-SP) apresentou, na última terça-feira (22), um projeto de lei que prevê a retirada gradual de circulação das notas de R$ 50, R$ 100 e R$ 200. [...] Caso a proposta seja aprovada pelo Congresso Nacional e sancionada pela Presidência da República, a cédula de R$ 20 passará a ser a de maior valor do real. O Projeto de Lei 6.814/2026 tem como justificativa o combate à corrupção, à sonegação fiscal, à lavagem de dinheiro e ao financiamento de atividades ilícitas. [...] Além disso, enquanto a medida europeia atingiu apenas uma denominação, preservando as notas de 100 e 200 euros, o",
+          "completo": "Projeto prevê fim das notas de R$ 50, R$ 100 e R$ 200; entenda os possíveis impactos Proposta do deputado Paulo Teixeira (PT-SP) tem como justificativa o combate à criminalidade, mas dados do Banco Central mostram que o dinheiro físico ainda é amplamente utilizado, sobretudo por idosos e pessoas de baixa renda Projeto de lei prevê a retirada gradual de circulação das notas de R$ 50, R$ 100 e R$ 200, que concentram cerca de 93% do valor do papel-moeda brasileiro, segundo dados reproduzidos na proposta. O deputado federal Paulo Teixeira (PT-SP) apresentou, na última terça-feira (22), um projeto de lei que prevê a retirada gradual de circulação das notas de R$ 50, R$ 100 e R$ 200. Caso a proposta seja aprovada pelo Congresso Nacional e sancionada pela Presidência da República, a cédula de R$ 20 passará a ser a de maior valor do real. O Projeto de Lei 6.814/2026 tem como justificativa o combate à corrupção, à sonegação fiscal, à lavagem de dinheiro e ao financiamento de atividades ilícitas. Entretanto, um levantamento da Gazeta do Paraná, com base em documentos oficiais, mostra que a medida também envolve desafios relacionados à inclusão financeira e à preservação dos recursos da população. Além disso, o precedente europeu utilizado pelo parlamentar para fundamentar a proposta apresenta uma diferença importante: embora tenha interrompido a emissão das notas de 500 euros, o Banco Central Europeu preservou a validade monetária das cédulas e garantiu a possibilidade de troca por tempo indeterminado. Cédulas concentram 93% do valor do papel-moeda em circulação Segundo dados do Banco Central (BC), referentes a 18 de dezembro de 2026 e reproduzidos na justificativa do projeto, as três denominações atingidas somam aproximadamente R$ 364,2 bilhões, o equivalente a 93% do valor do papel-moeda em circulação no Brasil. Desse montante, R$ 237 bilhões correspondem às notas de R$ 100; R$ 87 bilhões, às de R$ 50; e R$ 40,2 bilhões, às de R$ 200. Juntas, representam aproximadamente 4,31 bilhões de cédulas. A concentração de recursos nas três maiores denominações não é recente. Segundo as demonstrações financeiras do Banco Central, elas representavam 92,1% do valor do papel-moeda em circulação ao final de 2024 e 92,5% ao término de 2025. Para fundamentar sua argumentação, Paulo Teixeira divide o montante pela população brasileira, utilizando a estimativa de 213,4 milhões de habitantes do Instituto Brasileiro de Geografia e Estatística (IBGE), referente a 2025. Considerando a estimativa populacional de 2026, de 214,2 milhões de habitantes, cálculo da Gazeta do Paraná aponta uma média de aproximadamente R$ 1,7 mil por brasileiro, ou R$ 6,8 mil para uma família de quatro pessoas. Na avaliação do parlamentar, o volume de recursos em espécie seria incompatível com a realidade financeira da maioria das famílias brasileiras. O deputado argumenta que as cédulas de maior valor facilitam a movimentação de recursos ilícitos fora do sistema financeiro formal. A inclusão da nota de R$ 50, segundo ele, busca evitar que essas operações migrem para a denominação imediatamente inferior. Os números apresentados, contudo, não identificam quem detém esses recursos nem sua origem. O próprio Banco Central esclarece que o meio circulante abrange dinheiro em poder tanto do público quanto das instituições financeiras. A média calculada pelo parlamentar, portanto, não representa o valor efetivamente mantido em espécie pelas famílias. O projeto também não estima a parcela desses recursos associada à criminalidade nem quantifica os resultados esperados da medida no combate às atividades ilícitas. Dinheiro físico ainda é utilizado por quase 70% da população A expansão dos pagamentos eletrônicos é confirmada pela pesquisa O brasileiro e sua relação com o dinheiro, realizada pelo Banco Central em 2024. Naquele ano, o Pix já era utilizado por 76,4% da população pesquisada e representava o meio de pagamento mais frequente para 46,1% dos entrevistados, contra 22% que apontavam o dinheiro físico. Apesar do avanço da digitalização, 68,9% ainda utilizavam cédulas e moedas, ante 83,6% em 2021. O levantamento revela diferenças de acordo com a renda: entre as pessoas que recebem até dois salários mínimos, 75% utilizavam dinheiro físico. O percentual era de 69% entre aquelas com rendimentos de dois a cinco salários mínimos; 59,4% entre cinco e dez salários mínimos; e 58,3% entre as que recebiam mais de dez salários mínimos. Entre as pessoas com 60 anos ou mais, 72,7% utilizavam dinheiro em espécie. O Relatório de Cidadania Financeira 2025, também elaborado pelo BC, aponta que 15,5% ainda recebiam salários em espécie em 2024. Desse grupo, 46% recebiam até dois salários mínimos e 41% eram trabalhadores autônomos ou microempreendedores individuais (MEIs). Embora a pesquisa não identifique quantas pessoas dependem especificamente das três denominações atingidas pelo projeto, os indicadores mostram que eventuais limitações à circulação de dinheiro físico podem produzir imp",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "PROJETO PREVÊ RETIRADA DE NOTAS DE R$ 50, R$ 100 E R$ 200 DE CIRCULAÇÃO",
+          "url": "https://bahiaeconomica.com.br/economia-e-politica/projeto-preve-retirada-de-notas-de-r-50-r-100-e-r-200-de-circulacao-215062",
+          "dominio": "bahiaeconomica.com.br",
+          "data": "Thu, 24 Dec 2026 13:20:02 GMT",
+          "trecho": "PROJETO PREVÊ RETIRADA DE NOTAS DE R$ 50, R$ 100 E R$ 200 DE CIRCULAÇÃO Como seria a retirada das cédulas O texto estabelece um cronograma dividido em etapas para evitar impactos imediatos na população. Nos primeiros 180 dias após a publicação da eventual lei, o Banco Central deixaria de emitir e distribuir novas notas de R$ 50, R$ 100 e R$ 200. [...] Justificativa do projeto Na justificativa, Paulo Teixeira argumenta que uma parcela expressiva das cédulas de maior valor permanece fora do sistema financeiro formal, sem rastreamento, o que facilitaria a ocultação e o transporte de dinheiro de origem ilícita. A inclusão da nota de R$ 50 também é defendida pelo parlamentar. Segundo o texto, retirar apenas as cédulas de R$ 100 e R$ 200 poderia levar ao uso de notas de R$ 50 para transportar grandes quantias em dinheiro. [...] Até que esse processo seja concluído, todas as cédulas continuam v",
+          "completo": "PROJETO PREVÊ RETIRADA DE NOTAS DE R$ 50, R$ 100 E R$ 200 DE CIRCULAÇÃO Bruna Carvalho Bruna Carvalho Compartilhe a matéria Facebook WhatsappTwittericone do google Siga o Bahia Econômica10/07/2026 - Brasília - dinheiro, moeda, real, reais, cédula, cédulas, nota, notas, moeda brasileira, dinheiro brasileiro, inflação, inflação alta, deflação, economia, economia brasileira, mercado, mercado financeiro, finanças, finanças pessoais, orçamento, orçamento doméstico, renda, renda familiar, salário, salário mínimo, remuneração, vencimento, pagamento, poder de compra, custo de vida, custo dos alimentos, aumento de preços, alta dos preços, carestia, desvalorização, valorização, perda do poder de compra, crise econômica, recessão, crescimento econômico, consumo, consumidor, compras, supermercado, cesta básica, despesas, gastos, contas, contas a pagar, boletos, dívida, dívidas, endividamento, inadimplência, poupança, economia doméstica, investimento, investimentos, aplicações financeiras, juros, taxa de juros, taxa Selic, Banco Central, crédito, empréstimo, financiamento, cartão de crédito, débito, PIX, transferência bancária, banco, instituição financeira, orçamento familiar, planejamento financeiro, reserva de emergência, patrimônio, riqueza, patrimônio líquido, capital, capital financeiro, lucro, prejuízo, receita, despesa, balanço financeiro, impostos, tributos, tributação, imposto de renda, arrecadação, arrecadação fiscal, carga tributária, imposto, taxa, tarifas, câmbio, dólar, euro, cotação, câmbio flutuante, desvalorização cambial, valorização cambial, moeda estrangeira, inflação acumulada, índice de preços, IPCA, INPC, IGP-M, poder aquisitivo, renda per capita, desenvolvimento econômico, estabilidade econômica, política monetária, política fiscal, oferta, demanda, produtividade, consumo consciente, educação financeira, planejamento financeiro, equilíbrio financeiro, independência financeira, riqueza, prosperidade, orçamento público, gastos públicos, contas públicas, déficit, superávit, tesouro nacional, moeda forte, moeda fraca, liquidez, circulação de dinheiro, s 10/07/2026 - Brasília - dinheiro, moeda, real, reais, cédula, cédulas, nota, notas, moeda brasileira, dinheiro brasileiro, inflação, inflação alta, deflação, economia, economia brasileira, mercado, mercado financeiro, finanças, finanças pessoais, orçamento, orçamento doméstico, renda, renda familiar, salário, salário mínimo, remuneração, vencimento, pagamento, poder de compra, custo de vida, custo dos alimentos, aumento de preços, alta dos preços, carestia, desvalorização, valorização, perda do poder de compra, crise econômica, recessão, crescimento econômico, consumo, consumidor, compras, supermercado, cesta básica, despesas, gastos, contas, contas a pagar, boletos, dívida, dívidas, endividamento, inadimplência, poupança, economia doméstica, investimento, investimentos, aplicações financeiras, juros, taxa de juros, taxa Selic, Banco Central, crédito, empréstimo, financiamento, cartão de crédito, débito, PIX, transferência bancária, banco, instituição financeira, orçamento familiar, planejamento financeiro, reserva de emergência, patrimônio, riqueza, patrimônio líquido, capital, capital financeiro, lucro, prejuízo, receita, despesa, balanço financeiro, impostos, tributos, tributação, imposto de renda, arrecadação, arrecadação fiscal, carga tributária, imposto, taxa, tarifas, câmbio, dólar, euro, cotação, câmbio flutuante, desvalorização cambial, valorização cambial, moeda estrangeira, inflação acumulada, índice de preços, IPCA, INPC, IGP-M, poder aquisitivo, renda per capita, desenvolvimento econômico, estabilidade econômica, política monetária, política fiscal, oferta, demanda, produtividade, consumo consciente, educação financeira, planejamento financeiro, equilíbrio financeiro, independência financeira, riqueza, prosperidade, orçamento público, gastos públicos, contas públicas, déficit, superávit, tesouro nacional, moeda forte, moeda fraca, liquidez, circulação de dinheiro, s - Foto: Rafa Neddermeyer/Agência Brasil Dados do Banco Central citados na proposta mostram que as três cédulas somavam R$ 364,2 bilhões, o equivalente a 93% dos R$ 391,7 bilhões em papel-moeda em circulação no Brasil. A nota de R$ 100 concentrava mais de 60% desse total. O levantamento aponta a seguinte quantidade de cédulas em circulação: - R$ 50: 1,7 bilhão de unidades, equivalentes a R$ 87 bilhões; - R$ 100: 2,4 bilhões de unidades, que somavam R$ 237 bilhões; - R$ 200: 201,2 milhões de unidades, totalizando R$ 40,2 bilhões. Como seria a retirada das cédulas O texto estabelece um cronograma dividido em etapas para evitar impactos imediatos na população. Nos primeiros 180 dias após a publicação da eventual lei, o Banco Central deixaria de emitir e distribuir novas notas de R$ 50, R$ 100 e R$ 200. As cédulas já existentes continuariam válidas para pagamentos durante os dois anos seguintes. Depois desse período, deixariam de ser aceitas no comércio, mas os bancos autorizados ",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Projeto de Lei quer retirar de circulação notas de R$ 50, R$ 100 e R$ 200",
+          "url": "https://www.bol.uol.com.br/economia/2026/12/24/projeto-de-lei-retirar-circulacao-notas-r-50-r-100-r-200.ghtm",
+          "dominio": "bol.uol.com.br",
+          "data": "Thu, 24 Dec 2026 16:18:54 GMT",
+          "trecho": "Projeto de Lei quer retirar de circulação notas de R$ 50, R$ 100 e R$ 200 O que diz o projeto? A proposta ainda precisa passar pelo Congresso e não muda a validade atual do dinheiro. O texto atinge as notas de R$ 50, R$ 100 e R$ 200. A última foi lançada pelo Banco Central (BC) em setembro de 2020. [...] A retirada das cédulas levaria cerca de três anos em três etapas. Nos primeiros 180 dias após a aprovação, o BC pararia de emitir e distribuir novas notas de R$ 50, R$ 100 e R$ 200. Nos dois anos seguintes, o dinheiro já em circulação continuaria válido para pagamentos. Nos últimos 180 dias, as notas perderiam o valor de compra, mas bancos autorizados pelo BC ainda seriam obrigados a aceitá-las para depósito ou troca pelo valor integral, seguindo regras contra a lavagem de dinheiro. [...] O autor do projeto afirma que notas altas facilitam o crime. Na justificativa, Teixeira argumenta qu",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 5,
+          "titulo": "International Paper conclui retirada de listagem da Bolsa de valores de Londres Por Investing.com",
+          "url": "https://br.investing.com/news/sec-filings/international-paper-conclui-retirada-de-listagem-da-bolsa-de-valores-de-londres-93CH-2159530",
+          "dominio": "br.investing.com",
+          "data": "Tue, 22 Dec 2026 11:28:31 GMT",
+          "trecho": "Essa linha, disponível para múltiplos saques ao longo de um ano, vencerá em dezembro de 2029 e tem como objetivo financiar investimentos em energia renovável nas fábricas de celulose e papel da empresa nos Estados Unidos. Além disso, a International Paper assumiu a responsabilidade como emissora de diversas notas anteriormente emitidas por sua subsidiária, DS Smith plc, após aprovação dos detentores dos títulos. [...] Essas notas incluem dívidas relevantes denominadas em euros e libras esterlinas com vencimentos em 2027, 2029 e 2030.",
+          "completo": "",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "Projeto de lei propõe retirar de circulação notas de R$ 50, R$ 100 e R$ 200: entenda por quê",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQalMzU09JTGM4dkh2UVZpTFZNNkN0YXk2YWJia2lPeXB4ZThhMGhGeXJvakNXdkNpN0ZxNkxQRjBEWHE1dVRXSFRJbEpDekM4RzNsUDJEOEI4VDNGX0REWldncFFsWTZsSDVJZGFBY3c1cUttNndRWlM5VEtfdkJaZXprYk1pWWZBR0ZUMGhVZzlmYW92d2xrOWVyTFNxZFdCd1l1OE5CMEFZdFdhRFJJc29Ob1cwTUtxc1I4cTRwaExGUHQwb0UxNDByYUJ6bkJtSVVCMWNWWDTSAecBQVVfeXFMTmhYWWNQUmVzd2l4dzh4Y0x4MFlESEdSWF9RVU44X3dEcl9QQ21OXzhwVTJpbTFPMExqWmJBVUtxOUZaUDVPdm9HQXYwSnNYTzRGWHBtbnp2Z0lDcmJoTWdRNVVJdWdZTDJNVWRhUnBGT01QRnNxckdRTC02QkJvZlc2TDM5M3BscEljZDZSU2dTTmQ2dndHczlGQ2RQa1dlV3pDeXRvLU9WTzZwRHJwUXVsNWxMa1k0VEwzRW03WHNZRHU1SWZoNkZxRTI3RzlfTkF5b0xJMkZINzVJaFM2Q1NRaXU4SDdR?oc=5",
+          "dominio": "oglobo.globo.com",
+          "data": "2026-12-24",
+          "trecho": "Projeto de lei propõe retirar de circulação notas de R$ 50, R$ 100 e R$ 200: entenda por quê",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 7,
+          "titulo": "Projeto prevê retirada de circulação de notas de R$ 50, R$ 100 e R$ 200",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPNEdIVmRmZDZhY1I1VmR5cE1PTXgzV0FNN2pJcmdWQlBWSnpYSXl0cUdabVVsME5TRUxjNlVLRUpCejlDVnVYb0FoNE5lNjMzWlRhZHlxSHp0bzZPa2pxQXpCQzg2MUVsbnhyTGNvOHE3a3ZYYWg1ZHNfM21KS3pveVM4dlMwTzREaTdyRzQ1YmFTU1VtaFRKcmdZSTNGVU1pTUE?oc=5",
+          "dominio": "band.com.br",
+          "data": "2026-12-24",
+          "trecho": "Projeto prevê retirada de circulação de notas de R$ 50, R$ 100 e R$ 200",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 8,
+          "titulo": "Petista propõe fim das notas de R$ 50, R$ 100 e R$ 200",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMTAtRlBuMkpUMG5FMm1hY2hRR242SmxIdGZsSWdFUDAyME12RHBiRUNPOEdIU1FXeWxHeWpHTHE5MWxDeER2NFF4cVQ4RUE0MW9EOHFFc3VfbDFvZU5GeDZqOXZCVzBEQ1NXUlNwRlprTk8tZXBLbTNQUU1pbnM1a0NsVGd4RnhIdERtdndfQQ?oc=5",
+          "dominio": "poder360.com.br",
+          "data": "2026-12-24",
+          "trecho": "Petista propõe fim das notas de R$ 50, R$ 100 e R$ 200",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 9,
+          "titulo": "Deputado do PT quer retirar notas de R$ 50, R$ 100 e R$ 200 de circulação",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxONTZjWFFRMnpoNzg1ZTBjb3NtNU9sN21IN19UYzhwdFJqQTVMSC1EMnFKMmlHUGRkS21Rd3VVT2tRSDdqVERic2prT2V2M1Q2VEVCUkR2VllQZ1h2RzE0Vms3V3pOV09vQ1dKdFJEdGxNb2tvbHQySGtLM0NXb1daVVFacktaNmJuNkp2Zi1WX3E5eFBZOE5GVmRxczE1YVFU?oc=5",
+          "dominio": "claudiodantas.com.br",
+          "data": "2026-12-25",
+          "trecho": "Deputado do PT quer retirar notas de R$ 50, R$ 100 e R$ 200 de circulação",
+          "completo": "",
+          "manchete": true
+        }
+      ],
+      "n": 6,
+      "_pergunta_curta": "Fim das notas combate crime?",
+      "_pauta": "E261225-3",
+      "_dia": "2026-12-26T22:00:00.000Z"
+    }
+  ],
+  "roteiro": {
+    "formato": "balanca",
+    "semana": true,
+    "gancho_fala": "Salário mínimo, contrato de primeiro emprego e fim de notas altas. Os dois lados com dados. Fica até o fim.",
+    "gancho_tela": "Os debates da *semana*",
+    "pergunta_curta": "Debates da semana",
+    "fixa_rotulo": "OS DOIS LADOS, COM DADOS",
+    "sobre": "Semana de 21 a 27/12",
+    "sem_botoes": true,
+    "comenta": "Comenta o *número* + SIM ou NÃO",
+    "cenas": [
+      {
+        "noticia": 5,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O Ministério do Planejamento e Orçamento informou que o salário mínimo passará para mil setecentos e quarenta e três reais a partir de primeiro de janeiro de dois mil e vinte e sete. O valor representa um reajuste de sete vírgula cinco por cento sobre o piso atual de mil seiscentos e vinte e um reais. O cálculo combina a inflação medida pelo INPC com o crescimento do PIB de dois mil e vinte e cinco.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Ministério do Planejamento e Orçamento",
+        "marcos": [
+          {
+            "data": "23/12",
+            "texto": "Anúncio do governo",
+            "quando": "definiu"
+          },
+          {
+            "data": "01/01",
+            "texto": "Início da vigência",
+            "quando": "dois"
+          }
+        ],
+        "capitulo": "Novo valor do salário mínimo",
+        "pergunta_curta": "Salário mínimo de R$ 1.743 é bom?",
+        "fixa_rotulo": "DEBATE 1"
+      },
+      {
+        "noticia": 5,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende afirma que a medida valoriza o piso nacional de forma justa. Segundo o governo federal, o reajuste de mil setecentos e quarenta e três reais respeita integralmente as regras oficiais de inflação e crescimento do produto interno bruto.",
+        "tela": "Valorização seguindo regras de inflação e PIB",
+        "destaque": "R$ 1.743",
+        "rotulo_valor": "Novo salário mínimo nacional",
+        "quando_valor": "mil",
+        "fonte_tela": "Governo federal",
+        "capitulo": "Novo valor do salário mínimo",
+        "pergunta_curta": "Salário mínimo de R$ 1.743 é bom?",
+        "fixa_rotulo": "DEBATE 1"
+      },
+      {
+        "noticia": 5,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que o aumento impõe forte impacto financeiro sem compensação. Segundo a Confederação Nacional dos Municípios, o reajuste gera mais de seis bilhões de reais em novas despesas obrigatórias para as prefeituras sem a criação de nova fonte de recursos.",
+        "tela": "Despesas sem nova fonte de recursos",
+        "destaque": "R$ 6,39 bi",
+        "rotulo_valor": "Impacto financeiro nas prefeituras",
+        "quando_valor": "seis",
+        "fonte_tela": "CNM",
+        "capitulo": "Novo valor do salário mínimo",
+        "pergunta_curta": "Salário mínimo de R$ 1.743 é bom?",
+        "fixa_rotulo": "DEBATE 1"
+      },
+      {
+        "noticia": 5,
+        "editoria": "economia",
+        "papel": "pergunta",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "tela": "E você?",
+        "destaque": "",
+        "fonte_tela": "",
+        "capitulo": "Novo valor do salário mínimo",
+        "pergunta_curta": "Salário mínimo de R$ 1.743 é bom?",
+        "pergunta_debate": "O novo valor do salário mínimo foi adequado?",
+        "fala": "E você? O novo valor do salário mínimo foi adequado? Comenta: debate um, sim ou não.",
+        "fixa_rotulo": "DEBATE 1",
+        "comenta": "Comenta *1* + SIM ou NÃO"
+      },
+      {
+        "noticia": 2,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O Congresso Nacional derrubou o veto do governo ao projeto que institui o Contrato de Primeiro Emprego no dia dezessete de dezembro. A proposta atende jovens de dezoito a vinte e nove anos e permite a redução do FGTS e da contribuição patronal à Previdência. A modalidade ainda depende da promulgação e publicação da lei para começar a valer.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Congresso Nacional",
+        "marcos": [
+          {
+            "data": "17/12",
+            "texto": "Veto derrubado",
+            "quando": "dezessete"
+          },
+          {
+            "data": "2026",
+            "texto": "Nova lei",
+            "quando": "medida"
+          }
+        ],
+        "capitulo": "Contrato de Primeiro Emprego",
+        "pergunta_curta": "Primeiro Emprego foi certo?",
+        "fixa_rotulo": "DEBATE 2"
+      },
+      {
+        "noticia": 2,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende sustenta que a redução dos encargos trabalhistas estimula o mercado de trabalho. Segundo parlamentares favoráveis, o projeto reduz os custos para os empregadores e pode incentivar empresas a contratar jovens sem experiência prévia.",
+        "tela": "Incentiva empresas a contratar jovens",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Parlamentares",
+        "capitulo": "Contrato de Primeiro Emprego",
+        "pergunta_curta": "Primeiro Emprego foi certo?",
+        "fixa_rotulo": "DEBATE 2"
+      },
+      {
+        "noticia": 2,
+        "editoria": "trabalho",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica argumenta que o novo modelo enfraquece a proteção social dos trabalhadores. Segundo o governo federal, a medida reduz garantias trabalhistas, pode ser incompatível com os estudos e traz prejuízos diretos para as contas da Previdência Social.",
+        "tela": "Reduz proteções e afeta a Previdência",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Governo",
+        "capitulo": "Contrato de Primeiro Emprego",
+        "pergunta_curta": "Primeiro Emprego foi certo?",
+        "fixa_rotulo": "DEBATE 2"
+      },
+      {
+        "noticia": 2,
+        "editoria": "trabalho",
+        "papel": "pergunta",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "tela": "E você?",
+        "destaque": "",
+        "fonte_tela": "",
+        "capitulo": "Contrato de Primeiro Emprego",
+        "pergunta_curta": "Primeiro Emprego foi certo?",
+        "pergunta_debate": "A criação do Primeiro Emprego foi correta?",
+        "fala": "E você? A criação do Primeiro Emprego foi correta? Comenta: debate dois, sim ou não.",
+        "fixa_rotulo": "DEBATE 2",
+        "comenta": "Comenta *2* + SIM ou NÃO"
+      },
+      {
+        "noticia": 6,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "Um projeto de lei protocolado na Câmara dos Deputados prevê a retirada gradual das cédulas de cinquenta, cem e duzentos reais da circulação. A proposta estabelece três etapas de transição ao longo de cerca de três anos até o encerramento total da validade no comércio. O texto está em fase inicial de tramitação no Congresso.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Câmara dos Deputados",
+        "marcos": [
+          {
+            "data": "22/12",
+            "texto": "Projeto protocolado",
+            "quando": "projeto"
+          },
+          {
+            "data": "Três anos",
+            "texto": "Prazo de transição",
+            "quando": "prazo"
+          }
+        ],
+        "capitulo": "Fim das notas de valor alto",
+        "pergunta_curta": "Fim das notas combate crime?",
+        "fixa_rotulo": "DEBATE 3"
+      },
+      {
+        "noticia": 6,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende argumenta que cédulas altas facilitam movimentações ilícitas fora do sistema formal. Segundo o deputado Paulo Teixeira, as notas de cinquenta, cem e duzentos reais somam trezentos e sessenta e quatro bilhões de reais, representando noventa e três por cento do papel-moeda.",
+        "tela": "Cédulas de maior valor facilitam a criminalidade",
+        "destaque": "93%",
+        "rotulo_valor": "do total em circulação no país",
+        "quando_valor": "noventa",
+        "fonte_tela": "Deputado Paulo Teixeira",
+        "capitulo": "Fim das notas de valor alto",
+        "pergunta_curta": "Fim das notas combate crime?",
+        "fixa_rotulo": "DEBATE 3"
+      },
+      {
+        "noticia": 6,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta entraves à bancarização da população. Segundo levantamentos com dados do Banco Central, a medida traz desafios à inclusão financeira, pois quase setenta por cento dos brasileiros usavam dinheiro físico, chegando a setenta e cinco por cento entre as famílias de menor renda.",
+        "tela": "Desafios para a inclusão financeira e população",
+        "destaque": "68,9%",
+        "rotulo_valor": "da população utilizava dinheiro físico",
+        "quando_valor": "setenta",
+        "fonte_tela": "Banco Central",
+        "capitulo": "Fim das notas de valor alto",
+        "pergunta_curta": "Fim das notas combate crime?",
+        "fixa_rotulo": "DEBATE 3"
+      },
+      {
+        "noticia": 6,
+        "editoria": "economia",
+        "papel": "pergunta",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "tela": "E você?",
+        "destaque": "",
+        "fonte_tela": "",
+        "capitulo": "Fim das notas de valor alto",
+        "pergunta_curta": "Fim das notas combate crime?",
+        "pergunta_debate": "Retirar notas de valor alto combate o crime?",
+        "fala": "E você? Retirar notas de valor alto combate o crime? Comenta: debate três, sim ou não.",
+        "fixa_rotulo": "DEBATE 3",
+        "comenta": "Comenta *3* + SIM ou NÃO"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O Ministério da Fazenda anunciou a proposta de adiar o início da reforma tributária para primeiro de março de dois mil e vinte e sete. A alteração no calendário foi apresentada ao lado da AGU e depende de homologação pelo STF. Até que haja decisão da Corte, segue valendo a data oficial de primeiro de janeiro.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Ministério da Fazenda",
+        "marcos": [
+          {
+            "data": "19/12",
+            "texto": "Proposta de adiamento",
+            "quando": "governo"
+          },
+          {
+            "data": "2027",
+            "texto": "Novo prazo pretendido",
+            "quando": "mudança"
+          }
+        ],
+        "capitulo": "Adiamento da reforma tributária",
+        "pergunta_curta": "Adiar a reforma foi certo?",
+        "fixa_rotulo": "DEBATE 4"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende sustenta que o adiamento por sessenta dias permite a adequação técnica necessária. Segundo o governo e confederações empresariais, a prorrogação para primeiro de março garante uma transição mais organizada e tempo suficiente para a adaptação dos sistemas.",
+        "tela": "Garante transição mais organizada e segura",
+        "destaque": "60 dias",
+        "rotulo_valor": "de prorrogação no prazo",
+        "quando_valor": "sessenta",
+        "fonte_tela": "Governo federal",
+        "capitulo": "Adiamento da reforma tributária",
+        "pergunta_curta": "Adiar a reforma foi certo?",
+        "fixa_rotulo": "DEBATE 4"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica afirma que a cobrança no prazo inicial desrespeita preceitos legais da Constituição. Segundo entidades empresariais, a aplicação imediata não respeita o prazo constitucional de noventa dias entre a definição das alíquotas e a exigência dos tributos.",
+        "tela": "Desrespeita o prazo constitucional",
+        "destaque": "90 dias",
+        "rotulo_valor": "de prazo constitucional exigido",
+        "quando_valor": "noventa",
+        "fonte_tela": "Entidades",
+        "capitulo": "Adiamento da reforma tributária",
+        "pergunta_curta": "Adiar a reforma foi certo?",
+        "fixa_rotulo": "DEBATE 4"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "papel": "pergunta",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "tela": "E você?",
+        "destaque": "",
+        "fonte_tela": "",
+        "capitulo": "Adiamento da reforma tributária",
+        "pergunta_curta": "Adiar a reforma foi certo?",
+        "pergunta_debate": "Adiar a reforma tributária foi uma decisão certa?",
+        "fala": "E você? Adiar a reforma tributária foi uma decisão certa? Comenta: debate quatro, sim ou não.",
+        "fixa_rotulo": "DEBATE 4",
+        "comenta": "Comenta *4* + SIM ou NÃO"
+      },
+      {
+        "noticia": 3,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "O julgamento no Supremo Tribunal Federal sobre a limitação de decisões individuais foi suspenso após pedido de vista do ministro André Mendonça. O placar virtual está em dois a um a favor de restringir as decisões monocráticas, com os votos de Gilmar Mendes e Cristiano Zanin contra o de Luiz Fux.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "STF",
+        "marcos": [
+          {
+            "data": "22/12",
+            "texto": "Julgamento suspenso",
+            "quando": "suspenso"
+          },
+          {
+            "data": "08/01",
+            "texto": "Retorno previsto",
+            "quando": "dois"
+          }
+        ],
+        "capitulo": "Decisões individuais no STF",
+        "pergunta_curta": "Limitar decisões no STF?",
+        "fixa_rotulo": "DEBATE 5"
+      },
+      {
+        "noticia": 3,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende a restrição aponta a necessidade de equilíbrio no tribunal. Segundo o entendimento dos ministros Gilmar Mendes e Cristiano Zanin, não há hierarquia entre magistrados, logo um integrante não deve revisar a decisão individual do outro.",
+        "tela": "Sem hierarquia para revisar decisões",
+        "destaque": "2 a 1",
+        "rotulo_valor": "placar atual no julgamento virtual",
+        "quando_valor": "dois",
+        "fonte_tela": "STF",
+        "capitulo": "Decisões individuais no STF",
+        "pergunta_curta": "Limitar decisões no STF?",
+        "fixa_rotulo": "DEBATE 5"
+      },
+      {
+        "noticia": 3,
+        "editoria": "política",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica a proposta sustenta que as alterações exigem um modelo diferente. Segundo o ministro Luiz Fux, eventuais novas regras devem ser mais abrangentes, tratadas por alteração regimental no tribunal e com validade apenas para o futuro.",
+        "tela": "Regras mais amplas para o futuro",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Ministro Luiz Fux",
+        "capitulo": "Decisões individuais no STF",
+        "pergunta_curta": "Limitar decisões no STF?",
+        "fixa_rotulo": "DEBATE 5"
+      },
+      {
+        "noticia": 3,
+        "editoria": "política",
+        "papel": "pergunta",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "tela": "E você?",
+        "destaque": "",
+        "fonte_tela": "",
+        "capitulo": "Decisões individuais no STF",
+        "pergunta_curta": "Limitar decisões no STF?",
+        "pergunta_debate": "Decisões individuais de ministros devem ser limitadas?",
+        "fala": "E você? Decisões individuais de ministros devem ser limitadas? Comenta: debate cinco, sim ou não.",
+        "fixa_rotulo": "DEBATE 5",
+        "comenta": "Comenta *5* + SIM ou NÃO"
+      },
+      {
+        "noticia": 4,
+        "editoria": "segurança",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "A Câmara dos Deputados aprovou medidas de segurança pública ao longo de dois mil e vinte e seis, como a PEC da Segurança e a Lei Antifacção. As propostas aprovadas pelo Legislativo incluem o endurecimento de penas criminais e a consolidação de um novo pacto entre os entes federativos.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Câmara dos Deputados",
+        "marcos": [
+          {
+            "data": "2026",
+            "texto": "Avanço na segurança",
+            "quando": "Congressistas"
+          },
+          {
+            "data": "Dezembro",
+            "texto": "Pacto federativo",
+            "quando": "Medidas"
+          }
+        ],
+        "capitulo": "Avanço das pautas de segurança",
+        "pergunta_curta": "Segurança pública foi correta?",
+        "fixa_rotulo": "DEBATE 6"
+      },
+      {
+        "noticia": 4,
+        "editoria": "segurança",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende destaca o avanço no combate à criminalidade organizada no país. Segundo o governo federal e parlamentares aliados, a nova proposta constitucional garante a integração federativa e fortalece o Sistema Único de Segurança Pública com o repasse direto de recursos.",
+        "tela": "Integração e combate ao crime",
+        "destaque": "SUSP",
+        "rotulo_valor": "sistema de segurança criado",
+        "quando_valor": "integracao",
+        "fonte_tela": "Governo federal",
+        "capitulo": "Avanço das pautas de segurança",
+        "pergunta_curta": "Segurança pública foi correta?",
+        "fixa_rotulo": "DEBATE 6"
+      },
+      {
+        "noticia": 4,
+        "editoria": "segurança",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica levanta questionamentos sobre os rumos do endurecimento penal promovido. Segundo parlamentares da oposição e analistas críticos, existem divergências quanto ao alcance das propostas e dúvidas sobre a efetividade de medidas focadas apenas no aumento de penas.",
+        "tela": "Divergência no endurecimento penal",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Oposição",
+        "capitulo": "Avanço das pautas de segurança",
+        "pergunta_curta": "Segurança pública foi correta?",
+        "fixa_rotulo": "DEBATE 6"
+      },
+      {
+        "noticia": 4,
+        "editoria": "segurança",
+        "papel": "pergunta",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "tela": "E você?",
+        "destaque": "",
+        "fonte_tela": "",
+        "capitulo": "Avanço das pautas de segurança",
+        "pergunta_curta": "Segurança pública foi correta?",
+        "pergunta_debate": "As propostas de segurança pública foram corretas?",
+        "fala": "E você? As propostas de segurança pública foram corretas? Comenta: debate seis, sim ou não.",
+        "fixa_rotulo": "DEBATE 6",
+        "comenta": "Comenta *6* + SIM ou NÃO"
+      }
+    ],
+    "fechamento_fala": "Esses foram os debates da semana. Agora é com você: qual desses debates mais dividiu a sua opinião nesta semana? Comenta o número do debate e o seu lado, sim ou não. E segue o E Você? para o debate de cada dia.",
+    "fechamento_tela": "Siga o *E Você?*",
+    "serie": "Debates da semana",
+    "titulo": "Debates da semana: salário mínimo e fim das notas | E Você?",
+    "capa_texto": "Salário mínimo de R$ 1.743",
+    "descricao": "Confira os principais debates que movimentaram o Brasil nesta semana, incluindo o novo valor do salário mínimo, as regras do primeiro emprego e o fim de notas altas. Entenda os argumentos de cada lado com dados oficiais.",
+    "pergunta": "Qual desses debates mais dividiu a sua opinião nesta semana? 👇",
+    "hashtags": [
+      "debate",
+      "politica",
+      "economia",
+      "brasil"
+    ]
+  },
+  "duracao_estimada": 611,
+  "alertas": [
+    "duração estimada de 611 s, fora da faixa de 240 a 540 s (são 975 palavras faladas; o máximo é 861: tire 114, dividindo entre as partes)"
+  ],
+  "debates": [
+    "E261220-2",
+    "E261221-2",
+    "E261222-2",
+    "E261223-2",
+    "E261224-4",
+    "E261225-3"
+  ],
+  "historico": [
+    {
+      "ts": "2026-12-27T19:54:50.788Z",
+      "acao": "roteiro escrito"
+    },
+    {
+      "ts": "2026-12-27T20:10:12.537Z",
+      "acao": "para subir à mão (faltam os segredos do YouTube (docs/youtube-automatico.md))"
+    }
+  ],
+  "estilo": "natural",
+  "tema_visual": "lousa",
+  "video": {
+    "produzido_em": "2026-12-27T20:10:12.536Z",
+    "duracao": 347.7,
+    "minutos_producao": 12.9,
+    "voz": "Kokoro (reserva: Gemini (voz): resposta sem áudio)",
+    "trilha": {
+      "arquivo": "propria-documentario.mp3",
+      "id": "propria-documentario",
+      "titulo": "Documentário — piano de feltro e cordas, sem bateria forte (80 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "capitulos": [
+      {
+        "inicio": 0,
+        "titulo": "Novo valor do salário mínimo"
+      },
+      {
+        "inicio": 62.619,
+        "titulo": "Contrato de Primeiro Emprego"
+      },
+      {
+        "inicio": 116.427,
+        "titulo": "Fim das notas de valor alto"
+      },
+      {
+        "inicio": 173.627,
+        "titulo": "Adiamento da reforma tributária"
+      },
+      {
+        "inicio": 228.58700000000002,
+        "titulo": "Decisões individuais no STF"
+      },
+      {
+        "inicio": 280.859,
+        "titulo": "Avanço das pautas de segurança"
+      }
+    ],
+    "montagem": "animada",
+    "problemas": [],
+    "animado": true
+  },
+  "descricao_youtube": "Confira os principais debates que movimentaram o Brasil nesta semana, incluindo o novo valor do salário mínimo, as regras do primeiro emprego e o fim de notas altas. Entenda os argumentos de cada lado com dados oficiais.\n\nCapítulos:\n0:00 Novo valor do salário mínimo\n1:02 Contrato de Primeiro Emprego\n1:56 Fim das notas de valor alto\n2:53 Adiamento da reforma tributária\n3:48 Decisões individuais no STF\n4:40 Avanço das pautas de segurança\n\nFontes (os dados de cada lado foram checados em 2 veículos ou fonte oficial):\n• Gazeta do Povo: https://news.google.com/rss/articles/CBMitwFBVV95cUxNM1dXTnl2S3dRbGlnd2ItTFVDd2pqdTlGSTg2S0U2V191TzNwWjYzZExCejNfakt2cFR1R1d0V2ZvOHhJQXNyQ09FeDRoMlNuNVZNRHdob3dIdG5LbXY3bDJlbTBPSDNVVG9RX2VmSERMZ1VhWXNfV041cGlIZU42d0lLQm9JMFdlZVBFcWZBTERwZUFTSi1JdExqNGVXVU9IaWgtb2tIc2p2VTg4WldWVWk4Smg2aTQ?oc=5\n• jota.info: https://news.google.com/rss/articles/CBMi1AFBVV95cUxQSGpuQ3E4T0dxdk94TlpoQXVjVWtjdDQ3R0ZpaXJqeEVScGppS0ppTnViVENKcUNmYnRBU3FmVEh4bE8wSkhFaTI3ZVpueTNISGhKU2VEUVFOR0VidENHclQyTnRzVENWRlJOMUZaMWRUSGlEUmNKTUQxbFRDOHFvT3NGUWZ3SVRtOVpSZ2xyR1RDa3ZWVlpkT0dUaS1Rd2FuUzIzNVp6YlRJa0Joc2gtZ1l1d3R0R0RxYzQwR2JtTlFkSWlZRGIyc1dMZE11Rk4zUGtwUQ?oc=5\n• Metrópoles: https://news.google.com/rss/articles/CBMingFBVV95cUxORDFKVFU4S1d0UmZfc3l2WkVzUnkwRW04LV9wUl9KTzFldzlWMEVEUWtiV0VVb3p2VkZVckhpanB0elRZOE1tU3RONHVHSnJVMzF0X0gtQnI4TXQ2VVduZDB2MTdSYm15SWVFcUZBT1JaZHlqZV92T1JuLUhCNUdzejR5WDduWkRwYkxHaXBhbFFzTXRLdnlQWmJiNW8xUQ?oc=5\n• O Globo: https://oglobo.globo.com/economia/noticia/2026/12/19/governo-anuncia-acordo-para-adiar-entrada-em-vigor-do-cbs-para-marco.ghtml\n• InfoMoney: https://www.infomoney.com.br/business/adiamento-da-reforma-tributaria-veja-o-que-muda-para-as-empresas\n• Folha: https://www1.folha.uol.com.br/mercado/2026/12/congresso-derruba-veto-e-jovem-podera-ter-fgts-menor-no-primeiro-emprego-entenda.shtml\n• Agência Brasil: https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/zanin-antecipa-voto-e-stf-tem-2-1-para-limitar-decisoes-individuais\n• Câmara: https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMUUwSnRiTEl4ZzZHMDM2a3A3Qm5lOWp6Znh1VWFxTEIwQzVBRlpBWnRlQjNRaDVKY2tXQUlQb295ZWlSUEd0SFdIdHBsUjYxb2J2WDR3c2l0MWU0RThfNTJjMkVSWHh1VkpWa2FOTl9tLXJ6NjhtdjhXUEM5TUhHSDl5RjlOVFFDeWFhekFLQ0xNZHdKaFNueHU0NThZUThFdkJRdmhENHRkbWJjQW5EZlNnR1NPVmxhX3AyTVB0MVU?oc=5\n• otempo.com.br: https://www.otempo.com.br/economia/2026/12/23/novo-salario-minimo-2027-saiba-valor-e-a-partir-de-quando-sera-aplicado\n• Veja: https://news.google.com/rss/articles/CBMioAFBVV95cUxQU2gzd1p6S19yQ3EtQU9zNTdSOEFyZmRSc05yN194R0tnOVEybndZdTN6dGtIQWZ1ZDNpYldoSFlJTXBTTWtWNVpxZmhGX1BUV2J1ajR1bGg1NnNQUDZmZ09kMmpyRENURWVhOTlXN0s2bElCTHVaWExzZFc2cXVQY3NzVUw1dUQyMGYxbUE3V3ZJM3pIT2dpUW9pUlBmcVBp?oc=5\n• istoe.com.br: https://news.google.com/rss/articles/CBMib0FVX3lxTE9BVjVSNVMwQllFNzRabzZHZ29MeGNMT1ZrUi1FQy13Z1FjV09tMmwzZ0t5bHVLUGduYmtXNGVpR2tvRzQyQ1BwWkJmWGxqSXlhYk1JblM2OGVadjFUQ1g4eXFIYzltWWpsM1Z5ZFRNdw?oc=5\n• band.com.br: https://news.google.com/rss/articles/CBMiogFBVV95cUxPNEdIVmRmZDZhY1I1VmR5cE1PTXgzV0FNN2pJcmdWQlBWSnpYSXl0cUdabVVsME5TRUxjNlVLRUpCejlDVnVYb0FoNE5lNjMzWlRhZHlxSHp0bzZPa2pxQXpCQzg2MUVsbnhyTGNvOHE3a3ZYYWg1ZHNfM21KS3pveVM4dlMwTzREaTdyRzQ1YmFTU1VtaFRKcmdZSTNGVU1pTUE?oc=5\n• Poder360: https://news.google.com/rss/articles/CBMijwFBVV95cUxPMTAtRlBuMkpUMG5FMm1hY2hRR242SmxIdGZsSWdFUDAyME12RHBiRUNPOEdIU1FXeWxHeWpHTHE5MWxDeER2NFF4cVQ4RUE0MW9EOHFFc3VfbDFvZU5GeDZqOXZCVzBEQ1NXUlNwRlprTk8tZXBLbTNQUU1pbnM1a0NsVGd4RnhIdERtdndfQQ?oc=5\n\nO canal não toma lado: o debate é seu. Vídeo narrado por IA.\n\nQual desses debates mais dividiu a sua opinião nesta semana? 👇\n\n#debate #politica #economia #brasil #evoce"
+}
