@@ -88,6 +88,10 @@
     {
       "ts": "2026-12-26T23:02:32.129Z",
       "acao": "agendado para 2026-12-27T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-27T01:30:00.000Z",
+      "acao": "agendar de novo, agora com o TikTok (pedido do Igor)"
     }
   ],
   "estilo": "natural",
@@ -121,6 +125,6 @@
   "mensagens": [
     389
   ],
-  "agendado": "2026-12-27T22:00:00.000Z",
-  "buffer_auto": {}
+  "buffer_auto": {},
+  "revisor_agendar": "2026-12-27T01:30:00.000Z"
 }

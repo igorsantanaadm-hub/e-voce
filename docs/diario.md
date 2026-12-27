@@ -290,3 +290,12 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 ## 27/12/2026 — histórias: lixo no "quem" e JSON quebrado derrubavam a história do dia
 - 2º teste das curtas: a IA encheu o campo "quem" de letras sem sentido e a correção mandava o mesmo lixo de volta (3 vezes). Agora "quem" só aceita id do catálogo, e versão com lixo não vira base.
 - JSON quebrado no meio derrubava o robô na hora; agora conta como tentativa barrada. Vale para as histórias normais também.
+
+## 26/12/2026 — vídeos curtos direto no YouTube (o Buffer só aceita 1 por dia)
+- Causa: o Buffer grátis recusa o 2º vídeo do dia no YouTube, e a recusa derrubava também o TikTok. Desde 18/12, quase todo dia saía só 1 dos 2.
+- `config.yml → youtube_direto`: com os 3 segredos do `docs/youtube-automatico.md`, o vídeo sobe pela API oficial logo depois do horário (`cliques.js → enviarYoutube`). Sem eles, segue no Buffer.
+- Uma rede recusada não impede mais a outra: o TikTok sai mesmo quando o YouTube é recusado.
+- Falta: o Igor criar os 3 segredos e ver o primeiro envio de verdade. Depois, levar para o Sabia Não? e o Giro 60.
+
+## 27/12/2026 — pedido nº 26 (YouTube direto e TikTok) revisado e juntado
+- O debate de 27/12 (E261226-3) já estava agendado só no Instagram e no Facebook: a marca do agendamento foi solta para o robô agendar de novo, agora com o TikTok.
