@@ -5,7 +5,7 @@
   "tema": "E se você visse seu colega colando na prova de promoção do trabalho?",
   "template": "e_se_fosse_voce",
   "criada_em": "2026-12-27T18:13:02.136Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-27T18:13:02.136Z",
   "producao_pedida": "2026-12-27T18:13:02.136Z",
   "edicao": {
@@ -147,6 +147,41 @@
     {
       "ts": "2026-12-27T18:13:02.136Z",
       "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-27T18:24:18.120Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-27T18:24:18.123Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-27T18:24:18.124Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo_historia": "cenario3d",
+  "video": {
+    "produzido_em": "2026-12-27T18:24:18.120Z",
+    "duracao": 64.100998,
+    "tamanho_mb": 14.7,
+    "file_id": "BAACAgEAAxkDAAIBkmsxV9HoXv8VSJ4P3yNsWF2kuiuMAALCCwACsZeQRe8KFIJpq7RiPQQ",
+    "telegram_msg": 402,
+    "prompts": [],
+    "minutos_producao": 8.2,
+    "voz": "Gemini (gemini-3.8-flash-tts, 3 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [
+      "volume em -15,4 LUFS (o certo é -14)"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-27T18:24:18.123Z"
+  },
+  "mensagens": [
+    402
+  ],
+  "revisor_agendar": "2026-12-27T18:24:18.124Z"
 }
