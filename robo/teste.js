@@ -2161,6 +2161,13 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
   revisar: async (cf, k) => k.curta ? ['rasa'] : [], conferirLei: async (cf, l) => ({ ok: l }) }, true);
   assert.deepStrictEqual(lento.map(x => x[0]), [true, false, false], 'demorou demais: tamanho normal');
   assert.strictEqual(lento[2][1], null, 'história de 5 min não serve de base');
+  // 27/12/2026: "quem" preso ao catálogo, lixo não vira base da correção e JSON quebrado não derruba o robô
+  assert.deepStrictEqual(hs.schemaDaHistoria('sou_obrigado').properties.cenas.items.properties.quem.enum, Object.keys(hs.CAT.personagens));
+  const bases = [];
+  const depois = await hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async (cf, a, b, d, e, anterior) => { bases.push(anterior);
+    if (bases.length === 1) JSON.parse('{"a": [1 2]}'); const h = historia(); if (bases.length === 2) h.cenas[0] = { tipo: 'fala', quem: 'rafa' + 'sdf'.repeat(50), texto: 'Oi, gente.' }; return h; },
+  revisar: async () => [], conferirLei: async (cf, l) => ({ ok: l }) });
+  assert.ok(depois.tentativas === 3 && bases[2] === null);
   const semFim = []; await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async () => { semFim.push(1); return { cenas: [{ texto: '...' }] }; } }), /5 tentativas.*pela metade/);
   assert.strictEqual(semFim.length, 5, 'só 1 tentativa a mais, nunca sem fim');
   n++; console.log('✅ histórias: roteiro pela metade não estraga a correção seguinte');

@@ -106,6 +106,10 @@ const SCHEMA = { type: 'OBJECT', properties: {
 function schemaDaHistoria(template) {
   const s = JSON.parse(JSON.stringify(SCHEMA));
   Object.assign(s.properties.cenas, { minItems: 5, maxItems: 14 });
+  // 27/12/2026: "quem" só pode ser um id do catálogo. Sem isto a IA às vezes escrevia centenas de letras sem sentido ali
+  // ("rafaaferdafrdrafsd..."), ou nomes que não existem ("lu001"), e a história do dia era barrada.
+  s.properties.cenas.items.properties.quem = { type: 'STRING', enum: PERSONAGENS };
+  s.properties.elenco.items.properties.personagem = { type: 'STRING', enum: PERSONAGENS };
   if (template === 'sou_obrigado') {
     s.properties.lei.required = ['codigo', 'artigo', 'resumo', 'pena', 'texto', 'busca'];
     s.required = s.required.concat('lei');
@@ -583,7 +587,8 @@ function pelaMetade(k) {
   const x = k || {}, vazio = t => typeof t === 'string' && (/\[\s*(\.{3}|…)\s*\]/.test(t) || /^[\s.…]*(\.{3}|…)[\s.…]*$/.test(t));
   return [...(x.cenas || []).map(y => (y || {}).texto), (x.lei || {}).texto, (x.fato_real || {}).texto, (x.pergunta || {}).fala].some(vazio);
 }
-const respostaRuim = e => /resposta vazia|não veio em JSON|RECITATION/.test(String((e && e.message) || ''));
+// 27/12/2026: JSON quebrado no meio ("Expected ',' ... in JSON at position 303") derrubava o robô na hora; agora conta como tentativa barrada
+const respostaRuim = e => /resposta vazia|não veio em JSON|in JSON|JSON input|RECITATION/.test(String((e && e.message) || ''));
 // 21/12/2026: lei não confirmada 2 vezes com a mesma ideia → passa para a ideia seguinte do banco, com 2 tentativas a mais
 // (antes o aviso mandava "escolha OUTRA situação", mas a ideia do banco continuava no pedido: a IA repetia a mesma lei).
 // ideias: as próximas do banco, em ordem (só o "Sou obrigado?" usa mais de uma). passos: trocáveis nos testes.
@@ -648,7 +653,9 @@ async function criarHistoria(cfg, template, usados, ideias = [], passos = {}, cu
     c.log('história barrada (tentativa ' + tentativa + '): ' + todos.join(' | ').slice(0, 300));
     correcao = todos; ultimo = todos;
     // 26/12/2026: a IA desandou e mandou uma "história" de 49 min, que ia inteira como base da correção: essa não serve de base
-    anterior = k.duracao_estimada > 2 * cfgHist(cfg).duracao_max_seg ? null : k;
+    // 27/12/2026: idem com lixo em "quem": ia na correção e a IA repetia o mesmo lixo 3 vezes
+    const lixo = k.duracao_estimada > 2 * cfgHist(cfg).duracao_max_seg || k.cenas.some(x => String(x.quem || '').length > 25);
+    anterior = lixo ? null : k;
     if (trocar) {   // situação nova: a versão anterior não vai junto
       leiBarrada = 0; anterior = null;
       if (ideias[qual + 1]) { qual++; correcao = null; limite = TENTATIVAS + 2 + (metade ? 1 : 0); c.log('trocando de ideia: ' + ideias[qual]); }

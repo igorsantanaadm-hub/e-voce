@@ -286,3 +286,7 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - A curta barrada 3 vezes vira normal na mesma rodada: o teste não pode deixar o dia sem história. `dados/historias.jsonl` anota `teste_curta` (planejada) e `saiu_curta` (como saiu), para comparar com as métricas.
 - "Teste de voz da história" ganhou `curta`: a IA escreve uma de cada template no log, sem vídeo.
 - 1º teste com a IA de verdade: Google sobrecarregado (503), só 1 de 4 saiu curta e a rodada estourou 30 min. Por isso: 12 min ou 3 tentativas na curta → tamanho normal; a repescagem nunca faz curta; roteiro que desandou (49 min!) não vira base da correção; a IA recebe a lista de palavras proibidas antes de escrever.
+
+## 27/12/2026 — histórias: lixo no "quem" e JSON quebrado derrubavam a história do dia
+- 2º teste das curtas: a IA encheu o campo "quem" de letras sem sentido e a correção mandava o mesmo lixo de volta (3 vezes). Agora "quem" só aceita id do catálogo, e versão com lixo não vira base.
+- JSON quebrado no meio derrubava o robô na hora; agora conta como tentativa barrada. Vale para as histórias normais também.
