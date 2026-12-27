@@ -48,6 +48,7 @@ historias:
   templates: [quem_esta_errado, e_se_fosse_voce, na_minha_cidade, sou_obrigado]   # tire um da lista para ele parar de sair
   duracao_min_seg: 45              # 05/12/2026: o 1º teste saiu com 33 s, curto demais para a história respirar
   duracao_max_seg: 95
+  teste_curtas: { de: "2026-12-28", ate: "2027-01-10" }   # 26/12: nesses dias (de publicação), histórias de 30 a 40 s se alternam com as normais, para comparar. Apague a linha para parar.
   modelo: gemini-3.6-flash        # modelo mais forte só para ESCREVER a história (2 a 3 pedidos/dia; o resto usa o "modelo" de cima)
   youtube_categoria: "24"         # 24 = Entretenimento (o debate usa 25 = Notícias)
   memoria: 30                     # a IA vê os títulos das últimas 30 histórias para não repetir assunto
@@ -216,6 +217,9 @@ buffer_auto:
   youtube: "E Você?"
   tiktok: "canalevoce"             # @canalevoce, conectado no Buffer pelo Igor em 07/12/2026
 # redes que vão no pacote manual (você sobe no Buffer e toca em "✅ Agendado no Buffer")
+# YouTube direto (26/12/2026): o Buffer grátis só aceita 1 vídeo por dia no YouTube. true = os vídeos curtos sobem pela API
+# oficial do YouTube, assim que os 3 segredos estiverem no GitHub (docs/youtube-automatico.md). Sem eles, continua no Buffer.
+youtube_direto: true
 youtube_categoria: "25"           # categoria do vídeo no YouTube (obrigatória no Buffer): 25 = Notícias e política
 buffer_manual: []                 # vazio: YouTube e TikTok vão no automático, no mesmo horário do Instagram
 

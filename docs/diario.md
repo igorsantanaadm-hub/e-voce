@@ -300,3 +300,23 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 ## 26/12/2026 — vídeo com estilo pontilhado não passa mais do tamanho
 - No Giro 60, "risografia" e "jornal em retícula" deram 96 e 56 MB (o limite do Telegram é 50). O robô refazia no visual natural: perdia o estilo e gastava o dobro.
 - A montagem final agora tem teto de tamanho (`fabrica` → `tetoDeTamanho`). Vídeo leve sai igual.
+
+## 26/12/2026 — teste das histórias curtas (30 a 40 s)
+- Pedido do Igor: de 28/12 a 10/01 (`historias.teste_curtas`), metade das histórias sai curta; cada template reveza curta e normal. Reserva fica fora do teste.
+- Por quê: no Instagram as pessoas veem cerca de 1/3 da história seja qual for o tamanho; no YouTube as mais curtas foram melhor (poucos vídeos). O debate não muda: lá a pessoa sai em ~4 s, em qualquer duração.
+- A curta barrada 3 vezes vira normal na mesma rodada: o teste não pode deixar o dia sem história. `dados/historias.jsonl` anota `teste_curta` (planejada) e `saiu_curta` (como saiu), para comparar com as métricas.
+- "Teste de voz da história" ganhou `curta`: a IA escreve uma de cada template no log, sem vídeo.
+- 1º teste com a IA de verdade: Google sobrecarregado (503), só 1 de 4 saiu curta e a rodada estourou 30 min. Por isso: 12 min ou 3 tentativas na curta → tamanho normal; a repescagem nunca faz curta; roteiro que desandou (49 min!) não vira base da correção; a IA recebe a lista de palavras proibidas antes de escrever.
+
+## 27/12/2026 — histórias: lixo no "quem" e JSON quebrado derrubavam a história do dia
+- 2º teste das curtas: a IA encheu o campo "quem" de letras sem sentido e a correção mandava o mesmo lixo de volta (3 vezes). Agora "quem" só aceita id do catálogo, e versão com lixo não vira base.
+- JSON quebrado no meio derrubava o robô na hora; agora conta como tentativa barrada. Vale para as histórias normais também.
+
+## 26/12/2026 — vídeos curtos direto no YouTube (o Buffer só aceita 1 por dia)
+- Causa: o Buffer grátis recusa o 2º vídeo do dia no YouTube, e a recusa derrubava também o TikTok. Desde 18/12, quase todo dia saía só 1 dos 2.
+- `config.yml → youtube_direto`: com os 3 segredos do `docs/youtube-automatico.md`, o vídeo sobe pela API oficial logo depois do horário (`cliques.js → enviarYoutube`). Sem eles, segue no Buffer.
+- Uma rede recusada não impede mais a outra: o TikTok sai mesmo quando o YouTube é recusado.
+- Falta: o Igor criar os 3 segredos e ver o primeiro envio de verdade. Depois, levar para o Sabia Não? e o Giro 60.
+
+## 27/12/2026 — pedido nº 26 (YouTube direto e TikTok) revisado e juntado
+- O debate de 27/12 (E261226-3) já estava agendado só no Instagram e no Facebook: a marca do agendamento foi solta para o robô agendar de novo, agora com o TikTok.

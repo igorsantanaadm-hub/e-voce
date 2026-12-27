@@ -242,6 +242,9 @@ async function coletar() {
           try { Object.assign(bruto, facebookSociais(await meta.api('/' + p.post + '/video_insights', { metric: m }))); }
           catch (e) { c.log(p.id + ' facebook: sem ' + m + ' (' + String(e.message).slice(0, 120) + ')'); }
         }
+      } else if (p.rede === 'youtube' && p.via === 'youtube') {   // subiu direto (26/12/2026): o Buffer não conhece esse vídeo
+        const y = await require('./youtube').numerosDoVideo(c.lerConfig(), p.quando);
+        bruto = Object.assign({}, y.bruto); linha.fonte = 'youtube'; linha.youtube_video = y.video;
       } else {
         if (!b) throw new Error('sem BUFFER_API_KEY');
         try { bruto = await metricasBuffer(b, p.post); }

@@ -1,0 +1,145 @@
+{
+  "id": "E261226-3",
+  "tipo": "dia_a_dia",
+  "categoria": "dia_a_dia",
+  "tema": "Comeu menos no restaurante, racha a conta igual?",
+  "pergunta_banco": "Comeu menos no restaurante, racha a conta igual?",
+  "criada_em": "2026-12-26T22:59:03.675Z",
+  "status": "video_aprovado",
+  "aprovada_em": "2026-12-26T22:59:03.675Z",
+  "producao_pedida": "2026-12-26T22:59:03.675Z",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-27T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-27T23:00:00.000Z",
+  "noticias": [],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "dia_a_dia": true,
+    "sobre": "Sim ou não?",
+    "fixa_rotulo": "SIM OU NÃO?",
+    "gancho_fala": "Você pediu só uma saladinha e o resto da mesa pediu prato caro. E agora, paga igual?",
+    "gancho_tela": "Vai rachar a *conta* igual?",
+    "pergunta_curta": "Racha a conta igual?",
+    "cenas": [
+      {
+        "noticia": 0,
+        "editoria": "dia a dia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem diz sim lembra que o combinado foi dividir tudo, e fazer conta separada gera muita confusão e demora para ir embora.",
+        "tela": "Combinado não sai *caro*",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": ""
+      },
+      {
+        "noticia": 0,
+        "editoria": "dia a dia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem diz não argumenta que pagar o que consumiu é mais justo e evita peso no bolso de quem pediu menos.",
+        "tela": "Cada um paga o *seu*",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": ""
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Comenta sim ou não, e conta o porquê.",
+    "fechamento_tela": "Racha a conta igual?",
+    "serie": "Sim ou não?",
+    "titulo": "Comeu menos no restaurante, racha a conta igual?",
+    "descricao": "Uma situação clássica de rolê com amigos que sempre gera dúvida na hora de fechar a conta. Deixe sua opinião nos comentários.",
+    "pergunta": "Vai rachar a conta igual? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "comida",
+      "amigos",
+      "debate"
+    ]
+  },
+  "duracao_estimada": 47,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-26T22:59:03.675Z",
+      "acao": "pergunta do dia a dia escrita pela IA e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-26T23:02:07.221Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-26T23:02:07.225Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-26T23:02:07.228Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-26T23:02:32.129Z",
+      "acao": "agendado para 2026-12-27T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-27T01:30:00.000Z",
+      "acao": "agendar de novo, agora com o TikTok (pedido do Igor)"
+    },
+    {
+      "ts": "2026-12-27T01:28:26.419Z",
+      "acao": "agendado para 2026-12-27T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-27T01:28:30.194Z",
+      "acao": "tiktok agendado pelo Buffer"
+    }
+  ],
+  "estilo": "natural",
+  "tema_visual": "neon",
+  "video": {
+    "produzido_em": "2026-12-26T23:02:07.221Z",
+    "duracao": 29.416667,
+    "tamanho_mb": 2.8,
+    "file_id": "BAACAgEAAxkDAAIBhWswR24Y-DM-d62GJl-poDvoLaCtAALeCgACsZeIRTO2bq2_2BG4PQQ",
+    "telegram_msg": 389,
+    "prompts": [],
+    "minutos_producao": 1.6,
+    "voz": "Gemini (Kore, Charon, Aoede)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "id": "propria-pulso",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "avisos_fabrica": [
+      "começa com a tela preta",
+      "termina com a tela preta"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-26T23:02:07.225Z"
+  },
+  "mensagens": [
+    389
+  ],
+  "buffer_auto": {
+    "tiktok": {
+      "id": "6b3069be08ffecf39eb728b6",
+      "quando": "2026-12-27T22:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-27T01:28:30.194Z"
+    }
+  },
+  "agendado": "2026-12-27T22:00:00.000Z"
+}

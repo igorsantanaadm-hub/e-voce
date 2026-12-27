@@ -2139,6 +2139,35 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
   assert.ok(pr.mantemAntigo(velho(), { acao: 'descartar' }) && !pr.mantemAntigo(velho(), { acao: 'aprovar' }) && !pr.mantemAntigo({ status: 'aprovada' }, { acao: 'descartar' }));
   const solto = velho(); assert.ok(pr.soltarAgendamento(solto, '2026-12-26T20:00:00Z') && !solto.agendado && solto.buffer_auto.youtube.trocar && !solto.buffer_auto.tiktok.trocar);
   assert.ok(!pr.soltarAgendamento(velho(), '2026-12-27T16:00:00Z'), 'horário que já passou não se mexe');
+  // teste das histórias curtas: metade curta, cada template reveza, fora do período e na reserva é sempre normal
+  const cfgT = Object.assign({}, cfgReal, { palavras_proibidas: [], historias: Object.assign({}, cfgReal.historias, { templates: hs.TEMPLATES, teste_curtas: { de: '2026-12-28', ate: '2027-01-10' } }) });
+  const regs = [], saiu = {};
+  for (let i = 0; i < 14; i++) {
+    const t = hs.TEMPLATES[i % 4], iso = new Date(Date.UTC(2026, 11, 28 + i, 15)).toISOString(), x = hs.ehCurta(cfgT, t, iso, regs);
+    regs.push({ template: t, teste_curta: x }); (saiu[t] = saiu[t] || []).push(x);
+  }
+  assert.strictEqual(regs.filter(x => x.teste_curta).length, 7, 'metade das 14');
+  for (const l of Object.values(saiu)) assert.ok(l.every((x, i) => !i || x !== l[i - 1]), 'cada template reveza');
+  assert.ok(!hs.TEMPLATES.some(t => hs.ehCurta(cfgT, t, '2026-12-27T15:00:00Z') || hs.ehCurta(cfgT, t, '2027-01-11T15:00:00Z') || hs.ehCurta(cfgT, t, null)));
+  const usouCurta = [];
+  const virou = await hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async cf => { usouCurta.push(!!hs.cfgHist(cf).curta); return historia(); },
+    revisar: async (cf, k) => k.curta ? ['rasa'] : [], conferirLei: async (cf, l) => ({ ok: l }) }, true).catch(e => e);
+  assert.deepStrictEqual(usouCurta.slice(0, 4), [true, true, true, false], 'curta barrada 3 vezes: tenta no tamanho normal');
+  assert.ok(virou.k && !virou.k.curta && virou.tentativas === 4);
+  // Google lento: 12 min gastos na curta já passam para o tamanho normal; roteiro que desandou não vira base da correção
+  let min = 0; const lento = [];
+  await hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { relogio: () => min * 60000, escrever: async (cf, a, b, d, e, anterior) => {
+    min += 13; lento.push([!!hs.cfgHist(cf).curta, anterior]); const h = historia(); if (lento.length === 2) h.cenas[0].texto = 'palavra '.repeat(900); return h; },
+  revisar: async (cf, k) => k.curta ? ['rasa'] : [], conferirLei: async (cf, l) => ({ ok: l }) }, true);
+  assert.deepStrictEqual(lento.map(x => x[0]), [true, false, false], 'demorou demais: tamanho normal');
+  assert.strictEqual(lento[2][1], null, 'história de 5 min não serve de base');
+  // 27/12/2026: "quem" preso ao catálogo, lixo não vira base da correção e JSON quebrado não derruba o robô
+  assert.deepStrictEqual(hs.schemaDaHistoria('sou_obrigado').properties.cenas.items.properties.quem.enum, Object.keys(hs.CAT.personagens));
+  const bases = [];
+  const depois = await hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async (cf, a, b, d, e, anterior) => { bases.push(anterior);
+    if (bases.length === 1) JSON.parse('{"a": [1 2]}'); const h = historia(); if (bases.length === 2) h.cenas[0] = { tipo: 'fala', quem: 'rafa' + 'sdf'.repeat(50), texto: 'Oi, gente.' }; return h; },
+  revisar: async () => [], conferirLei: async (cf, l) => ({ ok: l }) });
+  assert.ok(depois.tentativas === 3 && bases[2] === null);
   const semFim = []; await assert.rejects(hs.criarHistoria(cfgCurto, 'sou_obrigado', [], ['A?'], { escrever: async () => { semFim.push(1); return { cenas: [{ texto: '...' }] }; } }), /5 tentativas.*pela metade/);
   assert.strictEqual(semFim.length, 5, 'só 1 tentativa a mais, nunca sem fim');
   n++; console.log('✅ histórias: roteiro pela metade não estraga a correção seguinte');
@@ -2146,7 +2175,44 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
 }
 
 // ------------------------------------------------------------------ publicação pela Cloudflare (22/12/2026)
+// 26/12/2026: o Buffer só aceita 1 vídeo por dia no YouTube
+async function testeYoutubeDireto() {
+  const k = require('./cliques'), avisos = [], enviados = [], reg = [];
+  const nova = x => Object.assign(pautaTeste(), { id: 'E261226-9', status: 'video_aprovado', video: { duracao: 40 }, vence_em: '2026-12-27T03:00:00Z' }, x);
+  const base = { salvar: () => {}, avisar: async t => avisos.push(t), registrar: d => reg.push(d), buscarVideo: async () => ({ arquivo: 'v.mp4' }) };
+  // o YouTube recusado não impede o TikTok
+  let p = nova();
+  const buffer = { canais: async () => [{ id: 'y', s: 'youtube' }, { id: 't', s: 'tiktok' }], mesmaConta: (x, s) => x.s === s, linkPublico: async () => 'u',
+    criarPost: async d => { if (d.servico === 'youtube') throw new Error('LimitReachedError (1)'); return { id: 'tt' }; } };
+  const antes = c.acrescentarJsonl; c.acrescentarJsonl = () => {};
+  try {
+    const rec = await k.bufferAutomatico(p, '2026-12-26T22:00:00Z', [{ servico: 'youtube', nome: 'E' }, { servico: 'tiktok', nome: 'e' }], Object.assign({ buffer }, base));
+    assert.deepStrictEqual(rec.map(x => x.servico), ['youtube']); assert.strictEqual(p.buffer_auto.tiktok.id, 'tt'); assert.ok(!p.buffer_auto.youtube);
+  } finally { c.acrescentarJsonl = antes; }
+  // marca o horário; o que já está no Buffer nesse horário fica lá; mudou o horário, sai do Buffer
+  p = nova({ buffer_auto: { youtube: { id: 'a', quando: '2026-12-26T15:00:00Z' } } }); const apagados = [], apagar = async id => apagados.push(id);
+  assert.strictEqual(await k.marcarYoutube(p, '2026-12-26T15:00:00Z', apagar), false); assert.ok(!p.youtube_pendente);
+  assert.strictEqual(await k.marcarYoutube(p, '2026-12-26T22:00:00Z', async () => { throw new Error('caiu'); }), false, 'não apagou: não duplica');
+  assert.strictEqual(await k.marcarYoutube(p, '2026-12-26T22:00:00Z', apagar), true); assert.deepStrictEqual(apagados, ['a']); assert.strictEqual(p.youtube_pendente.quando, '2026-12-26T22:00:00Z');
+  // antes da hora não vai; na hora vai uma vez só
+  const m = Object.assign({ pautas: [p], publicar: async d => { enviados.push(d); return { id: 'yt1', url: 'https://youtu.be/yt1' }; } }, base);
+  await k.enviarYoutube(cfg, new Date('2026-12-26T21:00:00Z'), m); assert.strictEqual(enviados.length, 0);
+  await k.enviarYoutube(cfg, new Date('2026-12-26T22:01:00Z'), m); await k.enviarYoutube(cfg, new Date('2026-12-26T22:30:00Z'), m);
+  assert.strictEqual(enviados.length, 1); assert.strictEqual(p.redes.youtube.id, 'yt1'); assert.strictEqual(enviados[0].canalEsperado, 'e voce'); assert.ok(enviados[0].descricao.length > 20);
+  assert.strictEqual(reg[0].rede, 'youtube'); assert.strictEqual(avisos.filter(x => /Não entrou/.test(x)).length, 0);
+  // falhou: tenta de novo e avisa só na 1ª e na 5ª; cancelada ou descartada não vai
+  const q = nova({ youtube_pendente: { quando: '2026-12-26T22:00:00Z' } }); avisos.length = 0;
+  for (let i = 0; i < 7; i++) await k.enviarYoutube(cfg, new Date('2026-12-26T22:05:00Z'), Object.assign({}, m, { pautas: [q], publicar: async () => { throw new Error('caiu'); } }));
+  assert.strictEqual(avisos.length, 2); assert.ok(!q.youtube_pendente);
+  const s = nova({ agendado: '2026-12-26T22:00:00Z', youtube_pendente: { quando: '2026-12-26T22:00:00Z' } });
+  k.aplicarAcao(s, 'a0', '09h00', '2026-12-26T12:00:00Z'); assert.ok(!s.youtube_pendente, 'cancelou o agendamento: o YouTube também não sai');
+  await k.enviarYoutube(cfg, new Date('2026-12-26T22:05:00Z'), Object.assign({}, m, { pautas: [nova({ status: 'descartada', youtube_pendente: { quando: '2026-12-26T22:00:00Z' } })] }));
+  assert.strictEqual(enviados.length, 1);
+  n++; console.log('✅ YouTube direto: sai na hora, uma vez só; recusa do Buffer não derruba o TikTok');
+}
+
 async function testesNuvem() {
+  await testeYoutubeDireto();
   const P = await import('../cloudflare/publicar.mjs');
   // Meta de mentira: guarda o que "foi ao ar" e falha onde o teste mandar
   const cenario = async (opc = {}) => {
