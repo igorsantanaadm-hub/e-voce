@@ -9,6 +9,8 @@ Enquanto os 3 segredos abaixo não estiverem no GitHub, o robô manda o vídeo e
 
 **Vídeos curtos também (26/12/2026):** o Buffer grátis passou a aceitar só 1 vídeo por dia no YouTube. Com estes mesmos 3 segredos e
 `config.yml → youtube_direto: true`, os vídeos das 12h e das 19h sobem direto, logo depois do horário. Sem os segredos, seguem no Buffer.
+**O Buffer é a reserva (28/12/2026):** se a API recusar (token revogado, canal errado, cota ou limite do dia) ou falhar 3 vezes, o robô manda
+o vídeo pelo Buffer, publicando na hora, e avisa no Telegram. Se o Buffer também recusar, chega o pacote para subir à mão.
 
 ## 1. Criar o app no Google Cloud (uma vez só, ~10 min)
 1. Abra **console.cloud.google.com**, com a conta Google que administra o canal do E Você? (evocecanal@gmail.com).
