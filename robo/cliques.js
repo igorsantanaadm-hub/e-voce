@@ -410,6 +410,7 @@ async function enviarAoBuffer(pauta, quandoIso) {
   const cfg = c.lerConfig();
   const b = require('./buffer');
   let auto = process.env.BUFFER_API_KEY ? b.redesAutomaticas(cfg) : [];
+  if (cfg.youtube_direto && !youtubeDireto(cfg)) c.log('YouTube direto ligado, mas faltam os 3 segredos (docs/youtube-automatico.md): o YouTube vai pelo Buffer');
   if (youtubeDireto(cfg) && await marcarYoutube(pauta, quandoIso, b.apagarPost)) { salvarPauta(pauta); auto = auto.filter(a => a.servico !== 'youtube'); }
   const manuais = (cfg.buffer_manual || []).filter(r => !auto.some(a => a.servico === r));
   if (auto.length) {
@@ -499,6 +500,20 @@ async function marcarYoutube(pauta, quandoIso, apagar) {
   if (!(pauta.redes || {}).youtube) pauta.youtube_pendente = { quando: quandoIso || new Date().toISOString() };
   return true;
 }
+// Erros da API que não passam tentando de novo: token revogado, canal errado, cota ou limite de envios do dia
+const semJeitoNaApi = msg => /invalid_grant|unauthorized|canal|quota|limit|forbidden|\b40[13]\b/i.test(String(msg || ''));
+const TENTATIVAS_API = 3;
+// Reserva: o YouTube desta pauta vai pelo Buffer, publicando agora. → { ok, motivo }
+async function youtubePeloBuffer(p, cfg, m = {}) {
+  if (!process.env.BUFFER_API_KEY && !m.buffer) return { ok: false, motivo: 'sem a chave do Buffer' };
+  const auto = require('./buffer').redesAutomaticas(cfg).filter(a => a.servico === 'youtube');
+  if (!auto.length) return { ok: false, motivo: 'o YouTube não está em buffer_auto no config.yml' };
+  try {
+    const recusadas = await bufferAutomatico(p, null, auto, m);
+    if (recusadas.length) return { ok: false, motivo: recusadas[0].motivo.slice(0, 200) };
+    return (p.buffer_auto || {}).youtube ? { ok: true } : { ok: false, motivo: 'a conta do YouTube não apareceu no Buffer' };
+  } catch (e) { return { ok: false, motivo: e.message.slice(0, 200) }; }
+}
 // m = peças trocáveis no teste; no robô, as de verdade
 async function enviarYoutube(cfg, agora = new Date(), m = {}) {
   const yt = require('./youtube_envio'), salvar = m.salvar || salvarPauta, avisar = m.avisar || (t => c.telegram(t));
@@ -524,14 +539,21 @@ async function enviarYoutube(cfg, agora = new Date(), m = {}) {
       (m.registrar || (d => c.acrescentarJsonl(c.ARQ.videos, d)))({ video_id: p.id, data: ts, status: 'publicado', rede: 'youtube', url: v.url, via: 'youtube_api', titulo: p.roteiro.titulo });
       c.log('▶️ ' + p.id + ' no YouTube: ' + v.url);
     } catch (e) {
-      // fica marcado: as próximas rodadas tentam de novo. Avisa na 1ª falha e, na 5ª, desiste.
+      // 28/12/2026: a API é o 1º caminho e o Buffer é a reserva. Erro que não se resolve sozinho (autorização, canal
+      // errado, cota ou limite do dia) passa na hora para o Buffer; outro erro tenta de novo e, na 3ª falha, também passa.
       pend.falhas = (pend.falhas || 0) + 1; pend.erro = e.message.slice(0, 300);
       c.log('⚠️ YouTube de ' + p.id + ' falhou (' + pend.falhas + 'ª vez): ' + e.message);
-      const desiste = pend.falhas >= 5;
-      if (desiste) delete p.youtube_pendente;
-      salvar(p);
-      if (pend.falhas === 1 || desiste) await avisar('⚠️ Não entrou no YouTube: ' + p.id + ' — ' + p.roteiro.titulo + '\nMotivo: ' + pend.erro +
-        (desiste ? '\nTentei 5 vezes e parei.' : '\nTento de novo sozinho nas próximas rodadas.'));
+      if (semJeitoNaApi(e.message) || pend.falhas >= TENTATIVAS_API) {
+        delete p.youtube_pendente; salvar(p);
+        const res = await (m.reservaBuffer || youtubePeloBuffer)(p, cfg, m);
+        await avisar('⚠️ ' + p.id + ' — ' + p.roteiro.titulo + ': a API do YouTube recusou (' + pend.erro + ').\n' +
+          (res.ok ? '📲 Mandei pelo Buffer, publicando agora.' : 'O Buffer também não deu (' + res.motivo + '): segue o pacote para subir à mão.'));
+        if (!res.ok) await (m.pacoteManual || pacoteManual)(p, null, ['youtube']);
+      } else {
+        salvar(p);
+        if (pend.falhas === 1) await avisar('⚠️ Não entrou no YouTube: ' + p.id + ' — ' + p.roteiro.titulo + '\nMotivo: ' + pend.erro +
+          '\nTento de novo sozinho nas próximas rodadas; se não der, vai pelo Buffer.');
+      }
     } finally { fs.rmSync(pasta, { recursive: true, force: true }); }
   }
 }
@@ -843,5 +865,5 @@ if (require.main === module) {
   (process.argv.includes('--confirmar') ? confirmar() : principal())
     .catch(async e => { await c.avisarErro('cliques', e); process.exit(1); });
 }
-module.exports = { bufferAutomatico, marcarYoutube, enviarYoutube, lerCallback, lerComando, aplicarAcao, trocarImagem, registrosNoticias, resumoFila, pautaDaMensagem, lerHorarioEscrito,
+module.exports = { bufferAutomatico, marcarYoutube, enviarYoutube, youtubePeloBuffer, semJeitoNaApi, lerCallback, lerComando, aplicarAcao, trocarImagem, registrosNoticias, resumoFila, pautaDaMensagem, lerHorarioEscrito,
   motivoNaoPublica, vencida, horarioDaEdicao, textoBuffer, planoDoRevisor, cobrirHorarios, nuvemPublicando, gravarPendentes, principal, confirmar, BOTOES, SUBMENU, PRONTA, AGENDA, BUFFER };
