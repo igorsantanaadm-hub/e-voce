@@ -61,6 +61,30 @@ function pautaTeste() {
 }
 
 
+t('trilhas próprias [motor]: mesma receita = mesma música; canais com músicas diferentes; sorteio evita as últimas 5', () => {
+  const co = require('./compor'), tr = require('./trilhas');
+  const a = co.receita('Giro 60', 'noticia', 1);
+  assert.deepStrictEqual(a, co.receita('Giro 60', 'noticia', 1), 'a receita não muda');
+  assert.notDeepStrictEqual(co.receita('VARzeiro', 'noticia', 1), a, 'outro canal, outra música');
+  assert.ok(co.receita('VARzeiro', 'esporte', 2).bpm >= 116, 'a paleta manda no andamento');
+  const hash = x => require('crypto').createHash('md5').update(x).digest('hex');
+  const w1 = co.wav(co.nivelar(co.renderizar(a, 2))), w2 = co.wav(co.nivelar(co.renderizar(a, 2)));
+  assert.strictEqual(hash(w1), hash(w2), 'a mesma receita gera os mesmos bytes');
+  assert.strictEqual(w1.length, 44 + Math.floor(2 * 44100) * 4, 'WAV estéreo de 16 bits, 2 s');
+  assert.ok(co.compassos(100) % 4 === 0 && co.compassos(100) * 2.4 > 55, 'trilha de ~64 s em compassos inteiros');
+  // volume parelho: média ~-20 dB, pico abaixo de -2 dB
+  const s = co.nivelar(co.renderizar(co.receita('Giro 60', 'noticia', 2), 3));
+  let q = 0, pico = 0; for (const x of s.L) { q += x * x; pico = Math.max(pico, Math.abs(x)); }
+  assert.ok(Math.abs(20 * Math.log10(Math.sqrt(q / s.L.length)) + 20) < 2.5 && pico <= Math.pow(10, -2 / 20) + 1e-6);
+  // sorteio: com a pasta de verdade, nunca repete as últimas usadas (até 5)
+  const cat = tr.lerCatalogo();
+  if (cat.length > 1) {
+    const ultimas = cat.slice(0, Math.min(5, cat.length - 1)).map(t => t.arquivo);
+    for (let i = 0; i < 20; i++) assert.ok(!ultimas.includes(tr.sortearTrilha(cat, ultimas, () => i / 20).arquivo));
+  }
+  assert.ok(cfg.trilhas && co.PALETAS[cfg.trilhas.paleta], 'config.yml → trilhas.paleta existe');
+});
+
 t('fábrica: as medidas viram avisos em português; vídeo bom não avisa nada; falha na medição não atrapalha', () => {
   const f = require('./fabrica');
   const bom = { inicio: { medio: 90, max: 250 }, fim: { medio: 60, max: 250 }, parados: [], lufs: -14.3, pico: -2 };
