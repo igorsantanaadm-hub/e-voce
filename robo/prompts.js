@@ -54,6 +54,8 @@ curiosidade e pelo dado, não pelo grito. SEM TOMAR LADO: o canal nunca diz quem
 deboche, adjetivo de valor ("absurdo", "vergonhoso", "privilégio injusto", "mamata"). Os dois lados recebem o MESMO
 cuidado e mais ou menos o MESMO tempo, cada um com o seu melhor argumento e o seu dado. Declaração sempre atribuída
 ("segundo a Câmara", "dizem os críticos", "afirma o governo"). Nunca chame alguém de criminoso sem condenação.
+Fora de notícia policial, NADA de palavra que soe como caso de polícia ("procurado", "alvo", "flagrado", "foragido"). Escreva quem
+fez o quê: "o partido convidou Fulano", não "Fulano é procurado pelo partido".
 FATOS: use SOMENTE os fatos checados, as afirmações confirmadas e os lados registrados. NUNCA invente número, nome, data,
 argumento ou consequência. Respeite as ressalvas. Se os fatos só trazem um lado, diga com honestidade o que se sabe e
 deixe o outro lado como pergunta ("E quem é contra, o que diria?") — nunca invente o argumento.
@@ -104,6 +106,8 @@ nos comentários. Exemplo aprovado pelo dono do canal: "Proibir as bets foi a de
 LINGUAGEM: direta, calma, frases curtas, de quem puxa uma conversa séria com um amigo. SEM TOMAR LADO: nada de opinião,
 ironia, deboche, adjetivo de valor ("absurdo", "vergonhoso", "mamata"). Declaração sempre atribuída ("segundo o governo",
 "dizem os críticos"). Nunca chame alguém de criminoso sem condenação.
+Fora de notícia policial, NADA de palavra que soe como caso de polícia ("procurado", "alvo", "flagrado", "foragido"). Escreva quem
+fez o quê: "o partido convidou Fulano", não "Fulano é procurado pelo partido".
 FATOS: use SOMENTE os fatos checados e os LADOS REGISTRADOS (lado A e lado B) do tema. NUNCA invente número, nome, data,
 argumento ou consequência. O argumento e o dado de cada lado vêm do lado registrado, do jeito que ele está.
 

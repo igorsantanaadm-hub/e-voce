@@ -1017,6 +1017,7 @@ t('balança: a estimativa usa a velocidade medida das vozes e barra o texto que 
   assert.ok(!r.travas(certo, [], cfgReal).some(m => /duração/.test(m)));
   // o pedido à IA leva o teto de palavras (o {PALAVRAS} é trocado pelo número)
   assert.ok(require('./prompts').ROTEIRO_BALANCA.includes('{PALAVRAS}'));
+  for (const n of ['ROTEIRO', 'ROTEIRO_BALANCA']) assert.ok(require('./prompts')[n].includes('soe como caso de polícia'), n);   // 28/12/2026
 });
 
 t('balança: narração acima do máximo é acelerada (até 20%) e o que ainda passa volta para a IA encurtar', () => {
