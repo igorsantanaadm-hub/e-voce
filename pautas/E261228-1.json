@@ -5,7 +5,7 @@
   "tema": "Regra do áudio longo no grupo de mensagens do bairro",
   "template": "na_minha_cidade",
   "criada_em": "2026-12-28T22:55:12.210Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-28T22:55:12.210Z",
   "producao_pedida": "2026-12-28T22:55:12.210Z",
   "edicao": {
@@ -127,6 +127,42 @@
     {
       "ts": "2026-12-28T22:55:12.210Z",
       "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-28T23:06:34.023Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-28T23:06:34.025Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-28T23:06:34.027Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo_historia": "normal",
+  "video": {
+    "produzido_em": "2026-12-28T23:06:34.023Z",
+    "duracao": 65.1,
+    "tamanho_mb": 4.4,
+    "file_id": "BAACAgEAAxkDAAIBqGsy63ne0gLf9Q2OWxoy8_zdqjnmAAK4DgACa0iRRU25KehjCHKKPQQ",
+    "telegram_msg": 424,
+    "prompts": [],
+    "minutos_producao": 1.6,
+    "voz": "Gemini (gemini-3.8-flash-tts, 1 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [
+      "imagem parada por 5,0 s (a partir de 3,0 s)",
+      "imagem parada por 6,0 s (a partir de 51,3 s)"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-28T23:06:34.025Z"
+  },
+  "mensagens": [
+    424
+  ],
+  "revisor_agendar": "2026-12-28T23:06:34.027Z"
 }
