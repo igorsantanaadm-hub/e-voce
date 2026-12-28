@@ -325,3 +325,8 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Pedido do Igor: o YouTube sai pela API oficial e o Buffer fica como segunda opção (o grátis só aceita 1 vídeo por dia no YouTube).
 - Antes, a API desistia depois de 5 falhas e o vídeo ficava fora do YouTube. Agora, erro sem jeito (token, canal errado, cota) na 1ª vez ou qualquer erro na 3ª → Buffer, publicando agora (`youtubePeloBuffer`). Buffer recusou → pacote à mão.
 - Sem os 3 segredos, segue tudo pelo Buffer, com uma linha no log. Falta: o Igor criar os segredos (`docs/youtube-automatico.md`). +1 teste.
+
+## 28/12/2026 — [motor] fonte única confiável aprova
+- Pedido do Igor: "se tiver uma fonte única e ela for confiável, pode aprovar". Antes, fato com 1 veículo só (sem fonte oficial) era rebaixado e o fato central derrubava a notícia.
+- Agora vale se o veículo for de confiança: Agência Brasil, g1, O Globo, Valor, ge, Folha, Estadão, CNN Brasil, BBC, Reuters, AP e AFP (`regras.js → FONTES_UNICAS_CONFIAVEIS`; mais nomes em `config.yml → fontes_unicas_confiaveis`). Fica anotado em `fonte_unica_confiavel`.
+- O resto da grande imprensa (R7, Terra, Metrópoles…) continua precisando de um 2º veículo. O veto da IA continua valendo. +1 teste.

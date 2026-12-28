@@ -141,6 +141,10 @@ fontes:
 veiculos_extras: []
 # Quantos veículos RECONHECIDOS (de grupos diferentes) a notícia precisa, além de ter 2 veículos independentes.
 # 1 = equilíbrio (a grande imprensa + outro site); 2 = mais rigor, mas em dias comuns pode não sair giro (26/11/2026).
+# Fonte única confiável (28/12/2026, pedido do Igor): fato que só 1 veículo traz passa se o veículo for de confiança.
+# O robô já conhece: Agência Brasil, g1, O Globo, Valor, ge, Folha, Estadão, CNN Brasil, BBC, Reuters, AP e AFP (robo/regras.js).
+# Para pôr mais, escreva o endereço sem www (ex.: "poder360.com.br"). Para voltar à regra de 2 veículos, peça para tirar.
+fontes_unicas_confiaveis: []
 veiculos_reconhecidos_minimo: 1
 
 # Sites que NÃO contam como veículo (fóruns e agregadores que só repetem notícia dos outros)

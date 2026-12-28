@@ -49,6 +49,14 @@ const RECONHECIDOS = ['globo.com', 'uol.com.br', 'estadao.com.br', 'r7.com', 'eb
   'em.com.br', 'otempo.com.br', 'clicrbs.com.br', 'opovo.com.br', 'correio24horas.com.br', 'jc.com.br', 'diariodepernambuco.com.br',
   'reuters.com', 'apnews.com', 'afp.com', 'dw.com', 'elpais.com', 'bloomberg.com', 'bloomberglinea.com', 'nytimes.com',
   'theguardian.com', 'washingtonpost.com', 'france24.com', 'rfi.fr', 'euronews.com', 'aljazeera.com', 'cnn.com', 'ft.com', 'wsj.com'];
+// 28/12/2026 (pedido do Igor): fonte única CONFIÁVEL pode aprovar. Lista curta de propósito: agências e grandes redações com
+// apuração própria (o resto da grande imprensa continua precisando de um 2º veículo). Mais nomes: config.yml → fontes_unicas_confiaveis.
+const FONTES_UNICAS_CONFIAVEIS = ['agenciabrasil.ebc.com.br', 'g1.globo.com', 'oglobo.globo.com', 'valor.globo.com', 'ge.globo.com',
+  'folha.uol.com.br', 'estadao.com.br', 'cnnbrasil.com.br', 'bbc.com', 'bbc.co.uk', 'reuters.com', 'apnews.com', 'afp.com'];
+const ehConfiavel = (dominio, extras = []) => {
+  const d = String(dominio || '').toLowerCase().replace(/^www\d*\./, '');
+  return FONTES_UNICAS_CONFIAVEIS.concat(extras || []).some(x => d === x || d.endsWith('.' + x));
+};
 const ehReconhecido = (dominio, extras = []) => RECONHECIDOS.concat(extras || []).includes(grupoSite(String(dominio || '').replace(/^www\d*\./, '')));
 function nomeVeiculo(dominio) {
   const d = String(dominio || '').replace(/^www\d*\./, '').toLowerCase();
@@ -136,7 +144,8 @@ const STATUS = ['CONFIRMADO', 'FONTE ÚNICA', 'DIVERGENTE', 'NÃO ENCONTRADO'];
 // minimoReconhecidos: quantos dos veículos que confirmam têm de ser da lista de reconhecidos (config.yml).
 // 26/11/2026: com 2, as duas rodadas da manhã barraram TODAS as 16 notícias (a busca na grande imprensa não achou o
 // 2º reconhecido) e não saiu giro. Padrão agora: 2 veículos independentes, sendo pelo menos 1 reconhecido.
-function aplicarRegras(c, fontes, extras = [], minimoReconhecidos = 1) {
+// confiaveis: nomes a mais para a fonte única confiável (config.yml → fontes_unicas_confiaveis)
+function aplicarRegras(c, fontes, extras = [], minimoReconhecidos = 1, confiaveis = []) {
   const porN = new Map(fontes.map(f => [f.n, f]));
   const ajustes = [];
   const assinatura = f => { const t = norm(f.trecho || '').slice(0, 120); return t.length >= 60 ? 'A:' + t : ''; };
@@ -159,7 +168,12 @@ function aplicarRegras(c, fontes, extras = [], minimoReconhecidos = 1) {
     a.veiculos = [...new Set(a.fontes.map(n => nomeVeiculo(porN.get(n).dominio)))];
     // grupos reconhecidos distintos (g1 e O Globo são o mesmo grupo: contam 1)
     a.reconhecidos = new Set(a.fontes.filter(n => ehReconhecido(porN.get(n).dominio, extras)).map(n => grupoSite(porN.get(n).dominio))).size;
-    if (a.status === 'CONFIRMADO' && grupos.size < 2 && !oficial) {
+    // uma fonte só, e ela é confiável: vale como confirmado (fica anotado em a.fonte_unica_confiavel)
+    const unicaConfiavel = grupos.size === 1 && !oficial && a.fontes.some(n => ehConfiavel(porN.get(n).dominio, confiaveis));
+    if (unicaConfiavel && (a.status === 'CONFIRMADO' || a.status === 'FONTE ÚNICA')) {
+      if (a.status === 'FONTE ÚNICA') ajustes.push('aceitei "' + String(a.texto).slice(0, 50) + '…" com fonte única confiável (' + a.veiculos.join(', ') + ')');
+      a.status = 'CONFIRMADO'; a.fonte_unica_confiavel = a.veiculos[0] || true;
+    } else if (a.status === 'CONFIRMADO' && grupos.size < 2 && !oficial) {
       a.status = grupos.size === 1 ? 'FONTE ÚNICA' : 'NÃO ENCONTRADO';
       ajustes.push('rebaixei "' + String(a.texto).slice(0, 50) + '…" (só ' + grupos.size + ' veículo independente, sem fonte oficial)');
     } else if (a.status === 'CONFIRMADO' && !oficial && a.reconhecidos < minimoReconhecidos) {
@@ -177,7 +191,7 @@ function aplicarRegras(c, fontes, extras = [], minimoReconhecidos = 1) {
   const central = c.afirmacoes[0];
   if (c.veredito === 'PASSA' && (!central || central.status !== 'CONFIRMADO')) {
     c.veredito = 'NÃO PUBLICAR';
-    c.motivo = 'O fato central não foi confirmado (2 veículos independentes, com o mínimo de reconhecidos do config.yml, ou 1 fonte oficial). ' + (c.motivo || '');
+    c.motivo = 'O fato central não foi confirmado (2 veículos independentes, com o mínimo de reconhecidos do config.yml, 1 fonte oficial ou 1 fonte única confiável). ' + (c.motivo || '');
     ajustes.push('veredito trocado para NÃO PUBLICAR');
   }
   // o veto da IA (NÃO PUBLICAR) é sempre respeitado
@@ -411,7 +425,7 @@ function legendaRede(pauta, rede) {
   return texto.slice(0, LIMITE_LEGENDA[rede] || 2200);
 }
 
-module.exports = {
+module.exports = { ehConfiavel, FONTES_UNICAS_CONFIAVEIS,
   norm, palavras, host, limpa, naoConta, ehOficial, ehReconhecido, RECONHECIDOS, grupoSite, nomeVeiculo, emPortugues, chaves, mesmoAssunto, relevantes,
   dec, lerRss, naoENoticia, intercalar, STATUS, aplicarRegras, fontesUsadas, escolherNoticias,
   PALAVRAS_POR_SEG, PALAVRAS_POR_SEG_BALANCA, palavrasQueCabem, FECHAMENTO_FALA, FECHAMENTO_TELA, SERIES, serieDaEdicao, nomeDoCanal, foraDoFormato, estimarDuracao, numeros, travas,
