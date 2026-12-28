@@ -330,3 +330,8 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Pedido do Igor: "se tiver uma fonte única e ela for confiável, pode aprovar". Antes, fato com 1 veículo só (sem fonte oficial) era rebaixado e o fato central derrubava a notícia.
 - Agora vale se o veículo for de confiança: Agência Brasil, g1, O Globo, Valor, ge, Folha, Estadão, CNN Brasil, BBC, Reuters, AP e AFP (`regras.js → FONTES_UNICAS_CONFIAVEIS`; mais nomes em `config.yml → fontes_unicas_confiaveis`). Fica anotado em `fonte_unica_confiavel`.
 - O resto da grande imprensa (R7, Terra, Metrópoles…) continua precisando de um 2º veículo. O veto da IA continua valendo. +1 teste.
+
+## 28/12/2026 — [motor] evitar imagem fora do assunto
+- Pedido do Igor. O vídeo com foto usava vídeo e foto de banco sem ninguém conferir, e a imagem de IA só era comparada com o pedido. Agora tudo é comparado com a NOTÍCIA (imagens.js e fotos.js iguais aos do Giro 60).
+- Nada aprovado ou conferência fora do ar: tela só de texto. Imagem recusada pelo editor não volta no refazer. O formato balança segue sem foto.
+- Fontes: vídeo, IA e Pixabay. Os bancos que exigem crédito ficaram fora porque a legenda daqui não tem linha de créditos.
