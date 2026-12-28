@@ -1987,6 +1987,7 @@ async function testesConferencia() {
     assert.strictEqual(im.lerVeredito({ aprovada: 'sim' }).aprovada, false);
     assert.ok(im.ESTILO.includes('one head each'), 'o estilo pede anatomia normal');
     assert.ok(require('./prompts').CONFERE_IMAGEM.includes('anatomia'));
+    assert.ok(require('./prompts').REVISOR_VIDEO.includes('COMPARE a imagem com o FATO') && /tom festivo/.test(require('./prompts').REVISOR_QUADROS));   // 28/12/2026
   });
   await ta('imagem reprovada é gerada de novo, com reforço de anatomia, até passar', async () => {
     im.CONFERENCIA.desligada = false;
