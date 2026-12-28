@@ -330,3 +330,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Pedido do Igor: "se tiver uma fonte única e ela for confiável, pode aprovar". Antes, fato com 1 veículo só (sem fonte oficial) era rebaixado e o fato central derrubava a notícia.
 - Agora vale se o veículo for de confiança: Agência Brasil, g1, O Globo, Valor, ge, Folha, Estadão, CNN Brasil, BBC, Reuters, AP e AFP (`regras.js → FONTES_UNICAS_CONFIAVEIS`; mais nomes em `config.yml → fontes_unicas_confiaveis`). Fica anotado em `fonte_unica_confiavel`.
 - O resto da grande imprensa (R7, Terra, Metrópoles…) continua precisando de um 2º veículo. O veto da IA continua valendo. +1 teste.
+
+## 28/12/2026 — [motor] voz sem áudio e quadro preto (conserto de 25/12 trazido para a versão de hoje)
+- O Gemini às vezes responde "ok" sem áudio, e o vídeo saía com a voz de reserva à toa: `voz.js` pede mais 1 vez antes. Vale para todo vídeo.
+- Vídeo longo em tela cheia (hoje desligado): fotos de ensaio antes da primeira, para não abrir com 1 quadro preto.
+- Resumo da semana: `semana.semPromessaVazia` troca abertura, capa, título e descrição que citem notícia que ficou de fora (o VARzeiro prometeu Neymar).
+- Falta ver no Actions: o quadro preto só aparece lá.
