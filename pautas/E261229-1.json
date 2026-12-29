@@ -1,0 +1,142 @@
+{
+  "id": "E261229-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Quem está errado na briga pelo videogame antigo?",
+  "template": "quem_esta_errado",
+  "criada_em": "2026-12-29T20:24:14.401Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-29T20:24:14.401Z",
+  "producao_pedida": "2026-12-29T20:24:14.401Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-30T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-30T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Quem está errado na briga pelo videogame antigo?",
+    "capa": "VIDEOGAME DA INFÂNCIA",
+    "elenco": [
+      {
+        "personagem": "rafa",
+        "nome": "Rafa"
+      },
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "fala",
+        "texto": "Você vendeu o meu videogame antigo sem me avisar de nada, Marcos?",
+        "quem": "rafa",
+        "cenario": "cozinha",
+        "presentes": [
+          "rafa"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Aquele aparelho tava lá pegando poeira no armário do papai há anos!",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Rafa comprou o videogame com seu primeiro salário.",
+        "cenario": "cozinha",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Não importa, Marcos! O videogame era meu e eu ia buscar sábado!",
+        "quem": "rafa",
+        "cenario": "cozinha",
+        "presentes": [
+          "rafa"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Você nem lembrava disso! Vendi por duzentos reais pra ajudar o pai.",
+        "quem": "marcos",
+        "cenario": "cozinha",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Eu sabia sim! Mas você não tinha direito de vender minhas coisas.",
+        "quem": "rafa",
+        "cenario": "cozinha",
+        "presentes": [
+          "rafa"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Só que tinha um pequeno grande detalhe...",
+        "cenario": "cozinha",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Dentro daquele videogame antigo tinha quinhentos reais em notas que guardei!",
+        "quem": "rafa",
+        "cenario": "cozinha",
+        "presentes": [
+          "rafa"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "Quem está errado? Comenta, e não vale mentir.",
+      "opcoes": [
+        "Rafa",
+        "Marcos"
+      ]
+    },
+    "descricao": "Marcos vendeu o videogame antigo que estava encostado na casa dos pais, mas Rafa não aceitou essa atitude.",
+    "hashtags": [
+      "videogame",
+      "irmaos",
+      "familia",
+      "debate"
+    ],
+    "capa_caixa": "VENDEU OU GUARDOU?",
+    "template": "quem_esta_errado",
+    "curta": true,
+    "gancho_fala": "Você vendeu o meu videogame antigo sem me avisar de nada, Marcos?",
+    "duracao_estimada": 36
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-29T20:24:14.401Z",
+      "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    }
+  ]
+}

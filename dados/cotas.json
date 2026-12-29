@@ -1,21 +1,21 @@
 {
-  "atualizado_em": "2026-12-29T03:03:57.673Z",
+  "atualizado_em": "2026-12-29T20:25:47.836Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 11,
+      "usado": 3,
       "limite": null,
       "unidade": "pedidos",
-      "zera_em": "2026-12-29T08:00:00.000Z",
+      "zera_em": "2026-12-30T08:00:00.000Z",
       "esgotada_em": null,
       "conta": "gemini-d302fd"
     },
     {
       "nome": "Voz (Gemini TTS)",
-      "usado": 4,
+      "usado": 0,
       "limite": null,
       "unidade": "pedidos",
-      "zera_em": "2026-12-29T08:00:00.000Z",
+      "zera_em": "2026-12-30T08:00:00.000Z",
       "esgotada_em": null,
       "conta": "gemini-d302fd"
     },
