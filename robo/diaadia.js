@@ -74,7 +74,8 @@ function validar(k, cfg = {}) {
 }
 
 // Escreve, confere pelo código e passa pelo editor (IA). ia = o serviço de IA (trocado no teste).
-async function escrever(cfg, pergunta, extra = '', ia = (...a) => require('./servicos').gemini(...a)) {
+async function escrever(cfg, pergunta, extra = '', iaDoTeste = null) {
+  const ia = iaDoTeste || ((...a) => require('./servicos').gemini(...a));
   let correcao = [], ultimo = null;
   for (let i = 1; i <= TENTATIVAS; i++) {
     const bruto = await ia(cfg, P.DIA_A_DIA, 'PERGUNTA: ' + pergunta + (extra ? '\n\nPEDIDO: ' + extra : '') +
@@ -86,6 +87,9 @@ async function escrever(cfg, pergunta, extra = '', ia = (...a) => require('./ser
         { type: 'OBJECT', properties: { problemas: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['problemas'] }, 0, 'Revisor da pergunta');
       problemas = (v.problemas || []).map(x => 'editor: ' + x);
     }
+    // redator final (29/12/2026, robo/redator.js): última leitura, só com a IA de verdade
+    if (!problemas.length && !iaDoTeste) problemas = (await require('./redator').passar(k, { cfg, log: c.log, travas: x => validar(x, cfg),
+      ia: (a, b, e) => ia(cfg, a, b, e, 0, 'Redator final') })).graves;
     if (!problemas.length) return k;
     c.log('pergunta barrada (tentativa ' + i + '): ' + problemas.join(' | ').slice(0, 300));
     correcao = problemas; ultimo = bruto;
