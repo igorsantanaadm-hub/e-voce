@@ -1,0 +1,77 @@
+{
+  "id": "E261228-2",
+  "tipo": "dia_a_dia",
+  "categoria": "dia_a_dia",
+  "tema": "Visita pode pedir a senha do Wi-Fi logo que chega?",
+  "pergunta_banco": "Visita pode pedir a senha do Wi-Fi logo que chega?",
+  "criada_em": "2026-12-29T02:35:07.298Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-29T02:35:07.298Z",
+  "producao_pedida": "2026-12-29T02:35:07.298Z",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-29T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-30T02:35:07.298Z",
+  "noticias": [],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "dia_a_dia": true,
+    "sobre": "Sim ou não?",
+    "fixa_rotulo": "SIM OU NÃO?",
+    "gancho_fala": "A pessoa entra na sua casa e já pergunta a senha da rede. Visita pode pedir o Wi-Fi?",
+    "gancho_tela": "Pedir a senha do *Wi-Fi* logo na chegada?",
+    "pergunta_curta": "Pedir Wi-Fi logo na chegada?",
+    "cenas": [
+      {
+        "noticia": 0,
+        "editoria": "dia a dia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem diz sim argumenta que a internet faz parte da recepção moderna e facilita a vida de quem acabou de chegar para passar o tempo.",
+        "tela": "Internet faz parte da *recepção* moderna.",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": ""
+      },
+      {
+        "noticia": 0,
+        "editoria": "dia a dia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem diz não lembra que o foco da visita é a conversa cara a cara e que o pedido pode parecer pressa.",
+        "tela": "O foco da visita é a *conversa* cara a cara.",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": ""
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Comenta sim ou não, e conta o porquê.",
+    "fechamento_tela": "Pedir Wi-Fi logo na chegada?",
+    "serie": "Sim ou não?",
+    "titulo": "Visita pode pedir a senha do Wi-Fi logo que chega?",
+    "descricao": "Uma situação comum em qualquer casa que gera opiniões divididas entre os amigos. Deixe seu comentário.",
+    "pergunta": "Pedir a senha do Wi-Fi logo na chegada? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "debate",
+      "visita",
+      "cotidiano"
+    ]
+  },
+  "duracao_estimada": 50,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-29T02:35:07.298Z",
+      "acao": "pergunta do dia a dia escrita pela IA e aprovada pelo editor"
+    }
+  ]
+}
