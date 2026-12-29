@@ -5,7 +5,7 @@
   "tema": "Quem está errado na briga pelo videogame antigo?",
   "template": "quem_esta_errado",
   "criada_em": "2026-12-29T20:24:14.401Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-29T20:24:14.401Z",
   "producao_pedida": "2026-12-29T20:24:14.401Z",
   "edicao": {
@@ -137,6 +137,39 @@
     {
       "ts": "2026-12-29T20:24:14.401Z",
       "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-29T20:33:11.222Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-29T20:33:11.226Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-29T20:33:11.228Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo_historia": "massinha",
+  "video": {
+    "produzido_em": "2026-12-29T20:33:11.222Z",
+    "duracao": 43.1,
+    "tamanho_mb": 12.3,
+    "file_id": "BAACAgEAAxkDAAIBs2s0GQceC9Nfb-u_9uBRqDv7Tb0cAAJYDwACXzyhRfHo_Oa7VZiEPQQ",
+    "telegram_msg": 435,
+    "prompts": [],
+    "minutos_producao": 6.2,
+    "voz": "Gemini (gemini-3.8-flash-tts, 3 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-29T20:33:11.226Z"
+  },
+  "mensagens": [
+    435
+  ],
+  "revisor_agendar": "2026-12-29T20:33:11.228Z"
 }
