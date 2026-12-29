@@ -353,3 +353,7 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Falhou o faster-whisper: a legenda volta para a conta aproximada, e o vídeo sai. Na pausa comprida, a legenda some em vez de ficar parada.
 - Conferido no PC com o áudio do próprio vídeo. Falta ver no Actions. O debate ainda usa a hora aproximada. +2 testes.
 - Ajuste no mesmo dia: medido em 9 vídeos do Giro 60, Sabia Não? e VARzeiro, o corte novo saltava 7 s quando a divisa não tinha pausa clara. Pausa a mais de 3 s do esperado virou último recurso. Os outros 4 canais ainda têm o corte antigo.
+
+## 29/12/2026 — legenda na hora da fala também no debate e na pergunta do dia a dia
+- Pedido do Igor. `robo/palavras.js` (igual ao do Giro 60): o faster-whisper dá a hora de cada palavra; falhou, usa as pausas do áudio (`robo/longo/sincronia.js`). Vale também para os debates da semana.
+- Os elementos da balança (marcos, cartões) já seguiam a legenda, então também entram na hora da fala. +1 teste. Falta ver o primeiro debate no Actions.

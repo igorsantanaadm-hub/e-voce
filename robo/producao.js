@@ -250,7 +250,9 @@ async function produzir(pauta, pasta, opcoes = {}) {
     const durs = voz.repartirDuracao(b.frases.map(f => f.texto), narr.audios[i].duracao);
     b.frases.forEach((f, j) => { f.duracao = durs[j]; frases.push(f); });
   });
-  const segs = montarSegmentos(frases);
+  // 29/12/2026: cada legenda entra, e cada palavra acende, na hora em que é dita (robo/palavras.js)
+  const horas = require('./palavras').medir(blocos.map(b => b.texto), narr.audios.map(a => a.destino), pasta);
+  const segs = blocos.flatMap((b, i) => require('./palavras').acertar(montarSegmentos(b.frases), horas[i], narr.audios[i].duracao));
   const nFotos = planoDeFotos(segs, opcoes.maxFotos || 3);
   calcularZoom(segs);
 
