@@ -261,3 +261,4 @@
 {"video_id":"E261228-1","data":"2026-12-28T23:07:09.525Z","status":"agendado","via":"buffer_api","rede":"tiktok","publica_em":"2026-12-29T15:00:00.000Z","titulo":"Regra do áudio longo no grupo de mensagens do bairro"}
 {"video_id":"E261228-2","data":"2026-12-29T03:03:56.542Z","status":"aguardando_aprovacao","categoria":"dia_a_dia","duracao":36.625,"gancho":"A pessoa entra na sua casa e já pergunta a senha da rede. Visita pode pedir o Wi-Fi?","titulo":"Visita pode pedir a senha do Wi-Fi logo que chega?","cenas":2,"imagens":0,"minutos_producao":1.9,"trilha":"propria-pulso.mp3"}
 {"video_id":"E261228-2","data":"2026-12-29T03:03:56.546Z","status":"aprovado","titulo":"Visita pode pedir a senha do Wi-Fi logo que chega?","duracao":36.625,"edicao":"dia"}
+{"video_id":"E261228-2","data":"2026-12-29T03:04:39.435Z","status":"agendado","via":"buffer_api","rede":"tiktok","publica_em":"2026-12-29T22:00:00.000Z","titulo":"Visita pode pedir a senha do Wi-Fi logo que chega?"}
