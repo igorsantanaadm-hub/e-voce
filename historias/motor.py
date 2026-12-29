@@ -3,6 +3,7 @@ import array, asyncio, hashlib, json, math, os, random, subprocess, wave
 from PIL import Image, ImageDraw, ImageFont
 import shutil
 import edge_tts
+import palavras
 
 # FFmpeg: no servidor (GitHub) vem do apt; no PC, do pacote imageio-ffmpeg, se não estiver no PATH
 FF = shutil.which("ffmpeg")
@@ -237,7 +238,8 @@ def chunks(words, n=3, maxchars=18):
     if cur: out.append(cur)
     res = []
     for i, c in enumerate(out):
-        end = out[i + 1][0][0] if i + 1 < len(out) else c[-1][1] + 0.4
+        end = c[-1][1] + 0.4
+        if i + 1 < len(out): end = min(out[i + 1][0][0], end + 0.4)      # pausa comprida: a legenda não fica parada na tela
         res.append((c[0][0], end, [x[2] for x in c], [x[0] for x in c]))
     return res
 
@@ -278,7 +280,9 @@ def build(name, segs, caption=None, overlay=None, bed=None, tail=0.6, antes=None
         if s.get("say") and s.get("wav"):          # voz já gravada fora daqui (Gemini ou Kokoro)
             a, dur = audio_pronto(s["wav"])
             ini, fim = fala_util(a)
-            words = tempos_alinhados(a, s["say"], ini, fim)
+            # 29/12/2026: horário medido por quem escutou a fala (palavras.py); sem ele, a conta aproximada de antes
+            words = (palavras.alinhar(s["say"], s["ouvidas"], ini, fim, silencios(a, ini, fim)) if s.get("ouvidas") else None) \
+                or tempos_alinhados(a, s["say"], ini, fim)
             pcm.extend(a); pcm.extend(array.array("h", bytes(2 * int(pad * SR))))
             for w in words: allwords.append([w[0] + t, w[1] + t, w[2], s])
             dur += pad

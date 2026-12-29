@@ -346,3 +346,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - `robo/redator.js` (igual nos 5 canais): 1) limpeza pelo código (acento que falta, palavra dobrada, pontuação), que roda também logo antes de gravar a voz (pega placar, história e ajuste à mão); 2) 1 pedido à IA por pauta, que devolve só o trecho errado e o certo. O código recusa correção que mexa em número, nome, negação ou "segundo/investigado", e desfaz a que cria alerta.
 - O que contradiz os fatos volta para o editor: 1 chance de corrigir; insistiu, vale a regra de sempre (corta ou descarta).
 - Fica gravado em `pauta.redator` o que ele mudou, recusou e barrou. IA fora do ar: vale a limpeza do código. Desliga em `config.yml → redator_final`. Testes em `robo/teste-redator.js`.
+
+## 29/12/2026 — [motor] legenda das histórias na hora da fala
+- O Igor viu no E261229-1: a legenda não andava junto com a voz. Dois defeitos: (1) o corte entre as falas caiu numa pausinha de 0,2 s e o "Não" de "Não importa, Marcos!" foi parar no fim da cena anterior; (2) a hora de cada palavra era calculada pelo tamanho dela (até 0,5 s fora).
+- (1) `voz.escolherCortes`: a pausa comprida vale mais que a mais perto. Vale também para o debate. (2) `historias/palavras.py`: o faster-whisper (grátis, no próprio servidor, o mesmo do Jararaca) escuta a fala e dá a hora de cada palavra; o texto na tela continua sendo o do roteiro.
+- Falhou o faster-whisper: a legenda volta para a conta aproximada, e o vídeo sai. Na pausa comprida, a legenda some em vez de ficar parada.
+- Conferido no PC com o áudio do próprio vídeo. Falta ver no Actions. O debate ainda usa a hora aproximada. +2 testes.
