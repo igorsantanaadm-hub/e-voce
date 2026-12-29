@@ -628,6 +628,8 @@ t('voz: o corte entre as falas cai na pausa de verdade, não na pausinha da vír
   const sil = [[3.3, 5.36], [5.6, 5.75], [6.72, 7.06], [9.44, 11.49], [12.43, 13.63], [15.65, 17.87]].map(([inicio, fim]) => ({ inicio, fim }));
   assert.deepStrictEqual(vz.escolherCortes(sil, 21.7, [64, 63, 65, 76]), [4.33, 10.465, 16.76]);
   assert.deepStrictEqual(vz.escolherCortes([], 10, [50, 50]), [5], 'sem silêncio: corta pelo tamanho do texto');
+  // divisa sem pausa clara: fica com a pausinha de perto, não salta para a pausa comprida 6 s adiante (Giro 60, G261229-3)
+  assert.deepStrictEqual(vz.escolherCortes([{ inicio: 31, fim: 31.2 }, { inicio: 35.8, fim: 36.6 }], 58, [50, 50]), [31.1]);
 });
 
 t('histórias: a legenda acende na hora em que a palavra é dita', () => {
