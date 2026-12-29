@@ -383,6 +383,9 @@ function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}
   if (h.curta) k.curta = true; else delete k.curta;
   const limpa = x => String(x || '').replace(/\s+/g, ' ').trim();
   k.titulo = limpa(k.titulo).slice(0, 90); k.capa = limpa(k.capa).slice(0, 30); k.capa_caixa = limpa(k.capa_caixa).slice(0, 22);
+  // 29/12/2026: novela (ex.: "Edifício Boa Paz"): episódio com elenco fixo. O voto usa as 2 palavras do roteiro, não os nomes
+  if (k.serie && limpa(k.serie.nome)) k.serie = { nome: limpa(k.serie.nome).slice(0, 24), episodio: Math.max(1, Math.round(Number(k.serie.episodio)) || 1) };
+  else delete k.serie;
   k.elenco = (k.elenco || []).filter((e, i, l) => PERSONAGENS.includes(e.personagem) && l.findIndex(x => x.personagem === e.personagem) === i)
     .map(e => ({ personagem: e.personagem, nome: limpa(e.nome).slice(0, 18) || e.personagem }));
   // 20/12/2026: a IA às vezes põe em "quem" o NOME ("Lu", "Dona Cida") em vez do id, ou um personagem do catálogo que
@@ -428,6 +431,8 @@ function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}
   if (k.cenas.length < 5 || k.cenas.length > 14) problemas.push('a história precisa de 5 a 14 cenas (veio ' + k.cenas.length + ')');
   if (template === 'quem_esta_errado') {
     if (k.cenas.filter(x => x.tipo === 'fala').length < 4) problemas.push('o "Quem está errado?" precisa de pelo menos 4 falas');
+  }
+  if (template === 'quem_esta_errado' && !k.serie) {
     const pg = voto.semPedido((k.pergunta || {}).fala), nomes = k.elenco.map(e => e.nome);
     k.pergunta = { fala: (/\?/.test(pg) ? pg : 'Quem está errado?') + ' ' + voto.pedidoFalado(nomes, true), opcoes: nomes };
   } else {
@@ -528,7 +533,7 @@ async function redatorDaHistoria(cfg, k, template, ideia, ia = (a, b, e) => requ
   const pg = k.pergunta, op = (pg || {}).opcoes || [];
   if (op.length > 1) pg.fala = voto.semPedido(pg.fala);
   const x = await require('./redator').passar(k, { cfg, log: c.log, ia, travas: r2 => validarHistoria(copia(r2), template, cfg, { ideia }).problemas });
-  if (op.length > 1) pg.fala += ' ' + voto.pedidoFalado(op, template === 'quem_esta_errado');
+  if (op.length > 1) pg.fala += ' ' + voto.pedidoFalado(op, template === 'quem_esta_errado' && !k.serie);
   if (x.feitas.length) {   // refaz só o que sai do texto das cenas; validar tudo de novo mexeria na fonte da lei e nas cenas
     k.gancho_fala = (k.cenas.find(y => y.tipo !== 'cartela') || {}).texto || '';
     k.duracao_estimada = Math.round(estimarDuracao(k));

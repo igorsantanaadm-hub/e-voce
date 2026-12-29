@@ -34,6 +34,7 @@ opinião (até 14 letras; nunca SIM/NÃO, A/B nem palavra-isca). A IA escolhe as
 legenda. "Manda pra quem..." só na legenda (`convite`). No "Quem está errado?", são os nomes. O debate de notícia e o da semana seguem com SIM ou NÃO.
 **Estilos das histórias (26/12/2026):** rodízio em `config.yml → historias.estilos`: `normal` (2D), `plastico`, `massinha`, `cenario3d`. Os 3D: `historias/cena3d.js`
 (desenho, Three.js) filmado por `historias/filmar3d.js`; `render.py` decide elenco e plano e põe legenda por cima; falhou, sai em 2D. Cenário novo = catálogo + `desenho.py` + `cena3d.js`.
+**Novela (29/12/2026, só teste):** `historias/novela/*.json`, roteiro com `serie` (nome, episódio): voto em 2 palavras, faixa "EP.". Ainda não entra na agenda.
 **Bonecos das histórias (26/12/2026):** `historias/bonecos.py` (corpo, braços, gestos); `historias.bonecos: antigo` volta aos de antes.
 
 **Debates da semana (16/12/2026, vídeo longo):** todo domingo às 12h27, um vídeo LONGO e DEITADO (16:9, 4 a 9 min) para o

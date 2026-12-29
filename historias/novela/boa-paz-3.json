@@ -1,0 +1,175 @@
+{
+ "template": "quem_esta_errado",
+ "titulo": "O porteiro entregou o uniforme | Edifício Boa Paz, ep. 3",
+ "capa": "O PORTEIRO VAI EMBORA?",
+ "elenco": [
+  {
+   "personagem": "ze",
+   "nome": "Seu Zé"
+  },
+  {
+   "personagem": "cida",
+   "nome": "Dona Cida"
+  },
+  {
+   "personagem": "biel",
+   "nome": "Biel"
+  }
+ ],
+ "cenas": [
+  {
+   "tipo": "fala",
+   "quem": "ze",
+   "texto": "Tá aqui o meu uniforme, Dona Cida. Vinte e dois anos de portaria.",
+   "cenario": "portaria",
+   "presentes": [
+    "ze",
+    "cida"
+   ],
+   "expressoes": [
+    {
+     "personagem": "ze",
+     "expressao": "triste"
+    }
+   ],
+   "plano": "close",
+   "destaque": "22 ANOS"
+  },
+  {
+   "tipo": "fala",
+   "quem": "cida",
+   "texto": "O senhor pegou a chave da minha gaveta e me deixou culpar o prédio inteiro!",
+   "cenario": "portaria",
+   "presentes": [
+    "cida",
+    "ze"
+   ],
+   "expressoes": [
+    {
+     "personagem": "cida",
+     "expressao": "bravo"
+    }
+   ],
+   "plano": "close",
+   "destaque": "FOI O SEU ZÉ"
+  },
+  {
+   "tipo": "cartela",
+   "texto": "Três semanas antes...",
+   "cenario": "rua_chuva",
+   "presentes": [],
+   "expressoes": [],
+   "plano": "aberto"
+  },
+  {
+   "tipo": "narracao",
+   "texto": "Toda noite, o Seu Zé via o mesmo menino sentado na calçada, esperando o pai voltar do trabalho. Numa noite de chuva, ele abriu o salão do prédio.",
+   "cenario": "rua_chuva",
+   "presentes": [
+    "biel",
+    "ze"
+   ],
+   "expressoes": [],
+   "plano": "aberto",
+   "clima": "chuva",
+   "destaque": "TODA NOITE"
+  },
+  {
+   "tipo": "fala",
+   "quem": "cida",
+   "texto": "E se ele se machuca lá dentro, sozinho? Quem responde sou eu!",
+   "cenario": "portaria",
+   "presentes": [
+    "cida",
+    "ze"
+   ],
+   "expressoes": [
+    {
+     "personagem": "cida",
+     "expressao": "bravo"
+    }
+   ],
+   "plano": "close"
+  },
+  {
+   "tipo": "fala",
+   "quem": "ze",
+   "texto": "Eu devia ter pedido. Fiquei com medo de a senhora dizer não.",
+   "cenario": "portaria",
+   "presentes": [
+    "ze",
+    "cida"
+   ],
+   "expressoes": [
+    {
+     "personagem": "ze",
+     "expressao": "triste"
+    }
+   ],
+   "plano": "close",
+   "destaque": "NÃO PEDIU"
+  },
+  {
+   "tipo": "cartela",
+   "texto": "Só que tinha um detalhe...",
+   "cenario": "portaria",
+   "presentes": [],
+   "expressoes": [],
+   "plano": "aberto"
+  },
+  {
+   "tipo": "fala",
+   "quem": "biel",
+   "texto": "Dona Cida, eu moro aqui. No quarto andar. A senhora nunca me viu?",
+   "cenario": "portaria",
+   "presentes": [
+    "biel",
+    "cida",
+    "ze"
+   ],
+   "expressoes": [
+    {
+     "personagem": "biel",
+     "expressao": "triste"
+    }
+   ],
+   "plano": "close",
+   "destaque": "ELE É MORADOR"
+  },
+  {
+   "tipo": "narracao",
+   "texto": "A síndica fica em silêncio. No quadro de avisos, alguém pregou um papel: assembleia amanhã, para escolher um novo síndico.",
+   "cenario": "portaria",
+   "presentes": [
+    "cida",
+    "ze",
+    "biel"
+   ],
+   "expressoes": [],
+   "plano": "aberto",
+   "destaque": "NOVO SÍNDICO?"
+  }
+ ],
+ "pergunta": {
+  "fala": "Ele quebrou uma regra séria para ajudar um menino. O Seu Zé fica ou sai? O mais votado abre o próximo episódio.",
+  "opcoes": [
+   "FICA",
+   "SAI"
+  ]
+ },
+ "descricao": "História de ficção. A chave apareceu, e o porteiro mais antigo do prédio pode ir embora.",
+ "hashtags": [
+  "condominio",
+  "porteiro",
+  "historia"
+ ],
+ "serie": {
+  "nome": "Edifício Boa Paz",
+  "episodio": 3
+ },
+ "convite": "Manda pra quem mora em condomínio",
+ "proximo_se_ganhar": {
+  "FICA": "O Seu Zé ficou. Mas a assembleia lotou, e o assunto era a síndica.",
+  "SAI": "O Seu Zé foi embora. No dia seguinte, ninguém conseguiu abrir o portão."
+ }
+}

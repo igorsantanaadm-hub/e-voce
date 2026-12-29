@@ -1352,6 +1352,25 @@ t('histórias: o catálogo do Node e do Python é o mesmo arquivo, e cada templa
   for (const x of Object.keys(hs.CAT.cenarios)) assert.ok(desenho.includes('"' + x + '":'), 'cenário sem desenho: ' + x);
   for (const tpl of hs.TEMPLATES) assert.ok(hs.pedidoDaHistoria(tpl, ['Sogra x nora']).includes('Sogra x nora'));
 });
+t('novela: episódios válidos, voto com as 2 palavras e a faixa "EP." (29/12/2026)', () => {
+  const hs = require('./historias'), fs = require('fs'), path = require('path');
+  const pasta = path.join(__dirname, '..', 'historias', 'novela'), eps = fs.readdirSync(pasta).filter(a => a.endsWith('.json')).sort();
+  const cfg = { historias: { duracao_min_seg: 45, duracao_max_seg: 95 }, palavras_proibidas: [] };
+  assert.ok(eps.length >= 3, 'faltam episódios');
+  eps.forEach((a, i) => {
+    const bruto = JSON.parse(fs.readFileSync(path.join(pasta, a), 'utf8'));
+    const { k, problemas } = hs.validarHistoria(JSON.parse(JSON.stringify(bruto)), bruto.template, cfg);
+    assert.deepStrictEqual(problemas, [], a);
+    assert.strictEqual(k.serie.episodio, i + 1, a);
+    assert.deepStrictEqual(k.pergunta.opcoes, bruto.pergunta.opcoes, 'o voto não pode virar nome de personagem: ' + a);
+    assert.ok(k.pergunta.fala.endsWith('Comenta ' + bruto.pergunta.opcoes.map(o => o.toLowerCase()).join(' ou ') + '.'), k.pergunta.fala);
+    assert.deepStrictEqual(Object.keys(bruto.proximo_se_ganhar), bruto.pergunta.opcoes, 'cada voto precisa da sua frase no próximo: ' + a);
+    assert.strictEqual(bruto.cenas[0].tipo, 'fala', 'o episódio abre na consequência, com alguém falando: ' + a);
+  });
+  // sem "serie", a briga comum continua votando nos nomes
+  const ep = JSON.parse(fs.readFileSync(path.join(pasta, eps[0]), 'utf8')); delete ep.serie;
+  assert.deepStrictEqual(hs.validarHistoria(ep, ep.template, cfg).k.pergunta.opcoes, ['Marcos', 'Dona Cida', 'Seu Zé']);
+});
 t('voto: o código escreve "Comenta X ou Y", tira o pedido da IA e barra palavra genérica (28/12/2026)', () => {
   const v = require('./voto');
   assert.strictEqual(v.pedidoFalado(['PAGO', 'NÃO PAGO']), 'Comenta pago ou não pago.');

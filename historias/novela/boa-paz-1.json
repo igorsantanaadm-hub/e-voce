@@ -1,0 +1,209 @@
+{
+ "template": "quem_esta_errado",
+ "titulo": "Ninguém sai do prédio hoje | Edifício Boa Paz, ep. 1",
+ "capa": "NINGUÉM SAI DO PRÉDIO",
+ "elenco": [
+  {
+   "personagem": "marcos",
+   "nome": "Marcos"
+  },
+  {
+   "personagem": "cida",
+   "nome": "Dona Cida"
+  },
+  {
+   "personagem": "ze",
+   "nome": "Seu Zé"
+  }
+ ],
+ "cenas": [
+  {
+   "tipo": "fala",
+   "quem": "cida",
+   "texto": "Hoje ninguém tira o carro deste prédio!",
+   "cenario": "portaria",
+   "presentes": [
+    "cida",
+    "marcos"
+   ],
+   "expressoes": [
+    {
+     "personagem": "cida",
+     "expressao": "bravo"
+    }
+   ],
+   "plano": "close",
+   "destaque": "NINGUÉM SAI"
+  },
+  {
+   "tipo": "fala",
+   "quem": "marcos",
+   "texto": "Dona Cida, minha entrevista de emprego é em quarenta minutos!",
+   "cenario": "portaria",
+   "presentes": [
+    "marcos",
+    "cida"
+   ],
+   "expressoes": [
+    {
+     "personagem": "marcos",
+     "expressao": "surpreso"
+    }
+   ],
+   "plano": "close",
+   "destaque": "FALTAM 40 MINUTOS"
+  },
+  {
+   "tipo": "cartela",
+   "texto": "Uma hora antes...",
+   "cenario": "portaria",
+   "presentes": [],
+   "expressoes": [],
+   "plano": "aberto"
+  },
+  {
+   "tipo": "narracao",
+   "texto": "A síndica desceu e achou um carro parado na vaga dela. Pela terceira vez na semana. Então ela trancou o portão da garagem e guardou a chave.",
+   "cenario": "portaria",
+   "presentes": [
+    "cida"
+   ],
+   "expressoes": [],
+   "plano": "aberto",
+   "destaque": "TERCEIRA VEZ"
+  },
+  {
+   "tipo": "fala",
+   "quem": "cida",
+   "texto": "A regra tá na parede. Quem usa vaga dos outros espera eu resolver.",
+   "cenario": "portaria",
+   "presentes": [
+    "cida",
+    "marcos"
+   ],
+   "expressoes": [
+    {
+     "personagem": "cida",
+     "expressao": "bravo"
+    }
+   ],
+   "plano": "close"
+  },
+  {
+   "tipo": "fala",
+   "quem": "marcos",
+   "texto": "Eu cheguei meia-noite e tinha uma moto na minha vaga! Ia parar onde?",
+   "cenario": "portaria",
+   "presentes": [
+    "marcos",
+    "cida"
+   ],
+   "expressoes": [
+    {
+     "personagem": "marcos",
+     "expressao": "bravo"
+    }
+   ],
+   "plano": "close"
+  },
+  {
+   "tipo": "fala",
+   "quem": "cida",
+   "texto": "Batia na minha porta. Eu também tinha médico hoje cedo, e perdi a consulta.",
+   "cenario": "portaria",
+   "presentes": [
+    "cida",
+    "marcos"
+   ],
+   "expressoes": [
+    {
+     "personagem": "cida",
+     "expressao": "triste"
+    }
+   ],
+   "plano": "close",
+   "destaque": "PERDEU A CONSULTA"
+  },
+  {
+   "tipo": "cartela",
+   "texto": "Só que tinha um detalhe...",
+   "cenario": "portaria",
+   "presentes": [],
+   "expressoes": [],
+   "plano": "aberto"
+  },
+  {
+   "tipo": "fala",
+   "quem": "ze",
+   "texto": "Dona Cida, fui eu que mandei ele parar na sua vaga. Achei que a senhora tava viajando.",
+   "cenario": "portaria",
+   "presentes": [
+    "ze",
+    "cida",
+    "marcos"
+   ],
+   "expressoes": [
+    {
+     "personagem": "ze",
+     "expressao": "triste"
+    }
+   ],
+   "plano": "close",
+   "destaque": "FOI O PORTEIRO"
+  },
+  {
+   "tipo": "fala",
+   "quem": "marcos",
+   "texto": "Então abre o portão, por favor. Faltam vinte minutos.",
+   "cenario": "portaria",
+   "presentes": [
+    "marcos",
+    "cida",
+    "ze"
+   ],
+   "expressoes": [
+    {
+     "personagem": "marcos",
+     "expressao": "triste"
+    }
+   ],
+   "plano": "close",
+   "destaque": "FALTAM 20 MINUTOS"
+  },
+  {
+   "tipo": "narracao",
+   "texto": "Dona Cida abre a gaveta para pegar a chave. A gaveta está vazia.",
+   "cenario": "portaria",
+   "presentes": [
+    "cida",
+    "ze"
+   ],
+   "expressoes": [],
+   "plano": "objeto",
+   "objeto": "chave",
+   "destaque": "CADÊ A CHAVE?"
+  }
+ ],
+ "pergunta": {
+  "fala": "A chave reserva existe, mas só a síndica pode usar. Ela libera o Marcos ou faz ele esperar? O mais votado abre o próximo episódio.",
+  "opcoes": [
+   "LIBERA",
+   "ESPERA"
+  ]
+ },
+ "descricao": "História de ficção. O portão trancou, a entrevista é daqui a pouco e a chave sumiu.",
+ "hashtags": [
+  "condominio",
+  "vizinhos",
+  "historia"
+ ],
+ "serie": {
+  "nome": "Edifício Boa Paz",
+  "episodio": 1
+ },
+ "convite": "Manda pra quem mora em condomínio",
+ "proximo_se_ganhar": {
+  "LIBERA": "O Marcos chegou a tempo e passou. Começa amanhã, às seis.",
+  "ESPERA": "O Marcos perdeu a entrevista. Remarcaram pra amanhã, às seis."
+ }
+}

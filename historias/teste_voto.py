@@ -50,12 +50,12 @@ CASOS = [
 ]
 
 
-def conferir_caso(tpl, opcoes):
-    k = {"template": tpl, "elenco": ELENCO, "pergunta": {"fala": "E você?", "opcoes": opcoes}}
+def conferir_caso(tpl, opcoes, serie=None):
+    k = {"serie": serie, "template": tpl, "elenco": ELENCO, "pergunta": {"fala": "E você?", "opcoes": opcoes}}
     CHAMADAS.clear()
     img = Image.new("RGB", (render.W, render.H)); d = ImageDraw.Draw(img)
     render.cena_voto(k)(img, d, 5.0, 6.0, 30.0)      # instante em que tudo já entrou
-    esperado = [o.upper() for o in ((opcoes or []) + ["SIM", "NÃO"])[:2]] if tpl != "quem_esta_errado" else [e["nome"].upper() for e in ELENCO]
+    esperado = [o.upper() for o in ((opcoes or []) + ["SIM", "NÃO"])[:2]] if tpl != "quem_esta_errado" or serie else [e["nome"].upper() for e in ELENCO]
     problemas = []
     if [c["texto"] for c in CHAMADAS] != esperado:
         problemas.append("%s: cartões desenhados %s, esperado %s" % (tpl, [c["texto"] for c in CHAMADAS], esperado))
@@ -78,6 +78,7 @@ def main():
     problemas = []
     for tpl, opcoes in CASOS + [("quem_esta_errado", [])]:
         problemas += conferir_caso(tpl, opcoes)
+    problemas += conferir_caso("quem_esta_errado", ["Continua", "Encerra"], {"nome": "Edifício Boa Paz", "episodio": 2})   # novela
     if problemas:
         print("\n".join(problemas)); sys.exit(1)
     print("ok: %d telas de voto, todos os cartões com o texto inteiro" % (len(CASOS) + 1))

@@ -353,3 +353,10 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - `robo/redator.js` (igual nos 5 canais): 1) limpeza pelo código (acento que falta, palavra dobrada, pontuação), que roda também logo antes de gravar a voz (pega placar, história e ajuste à mão); 2) 1 pedido à IA por pauta, que devolve só o trecho errado e o certo. O código recusa correção que mexa em número, nome, negação ou "segundo/investigado", e desfaz a que cria alerta.
 - O que contradiz os fatos volta para o editor: 1 chance de corrigir; insistiu, vale a regra de sempre (corta ou descarta).
 - Fica gravado em `pauta.redator` o que ele mudou, recusou e barrou. IA fora do ar: vale a limpeza do código. Desliga em `config.yml → redator_final`. Testes em `robo/teste-redator.js`.
+
+## 29/12/2026 — novela "Edifício Boa Paz" (só teste, fora do ar)
+- Pedido do Igor: quadros novos, com novela de condomínio e vídeo que começa pela consequência. 3 episódios em `historias/novela/`.
+- Campo novo `serie` (nome e episódio) no roteiro de "Quem está errado?": a faixa mostra "EP. 1", o voto usa 2 palavras em vez dos nomes
+  e só aparece em cena quem o roteiro pôs (antes todos apareciam desde o começo e entregavam a virada).
+- Teste sem publicar: workflow "Teste de voz da história", campo `historia` = `novela/boa-paz-1`.
+- Falta: entrar na agenda, seguir a ordem dos episódios e receber o voto (`proximo_se_ganhar` já guarda a frase de cada resultado).

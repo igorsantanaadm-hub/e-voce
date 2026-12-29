@@ -355,7 +355,7 @@ def cartao_lado(d, caixa, cor, texto):
     d.multiline_text(((x0 + x1) / 2, (y0 + y1) / 2), t, font=f, fill=WHITE, anchor="mm", align="center", spacing=10)
 
 def cena_voto(k):
-    tpl = k["template"]
+    tpl = "novela" if k.get("serie") else k["template"]      # novela: vota-se nas 2 palavras, não nos personagens
     if tpl == "quem_esta_errado":
         itens = [(e["nome"], e["personagem"]) for e in k["elenco"][:3]]
     else:
@@ -364,13 +364,13 @@ def cena_voto(k):
     lados = tpl != "quem_esta_errado" and all(len(o) <= MAX_LADO for o, _ in itens)   # opção comprida: um cartão embaixo do outro
     cores = [(AZUL, False), (LARANJA, False), (AMARELO, True)]
     def sc(img, d, t, T, gt):
-        CUR["quem"] = None
+        CUR["quem"] = None; CUR["voto"] = True
         img.paste(grad((52, 28, 92), FUNDO)); d = ImageDraw.Draw(img)
         if tpl == "quem_esta_errado":
             topo, alt, gap = 300, (300 if n == 2 else 250), 46
         else:
-            titulo = "ISSO É JUSTO?" if tpl == "na_minha_cidade" else "E VOCÊ?"
-            txt(d, (W / 2, 250), titulo, F("black", 120), AMARELO, stroke=10, sf=FUNDO)
+            titulo = {"na_minha_cidade": "ISSO É JUSTO?", "novela": "VOCÊ DECIDE"}.get(tpl, "E VOCÊ?")
+            txt(d, (W / 2, 250), titulo, fit(titulo, "black", 120, 960), AMARELO, stroke=10, sf=FUNDO)
             topo, alt, gap = 380, 330, 90
         fim = 1010 if lados else topo + n * alt + (n - 1) * gap        # onde acabam os cartões
         for i, (texto, rosto) in enumerate(itens):
@@ -428,8 +428,11 @@ def overlay_de(k):
     def ov(img, d, gt, T):
         if tpl == "quem_esta_errado":
             d.rectangle((0, 0, W, 130), fill=RED)
-            d.text((W / 2, 66), "QUEM ESTÁ ERRADO?", font=F("black", 64), fill=WHITE, anchor="mm")
+            serie = k.get("serie")
+            faixa = "%s · EP. %d" % (serie["nome"].upper(), serie["episodio"]) if serie else "QUEM ESTÁ ERRADO?"
+            d.text((W / 2, 66), faixa, font=fit(faixa, "black", 64, 1000), fill=WHITE, anchor="mm")
             capa = (k.get("capa") or "").upper()
+            if serie and CUR.get("voto"): capa = ""      # na tela do voto, esse lugar é do "VOCÊ DECIDE"
             if capa: txt(d, (W / 2, 190), capa, fit(capa, "black", 56, 980), YEL, stroke=7, sf=INK)
         elif gt < 3.0:
             capa = (k.get("capa") or "").upper()
@@ -485,7 +488,8 @@ def dirigir(k):
         if c.get("plano") == "objeto":
             pass
         elif tpl == "quem_esta_errado" and c["tipo"] == "fala":
-            c["presentes"] = elenco
+            # na novela, só aparece quem o roteiro pôs na cena: mostrar todos entregaria a virada
+            if not (k.get("serie") and c.get("presentes")): c["presentes"] = elenco
             falas += 1
             c["plano"] = "aberto" if falas == 1 else ("dupla" if falas % 3 == 0 else ("reacao" if falas % 4 == 2 else "close"))
         else:
@@ -546,7 +550,7 @@ def falas(k):
 def renderizar(k, saida, vozes=None):
     """vozes (opcional): um áudio já gravado para cada trecho de falas(k), na mesma ordem: [{"destino": wav}].
     Sem vozes, cada trecho é gravado aqui com a voz do Edge (como era até 09/12/2026)."""
-    NOMES.clear(); NOMES.update({e["personagem"]: e["nome"] for e in k.get("elenco", [])})
+    CUR["voto"] = False; NOMES.clear(); NOMES.update({e["personagem"]: e["nome"] for e in k.get("elenco", [])})
     NOVO["ligado"] = k.get("bonecos") != "antigo"; spr.cache_clear(); fundo.cache_clear(); frente_de.cache_clear(); filmado.cache_clear()
     tpl = k["template"]
     if tpl == "quem_esta_errado": cap = (cap_novela, 3, 18)

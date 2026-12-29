@@ -15,6 +15,9 @@ on:
       pergunta:
         description: 'Pergunta do dia a dia para testar (vazio = a primeira do perguntas_dia.yml)'
         default: ''
+      historia:
+        description: 'Roteiro a testar (vazio = o envelope de sempre). Novela: novela/boa-paz-1, novela/boa-paz-2 ou novela/boa-paz-3'
+        default: ''
       estilo:
         description: 'Jeito do desenho da história: normal, plastico, massinha ou cenario3d (vazio = o rodízio escolhe)'
         default: ''
@@ -72,6 +75,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PERGUNTA: ${{ inputs.pergunta }}
+          HISTORIA: ${{ inputs.historia }}
           ESTILO_HISTORIA: ${{ inputs.estilo }}
           MOTORES: ${{ inputs.motores || 'gemini' }}   # ao mudar a branch: só a voz principal (3 pedidos); outras pelo botão
         run: node ferramentas/historia_teste.js

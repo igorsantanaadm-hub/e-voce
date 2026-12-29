@@ -77,7 +77,15 @@ async function testarCurtas(cfg, so) {
 }
 
 async function main() {
-  const roteiro = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'historias', 'exemplos', 'envelope.json'), 'utf8'));
+  // 29/12/2026: HISTORIA escolhe outro roteiro da pasta historias/, ex.: novela/boa-paz-1 (vazio = o envelope de sempre)
+  const qual = (process.env.HISTORIA || '').trim() || 'exemplos/envelope';
+  if (!/^(exemplos|novela)\/[\w-]+$/.test(qual)) throw new Error('história de teste inválida: ' + qual);
+  let roteiro = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'historias', qual + '.json'), 'utf8'));
+  if (roteiro.serie) {   // novela: passa pelas mesmas travas da história do dia
+    const v = hs.validarHistoria(roteiro, roteiro.template, c.lerConfig());
+    if (v.problemas.length) throw new Error('roteiro barrado: ' + v.problemas.join(' | '));
+    roteiro = v.k;
+  }
   const motores = (process.env.MOTORES || 'gemini,kokoro').split(',').map(x => x.trim()).filter(Boolean);
   for (const motor of motores) {
     const cfg = c.lerConfig();

@@ -1,0 +1,189 @@
+{
+ "template": "quem_esta_errado",
+ "titulo": "Acabou a festa, e o bolo ficou inteiro | Edifício Boa Paz, ep. 2",
+ "capa": "ACABOU A FESTA",
+ "elenco": [
+  {
+   "personagem": "bia",
+   "nome": "Bia"
+  },
+  {
+   "personagem": "cida",
+   "nome": "Dona Cida"
+  },
+  {
+   "personagem": "marcos",
+   "nome": "Marcos"
+  }
+ ],
+ "cenas": [
+  {
+   "tipo": "fala",
+   "quem": "bia",
+   "texto": "A senhora apagou a luz bem na hora do parabéns!",
+   "cenario": "quintal",
+   "presentes": [
+    "bia",
+    "cida"
+   ],
+   "expressoes": [
+    {
+     "personagem": "bia",
+     "expressao": "bravo"
+    }
+   ],
+   "plano": "close",
+   "destaque": "ACABOU A FESTA"
+  },
+  {
+   "tipo": "fala",
+   "quem": "cida",
+   "texto": "São dez e meia da noite, Bia. Tem gente dormindo.",
+   "cenario": "quintal",
+   "presentes": [
+    "cida",
+    "bia"
+   ],
+   "expressoes": [
+    {
+     "personagem": "cida",
+     "expressao": "bravo"
+    }
+   ],
+   "plano": "close",
+   "destaque": "22H30"
+  },
+  {
+   "tipo": "cartela",
+   "texto": "Mais cedo, naquele dia...",
+   "cenario": "quintal",
+   "presentes": [],
+   "expressoes": [],
+   "plano": "aberto"
+  },
+  {
+   "tipo": "narracao",
+   "texto": "A Bia juntou dinheiro três meses para fazer trinta anos no quintal do prédio. Chamou vinte pessoas. Vieram quarenta.",
+   "cenario": "quintal",
+   "presentes": [
+    "bia"
+   ],
+   "expressoes": [],
+   "plano": "aberto",
+   "destaque": "VIERAM 40"
+  },
+  {
+   "tipo": "fala",
+   "quem": "bia",
+   "texto": "Eu paguei a reserva até as onze. Tá aqui o recibo, com a sua assinatura!",
+   "cenario": "quintal",
+   "presentes": [
+    "bia",
+    "cida"
+   ],
+   "expressoes": [
+    {
+     "personagem": "bia",
+     "expressao": "bravo"
+    }
+   ],
+   "plano": "close",
+   "destaque": "PAGO ATÉ 23H"
+  },
+  {
+   "tipo": "fala",
+   "quem": "cida",
+   "texto": "Assinei para vinte pessoas e som baixo. Isso aqui é um show.",
+   "cenario": "quintal",
+   "presentes": [
+    "cida",
+    "bia"
+   ],
+   "expressoes": [
+    {
+     "personagem": "cida",
+     "expressao": "desconfiado"
+    }
+   ],
+   "plano": "close"
+  },
+  {
+   "tipo": "cartela",
+   "texto": "Só que tinha um detalhe...",
+   "cenario": "quintal",
+   "presentes": [],
+   "expressoes": [],
+   "plano": "aberto"
+  },
+  {
+   "tipo": "fala",
+   "quem": "marcos",
+   "texto": "Quem reclamou fui eu. Acordo às cinco. Amanhã é o dia mais importante do meu ano.",
+   "cenario": "quintal",
+   "presentes": [
+    "marcos",
+    "bia",
+    "cida"
+   ],
+   "expressoes": [
+    {
+     "personagem": "marcos",
+     "expressao": "triste"
+    }
+   ],
+   "plano": "close",
+   "destaque": "FOI O MARCOS"
+  },
+  {
+   "tipo": "fala",
+   "quem": "bia",
+   "texto": "Você podia ter falado comigo. Eu te convidei!",
+   "cenario": "quintal",
+   "presentes": [
+    "bia",
+    "marcos"
+   ],
+   "expressoes": [
+    {
+     "personagem": "bia",
+     "expressao": "triste"
+    }
+   ],
+   "plano": "close"
+  },
+  {
+   "tipo": "narracao",
+   "texto": "A Bia vai guardar o bolo. Embaixo da caixa, ela encontra a chave que sumiu da portaria.",
+   "cenario": "quintal",
+   "presentes": [
+    "bia"
+   ],
+   "expressoes": [],
+   "plano": "objeto",
+   "objeto": "chave",
+   "destaque": "A CHAVE!"
+  }
+ ],
+ "pergunta": {
+  "fala": "Falta meia hora do que ela pagou. A festa continua ou encerra? O mais votado abre o próximo episódio.",
+  "opcoes": [
+   "CONTINUA",
+   "ENCERRA"
+  ]
+ },
+ "descricao": "História de ficção. A reserva ia até as onze, mas a luz apagou antes do parabéns.",
+ "hashtags": [
+  "condominio",
+  "vizinhos",
+  "festa"
+ ],
+ "serie": {
+  "nome": "Edifício Boa Paz",
+  "episodio": 2
+ },
+ "convite": "Manda pra quem mora em condomínio",
+ "proximo_se_ganhar": {
+  "CONTINUA": "A festa foi até as onze. De manhã, tinha três reclamações na portaria.",
+  "ENCERRA": "A festa acabou no escuro. De manhã, metade do prédio não falava com a síndica."
+ }
+}
