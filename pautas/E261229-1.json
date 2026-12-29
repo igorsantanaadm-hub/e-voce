@@ -157,29 +157,41 @@
     {
       "ts": "2026-12-29T20:34:20.015Z",
       "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-29T20:59:54.882Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-29T20:59:54.884Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-29T20:59:54.886Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
   "estilo_historia": "massinha",
   "video": {
-    "produzido_em": "2026-12-29T20:33:11.222Z",
-    "duracao": 43.1,
-    "tamanho_mb": 12.3,
-    "file_id": "BAACAgEAAxkDAAIBs2s0GQceC9Nfb-u_9uBRqDv7Tb0cAAJYDwACXzyhRfHo_Oa7VZiEPQQ",
-    "telegram_msg": 435,
+    "produzido_em": "2026-12-29T20:59:54.882Z",
+    "duracao": 41,
+    "tamanho_mb": 11.6,
+    "file_id": "BAACAgEAAxkDAAIBtms0H0o1DkP9g097v1mbYljlj5ySAAJeDwACXzyhRSe0kJVpQ7D1PQQ",
+    "telegram_msg": 438,
     "prompts": [],
-    "minutos_producao": 6.2,
-    "voz": "Gemini (gemini-3.8-flash-tts, 3 vozes)",
+    "minutos_producao": 3.8,
+    "voz": "Gemini (gemini-3.8-flash-lite-tts, 3 vozes) — reserva: gemini-3.8-flash-tts: acabou a cota grátis de voz do Gemini de hoje (HTTP 429 {\n  \"error\": {\n    \"code",
     "trilha": null,
     "problemas": [],
     "avisos_fabrica": [],
     "consertos_fabrica": [],
-    "versao": 1,
-    "aprovado_em": "2026-12-29T20:33:11.226Z"
+    "versao": 2,
+    "aprovado_em": "2026-12-29T20:59:54.884Z"
   },
   "mensagens": [
-    435
+    435,
+    438
   ],
-  "agendado": "2026-12-30T15:00:00.000Z",
   "youtube_pendente": {
     "quando": "2026-12-30T15:00:00.000Z"
   },
@@ -188,7 +200,9 @@
       "id": "6b34194b816c717eb74bb402",
       "quando": "2026-12-30T15:00:00.000Z",
       "conta": "canalevoce",
-      "criado_em": "2026-12-29T20:34:20.015Z"
+      "criado_em": "2026-12-29T20:34:20.015Z",
+      "trocar": true
     }
-  }
+  },
+  "revisor_agendar": "2026-12-29T20:59:54.886Z"
 }
