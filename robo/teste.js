@@ -2371,7 +2371,8 @@ async function testesNuvem() {
     const fsE = require('fs'), h = require('./historias'), ler = a => fsE.readFileSync(__dirname + '/../historias/' + a, 'utf8');
     const nomes = (x, r) => x.match(r)[1].match(/['"](\w+)['"]/g).map(y => y.slice(1, -1));
     const tresD = nomes(ler('render.py'), /^TRES_D = \(([^)]+)\)/m), filtros = nomes(ler('estilos.py'), /^ESTILOS = \{([^}]+)\}/m), js = ler('cena3d.js');
-    assertE.deepStrictEqual(h.ESTILOS_HISTORIA.filter(x => x !== 'normal').sort(), tresD.concat(filtros).sort());
+    assertE.deepStrictEqual(h.ESTILOS_HISTORIA.filter(x => !['normal', 'palito'].includes(x)).sort(), tresD.concat(filtros).sort());
+    assertE.ok(h.ESTILOS_HISTORIA.includes('palito') && ler('render.py').includes('k.get("estilo") == "palito"') && ler('palito.py').includes('def sprite(nome, expr="neutro", boca=0, piscando=False, olhar=0)'), 'palito');
     tresD.forEach(x => assertE.ok(js.includes("EST === '" + x + "'"), x));
     // todo cenário e todo objeto do catálogo tem desenho em 3D (a pista tem função própria), e todo cenário tem móvel da frente no 2D
     const pedaco = (a, b) => js.slice(js.indexOf(a), js.indexOf(b)), lug = pedaco('const LUGARES = {', 'const CARA = {'), ob = pedaco('const OBJETOS = {', 'function pista(');

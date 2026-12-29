@@ -335,3 +335,8 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Pedido do Igor. O vídeo com foto usava vídeo e foto de banco sem ninguém conferir, e a imagem de IA só era comparada com o pedido. Agora tudo é comparado com a NOTÍCIA (imagens.js e fotos.js iguais aos do Giro 60).
 - Nada aprovado ou conferência fora do ar: tela só de texto. Imagem recusada pelo editor não volta no refazer. O formato balança segue sem foto.
 - Fontes: vídeo, IA e Pixabay. Os bancos que exigem crédito ficaram fora porque a legenda daqui não tem linha de créditos.
+
+## 28/12/2026 — [motor] histórias com bonecos de palito (desligado)
+- Pedido do Igor: o palito do Sabia Não também aqui. `historias/palito.py` desenha as MESMAS pessoas (cabelo, óculos, barba e cor da roupa) em palito, com o cenário em papel quadriculado. Planos, legendas, vozes e votação não mudam.
+- Entra desligado: para ligar, acrescentar `palito` em `config.yml → historias.estilos`. Sem IA a mais, sem programa novo, sem custo.
+- As notícias ficam de fora: lá a imagem é conferida com a notícia.
