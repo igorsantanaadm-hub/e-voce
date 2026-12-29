@@ -623,6 +623,18 @@ t('voz: separa frases, corta a legenda em lugar natural e reparte a duração', 
   assert.deepStrictEqual(vz.escolherCortes(sil, 12, [20, 60, 20]), [2.3, 10]);
 });
 
+t('voz: o corte entre as falas cai na pausa de verdade, não na pausinha da vírgula (E261229-1)', () => {
+  // as 4 falas do Rafa, com as pausas medidas no vídeo: antes o 1º corte caía em 5,68 (depois do "Não," da fala seguinte)
+  const sil = [[3.3, 5.36], [5.6, 5.75], [6.72, 7.06], [9.44, 11.49], [12.43, 13.63], [15.65, 17.87]].map(([inicio, fim]) => ({ inicio, fim }));
+  assert.deepStrictEqual(vz.escolherCortes(sil, 21.7, [64, 63, 65, 76]), [4.33, 10.465, 16.76]);
+  assert.deepStrictEqual(vz.escolherCortes([], 10, [50, 50]), [5], 'sem silêncio: corta pelo tamanho do texto');
+});
+
+t('histórias: a legenda acende na hora em que a palavra é dita', () => {
+  const r = require('child_process').spawnSync('python3', [path.join(c.RAIZ, 'historias', 'teste_palavras.py')], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0, (r.stdout || '') + (r.stderr || ''));
+});
+
 t('visual: tela mostra manchete, editoria, progresso, foto com crédito; texto perigoso é neutralizado', () => {
   const h = v.htmlTela('cena', { tela: 'Inflação de *outubro*: 0,4%', legenda: 'segundo o IBGE', imagem: '/tmp/f.jpg', credito: 'Pexels / Ana',
     editoria: 'economia', indice: 2, total: 5, rotulo: 'ter., 24/11 · manhã' });

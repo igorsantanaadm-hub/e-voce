@@ -34,3 +34,4 @@ com o Jararaca e o Sabia Não? tudo o que usa a mesma conta ou a mesma chave. Es
 2. **Tavily.** Se o E Você? usar a mesma chave do Jararaca e do Sabia, os três somados podem passar de 1.000 créditos.
    Saída grátis: uma conta Tavily só do E Você? (um e-mail novo seu) e o segredo
    `TAVILY_API_KEY` deste repositório com a chave nova.
+3. **faster-whisper (29/12/2026, legenda das histórias).** Grátis, sem conta e sem chave: roda no servidor do GitHub (modelo "base", ~145 MB, guardado no cache). Gasta cerca de 1 min do Actions por história.
