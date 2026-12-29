@@ -2016,6 +2016,21 @@ async function testesConferencia() {
     const f = falso([new Error('HTTP 429')]);
     assert.strictEqual((await im.gerarConferida('a goat', 'x.jpg', { cfg: cfgImg(), gerar: f.gerar, conferir: f.conferir })).aprovada, true);
     assert.strictEqual(im.CONFERENCIA.desligada, true);
+    // 28/12/2026: sem conferência, a cena fica sem imagem (tela de texto); conferida contra a NOTÍCIA, entra
+    {
+      const ft = require('./fotos'), prx = require('./producao'), px = pautaTeste(), cenaX = px.roteiro.cenas[0], pt = fs.mkdtempSync(path.join(os.tmpdir(), 'evoce-img-'));
+      const antes = { b: ft.BANCOS.wikimedia, k: im.conferirCandidata, f: global.fetch }, pedidos = [];
+      ft.BANCOS.wikimedia = async () => [{ id: 'wikimedia:1', tipo: 'foto', url: 'https://x/a.jpg', miniatura: 'https://x/a.jpg', credito: 'P' }];
+      global.fetch = async () => new Response(Buffer.alloc(30000, 1), { status: 200 });
+      im.conferirCandidata = async (a, ctx) => { pedidos.push(ctx); return { aprovada: true, problemas: [], conferida: true }; };
+      const cfgP = Object.assign({}, cfgImg(), { ordem_imagens: ['wikimedia'], conferencias_max: 9 });
+      const tentar = () => prx.imagemDaCena(px, cenaX, 0, 'calendar', path.join(pt, 'a.jpg'), new Set(), cfgP);
+      try {
+        assert.strictEqual(await tentar(), null, 'conferência fora do ar: não entra'); assert.strictEqual(pedidos.length, 0);
+        im.CONFERENCIA.desligada = false;
+        assert.strictEqual((await tentar()).id, 'wikimedia:1'); assert.ok(pedidos[0].noticia.manchete && pedidos[0].noticia.fato, 'compara com a notícia, não só com o pedido');
+      } finally { ft.BANCOS.wikimedia = antes.b; im.conferirCandidata = antes.k; global.fetch = antes.f; fs.rmSync(pt, { recursive: true, force: true }); }
+    }
     im.CONFERENCIA.desligada = false;
     const f2 = falso([]);
     const res = await im.gerarConferida('a goat', 'x.jpg', { cfg: cfgImg({ conferir_imagens: false }), gerar: f2.gerar, conferir: f2.conferir });

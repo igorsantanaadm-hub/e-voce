@@ -1,27 +1,27 @@
 {
-  "atualizado_em": "2026-12-27T23:16:45.881Z",
+  "atualizado_em": "2026-12-29T02:35:25.840Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 20,
+      "usado": 10,
       "limite": null,
       "unidade": "pedidos",
-      "zera_em": "2026-12-28T08:00:00.000Z",
+      "zera_em": "2026-12-29T08:00:00.000Z",
       "esgotada_em": null,
       "conta": "gemini-d302fd"
     },
     {
       "nome": "Voz (Gemini TTS)",
-      "usado": 7,
+      "usado": 1,
       "limite": null,
       "unidade": "pedidos",
-      "zera_em": "2026-12-28T08:00:00.000Z",
+      "zera_em": "2026-12-29T08:00:00.000Z",
       "esgotada_em": null,
       "conta": "gemini-d302fd"
     },
     {
       "nome": "Busca (Tavily)",
-      "usado": 391,
+      "usado": 392,
       "limite": 1000,
       "unidade": "créditos",
       "zera_em": "2027-01-01T00:00:00.000Z",
@@ -30,7 +30,7 @@
     }
   ],
   "producao": {
-    "ultima_ok": "2026-12-27T23:16:45.881Z",
+    "ultima_ok": "2026-12-28T23:06:35.050Z",
     "falhas_seguidas": 0,
     "ultimo_erro": ""
   }

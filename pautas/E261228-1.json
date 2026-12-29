@@ -1,0 +1,187 @@
+{
+  "id": "E261228-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Regra do áudio longo no grupo de mensagens do bairro",
+  "template": "na_minha_cidade",
+  "criada_em": "2026-12-28T22:55:12.210Z",
+  "status": "video_aprovado",
+  "aprovada_em": "2026-12-28T22:55:12.210Z",
+  "producao_pedida": "2026-12-28T22:55:12.210Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-29T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-29T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Regra do áudio longo no grupo de mensagens do bairro",
+    "capa": "ÁUDIO LONGO NO ZAP",
+    "elenco": [
+      {
+        "personagem": "biel",
+        "nome": "Biel"
+      },
+      {
+        "personagem": "pai",
+        "nome": "Pai"
+      },
+      {
+        "personagem": "ze",
+        "nome": "Seu Zé"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Ouvir áudio longo de três minutos? Na minha cidade, quem manda áudio com mais de um minuto no grupo tem que transcrever a conversa toda no caderno.",
+        "cenario": "sala",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "É a regra do aplicativo. Se passar de sessenta segundos, a pessoa precisa pegar papel e caneta para escrever palavra por palavra.",
+        "cenario": "sala",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Meu pai é o cara que mais cobra isso. Ele odeia escutar gravação longa e vive reclamando que ninguém tem tempo a perder.",
+        "cenario": "portaria",
+        "presentes": [
+          "pai",
+          "ze"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Só que ontem ele se empolgou contando o resultado do futebol. Mandou uma gravação de quatro minutos inteirinha no grupo do prédio.",
+        "cenario": "sala",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Assim que percebeu o tamanho do erro, meu pai pegou o bloco de notas. Escreveu quatro páginas completas pra mostrar pros vizinhos.",
+        "cenario": "cozinha",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Ficou duas horas com a mão doendo, mas disse que regra é regra e não dá pra abrir exceção.",
+        "cenario": "cozinha",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, isso é justo? Quando te mandam áudio gigante, você escuta tudo ou pede pra escrever? Comenta aí.",
+      "opcoes": [
+        "ESCUTA O ÁUDIO",
+        "PEDE PRA ESCREVER"
+      ]
+    },
+    "descricao": "Na cidade do Biel, quem manda áudio longo no grupo precisa escrever tudo no papel. Veja o que aconteceu quando o pai dele caiu nessa regra!",
+    "hashtags": [
+      "whatsapp",
+      "mensagens",
+      "tecnologia",
+      "cotidiano"
+    ],
+    "capa_caixa": "OUVE OU ESCREVE?",
+    "fato_real": {
+      "texto": "Segundo o aplicativo WhatsApp, já existe a função para transcrever as mensagens de voz em texto.",
+      "tela": "WhatsApp possui recurso de transcrição de áudio",
+      "fonte": "Terra",
+      "url": "https://www.terra.com.br/byte/whatsapp-lanca-recurso-de-transcricao-de-mensagens-de-voz-no-brasil-veja-como-usar,046a87db9e1558d1a5111ef65722e312kq6ks1vb.html"
+    },
+    "template": "na_minha_cidade",
+    "gancho_fala": "Ouvir áudio longo de três minutos? Na minha cidade, quem manda áudio com mais de um minuto no grupo tem que transcrever a conversa toda no caderno.",
+    "duracao_estimada": 62
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-28T22:55:12.210Z",
+      "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-28T23:06:34.023Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-28T23:06:34.025Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-28T23:06:34.027Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-28T23:07:07.003Z",
+      "acao": "agendado para 2026-12-29T15:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-28T23:07:09.525Z",
+      "acao": "tiktok agendado pelo Buffer"
+    }
+  ],
+  "estilo_historia": "normal",
+  "video": {
+    "produzido_em": "2026-12-28T23:06:34.023Z",
+    "duracao": 65.1,
+    "tamanho_mb": 4.4,
+    "file_id": "BAACAgEAAxkDAAIBqGsy63ne0gLf9Q2OWxoy8_zdqjnmAAK4DgACa0iRRU25KehjCHKKPQQ",
+    "telegram_msg": 424,
+    "prompts": [],
+    "minutos_producao": 1.6,
+    "voz": "Gemini (gemini-3.8-flash-tts, 1 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [
+      "imagem parada por 5,0 s (a partir de 3,0 s)",
+      "imagem parada por 6,0 s (a partir de 51,3 s)"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-28T23:06:34.025Z"
+  },
+  "mensagens": [
+    424
+  ],
+  "agendado": "2026-12-29T15:00:00.000Z",
+  "youtube_pendente": {
+    "quando": "2026-12-29T15:00:00.000Z"
+  },
+  "buffer_auto": {
+    "tiktok": {
+      "id": "6b32eb9d13c76ae062002c5c",
+      "quando": "2026-12-29T15:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-28T23:07:09.525Z"
+    }
+  }
+}
