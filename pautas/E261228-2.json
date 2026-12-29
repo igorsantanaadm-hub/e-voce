@@ -5,7 +5,7 @@
   "tema": "Visita pode pedir a senha do Wi-Fi logo que chega?",
   "pergunta_banco": "Visita pode pedir a senha do Wi-Fi logo que chega?",
   "criada_em": "2026-12-29T02:35:07.298Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-29T02:35:07.298Z",
   "producao_pedida": "2026-12-29T02:35:07.298Z",
   "edicao": {
@@ -72,6 +72,67 @@
     {
       "ts": "2026-12-29T02:35:07.298Z",
       "acao": "pergunta do dia a dia escrita pela IA e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-29T03:03:56.541Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-29T03:03:56.546Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-29T03:03:56.548Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-29T03:04:37.209Z",
+      "acao": "agendado para 2026-12-29T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-29T03:04:39.435Z",
+      "acao": "tiktok agendado pelo Buffer"
     }
-  ]
+  ],
+  "estilo": "natural",
+  "tema_visual": "lousa",
+  "video": {
+    "produzido_em": "2026-12-29T03:03:56.541Z",
+    "duracao": 36.625,
+    "tamanho_mb": 3.8,
+    "file_id": "BAACAgEAAxkDAAIBrGszIxtJX8n5LEg_E9J6qv8RTqSaAAJXCgACa0iZRbIhJgZ3hiEzPQQ",
+    "telegram_msg": 428,
+    "prompts": [],
+    "minutos_producao": 1.9,
+    "voz": "Gemini (Kore, Charon, Aoede)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "id": "propria-pulso",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-29T03:03:56.546Z"
+  },
+  "mensagens": [
+    428
+  ],
+  "agendado": "2026-12-29T22:00:00.000Z",
+  "youtube_pendente": {
+    "quando": "2026-12-29T22:00:00.000Z"
+  },
+  "buffer_auto": {
+    "tiktok": {
+      "id": "6b3323472e0f5d2fa04c766e",
+      "quando": "2026-12-29T22:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-29T03:04:39.434Z"
+    }
+  }
 }
