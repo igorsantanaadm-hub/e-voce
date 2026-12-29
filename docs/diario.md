@@ -331,6 +331,11 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Agora vale se o veículo for de confiança: Agência Brasil, g1, O Globo, Valor, ge, Folha, Estadão, CNN Brasil, BBC, Reuters, AP e AFP (`regras.js → FONTES_UNICAS_CONFIAVEIS`; mais nomes em `config.yml → fontes_unicas_confiaveis`). Fica anotado em `fonte_unica_confiavel`.
 - O resto da grande imprensa (R7, Terra, Metrópoles…) continua precisando de um 2º veículo. O veto da IA continua valendo. +1 teste.
 
+## 28/12/2026 — [motor] evitar imagem fora do assunto
+- Pedido do Igor. O vídeo com foto usava vídeo e foto de banco sem ninguém conferir, e a imagem de IA só era comparada com o pedido. Agora tudo é comparado com a NOTÍCIA (imagens.js e fotos.js iguais aos do Giro 60).
+- Nada aprovado ou conferência fora do ar: tela só de texto. Imagem recusada pelo editor não volta no refazer. O formato balança segue sem foto.
+- Fontes: vídeo, IA e Pixabay. Os bancos que exigem crédito ficaram fora porque a legenda daqui não tem linha de créditos.
+
 ## 28/12/2026 — [motor] retenção no YouTube
 - Pedido do Igor: saber quanta gente fica nos 3 primeiros segundos, na metade e no fim de cada vídeo do YouTube (API oficial YouTube Analytics, grátis, só leitura). Roda com as métricas de todo dia e grava dados/retencao.jsonl.
 - Falta o Igor ligar a API no Google Cloud e autorizar o canal de novo (docs/youtube-automatico.md → "Medir a retenção"). Até lá só pula; o envio dos vídeos não muda.
