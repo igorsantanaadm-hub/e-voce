@@ -316,6 +316,8 @@ def cena_lei(lei):
     return sc
 
 # ------------------------------------------------------------------ tela final do voto (09/12/2026: no estilo do debate)
+# 28/12/2026: a pessoa comenta a PALAVRA (PAGO ou NÃO PAGO), não mais a letra (A ou B). Palavras curtas: uma de cada lado.
+MAX_LADO = (CAT.get("limites") or {}).get("palavra_voto", 14)
 def caber(texto, larg, alt, linhas=2, maior=120, menor=54):
     """Maior fonte em que o texto cabe INTEIRO em até `linhas` linhas (nunca corta palavra)."""
     for tam in range(maior, menor - 1, -4):
@@ -331,14 +333,11 @@ def caber(texto, larg, alt, linhas=2, maior=120, menor=54):
         tam -= 2
     f = F("black", 30); return f, wrap(texto, f, larg)
 
-def cartao(img, d, caixa, cor, letra, texto, rosto=None, escuro=False):
+def cartao(img, d, caixa, cor, texto, rosto=None, escuro=False):
     x0, y0, x1, y1 = caixa; alt = y1 - y0
     d.rounded_rectangle((x0 + 10, y0 + 14, x1 + 10, y1 + 14), 50, fill=(12, 6, 22))         # sombra
     d.rounded_rectangle(caixa, 50, fill=cor, outline=WHITE, width=8)
-    r = min(78, alt // 2 - 26); cx, cy = x0 + 40 + r, (y0 + y1) / 2
-    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=WHITE)
-    d.text((cx, cy + 4), letra, font=F("black", int(r * 1.35)), fill=cor if not escuro else FUNDO, anchor="mm")
-    x_txt = cx + r + 30
+    cy = (y0 + y1) / 2; x_txt = x0 + 40          # sem letra A, B ou C: a pessoa comenta a palavra
     if rosto:
         face = spr(rosto, "desconfiado", 0, False, 0, round(min(0.34, (alt - 30) / 600), 2))
         face = face.crop((0, 0, face.width, int(face.width * 1.05)))
@@ -347,13 +346,22 @@ def cartao(img, d, caixa, cor, letra, texto, rosto=None, escuro=False):
     f, t = caber(texto.upper(), larg, alt - 40)
     d.multiline_text((x_txt + larg / 2, cy), t, font=f, fill=FUNDO if escuro else WHITE, anchor="mm", align="center", spacing=6)
 
+def cartao_lado(d, caixa, cor, texto):
+    """Cartão da tela dividida: só a palavra, do maior tamanho que couber."""
+    x0, y0, x1, y1 = caixa
+    d.rounded_rectangle((x0 + 10, y0 + 14, x1 + 10, y1 + 14), 50, fill=(12, 6, 22))         # sombra
+    d.rounded_rectangle(caixa, 50, fill=cor, outline=WHITE, width=8)
+    f, t = caber(texto.upper(), x1 - x0 - 50, y1 - y0 - 60, maior=150)
+    d.multiline_text(((x0 + x1) / 2, (y0 + y1) / 2), t, font=f, fill=WHITE, anchor="mm", align="center", spacing=10)
+
 def cena_voto(k):
     tpl = k["template"]
     if tpl == "quem_esta_errado":
         itens = [(e["nome"], e["personagem"]) for e in k["elenco"][:3]]
     else:
         itens = [(o, None) for o in ((k["pergunta"].get("opcoes") or []) + ["SIM", "NÃO"])[:2]]
-    n = len(itens); letras = "ABC"[:n]
+    n = len(itens)
+    lados = tpl != "quem_esta_errado" and all(len(o) <= MAX_LADO for o, _ in itens)   # opção comprida: um cartão embaixo do outro
     cores = [(AZUL, False), (LARANJA, False), (AMARELO, True)]
     def sc(img, d, t, T, gt):
         CUR["quem"] = None
@@ -364,28 +372,37 @@ def cena_voto(k):
             titulo = "ISSO É JUSTO?" if tpl == "na_minha_cidade" else "E VOCÊ?"
             txt(d, (W / 2, 250), titulo, F("black", 120), AMARELO, stroke=10, sf=FUNDO)
             topo, alt, gap = 380, 330, 90
+        fim = 1010 if lados else topo + n * alt + (n - 1) * gap        # onde acabam os cartões
         for i, (texto, rosto) in enumerate(itens):
             p = ease((t - 0.15 - i * 0.3) / 0.45)            # cada opção entra deslizando, uma de cada lado
             if p <= 0: continue
             y0 = topo + i * (alt + gap); dx = (1 - p) * (1200 if i % 2 == 0 else -1200)
             cor, escuro = cores[i]
-            cartao(img, d, (60 - dx, y0, W - 60 - dx, y0 + alt), cor, letras[i], texto, rosto, escuro)
+            if lados:
+                dx = (1 - p) * (-600 if i == 0 else 600); x0 = 40 if i == 0 else 555
+                cartao_lado(d, (x0 + dx, 400, x0 + 485 + dx, fim), cor, texto)
+                if i == 1 and p > 0.9:
+                    y = fim - 72                                     # embaixo, para não cobrir as palavras
+                    d.ellipse((W / 2 - 58, y - 58, W / 2 + 58, y + 58), fill=FUNDO, outline=WHITE, width=6)
+                    d.text((W / 2, y), "OU", font=F("black", 58), fill=WHITE, anchor="mm")
+                continue
+            cartao(img, d, (60 - dx, y0, W - 60 - dx, y0 + alt), cor, texto, rosto, escuro)
             if tpl != "quem_esta_errado" and i == 0 and p > 0.9:
                 txt(d, (W / 2, y0 + alt + gap / 2 + 6), "OU", F("black", 64), WHITE)
-        # "Comenta A ou B", pulsando
+        # "COMENTA" e, embaixo, as palavras nas cores dos cartões, pulsando
         pc = ease((t - 0.15 - n * 0.3) / 0.4)
         if pc > 0:
-            y = topo + n * (alt + gap) + 40 - (gap if tpl != "quem_esta_errado" else 0) + 40
-            pulso = 1 + 0.05 * math.sin(gt * 6)
-            f = F("black", int(84 * pulso))
-            partes = [("COMENTA ", WHITE)]
-            for i, l in enumerate(letras):
-                partes.append((l, cores[i][0]))
-                if i < n - 2: partes.append((", ", WHITE))
-                elif i == n - 2: partes.append((" OU ", WHITE))
-            x = W / 2 - sum(f.getlength(s) for s, _ in partes) / 2
+            partes = []
+            for i, (texto, _) in enumerate(itens):
+                partes.append((texto.upper(), cores[i][0]))
+                if i < n - 1: partes.append((", " if i < n - 2 else " OU ", WHITE))
+            frase = "".join(s for s, _ in partes)
+            tam = fit(frase, "black", 88, 930, 26).size
+            f = F("black", int(tam * (1 + 0.05 * math.sin(gt * 6))))
+            txt(d, (W / 2, fim + 95), "COMENTA", F("black", 84), WHITE, stroke=8, sf=FUNDO)
+            x = W / 2 - f.getlength(frase) / 2
             for s, cor in partes:
-                d.text((x, y), s, font=f, fill=cor, anchor="lm", stroke_width=8, stroke_fill=FUNDO); x += f.getlength(s)
+                d.text((x, fim + 200), s, font=f, fill=cor, anchor="lm", stroke_width=8, stroke_fill=FUNDO); x += f.getlength(s)
     return sc
 
 # ------------------------------------------------------------------ legendas e sobreposições
@@ -518,7 +535,7 @@ def segmentos(k):
     if lei and lei.get("texto"):
         segs.append(dict(say=lei["texto"], scene=cena_lei(lei), sfx=[("dun", 0.05)], **voz_de(None, k)))
     pf = k["pergunta"]
-    segs.append(dict(say=pf["fala"], scene=cena_voto(k), sfx=[("pop", 0.3), ("pop", 0.6), ("pop", 0.9)],
+    segs.append(dict(say=pf["fala"], scene=cena_voto(k), pad=1.2, sfx=[("pop", 0.3), ("pop", 0.6), ("pop", 0.9)],
                      **(voz_de(None, k) if tpl != "quem_esta_errado" else dict(voice=CAT["narrador"]["voz"], rate=CAT["narrador"]["rate"], pitch=CAT["narrador"]["pitch"], chave="narrador"))))
     return segs
 

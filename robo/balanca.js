@@ -83,7 +83,8 @@ const CSS = `
 .bz-cfonte{position:relative;margin-top:auto;padding-top:14px;font-size:27px;font-weight:700;color:rgba(255,255,255,.9);opacity:0}
 .bz-bal{position:absolute;left:0;top:1090px}
 /* 26/12/2026: pergunta do dia a dia (robo/diaadia.js): SIM e NÃO na tela o vídeo todo, no lugar da balança e dos botões */
-.fx{position:absolute;left:60px;right:60px;top:1130px;display:flex;gap:30px}.fx div{flex:1;text-align:center;font-size:92px;font-weight:900;padding:40px 0;border-radius:32px;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.fx{position:absolute;left:60px;right:60px;top:1130px;display:flex;gap:30px}.fx div{flex:1;text-align:center;font-size:var(--tam,92px);font-weight:900;padding:40px 0;border-radius:32px;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.fx div{display:flex;align-items:center;justify-content:center;line-height:1.02;letter-spacing:0}
 .fx .off{opacity:.35}.fx .on{outline:9px solid #fff}body.fixo .bz-bal,body.fixo .bz-bts,body.fixo .bz-cfonte{display:none}
 body.fixo .bz-arg{font-size:118px;line-height:1.08;margin-top:70px}
 .bz-chamada{position:absolute;left:60px;right:60px;top:420px;text-align:center;font-size:108px;font-weight:900;line-height:1.02;opacity:0}
@@ -201,6 +202,8 @@ function maiorParado(ag, duracao) {
 // parado = true: a página já abre no último quadro (tela parada, plano B quando a filmagem falha)
 function htmlBalanca(cena, parado = false) {
   const d = cena.dados || {}, tipo = cena.tipo, papel = tipo === 'cena' ? d.papel : tipo;
+  // 28/12/2026: na pergunta do dia a dia, os dois lados levam a palavra que a pessoa comenta (RACHO / SÓ O MEU)
+  const [ladoA, ladoB] = d.opcoes && d.opcoes.length === 2 ? d.opcoes : ['SIM', 'NÃO'];
   let h = cabeca().replace('</style>', CSS + (TEMAS[d.tema] || '') + '</style>').replace('<div class="faixa"></div>', '');
   h += '<div class="bz-raios" id="raios"></div>';
   if (papel === 'gancho') {
@@ -215,19 +218,21 @@ function htmlBalanca(cena, parado = false) {
     const cor = papel === 'b' ? LADO_B : LADO_A;
     h += `<div class="bz-outro" style="${papel === 'b' ? 'left' : 'right'}:0;background:${papel === 'b' ? LADO_A : LADO_B}"></div>
       <div class="bz-card" id="card" style="background:${cor}"><div class="bz-listras"></div>
-      <div class="bz-pill" style="color:${cor}">${papel === 'b' ? (d.sim_nao_fixo ? 'Quem diz não' : 'Quem critica') : (d.sim_nao_fixo ? 'Quem diz sim' : 'Quem defende')}</div>
+      <div class="bz-pill" style="color:${cor}">${papel === 'b' ? (d.sim_nao_fixo ? 'Quem diz ' + esc(ladoB) : 'Quem critica') : (d.sim_nao_fixo ? 'Quem diz ' + esc(ladoA) : 'Quem defende')}</div>
       ${palavrasHtml(d.tela, 'bz-arg')}
       ${d.destaque ? `<div class="bz-valor" id="val">${esc(d.destaque)}</div><div class="bz-vrot" id="vrot">${esc(d.rotulo_valor || '')}</div>` : ''}
       ${d.fonte ? `<div class="bz-cfonte">Fonte: ${esc(d.fonte)}</div>` : ''}</div>` + balancaSvg(papel);
   } else {
     h += `<div class="bz-chamada" id="ch">Agora é com <span class="bz-mark">você</span></div>` + botoes(730) +
       `<div class="bz-comenta" id="co">${d.comenta ? esc(d.comenta).replace(/\*([^*]+)\*/g, `<b style="color:${AMARELO}">$1</b>`)
-        : `Comenta <b style="color:${LADO_A}">SIM</b> ou <b style="color:${LADO_B}">NÃO</b>`}</div>` + balancaSvg('');
+        : `Comenta <b style="color:${LADO_A}">${esc(ladoA)}</b> ou <b style="color:${LADO_B}">${esc(ladoB)}</b>`}</div>` + balancaSvg('');
   }
   if (d.sim_nao_fixo) {
     const lado = papel === 'a' || papel === 'b' ? papel : '';
-    h = h.replace('<body', '<body class="fixo"') + `<div class="fx" data-lado="${lado}"><div id="fxa" class="${lado === 'a' ? 'on' : lado ? 'off' : ''}" style="background:${LADO_A}">SIM</div>` +
-      `<div id="fxb" class="${lado === 'b' ? 'on' : lado ? 'off' : ''}" style="background:${LADO_B}">NÃO</div></div>`;
+    // letra do tamanho que a maior palavra permite (cada caixa tem uns 465 px); 2 palavras podem ir em 2 linhas
+    const maior = Math.max(...(ladoA + ' ' + ladoB).split(/\s+/).map(w => w.length)), tam = Math.min(92, Math.floor(430 / (0.72 * maior)));
+    h = h.replace('<body', '<body class="fixo"') + `<div class="fx" style="--tam:${tam}px" data-lado="${lado}"><div id="fxa" class="${lado === 'a' ? 'on' : lado ? 'off' : ''}" style="background:${LADO_A}">${esc(ladoA)}</div>` +
+      `<div id="fxb" class="${lado === 'b' ? 'on' : lado ? 'off' : ''}" style="background:${LADO_B}">${esc(ladoB)}</div></div>`;
   }
   h += `<div class="bz-logo"><b>E</b><span>VOCÊ?</span></div>
     <div class="bz-fixa" id="fixa"><small>${esc(d.fixa_rotulo || 'O DEBATE')}</small>${esc(d.pergunta_curta || '')}</div><div class="bz-prog"><i id="prog"></i></div>

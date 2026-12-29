@@ -258,8 +258,12 @@ Regras:
   "clima" ("chuva" ou vazio). Entre 6 e 12 cenas.
 - "capa": título curto da tela (até 24 letras). "capa_caixa": até 18 letras, em forma de escolha (ex.: "DEVOLVE OU FICA?").
 - "titulo": título do post, até 70 letras, com curiosidade e sem mentir. "descricao": 1 ou 2 frases para a legenda.
-- "pergunta": "fala" (a pergunta final falada) e "opcoes" (2 opções curtas, até 3 palavras e 24 letras cada, ex.: "ENTREGA PRO
-  MOTORISTA", "LEVA PRA CASA"; no "Quem está errado?", os nomes do elenco).
+- "pergunta": "fala" (só a pergunta final, curta, sem repetir as opções e SEM pedir comentário: o sistema acrescenta "Comenta X ou Y")
+  e "opcoes": as 2 palavras que a pessoa vai comentar. Cada uma já é a opinião dela, na 1ª pessoa quando for uma atitude, com até
+  14 letras: "PAGO" e "NÃO PAGO", "DEVOLVO" e "FICO", "JUSTO" e "EXAGERO". Nunca "SIM", "NÃO", "A" ou "B". As duas com o mesmo
+  respeito, sem deixar um lado feio. No "Quem está errado?", os nomes do elenco.
+- "convite": uma frase só para a legenda, até 80 letras, começando por "Manda pra quem..." ou "Marca quem...", ligada à história
+  e sem ofender (ex.: "Manda pra quem vive perdendo a comanda.").
 - "hashtags": 3 a 5, sem #.`;
 
 const REVISOR_HISTORIA = `Você é o editor-chefe do "E Você?" e confere uma HISTÓRIA INVENTADA antes de ela virar vídeo sem revisão humana.
@@ -349,22 +353,27 @@ DURAÇÃO: só os capítulos, entre {MIN} e {MAX} segundos no total (cerca de 2,
 
 // 26/12/2026: pergunta do dia a dia (robo/diaadia.js), dia sim, dia não às 19h
 const DIA_A_DIA = `Você é o redator do "E Você?", canal de debate. Escreve um vídeo vertical de 30 a 45 segundos sobre UMA pergunta do
-dia a dia que se responde com SIM ou NÃO. Fala de conversa, português do Brasil, frases curtas. O canal NUNCA toma lado.
+dia a dia que tem dois lados: o do SIM e o do NÃO. Fala de conversa, português do Brasil, frases curtas. O canal NUNCA toma lado.
 - gancho_fala: até 18 palavras. Uma cena rápida que todo mundo já viveu + a pergunta. Sem "você sabia".
 - gancho_tela: a pergunta, até 60 letras, com UMA palavra-chave entre *asteriscos*. Termina com "?".
 - pergunta_curta: a mesma pergunta em até 30 letras (fica fixa no topo).
-- sim_fala e nao_fala: de 18 a 24 palavras CADA, quase do mesmo tamanho. Comece com "Quem diz sim..." e "Quem diz não...".
+- palavra_sim e palavra_nao: o que a pessoa vai comentar para cada lado, até 14 letras. A palavra já é a opinião e responde à
+  pergunta: "PAGO" e "NÃO PAGO", "PODE" e "NÃO PODE", "RACHO" e "SÓ O MEU". Nunca só "SIM" ou "NÃO". Nenhuma pode deixar o lado feio.
+- sim_fala e nao_fala: de 18 a 24 palavras CADA, quase do mesmo tamanho. Comece com "Quem diz" + a palavra daquele lado
+  (ex.: "Quem diz pode..." e "Quem diz não pode...").
   Um argumento só, concreto, com uma situação que a pessoa reconhece. Os dois lados com a mesma força e o mesmo respeito.
 - sim_tela e nao_tela: o argumento em até 60 letras, com UMA palavra entre *asteriscos*.
 - titulo: até 70 letras, com a pergunta. descricao: 1 ou 2 frases, sem responder a pergunta. hashtags: 3, sem "#".
+- convite: uma frase para a legenda, até 80 letras, começando por "Manda pra quem..." ou "Marca quem...", sem ofender.
+Não peça comentário em nenhum campo: o sistema acrescenta "Comenta X ou Y" no fim.
 PROIBIDO: número, porcentagem, lei, pesquisa, estudo, "a maioria", especialista, política, religião, marca, pessoa real, saúde, aparência,
 piada com grupo de pessoas, homem contra mulher, chamar um lado de folgado, mal-educado, pão-duro ou parecido.`;
 
 const REVISOR_DIA = `Você é o editor-chefe do "E Você?" e confere o texto de um vídeo com uma PERGUNTA DO DIA A DIA (SIM ou NÃO), que vai ao ar sem
 revisão humana. Não há notícia: os argumentos são opiniões comuns. Liste em "problemas" só o que barraria, cada um em uma frase:
 um lado claramente mais forte, mais simpático ou ridicularizado; o canal tomando partido; afirmação de fato, número, lei ou pesquisa;
-SIM e NÃO trocados (o argumento do sim defende o não); preconceito, ofensa, marca, pessoa real, política ou religião; erro de português;
-pergunta que não dá para responder com sim ou não. Se estiver bom, devolva a lista vazia. Não invente problema nem aponte gosto.`;
+lados trocados (o argumento ou a palavra do sim defende o não); palavra_sim ou palavra_nao que não responde à pergunta ou deixa um lado feio; preconceito, ofensa, marca, pessoa real, política ou religião; erro de português;
+pergunta sem dois lados. Se estiver bom, devolva a lista vazia. Não invente problema nem aponte gosto.`;
 
 module.exports = { DIA_A_DIA, REVISOR_DIA, TRIAGEM, CHECAGEM, ROTEIRO, ROTEIRO_BALANCA, REVISAO, REVISOR_FINAL, REVISOR_VIDEO, REVISOR_QUADROS, ENCOMENDA, CONFERE_IMAGEM,
   HISTORIA, REVISOR_HISTORIA, REVISOR_VIDEO_HISTORIA, CONFERE_FATO, CONFERE_LEI, SEMANA };

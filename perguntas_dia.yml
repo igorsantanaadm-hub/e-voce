@@ -1,9 +1,9 @@
 # 💬 PERGUNTAS DO DIA A DIA (26/12/2026, pedido do Igor)
-# Dia sim, dia não, o vídeo das 19h troca a notícia por uma pergunta destas, com SIM e NÃO na tela o vídeo todo.
+# Dia sim, dia não, o vídeo das 19h troca a notícia por uma pergunta destas, com os dois lados na tela o vídeo todo.
 # O robô usa a que está há mais tempo sem sair (nunca usada vem primeiro, de cima para baixo). A IA escreve os dois lados.
 #
 # Como mexer (pelo site do GitHub, no lápis ✏️): uma por linha, começando com "  - ".
-#   - Tem que dar para responder só com SIM ou NÃO, e os dois lados precisam ter razão em alguma coisa.
+#   - Tem que ter um lado do SIM e um do NÃO (a IA troca por palavras como RACHO e SÓ O MEU), e os dois lados precisam ter razão em alguma coisa.
 #   - Até 60 letras. Nada de política, religião, crime, marca, pessoa real, saúde ou aparência.
 perguntas:
   - Comeu menos no restaurante, racha a conta igual?

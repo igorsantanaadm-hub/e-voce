@@ -335,3 +335,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Pedido do Igor. O vídeo com foto usava vídeo e foto de banco sem ninguém conferir, e a imagem de IA só era comparada com o pedido. Agora tudo é comparado com a NOTÍCIA (imagens.js e fotos.js iguais aos do Giro 60).
 - Nada aprovado ou conferência fora do ar: tela só de texto. Imagem recusada pelo editor não volta no refazer. O formato balança segue sem foto.
 - Fontes: vídeo, IA e Pixabay. Os bancos que exigem crédito ficaram fora porque a legenda daqui não tem linha de créditos.
+
+## 28/12/2026 — o vídeo pede a palavra da pessoa: "Comenta PAGO ou NÃO PAGO"
+- Pedido do Igor, depois da pesquisa de perfis no Instagram. Antes: "Comenta A ou B" (histórias) e "Comenta sim ou não" (pergunta do dia a dia).
+- `robo/voto.js`: a IA escolhe 2 palavras de até 14 letras; o código barra as genéricas e escreve o pedido. Na tela, uma palavra de cada lado, com mais 1 s para escolher.
+- "Manda pra quem..." entra só na legenda. O debate de notícia continua com SIM ou NÃO (a pergunta não pode induzir). Reserva antiga sai como foi gravada.
+- Falta: ver as palavras que a IA escolhe de verdade ("Teste de voz da história" ou a primeira história no ar). +1 teste.
