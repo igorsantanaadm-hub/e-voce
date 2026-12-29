@@ -321,6 +321,10 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 ## 27/12/2026 — pedido nº 26 (YouTube direto e TikTok) revisado e juntado
 - O debate de 27/12 (E261226-3) já estava agendado só no Instagram e no Facebook: a marca do agendamento foi solta para o robô agendar de novo, agora com o TikTok.
 
+## 28/12/2026 — roteiro: palavra que soa como caso de polícia
+- Veio do VARzeiro ("Rodrigo Caetano procurado"). Aqui entrou só a orientação para a IA que escreve, sem trava no código.
+- Por quê: nas pautas guardadas (80 do Giro 60 e 57 do E Você?) não havia nenhum caso errado, e a trava poderia barrar "alvo" ou "preso" usados certo. Se aparecer um caso, trazer `termosAmbiguos` de lá.
+
 ## 28/12/2026 — [motor] YouTube: API primeiro, Buffer de reserva
 - Pedido do Igor: o YouTube sai pela API oficial e o Buffer fica como segunda opção (o grátis só aceita 1 vídeo por dia no YouTube).
 - Antes, a API desistia depois de 5 falhas e o vídeo ficava fora do YouTube. Agora, erro sem jeito (token, canal errado, cota) na 1ª vez ou qualquer erro na 3ª → Buffer, publicando agora (`youtubePeloBuffer`). Buffer recusou → pacote à mão.
