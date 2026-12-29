@@ -342,6 +342,12 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - "Manda pra quem..." entra só na legenda. O debate de notícia continua com SIM ou NÃO (a pergunta não pode induzir). Reserva antiga sai como foi gravada.
 - Falta: ver as palavras que a IA escolhe de verdade ("Teste de voz da história" ou a primeira história no ar). +1 teste.
 
+## 28/12/2026 — [motor] voz sem áudio e quadro preto (conserto de 25/12 trazido para a versão de hoje)
+- O Gemini às vezes responde "ok" sem áudio, e o vídeo saía com a voz de reserva à toa: `voz.js` pede mais 1 vez antes. Vale para todo vídeo.
+- Vídeo longo em tela cheia (hoje desligado): fotos de ensaio antes da primeira, para não abrir com 1 quadro preto.
+- Resumo da semana: `semana.semPromessaVazia` troca abertura, capa, título e descrição que citem notícia que ficou de fora (o VARzeiro prometeu Neymar).
+- Falta ver no Actions: o quadro preto só aparece lá.
+
 ## 29/12/2026 — Redator final: a última leitura do texto antes da voz **[motor]**
 - Pedido do Igor: um passo de redator/editor final em todos os canais, para prevenir erro. O editor apontava o defeito, mas quem consertava era a reescrita do roteiro inteiro; se o defeito voltava, saía com "ficou assim". Foi ao ar, no E Você?, "Agora e com voce", sem nenhum acento.
 - `robo/redator.js` (igual nos 5 canais): 1) limpeza pelo código (acento que falta, palavra dobrada, pontuação), que roda também logo antes de gravar a voz (pega placar, história e ajuste à mão); 2) 1 pedido à IA por pauta, que devolve só o trecho errado e o certo. O código recusa correção que mexa em número, nome, negação ou "segundo/investigado", e desfaz a que cria alerta.
