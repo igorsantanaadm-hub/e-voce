@@ -4,7 +4,7 @@
 // Deixa na pasta <id>-0000.jpg, <id>-0001.jpg… Qualquer erro = sai com código 1, e o render.py desenha em 2D como sempre.
 const fs = require('fs');
 const path = require('path');
-const url = a => 'file://' + a.split(path.sep).map(encodeURIComponent).join('/');
+const url = a => require('url').pathToFileURL(a).href;   // vale no servidor e no Windows
 
 async function filmar(pedido, pasta) {
   const three = path.dirname(path.dirname(require.resolve('three'))), html = path.join(pasta, 'cena3d.html');
