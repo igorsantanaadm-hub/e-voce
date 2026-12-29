@@ -2549,3 +2549,4 @@ async function testeVideoSemTelegram() {
   assert.strictEqual((await c.videoNoTelegram({}, 'v.mp4', true, async (m, x, a) => ({ message_id: m === 'sendVideo' && a.video === 'v.mp4' ? 7 : 0 }))).message_id, 7);
   n++; console.log('✅ produção: Telegram fora do ar não joga fora o vídeo aprovado');
 }
+require('./teste-retencao');   // retenção no YouTube (28/12/2026)
