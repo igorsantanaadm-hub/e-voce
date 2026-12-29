@@ -97,6 +97,15 @@ function paraJsonSchema(s) {
   return o;
 }
 
+// Tipo da imagem pelos primeiros bytes (a foto de banco pode vir em PNG ou WebP mesmo com nome .jpg). Puro, testável.
+function mimeDaImagem(buf) {
+  const b = Buffer.from(buf || []);
+  if (b.length > 11 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') return 'image/webp';
+  if (b.length > 3 && b[0] === 0x89 && b.toString('ascii', 1, 4) === 'PNG') return 'image/png';
+  if (b.length > 2 && b.toString('ascii', 0, 3) === 'GIF') return 'image/gif';
+  return 'image/jpeg';
+}
+
 // imagens (opcional): caminhos de arquivos JPG; aí usa o modelo que enxerga (groq_modelo_visao, no máximo 3 imagens)
 async function groq(cfg, sistema, pedido, schema, rotulo, imagens = []) {
   const fs = require('fs');
@@ -253,4 +262,4 @@ async function buscarManchetes(consulta) {
   }));
 }
 
-module.exports = { USO, gemini, groq, groqPronto, paraJsonSchema, enviarArquivo, apagarArquivo, pesquisar, lerFeed, textoDoFeed, buscarManchetes };
+module.exports = { USO, gemini, groq, groqPronto, mimeDaImagem, paraJsonSchema, enviarArquivo, apagarArquivo, pesquisar, lerFeed, textoDoFeed, buscarManchetes };

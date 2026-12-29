@@ -166,11 +166,14 @@ duracao_folga_seg: 1                # 12/12/2026: passou de 51 s, o editor refaz
 animacao: true
 # Imagens (28/11/2026): "ia" = gerada por IA para cada notícia (Cloudflare, grátis; marcada "Imagem gerada por IA"), com foto de
 # banco de reserva se falhar; "banco" = só fotos de banco (Pexels/Pixabay). A de IA precisa do segredo CF_API_TOKEN.
+# Fontes de imagem dos vídeos com foto (28/12/2026, mesma trava do Giro 60): a 1ª que a IA conferir e aprovar CONTRA A NOTÍCIA fica.
+# Ninguém conferiu ou nada passou? Tela só de texto. O formato balança não usa foto.
+ordem_imagens: [video, ia, pixabay]
 imagens: ia
 fundo_video: true                 # 1ª parte de cada notícia com vídeo de banco no fundo (Pixabay/Pexels), quando houver um que combine
 passos_imagem: 4                  # qualidade da imagem de IA (4 = padrão; 8 = máximo, gasta o dobro da cota)
 conferir_imagens: true            # a IA olha cada imagem de IA e manda refazer se vier deformada ou com o sujeito errado (false = não confere)
-tentativas_imagem: 3              # quantas vezes no máximo cada imagem é gerada até passar; não passou = foto de banco (1 a 8)
+tentativas_imagem: 3              # quantas vezes no máximo cada imagem é gerada até passar; não passou = próxima fonte (1 a 8)
 video_fps: 24                     # quadros por segundo do vídeo animado (24 = cinema; mais = mais minutos do GitHub)
 # Trilhas (28/12/2026, [motor], veio do Giro 60): músicas próprias feitas por código (robo/compor.js), uma paleta por canal
 # (noticia, esporte, leve). Eram só 2, iguais nos robôs. Para gerar as que faltam: node robo/compor.js.

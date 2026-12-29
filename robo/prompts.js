@@ -76,6 +76,8 @@ ESTRUTURA (escolha {NMIN} a {NMAX} tema da lista: o que rende o melhor debate co
   "an animal"; o gerador não lê a fala e inventa), sem dois bichos ou pessoas parecidos encostados (o gerador funde), de uma cena CONCRETA e neutra que ilustre a parte: lugar, objeto, clima.
   NUNCA rosto de pessoa real, político ou famoso (pessoas só de costas, ao longe ou desfocadas), nunca texto, logotipo,
   bandeira ou cor de partido; ex. "an empty parliament plenary with rows of blue seats, soft morning light"),
+  imagem_mostra (em português, até 15 palavras: o que PRECISA aparecer nesta parte, com o país e a época),
+  imagem_evita (em português, até 20 palavras: o que enganaria: outro país, outra época, objeto parecido),
   imagens (1 a 3 TERMOS DE BUSCA EM INGLÊS, 2 a 5 palavras, coisa ou lugar, nunca pessoa específica nem partido;
   ex.: ["empty parliament chamber", "calendar vacation days"]).
 - Ritmo: ligações curtas entre as partes ("Quem defende diz que…", "Do outro lado…", "E os números?").
@@ -204,16 +206,29 @@ Não opine, não tome lado e não diga se o tema serve: isso é decidido depois,
 
 
 // Conferência de cada imagem gerada por IA (o Gemini olha a imagem), antes de entrar no vídeo (04/12/2026).
-const CONFERE_IMAGEM = `Você confere imagens geradas por IA para um vídeo de notícias. Vem a DESCRIÇÃO pedida e a IMAGEM.
-Reprove (aprovada = false) se acontecer qualquer um destes:
+const CONFERE_IMAGEM = `Você confere imagens para um vídeo curto de debate sobre notícias. Vem o TIPO da imagem, a NOTÍCIA (manchete e fato checado),
+a descrição ou a busca usada e a IMAGEM. Pergunta central: quem vê esta imagem enquanto ouve a notícia entende a mesma
+coisa, sem ser enganado? Reprove (aprovada = false) se acontecer qualquer um destes:
+- a imagem mostra outro assunto, outro lugar ou outro país que contradiz a notícia (ex.: praia de Copacabana numa notícia
+  de queimada na Amazônia, castelo europeu numa notícia sobre o Pix, Capitólio dos EUA numa notícia do governo brasileiro,
+  outro esporte); imagem genérica mas coerente com a notícia (ex.: prédio do Congresso numa votação, cédulas numa notícia
+  de preço, hospital numa notícia de saúde) PODE;
+- aparece algo da linha NÃO PODE APARECER, quando ela vier no pedido;
+- a imagem não mostra nada do que a linha O QUE A CENA PRECISA MOSTRAR pede, nem algo equivalente (mesma coisa, mesmo tipo de
+  lugar, mesma época); enquadramento e detalhe diferentes PODEM;
 - o sujeito principal da descrição (objeto, lugar, bicho) não aparece, ou aparece outro no lugar;
 - aparece um bicho de outra espécie que a descrição não cita (bichos pequenos e distantes no fundo não contam);
-- anatomia errada: pessoa ou bicho com duas cabeças, corpos grudados ou fundidos, braços, pernas, patas ou dedos a mais
-  ou a menos, cara deformada;
-- rosto de pessoa nítido e reconhecível (só valem pessoas de costas, ao longe ou desfocadas);
-- letras, palavras, números, logotipos, bandeiras ou cores de partido visíveis.
-Estilo, cores, enquadramento e pequenos detalhes que não mudam o sentido NÃO são motivo para reprovar.
-Em "problemas", escreva cada problema em português, curto (ex.: "pessoa com três braços"). Aprovada = lista vazia.`;
+- imagem chocante (sangue, corpo, ferido), constrangedora ou sensual; mapa, gráfico, tabela, print de tela ou montagem com texto;
+- cena que toma partido: mostra só um dos lados do debate como certo, bom ou vítima;
+- marca d'água, logotipo ou marca comercial em destaque; símbolo ou cores de partido em destaque;
+- pessoa desconhecida em primeiro plano, de rosto nítido, numa notícia de crime, doença ou tragédia (sugere que ela é o caso);
+- SÓ para TIPO "imagem GERADA POR IA": anatomia errada (duas cabeças, corpos grudados ou fundidos, braços, pernas, patas ou
+  dedos a mais ou a menos, cara deformada); rosto de pessoa nítido e reconhecível (só valem pessoas de costas, ao longe ou
+  desfocadas); letras, palavras, números, logotipos ou bandeiras visíveis.
+Estilo, cores, enquadramento e pequenos detalhes que não mudam o sentido NÃO são motivo para reprovar. Foto real de
+autoridade ou lugar público ligado à notícia pode. Quadro de vídeo: julgue a cena, não a qualidade do quadro.
+Em "problemas", escreva cada problema em português, curto (ex.: "praia em notícia de queimada", "pessoa com três braços").
+Aprovada = lista vazia.`;
 
 
 // ------------------------------------------------------------------ HISTÓRIAS DESENHADAS (05/12/2026)
