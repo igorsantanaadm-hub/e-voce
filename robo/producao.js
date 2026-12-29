@@ -223,6 +223,9 @@ async function garantirFormato(cfg, pauta, m = {}) {
 
 // ------------------------------------------------------------------ principal
 async function produzir(pauta, pasta, opcoes = {}) {
+  // redator final (29/12/2026): limpeza pelo código logo antes da voz; pega também texto ajustado à mão, placar e história
+  const rd = require('./redator');
+  if (rd.ligado(c.lerConfig())) { const f = rd.limpar(pauta.roteiro); if (f.length) c.log('redator final (código): ' + f.map(x => '"' + x.antes.slice(0, 60) + '" → "' + x.depois.slice(0, 60) + '"').join(' | ')); }
   // história desenhada (05/12/2026): o vídeo sai do historias/render.py (desenho próprio + voz do Edge)
   if (pauta.tipo === 'historia') return require('./historias').produzirHistoria(pauta, pasta);
   const k = pauta.roteiro;

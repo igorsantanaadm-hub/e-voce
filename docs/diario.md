@@ -341,3 +341,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - `robo/voto.js`: a IA escolhe 2 palavras de até 14 letras; o código barra as genéricas e escreve o pedido. Na tela, uma palavra de cada lado, com mais 1 s para escolher.
 - "Manda pra quem..." entra só na legenda. O debate de notícia continua com SIM ou NÃO (a pergunta não pode induzir). Reserva antiga sai como foi gravada.
 - Falta: ver as palavras que a IA escolhe de verdade ("Teste de voz da história" ou a primeira história no ar). +1 teste.
+
+## 29/12/2026 — Redator final: a última leitura do texto antes da voz **[motor]**
+- Pedido do Igor: um passo de redator/editor final em todos os canais, para prevenir erro. O editor apontava o defeito, mas quem consertava era a reescrita do roteiro inteiro; se o defeito voltava, saía com "ficou assim". Foi ao ar, no E Você?, "Agora e com voce", sem nenhum acento.
+- `robo/redator.js` (igual nos 5 canais): 1) limpeza pelo código (acento que falta, palavra dobrada, pontuação), que roda também logo antes de gravar a voz (pega placar, história e ajuste à mão); 2) 1 pedido à IA por pauta, que devolve só o trecho errado e o certo. O código recusa correção que mexa em número, nome, negação ou "segundo/investigado", e desfaz a que cria alerta.
+- O que contradiz os fatos volta para o editor: 1 chance de corrigir; insistiu, vale a regra de sempre (corta ou descarta).
+- Fica gravado em `pauta.redator` o que ele mudou, recusou e barrou. IA fora do ar: vale a limpeza do código. Desliga em `config.yml → redator_final`. Testes em `robo/teste-redator.js`.

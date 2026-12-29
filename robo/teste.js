@@ -1360,6 +1360,7 @@ t('voto: o código escreve "Comenta X ou Y", tira o pedido da IA e barra palavra
   assert.strictEqual(v.semPedido('Quem está errado? Comenta, e não vale mentir.'), 'Quem está errado?');
   assert.strictEqual(v.semPedido('Sua vizinha comenta a sua vida. Você liga?'), 'Sua vizinha comenta a sua vida. Você liga?', 'comentar na história não é pedido');
   assert.deepStrictEqual(v.problemas(['Pago', 'Não pago.']), []);
+  assert.strictEqual(v.palavra('Nao pago'), 'NÃO PAGO', 'acento que a IA esqueceu');
   assert.ok(v.problemas(['Pago', 'pago']).length && v.problemas(['A', 'B']).length && v.problemas(['Pago']).length);
   assert.strictEqual(v.convite('Marca quem te ensinou isso'), 'Marca quem te ensinou isso.');
   for (const x of ['', 'Comenta QUERO', 'Manda pra quem segue @fulano', 'Marca aí']) assert.strictEqual(v.convite(x), v.CONVITE, x);
@@ -2555,6 +2556,11 @@ async function testeDiaADia() {
   assert.ok(/genérica/.test(ruim({ palavra_sim: 'Sim' }))); assert.ok(/longa demais/.test(ruim({ palavra_nao: 'pago só o que eu comi' }))); assert.ok(/2 opções/.test(ruim({ palavra_nao: '' })));
   assert.ok(/não use número/.test(ruim({ sim_tela: '70% racham a *conta*' }))); assert.ok(/não use número/.test(ruim({ descricao: 'A lei manda pagar.' })));
   assert.ok(/desequilibrados/.test(ruim({ nao_fala: 'Quem diz não acha justo pagar só o que pediu na mesa, sem bancar os outros.' }))); assert.ok(/proibida/.test(ruim({ descricao: 'Que vergonha.' })));
+  // 29/12: o redator final lê a pergunta sem o "Comenta X ou Y", que volta igual ao da tela
+  const lig = Object.assign({ redator_final: true }, cfg), semVoto = async (s0, p0) => { assert.ok(!/Comenta (racho|RACHO|dona|Dona)/.test(p0), p0); return { correcoes: [], barrar: [] }; };
+  const k2 = d.arrumar(boa); assert.deepStrictEqual(await d.redatorDaPergunta(lig, k2, semVoto), []); assert.deepStrictEqual(k2, k);
+  const h2 = hs.validarHistoria(historiaTeste(), 'quem_esta_errado', cfgReal).k; await hs.redatorDaHistoria(Object.assign({}, cfgReal, { redator_final: true }), h2, 'quem_esta_errado', null, semVoto);
+  assert.strictEqual(h2.pergunta.fala, 'Quem está errado? Comenta Dona Lu ou Marcos.');
   // barrada pelo código → a IA recebe o motivo e conserta; errou sempre → erro (e o pautas.js segue com a notícia)
   const pedidos = []; const ia = async (c0, sis, ped, esq, t, nome) => { if (/Revisor/.test(nome)) return { problemas: [] }; pedidos.push(ped); return pedidos.length === 1 ? Object.assign({}, boa, { sim_tela: '70% racham' }) : boa; };
   assert.strictEqual((await d.escrever(cfg, 'X?', '', ia)).cenas[0].papel, 'a'); assert.ok(/BARRADA/.test(pedidos[1]));
@@ -2587,3 +2593,4 @@ async function testeVideoSemTelegram() {
   assert.strictEqual((await c.videoNoTelegram({}, 'v.mp4', true, async (m, x, a) => ({ message_id: m === 'sendVideo' && a.video === 'v.mp4' ? 7 : 0 }))).message_id, 7);
   n++; console.log('✅ produção: Telegram fora do ar não joga fora o vídeo aprovado');
 }
+require('./teste-redator');   // redator final (29/12/2026)

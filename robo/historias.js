@@ -521,6 +521,20 @@ async function revisarHistoria(cfg, k) {
     { type: 'OBJECT', properties: { problemas: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['problemas'] }, 0, 'Revisor da história');
   return (v.problemas || []).map(String).filter(Boolean);
 }
+// Redator final (29/12/2026, robo/redator.js): conserta português e fala sem sentido, trecho por trecho. Devolve o que barrou.
+async function redatorDaHistoria(cfg, k, template, ideia, ia = (a, b, e) => require('./servicos').gemini(cfg, a, b, e, 0, 'Redator final')) {
+  const copia = x => JSON.parse(JSON.stringify(x));
+  // o "Comenta X ou Y" é do código e tem de ser igual ao da tela: sai antes da leitura e volta depois (robo/voto.js)
+  const pg = k.pergunta, op = (pg || {}).opcoes || [];
+  if (op.length > 1) pg.fala = voto.semPedido(pg.fala);
+  const x = await require('./redator').passar(k, { cfg, log: c.log, ia, travas: r2 => validarHistoria(copia(r2), template, cfg, { ideia }).problemas });
+  if (op.length > 1) pg.fala += ' ' + voto.pedidoFalado(op, template === 'quem_esta_errado');
+  if (x.feitas.length) {   // refaz só o que sai do texto das cenas; validar tudo de novo mexeria na fonte da lei e nas cenas
+    k.gancho_fala = (k.cenas.find(y => y.tipo !== 'cartela') || {}).texto || '';
+    k.duracao_estimada = Math.round(estimarDuracao(k));
+  }
+  return x.graves;
+}
 // Fato real: só fica se uma fonte oficial ou um veículo reconhecido confirmar. Na dúvida, sai do vídeo.
 async function checarFato(cfg, fato) {
   const s = require('./servicos');
@@ -603,7 +617,7 @@ async function criarHistoria(cfg, template, usados, ideias = [], passos = {}, cu
   const cfgNormal = cfg;
   if (curta) cfg = cfgCurta(cfg);
   const relogio = passos.relogio || Date.now, inicio = relogio();
-  const { escrever, revisar, conferirLei } = Object.assign({ escrever: escreverHistoria, revisar: revisarHistoria, conferirLei: checarLei }, passos);
+  const { escrever, revisar, conferirLei, redator } = Object.assign({ escrever: escreverHistoria, revisar: revisarHistoria, conferirLei: checarLei, redator: passos.escrever ? null : redatorDaHistoria }, passos);
   let correcao = null, ultimo = [], anterior = null, qual = 0, leiBarrada = 0, limite = TENTATIVAS, metade = false;
   for (let tentativa = 1; tentativa <= limite; tentativa++) {
     // 3 tentativas curtas barradas (ou 12 min gastos, com o Google sobrecarregado): escreve no tamanho normal, com mais 3 chances.
@@ -637,6 +651,7 @@ async function criarHistoria(cfg, template, usados, ideias = [], passos = {}, cu
     const { k, problemas } = validarHistoria(bruta, template, cfg, { ultima: tentativa === limite, ideia });
     let todos = problemas;
     if (!todos.length) todos = (await revisar(cfg, k)).map(p => 'editor: ' + p);
+    if (!todos.length && redator) todos = await redator(cfg, k, template, ideia);   // última leitura do texto (29/12/2026)
     let trocar = false;
     if (!todos.length && k.lei) {
       const res = await conferirLei(cfg, k.lei).catch(e => { c.log('checagem da lei falhou: ' + e.message.slice(0, 100)); return { motivo: 'a checagem falhou' }; });
@@ -962,7 +977,7 @@ async function principal() {
 }
 
 if (require.main === module) principal();
-module.exports = { ESTILOS_HISTORIA, estiloDaHistoria, lugaresRecentes, normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
+module.exports = { redatorDaHistoria, ESTILOS_HISTORIA, estiloDaHistoria, lugaresRecentes, normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
   numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, escreverHistoria, ehCurta, cfgCurta, pelaMetade, semRepetidas, encurtarPena,
   cortarNaPalavra, dilemaNoComeco, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, estiloCurto, audioDemais };

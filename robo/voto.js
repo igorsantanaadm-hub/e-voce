@@ -8,8 +8,9 @@ const GENERICAS = ['SIM', 'NÃO', 'NAO', 'A', 'B', 'C', '1', '2', 'EU', 'QUERO']
 const CONVITE = 'Manda pra quem ia escolher o outro lado.';
 
 const limpa = t => String(t || '').replace(/\s+/g, ' ').trim();
-// "Não pago." → "NÃO PAGO"
-const palavra = t => limpa(String(t || '').replace(/["'“”*.,!?:;]/g, ' ')).toLocaleUpperCase('pt-BR');
+const { limparTexto } = require('./redator');   // acento que a IA esqueceu ("nao" → "não")
+// "Nao pago." → "NÃO PAGO"
+const palavra = t => limparTexto(limpa(String(t || '').replace(/["'“”*.,!?:;]/g, ' ')).toLocaleLowerCase('pt-BR')).toLocaleUpperCase('pt-BR');
 
 // O que está errado com as opções (lista vazia = pode usar)
 function problemas(opcoes) {
@@ -37,7 +38,7 @@ function semPedido(fala) {
 
 // O pedido de mandar ou marcar alguém (só na legenda). Fora do jeito certo? Usa o padrão.
 function convite(t) {
-  const x = limpa(String(t || '').replace(/[.!\s]+$/, ''));
+  const x = limparTexto(limpa(String(t || '').replace(/[.!\s]+$/, '')));
   const serve = /^(manda|marca)\s+(pra|para|quem|aquel[ea]|[oa])\s/i.test(x) && x.length <= 80 && !/coment|@|https?:|[.!?]/i.test(x);
   return serve ? x + '.' : CONVITE;
 }

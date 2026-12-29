@@ -76,8 +76,18 @@ function validar(k, cfg = {}) {
   return p;
 }
 
+// Redator final. O "Comenta X ou Y" é do código e tem de ser igual ao da tela: sai antes da leitura e volta depois (robo/voto.js)
+async function redatorDaPergunta(cfg, k, ia) {
+  const fim = ' ' + voto.pedidoFalado(k.opcoes), escrito = ' ' + voto.pedidoEscrito(k.opcoes) + ' 👇';
+  k.fechamento_fala = k.fechamento_fala.replace(fim, ''); k.pergunta = k.pergunta.replace(escrito, '');
+  const x = await require('./redator').passar(k, { cfg, log: c.log, ia, travas: r2 => validar(r2, cfg) });
+  k.fechamento_fala += fim; k.pergunta += escrito;
+  return x.graves;
+}
+
 // Escreve, confere pelo código e passa pelo editor (IA). ia = o serviço de IA (trocado no teste).
-async function escrever(cfg, pergunta, extra = '', ia = (...a) => require('./servicos').gemini(...a)) {
+async function escrever(cfg, pergunta, extra = '', iaDoTeste = null) {
+  const ia = iaDoTeste || ((...a) => require('./servicos').gemini(...a));
   let correcao = [], ultimo = null;
   for (let i = 1; i <= TENTATIVAS; i++) {
     const bruto = await ia(cfg, P.DIA_A_DIA, 'PERGUNTA: ' + pergunta + (extra ? '\n\nPEDIDO: ' + extra : '') +
@@ -89,6 +99,8 @@ async function escrever(cfg, pergunta, extra = '', ia = (...a) => require('./ser
         { type: 'OBJECT', properties: { problemas: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['problemas'] }, 0, 'Revisor da pergunta');
       problemas = (v.problemas || []).map(x => 'editor: ' + x);
     }
+    // redator final (29/12/2026, robo/redator.js): última leitura, só com a IA de verdade
+    if (!problemas.length && !iaDoTeste) problemas = await redatorDaPergunta(cfg, k, (a, b, e) => ia(cfg, a, b, e, 0, 'Redator final'));
     if (!problemas.length) return k;
     c.log('pergunta barrada (tentativa ' + i + '): ' + problemas.join(' | ').slice(0, 300));
     correcao = problemas; ultimo = bruto;
@@ -144,4 +156,4 @@ function legenda(pauta, rede) {
   return rede === 'youtube' ? t.replace(/[<>]/g, '').slice(0, 5000) : t.slice(0, 2200);
 }
 
-module.exports = { TIPO, ehDia, eDiaDePergunta, lerPerguntas, escolherPergunta, arrumar, validar, escrever, montarPauta, texto, rodada, refazer, legenda, AVISO };
+module.exports = { redatorDaPergunta, TIPO, ehDia, eDiaDePergunta, lerPerguntas, escolherPergunta, arrumar, validar, escrever, montarPauta, texto, rodada, refazer, legenda, AVISO };
