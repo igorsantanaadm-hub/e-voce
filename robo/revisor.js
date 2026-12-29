@@ -266,11 +266,27 @@ async function reconferir(cfg, pauta) {
   pauta.alertas = r.travas(pauta.roteiro, pauta.noticias, cfg).concat(await revisar(cfg, pauta.roteiro, pauta.noticias));
 }
 
+// ------------------------------------------------------------------ redator final (29/12/2026, robo/redator.js)
+// Última leitura do texto já aprovado: conserta português e frase sem sentido, trecho por trecho. Achou algo que contradiz os
+// fatos? Volta para o editor como problema grave: na 1ª vez pede correção; depois valem as regras de sempre (corta ou descarta).
+async function redatorFinal(cfg, pauta, d, vez) {
+  const rd = require('./redator');
+  if (d.acao !== 'aprovar' || modo(cfg) !== 'sozinho' || vez > 3 || !rd.ligado(cfg)) return null;
+  const x = await rd.passar(pauta.roteiro, { cfg, log: c.log, fatos: require('./pautas').blocoNoticias(pauta.noticias || []), pistas: d.avisos,
+    travas: k => r.travas(k, pauta.noticias || [], cfg), ia: (sistema, pedido, esquema) => s.gemini(cfg, sistema, pedido, esquema, 0, 'Redator final') });
+  pauta.redator = Object.assign(rd.registro(x), { vez });
+  if (x.feitas.length) {
+    pauta.duracao_estimada = r.estimarDuracao(pauta.roteiro);
+    (pauta.historico = pauta.historico || []).push({ ts: pauta.redator.em, acao: 'redator final: ' + x.feitas.length + ' correção(ões)' });
+  }
+  return x;
+}
+
 // ------------------------------------------------------------------ o agente da pauta
 // Revisa, corrige, corta e decide. Grava tudo em pauta.revisor (fica no histórico do giro).
 async function revisarPauta(cfg, pauta) {
   const { refazerRoteiro } = require('./pautas');
-  let tentativas = 0;
+  let tentativas = 0, leituras = 0;   // leituras = do redator final
   const passos = [];
   const fim = d => {
     Object.assign(pauta.revisor, { decisao: d.acao, motivos: d.motivos, avisos: d.avisos || [], tentativas, passos, em: new Date().toISOString() });
@@ -281,6 +297,13 @@ async function revisarPauta(cfg, pauta) {
   for (let volta = 0; volta < 12; volta++) {
     pauta.revisor = { modo: modo(cfg), problemas: await leituraFinal(cfg, pauta) };
     let d = decidirPauta(pauta, tentativas, cfg);
+    const rd = await redatorFinal(cfg, pauta, d, leituras + 1);
+    if (rd) leituras++;   // só conta quando ele leu de verdade
+    if (rd && rd.graves.length) {   // 1ª vez: dá uma chance de corrigir, mesmo que o editor já tenha gasto as dele
+      pauta.revisor.problemas = rd.graves;
+      d = decidirPauta(pauta, leituras === 1 ? Math.max(0, tentativasMax(cfg) - 1) : tentativasMax(cfg), cfg);
+    }
+    if (d.acao === 'aprovar' && rd && rd.avisos.length) d.avisos = (d.avisos || []).concat(rd.avisos);
     passos.push(d.acao + (d.motivos.length ? ' (' + d.motivos.length + ' problema' + (d.motivos.length > 1 ? 's' : '') + ')' : ''));
     if (d.acao === 'ajustar') {
       tentativas++;
@@ -323,4 +346,4 @@ function textoDecisao(d, m) {
 }
 
 module.exports = { MODOS, modo, GRAVE, localizar, decidirPauta, decidirSemRevisor, aplicarTextoSeguro, cortarNoticias, decidirVideo,
-  linhaDoTempo, faixasDasCenas, assistirVideo, olharQuadros, leituraFinal, revisarPauta, textoDecisao };
+  linhaDoTempo, faixasDasCenas, assistirVideo, olharQuadros, leituraFinal, redatorFinal, revisarPauta, textoDecisao };

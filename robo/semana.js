@@ -319,6 +319,9 @@ async function principal() {
         '\n\nPROBLEMAS QUE O REVISOR ACHOU (corrija todos, sem criar outros; mantenha os outros capítulos e o tamanho de cada fala):\n' + graves.map(g => '- ' + g).join('\n')), debates, sc, semana);
       ({ graves, avisos } = separarAlertas(await conferir(cfg, sc, roteiro, debates)));
     }
+    // redator final (29/12/2026, robo/redator.js): conserta trechos; o que contradiz os fatos entra na regra de cortar o capítulo
+    const rd = await require('./redator').passar(roteiro, { cfg, log: c.log, fatos: blocoParaIA(debates), ia: (a, b, e) => require('./servicos').gemini(cfg, a, b, e, 0, 'Redator final') });
+    graves = graves.concat(rd.graves); avisos.push(...rd.avisos);
     const corte = cortarCapitulos(roteiro, graves, sc.debates_min);
     roteiro = corte.roteiro;
     graves = corte.resto;
