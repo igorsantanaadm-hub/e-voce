@@ -51,3 +51,12 @@ node ferramentas/youtube-autorizar.js
 - Se você já fez o app do Google para outro robô (ex.: VARzeiro), pode usar o MESMO cliente (ID e chave secreta): só rode
   o passo 2 de novo escolhendo o canal do E Você?, porque o token é de cada canal.
 - Para pausar: `config.yml → semana: ligado: false`. Para nunca subir sozinho: `semana: publicar: telegram`.
+
+## Medir a retenção (28/12/2026)
+O robô pode ler, todo dia, quanta gente fica nos **3 primeiros segundos**, na metade e no fim de cada vídeo. É grátis e só leitura.
+Uma vez só, porque o Google pede uma permissão a mais:
+1. **console.cloud.google.com**, no mesmo projeto do envio → **APIs e serviços → Biblioteca** → **YouTube Analytics API** → **Ativar**.
+2. **Google Auth Platform → Acesso a dados → Adicionar ou remover escopos** → marque `.../auth/yt-analytics.readonly` → **Salvar**.
+3. Rode de novo o passo 2 deste guia (`node ferramentas/youtube-autorizar.js`), escolha **este canal** e deixe **todas** as caixas marcadas.
+4. No GitHub, troque só o segredo `YOUTUBE_REFRESH_TOKEN` pelo novo. Os outros dois não mudam.
+Até lá nada para: o envio dos vídeos segue com a autorização antiga e a retenção só é pulada. Números em `dados/retencao.jsonl`.

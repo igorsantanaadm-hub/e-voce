@@ -2565,3 +2565,4 @@ async function testeVideoSemTelegram() {
   n++; console.log('✅ produção: Telegram fora do ar não joga fora o vídeo aprovado');
 }
 require('./teste-redator');   // redator final (29/12/2026)
+require('./teste-retencao');   // retenção no YouTube (28/12/2026)
