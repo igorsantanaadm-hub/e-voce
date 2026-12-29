@@ -104,8 +104,18 @@ async function main() {
     const legenda = '🧪 TESTE de voz da história — não publica\nPedido: ' + motor + '\nSaiu com: ' + res.voz + '\nDesenho: ' + pauta.estilo_historia +
       '\nDuração: ' + res.checagem.duracao.toFixed(1) + ' s' + (res.checagem.problemas.length ? '\nProblemas: ' + res.checagem.problemas.join('; ') : '');
     c.log(legenda.replace(/\n/g, ' | '));
-    await c.telegramArquivo('sendVideo', { caption: legenda.slice(0, 1000), supports_streaming: true, width: 1080, height: 1920,
-      duration: Math.round(res.checagem.duracao) }, { video: res.mp4 });
+    // 29/12/2026: o Telegram ficou fora por 30 s e o vídeo pronto se perdeu (com 4 pedidos de voz gastos): espera e tenta de novo
+    for (let vez = 1; ; vez++) {
+      try {
+        await c.telegramArquivo('sendVideo', { caption: legenda.slice(0, 1000), supports_streaming: true, width: 1080, height: 1920,
+          duration: Math.round(res.checagem.duracao) }, { video: res.mp4 });
+        c.log('vídeo entregue no Telegram'); break;
+      } catch (e) {
+        if (vez >= 4 || !/sem conexão/.test(e.message)) throw e;
+        c.log(e.message + ': nova tentativa em ' + vez * 2 + ' min');
+        await new Promise(ok => setTimeout(ok, vez * 120000));
+      }
+    }
   }
 }
 main().catch(e => { console.error(e); process.exit(1); });
