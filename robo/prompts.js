@@ -180,13 +180,17 @@ Liste em "problemas" só o que um editor cuidadoso barraria, cada um em uma fras
   balança que termina pendendo para um lado, ou a voz de um lado muito mais longa que a do outro.
 Em "trocar_imagem", para cada imagem ruim, diga a parte (número da notícia: 1 é a primeira; a abertura usa a imagem da notícia 1)
 e novos termos de busca EM INGLÊS, concretos e neutros (ex.: "empty parliament chamber", "brazilian congress building").
+COMPARE a imagem com o FATO, parte por parte: lugar (outro país, cidade ou paisagem), objeto ou espécie trocada, cor que muda o
+sentido, época e tom (figura alegre, colorida ou festiva em guerra, morte ou tragédia). Diga o que o fato pede e o que aparece.
+Cartão, balança e boneco são desenho de propósito: neles confira só o texto, o número e o tom. Imagem genérica que não contradiz o
+fato não é erro. Na dúvida, não aponte.
 Se o vídeo estiver bom para ir ao ar, devolva as duas listas vazias. Não invente problema nem aponte questão de gosto.`;
 
 // Reserva do "assistir" (01/12/2026): quando o Gemini não consegue ver o vídeo, o Groq olha 3 quadros de cada notícia.
 const REVISOR_QUADROS = `Você é o editor-chefe do "E Você?" e confere 3 quadros (imagens paradas) de UMA notícia do vídeo antes de ir ao ar
 sem revisão humana. Você recebe os FATOS CHECADOS da notícia, a narração e o texto da tela.
 - "imagem_combina": false se a imagem de fundo não tem relação com a notícia ou sugere algo falso (outro país, outro esporte,
-  outro assunto); true se combina ou se é genérica mas coerente (ex.: prédio do Congresso numa notícia de votação).
+  outro assunto, outra época, objeto ou espécie trocada, tom festivo em tragédia); true se combina ou se é genérica mas coerente (ex.: prédio do Congresso numa notícia de votação).
 - "termos": se não combina, termos de busca EM INGLÊS, concretos, para uma imagem melhor (ex.: "hospital corridor"); senão, "".
 - "problemas": só o que um editor barraria, em frases curtas: rosto que parece real em imagem marcada "Imagem gerada por IA";
   imagem chocante (sangue, corpo, ferido); símbolo de partido em destaque; letras deformadas; texto na tela cortado, ilegível,
