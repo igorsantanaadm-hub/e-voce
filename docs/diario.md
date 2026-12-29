@@ -352,3 +352,4 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - (1) `voz.escolherCortes`: a pausa comprida vale mais que a mais perto. Vale também para o debate. (2) `historias/palavras.py`: o faster-whisper (grátis, no próprio servidor, o mesmo do Jararaca) escuta a fala e dá a hora de cada palavra; o texto na tela continua sendo o do roteiro.
 - Falhou o faster-whisper: a legenda volta para a conta aproximada, e o vídeo sai. Na pausa comprida, a legenda some em vez de ficar parada.
 - Conferido no PC com o áudio do próprio vídeo. Falta ver no Actions. O debate ainda usa a hora aproximada. +2 testes.
+- Ajuste no mesmo dia: medido em 9 vídeos do Giro 60, Sabia Não? e VARzeiro, o corte novo saltava 7 s quando a divisa não tinha pausa clara. Pausa a mais de 3 s do esperado virou último recurso. Os outros 4 canais ainda têm o corte antigo.

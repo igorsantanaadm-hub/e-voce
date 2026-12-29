@@ -91,7 +91,9 @@ function escolherCortes(silencios, total, pesos) {
   const esperados = pesos.slice(0, -1).map(p => { acumulado += p; return total * acumulado / soma; });
   const meio = s => (s.inicio + s.fim) / 2;
   const sil = silencios.filter(s => meio(s) > 0.3 && s.fim < total - 0.05);   // o silêncio das pontas não separa fala
-  const nota = (s, esp) => { const longe = Math.abs(meio(s) - esp); return longe > folga * 2 ? 0 : Math.min(1.5, s.fim - s.inicio) / (1 + longe / folga); };
+  // a mais de 3 s do esperado, só se não houver nada mais perto: sem pausa na divisa certa, a regra saltava 7 s (G261229-3)
+  const perto = Math.min(3, folga);
+  const nota = (s, esp) => { const longe = Math.abs(meio(s) - esp); return longe > folga ? 0 : Math.min(1.5, s.fim - s.inicio) / (1 + longe / perto) * (longe > 3 ? 0.1 : 1); };
   // melhor[j] = a melhor escolha para as divisas já vistas usando só os silêncios antes do j
   let melhor = Array.from({ length: sil.length + 1 }, () => ({ pontos: 0, usa: [] }));
   for (const esp of esperados) {
