@@ -16,5 +16,275 @@
     "licenca": "própria",
     "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
     "adicionada_em": "2026-11-24T00:00:00.000Z"
+  },
+  {
+    "arquivo": "propria-evoc-01.mp3",
+    "id": "propria-evoc-01",
+    "titulo": "pluck · maior · batida leve (98 bpm)",
+    "autor": "robo/compor.js (código próprio)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "receita": {
+      "id": "propria-evoc-01",
+      "canal": "E Você?",
+      "paleta": "leve",
+      "n": 1,
+      "bpm": 98,
+      "tom": 53,
+      "modo": "maior",
+      "acordes": [
+        3,
+        0,
+        4,
+        5
+      ],
+      "timbre": "pluck",
+      "batida": "leve",
+      "semente": 603917200
+    },
+    "adicionada_em": "2026-12-28T23:52:31.854Z"
+  },
+  {
+    "arquivo": "propria-evoc-02.mp3",
+    "id": "propria-evoc-02",
+    "titulo": "pluck · maior · batida leve (95 bpm)",
+    "autor": "robo/compor.js (código próprio)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "receita": {
+      "id": "propria-evoc-02",
+      "canal": "E Você?",
+      "paleta": "leve",
+      "n": 2,
+      "bpm": 95,
+      "tom": 48,
+      "modo": "maior",
+      "acordes": [
+        3,
+        0,
+        4,
+        5
+      ],
+      "timbre": "pluck",
+      "batida": "leve",
+      "semente": 50381487
+    },
+    "adicionada_em": "2026-12-28T23:52:36.700Z"
+  },
+  {
+    "arquivo": "propria-evoc-03.mp3",
+    "id": "propria-evoc-03",
+    "titulo": "piano · maior · batida leve (106 bpm)",
+    "autor": "robo/compor.js (código próprio)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "receita": {
+      "id": "propria-evoc-03",
+      "canal": "E Você?",
+      "paleta": "leve",
+      "n": 3,
+      "bpm": 106,
+      "tom": 50,
+      "modo": "maior",
+      "acordes": [
+        3,
+        0,
+        4,
+        5
+      ],
+      "timbre": "piano",
+      "batida": "leve",
+      "semente": 858758910
+    },
+    "adicionada_em": "2026-12-28T23:52:47.515Z"
+  },
+  {
+    "arquivo": "propria-evoc-04.mp3",
+    "id": "propria-evoc-04",
+    "titulo": "piano · menor · batida leve (102 bpm)",
+    "autor": "robo/compor.js (código próprio)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "receita": {
+      "id": "propria-evoc-04",
+      "canal": "E Você?",
+      "paleta": "leve",
+      "n": 4,
+      "bpm": 102,
+      "tom": 52,
+      "modo": "menor",
+      "acordes": [
+        5,
+        6,
+        0,
+        0
+      ],
+      "timbre": "piano",
+      "batida": "leve",
+      "semente": 422210368
+    },
+    "adicionada_em": "2026-12-28T23:52:59.263Z"
+  },
+  {
+    "arquivo": "propria-evoc-05.mp3",
+    "id": "propria-evoc-05",
+    "titulo": "pluck · maior · batida nenhuma (103 bpm)",
+    "autor": "robo/compor.js (código próprio)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "receita": {
+      "id": "propria-evoc-05",
+      "canal": "E Você?",
+      "paleta": "leve",
+      "n": 5,
+      "bpm": 103,
+      "tom": 48,
+      "modo": "maior",
+      "acordes": [
+        0,
+        5,
+        3,
+        4
+      ],
+      "timbre": "pluck",
+      "batida": "nenhuma",
+      "semente": 927724861
+    },
+    "adicionada_em": "2026-12-28T23:53:04.030Z"
+  },
+  {
+    "arquivo": "propria-evoc-06.mp3",
+    "id": "propria-evoc-06",
+    "titulo": "pluck · maior · batida nenhuma (101 bpm)",
+    "autor": "robo/compor.js (código próprio)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "receita": {
+      "id": "propria-evoc-06",
+      "canal": "E Você?",
+      "paleta": "leve",
+      "n": 6,
+      "bpm": 101,
+      "tom": 48,
+      "modo": "maior",
+      "acordes": [
+        0,
+        3,
+        5,
+        4
+      ],
+      "timbre": "pluck",
+      "batida": "nenhuma",
+      "semente": 117493207
+    },
+    "adicionada_em": "2026-12-28T23:53:08.365Z"
+  },
+  {
+    "arquivo": "propria-evoc-07.mp3",
+    "id": "propria-evoc-07",
+    "titulo": "pluck · menor · batida nenhuma (99 bpm)",
+    "autor": "robo/compor.js (código próprio)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "receita": {
+      "id": "propria-evoc-07",
+      "canal": "E Você?",
+      "paleta": "leve",
+      "n": 7,
+      "bpm": 99,
+      "tom": 53,
+      "modo": "menor",
+      "acordes": [
+        0,
+        5,
+        2,
+        6
+      ],
+      "timbre": "pluck",
+      "batida": "nenhuma",
+      "semente": 338518360
+    },
+    "adicionada_em": "2026-12-28T23:53:14.495Z"
+  },
+  {
+    "arquivo": "propria-evoc-08.mp3",
+    "id": "propria-evoc-08",
+    "titulo": "pluck · maior · batida leve (91 bpm)",
+    "autor": "robo/compor.js (código próprio)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "receita": {
+      "id": "propria-evoc-08",
+      "canal": "E Você?",
+      "paleta": "leve",
+      "n": 8,
+      "bpm": 91,
+      "tom": 48,
+      "modo": "maior",
+      "acordes": [
+        3,
+        0,
+        4,
+        5
+      ],
+      "timbre": "pluck",
+      "batida": "leve",
+      "semente": 444131124
+    },
+    "adicionada_em": "2026-12-28T23:53:20.180Z"
+  },
+  {
+    "arquivo": "propria-evoc-09.mp3",
+    "id": "propria-evoc-09",
+    "titulo": "pluck · menor · batida leve (104 bpm)",
+    "autor": "robo/compor.js (código próprio)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "receita": {
+      "id": "propria-evoc-09",
+      "canal": "E Você?",
+      "paleta": "leve",
+      "n": 9,
+      "bpm": 104,
+      "tom": 48,
+      "modo": "menor",
+      "acordes": [
+        5,
+        6,
+        0,
+        0
+      ],
+      "timbre": "pluck",
+      "batida": "leve",
+      "semente": 197033903
+    },
+    "adicionada_em": "2026-12-28T23:53:24.791Z"
+  },
+  {
+    "arquivo": "propria-evoc-10.mp3",
+    "id": "propria-evoc-10",
+    "titulo": "pluck · menor · batida leve (103 bpm)",
+    "autor": "robo/compor.js (código próprio)",
+    "licenca": "própria",
+    "fonte": "composta por código, sem amostras de terceiros",
+    "receita": {
+      "id": "propria-evoc-10",
+      "canal": "E Você?",
+      "paleta": "leve",
+      "n": 10,
+      "bpm": 103,
+      "tom": 53,
+      "modo": "menor",
+      "acordes": [
+        5,
+        6,
+        0,
+        0
+      ],
+      "timbre": "pluck",
+      "batida": "leve",
+      "semente": 912962745
+    },
+    "adicionada_em": "2026-12-28T23:53:28.338Z"
   }
 ]

@@ -336,6 +336,9 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Nada aprovado ou conferência fora do ar: tela só de texto. Imagem recusada pelo editor não volta no refazer. O formato balança segue sem foto.
 - Fontes: vídeo, IA e Pixabay. Os bancos que exigem crédito ficaram fora porque a legenda daqui não tem linha de créditos.
 
+## 28/12/2026 — [motor] trilhas próprias
+- Pedido do Igor. Só havia 2 trilhas, iguais nos robôs. O compositor do Giro 60 (robo/compor.js) gerou mais 10 só deste canal, na paleta leve, sem direito de terceiros e sem custo.
+- O sorteio evita as últimas 5. Para gerar mais: aumentar trilhas.quantas no config.yml e rodar node robo/compor.js.
 ## 29/12/2026 — Redator final: a última leitura do texto antes da voz **[motor]**
 - Pedido do Igor: um passo de redator/editor final em todos os canais, para prevenir erro. O editor apontava o defeito, mas quem consertava era a reescrita do roteiro inteiro; se o defeito voltava, saía com "ficou assim". Foi ao ar, no E Você?, "Agora e com voce", sem nenhum acento.
 - `robo/redator.js` (igual nos 5 canais): 1) limpeza pelo código (acento que falta, palavra dobrada, pontuação), que roda também logo antes de gravar a voz (pega placar, história e ajuste à mão); 2) 1 pedido à IA por pauta, que devolve só o trecho errado e o certo. O código recusa correção que mexa em número, nome, negação ou "segundo/investigado", e desfaz a que cria alerta.
