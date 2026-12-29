@@ -632,6 +632,17 @@ t('voz: o corte entre as falas cai na pausa de verdade, não na pausinha da vír
   assert.deepStrictEqual(vz.escolherCortes([{ inicio: 31, fim: 31.2 }, { inicio: 35.8, fim: 36.6 }], 58, [50, 50]), [31.1]);
 });
 
+t('legenda: cada palavra acende na hora em que é dita [motor]', () => {
+  const { acertar } = require('./palavras');
+  const h = [['Não', 0.2, 0.4], ['importa,', 0.4, 1], ['Marcos!', 1.6, 2]].map(([p, ini, fim]) => ({ p, ini, fim }));
+  const s = acertar([{ legenda: 'Não importa,', duracao: 1 }, { legenda: 'Marcos!', duracao: 1.5 }], h, 2.5);
+  assert.deepStrictEqual(s.map(x => Number(x.duracao.toFixed(3))), [1.6, 0.9], 'a 2ª legenda entra com a palavra dela');
+  assert.deepStrictEqual(s[0].palavras, [{ p: 'Não', inicio: 0.2, fim: 0.4 }, { p: 'importa,', inicio: 0.4, fim: 1.6 }]);
+  const k = acertar([0, 1, 2].map(ativa => ({ legenda: 'Não importa, Marcos!', ativa, duracao: 1 })), h, 2.5);
+  assert.deepStrictEqual(k.map(x => Number(x.duracao.toFixed(3))), [0.4, 1.2, 0.9], 'karaokê: um trecho por palavra');
+  assert.strictEqual(acertar([{ legenda: 'outro texto bem maior', duracao: 1 }], h, 2.5)[0].duracao, 1, 'texto que não bate: não mexe');
+});
+
 t('histórias: a legenda acende na hora em que a palavra é dita', () => {
   const r = require('child_process').spawnSync('python3', [path.join(c.RAIZ, 'historias', 'teste_palavras.py')], { encoding: 'utf8' });
   assert.strictEqual(r.status, 0, (r.stdout || '') + (r.stderr || ''));

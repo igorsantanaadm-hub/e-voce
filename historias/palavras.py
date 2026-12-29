@@ -1,8 +1,9 @@
 """Momento em que cada palavra é DITA (29/12/2026), para a legenda das histórias andar junto com a voz.
 O faster-whisper (grátis, roda no próprio servidor, sem chave) escuta cada fala gravada. A legenda mostra sempre o texto do
 ROTEIRO: o que ele "ouviu" só empresta os horários. Mesma ideia do ferramentas/palavras.py do Jararaca.
-Qualquer falha devolve None e a legenda volta para a conta aproximada (motor.tempos_alinhados)."""
-import difflib, re, subprocess, unicodedata
+Qualquer falha devolve None e a legenda volta para a conta aproximada (motor.tempos_alinhados).
+O debate usa este arquivo pela linha de comando (robo/palavras.js): python3 historias/palavras.py pedido.json"""
+import difflib, json, re, subprocess, sys, unicodedata
 
 MINIMO_IGUAL = 0.5     # menos da metade das palavras reconhecida = não confia nos horários desta fala
 PASSO_MINIMO = 0.08    # uma palavra nunca acende menos que isso depois da anterior
@@ -64,3 +65,8 @@ def ouvir(wavs, textos, ffmpeg="ffmpeg", modelo="base"):
     except Exception as e:
         print("AVISO: sem o horário exato das palavras (" + str(e)[:150] + "); legenda com horário aproximado")
         return None
+
+if __name__ == "__main__":
+    with open(sys.argv[1], encoding="utf-8") as f: pedido = json.load(f)
+    ouvidas = ouvir([p["wav"] for p in pedido], [p["texto"] for p in pedido])
+    print(json.dumps([alinhar(p["texto"], o, p["ini"], p["fim"], p["pausas"]) for p, o in zip(pedido, ouvidas)] if ouvidas else [None] * len(pedido)))
