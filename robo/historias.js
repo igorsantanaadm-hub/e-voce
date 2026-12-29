@@ -311,7 +311,7 @@ function lugaresRecentes(quantas = 4) {
   try { return [...new Set(todasAsPautas().filter(p => p.tipo === 'historia' && p.roteiro).sort((a, b) => a.id < b.id ? 1 : -1).slice(0, quantas).flatMap(p => (p.roteiro.cenas || []).map(x => x.cenario)).filter(Boolean))]; } catch (e) { return []; }
 }
 // O jeito do desenho desta história: os da lista do config.yml → historias.estilos, sem repetir os últimos
-const ESTILOS_HISTORIA = ['normal', 'plastico', 'massinha', 'cenario3d', 'gibi', 'papel', 'lapis', 'tv', 'pixel'];
+const ESTILOS_HISTORIA = ['normal', 'plastico', 'massinha', 'cenario3d', 'palito', 'gibi', 'papel', 'lapis', 'tv', 'pixel'];
 function estiloDaHistoria(pauta, cfg) {
   const est = require('./estilos'), lista = [].concat(cfgHist(cfg).estilos || []).filter(x => ESTILOS_HISTORIA.includes(x));
   if ((cfg.estilos || {}).ativo === false) return 'normal';
