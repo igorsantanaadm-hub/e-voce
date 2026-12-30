@@ -49,6 +49,10 @@ historias:
   duracao_min_seg: 45              # 05/12/2026: o 1º teste saiu com 33 s, curto demais para a história respirar
   duracao_max_seg: 95
   teste_curtas: { de: "2026-12-28", ate: "2027-01-10" }   # 26/12: nesses dias (de publicação), histórias de 30 a 40 s se alternam com as normais, para comparar. Apague a linha para parar.
+  # 🕖 TESTE (30/12/2026): por 14 dias, às 19h sai uma HISTÓRIA no lugar do debate e da pergunta do dia a dia. A das 12h continua igual.
+  # Depois da data final tudo volta sozinho. Para desligar antes: ativo: false (vale para os vídeos que ainda não foram feitos).
+  # A comparação chega no Telegram uns 3 dias depois do fim. Parcial: Actions → "Métricas dos giros" → Run workflow → comparar.
+  teste_19h: { ativo: true, de: "2027-01-01", ate: "2027-01-14" }
   modelo: gemini-3.6-flash        # modelo mais forte só para ESCREVER a história (2 a 3 pedidos/dia; o resto usa o "modelo" de cima)
   youtube_categoria: "24"         # 24 = Entretenimento (o debate usa 25 = Notícias)
   memoria: 30                     # a IA vê os títulos das últimas 30 histórias para não repetir assunto

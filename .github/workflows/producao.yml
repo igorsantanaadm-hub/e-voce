@@ -64,6 +64,13 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Guardar o modelo que escuta a voz (legenda) entre as execuções
+        if: steps.fila.outputs.tem == 'sim'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: faster-whisper-base
+
       - name: Guardar o modelo de voz entre as execuções
         if: steps.fila.outputs.tem == 'sim'
         uses: actions/cache@v4
@@ -77,7 +84,10 @@ jobs:
 
       - name: Instalar a voz (Kokoro) e o desenho das histórias (Pillow + voz do Edge, grátis e sem chave)
         if: steps.fila.outputs.tem == 'sim'
-        run: pip install --quiet kokoro-onnx soundfile pillow edge-tts
+        # faster-whisper (29/12/2026): escuta a voz e diz a hora de cada palavra da legenda. Falhou? O vídeo sai com a hora aproximada.
+        run: |
+          pip install --quiet kokoro-onnx soundfile pillow edge-tts
+          pip install --quiet faster-whisper || echo "sem o faster-whisper: legenda com horário aproximado"
 
       - name: Produzir o vídeo
         if: steps.fila.outputs.tem == 'sim'

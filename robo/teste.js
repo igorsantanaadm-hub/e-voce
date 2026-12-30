@@ -623,6 +623,31 @@ t('voz: separa frases, corta a legenda em lugar natural e reparte a duração', 
   assert.deepStrictEqual(vz.escolherCortes(sil, 12, [20, 60, 20]), [2.3, 10]);
 });
 
+t('voz: o corte entre as falas cai na pausa de verdade, não na pausinha da vírgula (E261229-1)', () => {
+  // as 4 falas do Rafa, com as pausas medidas no vídeo: antes o 1º corte caía em 5,68 (depois do "Não," da fala seguinte)
+  const sil = [[3.3, 5.36], [5.6, 5.75], [6.72, 7.06], [9.44, 11.49], [12.43, 13.63], [15.65, 17.87]].map(([inicio, fim]) => ({ inicio, fim }));
+  assert.deepStrictEqual(vz.escolherCortes(sil, 21.7, [64, 63, 65, 76]), [4.33, 10.465, 16.76]);
+  assert.deepStrictEqual(vz.escolherCortes([], 10, [50, 50]), [5], 'sem silêncio: corta pelo tamanho do texto');
+  // divisa sem pausa clara: fica com a pausinha de perto, não salta para a pausa comprida 6 s adiante (Giro 60, G261229-3)
+  assert.deepStrictEqual(vz.escolherCortes([{ inicio: 31, fim: 31.2 }, { inicio: 35.8, fim: 36.6 }], 58, [50, 50]), [31.1]);
+});
+
+t('legenda: cada palavra acende na hora em que é dita [motor]', () => {
+  const { acertar } = require('./palavras');
+  const h = [['Não', 0.2, 0.4], ['importa,', 0.4, 1], ['Marcos!', 1.6, 2]].map(([p, ini, fim]) => ({ p, ini, fim }));
+  const s = acertar([{ legenda: 'Não importa,', duracao: 1 }, { legenda: 'Marcos!', duracao: 1.5 }], h, 2.5);
+  assert.deepStrictEqual(s.map(x => Number(x.duracao.toFixed(3))), [1.6, 0.9], 'a 2ª legenda entra com a palavra dela');
+  assert.deepStrictEqual(s[0].palavras, [{ p: 'Não', inicio: 0.2, fim: 0.4 }, { p: 'importa,', inicio: 0.4, fim: 1.6 }]);
+  const k = acertar([0, 1, 2].map(ativa => ({ legenda: 'Não importa, Marcos!', ativa, duracao: 1 })), h, 2.5);
+  assert.deepStrictEqual(k.map(x => Number(x.duracao.toFixed(3))), [0.4, 1.2, 0.9], 'karaokê: um trecho por palavra');
+  assert.strictEqual(acertar([{ legenda: 'outro texto bem maior', duracao: 1 }], h, 2.5)[0].duracao, 1, 'texto que não bate: não mexe');
+});
+
+t('histórias: a legenda acende na hora em que a palavra é dita', () => {
+  const r = require('child_process').spawnSync('python3', [path.join(c.RAIZ, 'historias', 'teste_palavras.py')], { encoding: 'utf8' });
+  assert.strictEqual(r.status, 0, (r.stdout || '') + (r.stderr || ''));
+});
+
 t('visual: tela mostra manchete, editoria, progresso, foto com crédito; texto perigoso é neutralizado', () => {
   const h = v.htmlTela('cena', { tela: 'Inflação de *outubro*: 0,4%', legenda: 'segundo o IBGE', imagem: '/tmp/f.jpg', credito: 'Pexels / Ana',
     editoria: 'economia', indice: 2, total: 5, rotulo: 'ter., 24/11 · manhã' });
@@ -1240,6 +1265,79 @@ t('reserva: horário vazio usa a mais antiga; coberto, cedo demais ou tarde dema
   assert.strictEqual(rsv.prontas([reservaT(1, { vence_em: '2026-12-01T00:00:00Z' }), reservaT(2, { status: 'com_video' })], as('15:10')).length, 0);
   assert.ok(rsv.faltaReserva(cfgR, r2, as('15:10')) && !rsv.faltaReserva(cfgR, r2.concat(reservaT(3, { status: 'aprovada', video: null })), as('15:10')), 'conta a que está em produção');
 });
+// ================================================================== teste das 19h (30/12/2026)
+const t19 = require('./teste19');
+const cfg19 = { ...cfgR, historias: { ativo: true, publica: '12:00', validade_horas: 6, templates: ['quem_esta_errado', 'e_se_fosse_voce', 'na_minha_cidade', 'sou_obrigado'],
+  teste_19h: { ativo: true, de: '2027-01-01', ate: '2027-01-14' } } };
+const S19 = '2027-01-05T22:00:00.000Z', S12 = '2027-01-05T15:00:00.000Z';
+const hist19 = (id, slot, template, titulo, extra) => Object.assign({ id, tipo: 'historia', template, tema: titulo, roteiro: { titulo, descricao: titulo }, status: 'video_aprovado', video: {}, redes: {}, edicao: { publicar_em: slot } }, extra || {});
+t('teste das 19h: vale pela data em que o vídeo sai, do primeiro ao último dia, e desliga fácil', () => {
+  assert.ok(!t19.ehDia(cfg19, '2026-12-31T22:00:00.000Z')); assert.ok(t19.ehDia(cfg19, '2027-01-01T22:00:00.000Z'));
+  assert.ok(t19.ehDia(cfg19, '2027-01-14T22:00:00.000Z')); assert.ok(!t19.ehDia(cfg19, '2027-01-15T22:00:00.000Z'), 'acabou: volta ao normal');
+  assert.ok(!t19.ehDia(cfg19, S12), 'a das 12h não é do teste');
+  assert.ok(!t19.ehDia({ ...cfg19, historias: { ...cfg19.historias, teste_19h: { ativo: false, de: '2027-01-01', ate: '2027-01-14' } } }, S19));
+  assert.ok(!t19.ehDia({ ...cfg19, historias: { ativo: true } }, S19), 'sem a chave no config, nada muda');
+  const x = cfgReal.historias.teste_19h; assert.strictEqual((Date.parse(x.ate) - Date.parse(x.de)) / 86400000 + 1, 14, '14 dias');
+  assert.ok(typeof x.de === 'string' && agd.edicoes(cfgReal).some(e => e.hora === 19));
+});
+t('teste das 19h: as duas histórias do dia não repetem template nem tema', () => {
+  const doze = hist19('E270104-1', S12, 'quem_esta_errado', 'Vizinho estacionou na vaga da garagem do prédio');
+  const deOntem = hist19('E270103-1', '2027-01-04T15:00:00.000Z', 'sou_obrigado', 'Ontem');
+  assert.deepStrictEqual(t19.outrasDoDia([doze, deOntem], S19).map(p => p.id), ['E270104-1']);
+  assert.ok(t19.repete({ template: 'quem_esta_errado', tema: 'Bolo de aniversário' }, [doze]), 'template');
+  assert.ok(t19.repete({ template: 'sou_obrigado', tema: 'Estacionou na vaga da garagem do vizinho' }, [doze]), 'tema');
+  assert.ok(!t19.repete({ template: 'sou_obrigado', tema: 'Bolo de aniversário no trabalho' }, [doze]));
+  for (let i = 0; i < 6; i++) assert.notStrictEqual(require('./historias').escolherTemplate(cfg19, Array.from({ length: i }, (_, j) => ({ template: cfg19.historias.templates[j % 4] })), ['quem_esta_errado']), 'quem_esta_errado');
+  // reserva: pula a que repete o template do dia; fora do teste vale a ordem de sempre
+  const fila = [hist19('E261224-1', null, 'quem_esta_errado', 'A', { reserva: true, criada_em: '1' }), hist19('E261225-1', null, 'e_se_fosse_voce', 'B', { reserva: true, criada_em: '2' })];
+  const noAr12 = { ...doze, redes: { instagram: { quando: S12 } } };
+  assert.strictEqual(rsv.plano(cfg19, fila.concat(noAr12), new Date('2027-01-05T22:15:00Z'))[0].pauta.id, 'E261225-1');
+  assert.strictEqual(rsv.plano(cfgR, fila.concat(noAr12), new Date('2027-01-05T22:15:00Z'))[0].pauta.id, 'E261224-1');
+});
+t('teste das 19h: debate e história não saem juntos (a história vai para o estoque)', () => {
+  const h = hist19('E270105-19', S19, 'sou_obrigado', 'X', { teste_19h: true, status: 'com_video' });
+  const deb = { id: 'E270105-1', status: 'video_aprovado', agendado: S19, edicao: { publicar_em: S19 }, redes: {} };
+  assert.ok(!rsv.viraReserva(h, [h], cfg19, new Date('2027-01-05T20:00:00Z')));
+  assert.ok(rsv.viraReserva(h, [h, deb], cfg19, new Date('2027-01-05T20:00:00Z')) && h.reserva && !h.teste_19h && !h.edicao.publicar_em);
+});
+t('teste das 19h: comparação usa a leitura perto de 48 h e separa os grupos', () => {
+  const ps = [hist19('A', S12, 'x', 'a'), hist19('B', S12, 'x', 'b', { roteiro: { curta: true } }), hist19('C', S19, 'x', 'c', { teste_19h: true }), hist19('Z', '2026-12-30T15:00:00Z', 'x', 'z'),
+    { id: 'D', status: 'video_aprovado', edicao: { publicar_em: '2026-12-20T22:00:00.000Z' } }, { id: 'Q', tipo: 'dia_a_dia', status: 'video_aprovado', edicao: { publicar_em: '2026-12-21T22:00:00.000Z' } }, { id: 'V', status: 'video_aprovado', edicao: { publicar_em: '2026-12-10T22:00:00.000Z' } }];
+  assert.deepStrictEqual(Object.values(t19.grupos(cfg19, ps)), [['A', 'B'], ['A'], ['C'], ['D'], ['Q']]);
+  const l = (id, h, v, seg, rede = 'instagram') => ({ id, rede, horas_no_ar: h, duracao: 50, numeros: { visualizacoes: v, tempo_medio_s: seg } });
+  const linhas = [l('A', 27, 5, 1), l('A', 51, 100, 25), l('A', 58, 999, 50), l('B', 40, 300, 25), l('C', 47, 1080, 40), l('C', 75, 5000, 40), l('D', 30, 80, 10), l('C', 47, 0, undefined, 'youtube')];
+  assert.strictEqual(t19.leituras48h(linhas).find(x => x.id === 'A').numeros.visualizacoes, 100);
+  const txt = t19.comparacao(linhas, ps, cfg19);
+  assert.ok(/Instagram: 200 views · assistem 50% \(2/.test(txt), txt); assert.ok(/Instagram: 1\.080 views · assistem 80% \(1/.test(txt)); assert.ok(/YouTube: 0 views · assistem sem dado/.test(txt));
+  assert.ok(!t19.horaDeComparar(cfg19, null, new Date('2027-01-17T09:00:00Z')) && t19.horaDeComparar(cfg19, null, new Date('2027-01-17T10:30:00Z')));
+  assert.ok(!t19.horaDeComparar(cfg19, { de: '2027-01-01', ate: '2027-01-14' }, new Date('2027-01-20T10:30:00Z')), 'manda uma vez só');
+});
+async function testesTeste19() {
+  const agora = new Date('2027-01-05T19:37:00Z'), ed = { nome: 'dia', publicar_em: S19 };
+  const doze = hist19('E270104-1', S12, 'quem_esta_errado', 'Vaga da garagem');
+  const res = (id, tpl) => hist19(id, null, tpl, 'Reserva ' + id, { reserva: true, vence_em: '2027-02-01T00:00:00Z', criada_em: id });
+  const roda = async (pautas, fazer, quando = agora) => { const s = [], d = []; const saida = await t19.rodada(cfg19, pautas, ed, quando, { fazer: fazer || (async () => { throw new Error('não era para escrever'); }), salvar: p => s.push(p.id), avisar: async () => {}, disparar: async (a, b) => { d.push(a); return true; } }); return { saida, s, d }; };
+  let escreveu = 0;
+  assert.strictEqual((await roda([doze], async () => { escreveu++; })).saida, 'pronto'); assert.strictEqual(escreveu, 1, 'a das 12h do mesmo dia não conta como "já existe"');
+  assert.deepStrictEqual(await roda([doze, hist19('E270104-19', S19, 'sou_obrigado', 'Y', { teste_19h: true })]), { saida: 'pronto', s: [], d: [] }, 'já existe a das 19h');
+  // falhou: a reserva que não repete o template entra no horário e é agendada pelos cliques
+  const r1 = res('E261224-1', 'quem_esta_errado'), r2 = res('E261225-1', 'e_se_fosse_voce');
+  assert.deepStrictEqual(await roda([doze, r1, r2]), { saida: 'pronto', s: ['E261225-1'], d: ['cliques.yml'] });
+  assert.ok(!r2.reserva && r2.teste_19h && r2.edicao.publicar_em === S19 && r2.vence_em === '2027-01-06T04:00:00.000Z' && r1.reserva);
+  const pl = k.planoDoRevisor(r2, cfg19, [doze, r1, r2], agora); assert.ok(pl && JSON.stringify(pl).includes(S19), 'os cliques agendam para as 19h: ' + JSON.stringify(pl));
+  assert.ok(pa.jaTemGiro([r2], ed), 'horário ocupado: não sai debate junto');
+  assert.strictEqual((await roda([doze, r1])).saida, 'debate', 'sem reserva que sirva');
+  assert.strictEqual((await roda([{ id: 'E270105-2', status: 'descartada', edicao: ed }, r1])).saida, 'debate', 'debate reprovado → outro debate');
+  // parada sem vídeo: pede a produção de novo 1 vez; depois, plano B
+  const parada = hist19('E270104-19', S19, 'sou_obrigado', 'Y', { teste_19h: true, status: 'aprovada', video: null, aprovada_em: '2027-01-05T01:00:00Z' });
+  assert.deepStrictEqual(await roda([doze, parada]), { saida: 'pronto', s: ['E270104-19'], d: ['producao.yml'] });
+  assert.strictEqual((await roda([doze, parada], null, new Date('2027-01-05T21:30:00Z'))).saida, 'debate'); assert.strictEqual(parada.status, 'descartada');
+  // vídeo reprovado pelo editor e sem reserva: chama o debate de notícia
+  const ruim = hist19('E270104-20', S19, 'sou_obrigado', 'W', { teste_19h: true }), d = [];
+  await t19.videoReprovado(cfg19, [doze, ruim], ruim, ['sem som'], agora, { salvar: () => {}, avisar: async () => {}, disparar: async (a, b) => { d.push([a, b]); return true; } });
+  assert.deepStrictEqual(d, [['pautas.yml', { tipo: 'noticia' }]]); assert.ok(!pa.jaTemGiro([ruim], ed));
+  n++; console.log('✅ teste das 19h: história → reserva → debate, sem dois vídeos no mesmo horário');
+}
 async function testesReserva() {   // assíncrono: roda no fim, na fila
   const k = require('./cliques'), agora = new Date('2026-12-22T15:10:30Z');
   const atrasada = { id: 'E261221-1', tipo: 'historia', status: 'video_aprovado', revisor_agendar: 'x', video: {}, redes: {}, edicao: { publicar_em: MEIODIA }, vence_em: '2026-12-22T21:00:00Z' };
@@ -2594,6 +2692,7 @@ async function testeVideoSemTelegram() {
   await testeLongo();
   await testeDiaADia();
   await testeCenasSemIA();
+  await testesTeste19();
   const caiu = async () => { throw new Error('Telegram (sendVideo): sem conexão (fetch failed)'); };
   assert.deepStrictEqual(await c.videoNoTelegram({}, 'v.mp4', true, caiu), {}, 'aprovado pelo editor: o vídeo segue');
   await assert.rejects(c.videoNoTelegram({}, 'v.mp4', false, caiu), /sem conexão/, 'quem aprova é o Igor: sem mensagem não há botão');

@@ -86,7 +86,8 @@ function postsPublicados(pautas, agora = Date.now()) {
       if (agora - Date.parse(quando) > DIAS_COLETA * 86400000) continue;
       lista.push({ id: p.id, rede, post: String(info.id), via: info.via || 'meta', quando, link: info.permalink || '',
         edicao: (p.edicao && p.edicao.nome) || '', editoria: p.tipo === 'dia_a_dia' ? 'dia a dia' : ((p.noticias || [])[0] || {}).editoria || '',
-        titulo: (p.roteiro || {}).titulo || '', abertura: (p.roteiro || {}).gancho_fala || '', duracao: (p.video && p.video.duracao) || null });
+        titulo: (p.roteiro || {}).titulo || '', abertura: (p.roteiro || {}).gancho_fala || '', duracao: (p.video && p.video.duracao) || null,
+        ...(p.teste_19h ? { teste: 'historia_19h' } : {}) });   // 30/12/2026: marca as histórias do teste das 19h
     }
   }
   return lista;
@@ -228,7 +229,7 @@ async function coletar() {
   const agora = new Date().toISOString();
   for (const p of posts) {
     const linha = { data: agora, id: p.id, rede: p.rede, post: p.post, edicao: p.edicao, editoria: p.editoria, titulo: p.titulo,
-      duracao: p.duracao, horas_no_ar: Math.round((Date.now() - Date.parse(p.quando)) / 3600000) };
+      duracao: p.duracao, ...(p.teste ? { teste: p.teste } : {}), horas_no_ar: Math.round((Date.now() - Date.parse(p.quando)) / 3600000) };
     try {
       let bruto;
       if (p.rede === 'instagram') {
@@ -277,11 +278,23 @@ async function coletar() {
   return posts.length;
 }
 
+// Teste das 19h (robo/teste19.js): no fim, manda a comparação uma vez. "comparar" manda a parcial a qualquer hora.
+const ARQ_T19 = path.join(c.RAIZ, 'dados', 'teste_19h.json');
+async function compararTeste19(forcar) {
+  const t19 = require('./teste19'), cfg = c.lerConfig(), agora = new Date();
+  if (!forcar && !t19.horaDeComparar(cfg, c.lerJson(ARQ_T19, null), agora)) return;
+  const texto = t19.comparacao(c.lerJsonl(ARQ), require('./pautas').lerPautas(), cfg);
+  await c.telegram(texto);
+  if (!forcar) c.salvarJson(ARQ_T19, { de: String(t19.cfgTeste(cfg).de), ate: String(t19.cfgTeste(cfg).ate), enviado_em: agora.toISOString(), texto });
+}
+
 async function principal() {
   const tarefa = process.argv[2] || 'tudo';
   try {
+    if (tarefa === 'comparar') return await compararTeste19(true);
     if (tarefa === 'coletar' || tarefa === 'tudo') await coletar();
     if (tarefa === 'relatorio' || tarefa === 'tudo') await c.telegram(relatorio(c.lerJsonl(ARQ)));
+    try { await compararTeste19(false); } catch (e) { await c.avisarErro('comparação do teste das 19h', e); }   // não derruba as métricas
   } catch (e) {
     await c.avisarErro('métricas (' + tarefa + ')', e);
     process.exit(1);

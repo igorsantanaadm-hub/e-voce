@@ -250,7 +250,9 @@ async function produzir(pauta, pasta, opcoes = {}) {
     const durs = voz.repartirDuracao(b.frases.map(f => f.texto), narr.audios[i].duracao);
     b.frases.forEach((f, j) => { f.duracao = durs[j]; frases.push(f); });
   });
-  const segs = montarSegmentos(frases);
+  // 29/12/2026: cada legenda entra, e cada palavra acende, na hora em que é dita (robo/palavras.js)
+  const horas = require('./palavras').medir(blocos.map(b => b.texto), narr.audios.map(a => a.destino), pasta);
+  const segs = blocos.flatMap((b, i) => require('./palavras').acertar(montarSegmentos(b.frases), horas[i], narr.audios[i].duracao));
   const nFotos = planoDeFotos(segs, opcoes.maxFotos || 3);
   calcularZoom(segs);
 
@@ -484,6 +486,11 @@ async function principal() {
       c.log('vídeo novo reprovado: o antigo continua valendo');
       await c.telegram('🤖 Editor: o vídeo novo de ' + pauta.id + ' não passou. Continua valendo o que já estava aprovado' +
         (pauta.agendado ? ' (sai ' + ag.diaHoraBR(pauta.agendado) + ')' : '') + '.\n' + decisao.motivos.map(m => '• ' + m).join('\n').slice(0, 800));
+      return;
+    }
+    // teste das 19h: vídeo reprovado não fica esperando ninguém; entra a reserva ou, sem ela, um debate (robo/teste19.js)
+    if (pauta.teste_19h && modoRev === 'sozinho' && decisao.acao === 'descartar') {
+      await require('./teste19').videoReprovado(cfg, lerPautas(), pauta, decisao.motivos);
       return;
     }
     const aprovaSozinho = modoRev === 'sozinho' && decisao.acao === 'aprovar';

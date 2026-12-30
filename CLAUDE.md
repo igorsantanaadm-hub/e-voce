@@ -32,6 +32,10 @@ Sem fonte porque não tem fato: o código barra número, lei e pesquisa. Falhou,
 **Pedido de comentário (28/12/2026, `robo/voto.js`):** história e pergunta do dia a dia terminam com "Comenta PAGO ou NÃO PAGO": a palavra já é a
 opinião (até 14 letras; nunca SIM/NÃO, A/B nem palavra-isca). A IA escolhe as 2 palavras; o código confere e escreve o pedido na voz, na tela e na
 legenda. "Manda pra quem..." só na legenda (`convite`). No "Quem está errado?", são os nomes. O debate de notícia e o da semana seguem com SIM ou NÃO.
+**Teste das 19h (01 a 14/01/2027):** nesses dias o vídeo das 19h é uma HISTÓRIA, no lugar do debate e da pergunta (`robo/teste19.js`, chamado pelo
+`pautas.js` na mesma largada; `config.yml → historias.teste_19h`, `ativo: false` desliga). Vale a data em que o vídeo SAI. Falhou: reserva que não repete
+tema/template da das 12h → sem reserva, debate de notícia. Pauta marcada com `teste_19h: true` (métricas: `teste: "historia_19h"`). A comparação sai sozinha
+no Telegram ~3 dias depois do fim. Depois da data, tudo volta ao normal sozinho; aí este bloco e o `teste19.js` podem sair.
 **Estilos das histórias (26/12/2026):** rodízio em `config.yml → historias.estilos`: `normal` (2D), `plastico`, `massinha`, `cenario3d`. Os 3D: `historias/cena3d.js`
 (desenho, Three.js) filmado por `historias/filmar3d.js`; `render.py` decide elenco e plano e põe legenda por cima; falhou, sai em 2D. Cenário novo = catálogo + `desenho.py` + `cena3d.js`.
 **Bonecos das histórias (26/12/2026):** `historias/bonecos.py` (corpo, braços, gestos); `historias.bonecos: antigo` volta aos de antes.

@@ -560,6 +560,8 @@ def renderizar(k, saida, vozes=None):
         faladas = [s for s in segs if s.get("say")]
         if len(vozes) != len(faladas): raise RuntimeError("vozes: %d áudios para %d trechos falados" % (len(vozes), len(faladas)))
         for s, v in zip(faladas, vozes): s["wav"] = v["destino"]
+        ouvidas = motor.palavras.ouvir([s["wav"] for s in faladas], [s["say"] for s in faladas], motor.FF)
+        for s, o in zip(faladas, ouvidas or []): s["ouvidas"] = o
     quadros = tempfile.mkdtemp(prefix="cena3d-")
     try: return build(os.path.splitext(nome)[0], segs, caption=cap, overlay=overlay_de(k), bed=sons, antes=lambda linha: filmar(linha, quadros))
     finally: shutil.rmtree(quadros, ignore_errors=True)

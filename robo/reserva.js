@@ -39,13 +39,15 @@ function plano(cfg, pautas, agora = new Date()) {
   if (!r.ativo) return [];
   const fila = prontas(pautas, agora);
   return horarios(cfg, agora).filter(s => t >= Date.parse(s) + (r.espera_min - 1) * MIN && t <= Date.parse(s) + r.janela_horas * 60 * MIN && !coberto(s, pautas, cfg))
-    .map(slot => ({ slot, pauta: fila.shift() || null }));
+    // teste das 19h: a reserva não pode repetir o tema nem o template da outra história do dia
+    .map(slot => { const i = fila.findIndex(p => require('./teste19').reservaServe(cfg, p, pautas, slot)); return { slot, pauta: i < 0 ? null : fila.splice(i, 1)[0] }; });
 }
 // transforma a reserva na publicação daquele horário (sai já; se a rede falhar, valem as novas tentativas de sempre)
-function usar(p, slot, agora = new Date()) {
+function usar(p, slot, agora = new Date(), cfg = null) {
   const iso = new Date(agora).toISOString();
   delete p.reserva; delete p.revisor_agendar;
   p.usada_no_lugar = slot;
+  if (cfg && require('./teste19').ehDia(cfg, slot)) p.teste_19h = true;   // conta no teste das 19h
   p.edicao = { nome: 'reserva', texto: 'reserva', publicar_em: slot };
   p.agendado = iso;
   (p.historico = p.historico || []).push({ ts: iso, acao: 'reserva usada no horário de ' + slot });
@@ -54,7 +56,11 @@ function usar(p, slot, agora = new Date()) {
 // A história do dia ficou pronta depois que a reserva já saiu no lugar dela: vira reserva (não saem duas no mesmo horário)
 function viraReserva(p, pautas, cfg, agora = new Date()) {
   if (p.tipo !== 'historia' || p.reserva || p.agendado || noAr(p) || !p.edicao || !p.edicao.publicar_em) return false;
-  if (!pautas.some(o => o.id !== p.id && o.usada_no_lugar === p.edicao.publicar_em)) return false;
+  const slot = p.edicao.publicar_em;
+  // teste das 19h: se um debate (pedido à mão, por exemplo) já ocupa o horário, a história espera no estoque: os dois não saem juntos
+  const ocupado = o => p.teste_19h && o.status !== 'descartada' && (o.agendado === slot || (noAr(o) && o.edicao && o.edicao.publicar_em === slot));
+  if (!pautas.some(o => o.id !== p.id && (o.usada_no_lugar === slot || ocupado(o)))) return false;
+  delete p.teste_19h;
   p.reserva = true; delete p.revisor_agendar;
   p.edicao = { nome: 'reserva', texto: 'reserva', publicar_em: null };
   p.vence_em = new Date(new Date(agora).getTime() + cfgReserva(cfg).validade_dias * DIA).toISOString();

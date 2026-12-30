@@ -387,7 +387,7 @@ async function passarNoRevisor(cfg, pauta) {
   const modo = rv.modo(cfg);
   if (modo === 'desligado') return { modo, decisao: null, registros: [] };
   // quantos giros desta edição o editor já descartou (no 3º, o giro sai com o que tem)
-  pauta.descartes_edicao = lerPautas().filter(p => p.edicao && p.edicao.publicar_em === pauta.edicao.publicar_em && p.status === 'descartada').length;
+  pauta.descartes_edicao = lerPautas().filter(p => p.edicao && p.edicao.publicar_em === pauta.edicao.publicar_em && p.status === 'descartada' && p.tipo !== 'historia').length;
   // se o revisor quebrar (IA fora do ar), decide pelas travas do código: o giro não fica esperando ninguém
   let decisao;
   try { decisao = await rv.revisarPauta(cfg, pauta); }
@@ -444,11 +444,18 @@ async function principal() {
   const agora = new Date();
   const hoje = agora.toISOString();
   const edicao = ag.edicaoDaRodada(cfg, agora);
+  // 30/12/2026: teste das 19h (robo/teste19.js): nesses dias sai uma história; só vira debate se ela falhar e não houver reserva
+  const t19 = require('./teste19');
+  let soDebate = false;
+  if (t19.ehDia(cfg, edicao.publicar_em)) {
+    if (!process.env.TIPO_DEBATE) { if (await t19.rodada(cfg, lerPautas(), edicao, agora) === 'pronto') return; soDebate = true; }
+    else if (jaTemGiro(lerPautas(), edicao)) { c.log('já tem vídeo para ' + edicao.publicar_em + ': debate e história não saem juntos'); return; }
+  }
   // As rodadas de repescagem só trabalham se a principal não entregou o giro desta edição.
   // Rodando pelo botão (Run workflow), FORCAR=true e sempre gera.
   if (process.env.FORCAR !== 'true' && jaTemGiro(lerPautas(), edicao)) { c.log('já tem giro da edição ' + edicao.nome + '; nada a fazer'); return; }
   // 26/12/2026: dia sim, dia não, uma pergunta do dia a dia no lugar da notícia (robo/diaadia.js); se falhar, vai notícia
-  if (await require('./diaadia').rodada(cfg, lerPautas(), edicao, agora)) return;
+  if (!soDebate && await require('./diaadia').rodada(cfg, lerPautas(), edicao, agora)) return;
   let passo = 'coleta';
   try {
     // 1 e 2. coleta e triagem
