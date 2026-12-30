@@ -13,7 +13,7 @@
     "texto": "12:00",
     "publicar_em": "2026-12-21T15:00:00.000Z"
   },
-  "vence_em": "2026-12-21T21:00:00.000Z",
+  "vence_em": "2027-01-02T17:30:00.000Z",
   "roteiro": {
     "titulo": "Quem comeu a marmita da colega de trabalho?",
     "capa": "MARMITA SUMIDA",
@@ -196,6 +196,10 @@
     {
       "ts": "2026-12-21T15:02:34.065Z",
       "acao": "publicado no facebook"
+    },
+    {
+      "ts": "2026-12-30T13:02:14.306Z",
+      "acao": "youtube: vídeo de arquivo marcado para 2026-12-31T17:30:00.000Z (não tinha saído pelo Buffer)"
     }
   ],
   "video": {
@@ -216,12 +220,6 @@
     261
   ],
   "buffer_auto": {
-    "youtube": {
-      "id": "6b281cf7c7a6e541bd558db8",
-      "quando": "2026-12-21T15:00:00.000Z",
-      "conta": "E Você?",
-      "criado_em": "2026-12-20T18:22:48.047Z"
-    },
     "tiktok": {
       "id": "6b281cf8544619e1602b4244",
       "quando": "2026-12-21T15:00:00.000Z",
@@ -240,5 +238,8 @@
       "permalink": "https://www.facebook.com/reel/1505988625069177/",
       "quando": "2026-12-21T15:02:34.065Z"
     }
+  },
+  "youtube_pendente": {
+    "quando": "2026-12-31T17:30:00.000Z"
   }
 }

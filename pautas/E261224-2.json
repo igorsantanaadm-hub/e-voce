@@ -13,7 +13,7 @@
     "texto": "12:00",
     "publicar_em": "2026-12-25T15:00:00.000Z"
   },
-  "vence_em": "2026-12-25T21:00:00.000Z",
+  "vence_em": "2027-01-03T17:30:00.000Z",
   "roteiro": {
     "titulo": "Dirigir de chinelo de dedo dá multa de trânsito ou pode?",
     "capa": "DIRIGIR DE CHINELO",
@@ -135,6 +135,10 @@
     {
       "ts": "2026-12-25T15:01:00.065Z",
       "acao": "publicado no facebook pela Cloudflare"
+    },
+    {
+      "ts": "2026-12-30T13:02:14.307Z",
+      "acao": "youtube: vídeo de arquivo marcado para 2027-01-01T17:30:00.000Z (não tinha saído pelo Buffer)"
     }
   ],
   "video": {
@@ -160,12 +164,6 @@
     333
   ],
   "buffer_auto": {
-    "youtube": {
-      "id": "6b2d6fe217c09749fe15d4a9",
-      "quando": "2026-12-25T15:00:00.000Z",
-      "conta": "E Você?",
-      "criado_em": "2026-12-24T19:17:54.112Z"
-    },
     "tiktok": {
       "id": "6b2d6fe2bc1a406ff0ba7961",
       "quando": "2026-12-25T15:00:00.000Z",
@@ -186,5 +184,8 @@
       "quando": "2026-12-25T15:01:00.065Z",
       "via": "cloudflare"
     }
+  },
+  "youtube_pendente": {
+    "quando": "2027-01-01T17:30:00.000Z"
   }
 }
