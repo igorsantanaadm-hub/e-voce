@@ -1242,6 +1242,64 @@ t('largada: cada horário do config.yml tem o cron de reserva no pautas.yml (Bra
   assert.ok(/repository_dispatch:[\s\S]*largada/.test(yml), 'pautas.yml não atende a largada');
 });
 
+// ================================================================== teste dos horários (30/12/2026)
+const cfgH = { edicoes: [{ nome: 'dia', publica: '19:00' }], historias: { ativo: true, publica: '12:00' }, validade_horas: 24, revisor: 'sozinho', dia_a_dia: { ativo: true },
+  reserva: { ativo: true }, teste_horarios: { de: '2027-01-11', ate: '2027-01-31' } };
+t('teste dos horários: troca só dentro do período, divide por igual e não deixa a pergunta nem um template presos a um horário', () => {
+  const dia = n => new Date(Date.UTC(2027, 0, 11 + n, 15));
+  assert.ok(!agd.diaTrocado(cfgH, dia(-1)) && !agd.diaTrocado(cfgH, dia(0)) && agd.diaTrocado(cfgH, dia(1)) && !agd.diaTrocado(cfgH, dia(21)));
+  assert.strictEqual(agd.diaDoTeste(cfgH, '2027-01-12T01:00:00Z'), 0, '22h de Brasília ainda é o dia 11');
+  assert.strictEqual([...Array(21)].filter((_, n) => agd.diaTrocado(cfgH, dia(n))).length, 11);
+  for (const passo of [2, 4]) for (let i = 0; i < passo; i++) {   // 2 = pergunta/notícia; 4 = templates da história
+    const dias = [...Array(16)].map((_, n) => n).filter(n => n % passo === i);
+    assert.strictEqual(dias.filter(n => agd.diaTrocado(cfgH, dia(n))).length, dias.length / 2, 'desequilíbrio de ' + passo + ' em ' + passo);
+  }
+  for (const ruim of [{ teste_horarios: undefined }, { teste_horarios: { de: 'x', ate: 'y' } }, { historias: { ativo: false } }, { edicoes: [] }])
+    assert.strictEqual(agd.diaTrocado(Object.assign({}, cfgH, ruim), dia(1)), false);
+  // não pode cair junto com o teste das histórias curtas
+  const tc = cfgReal.historias.teste_curtas, th = cfgReal.teste_horarios;
+  if (tc && th) assert.ok(String(th.de) > String(tc.ate) || String(th.ate) < String(tc.de), 'os dois testes ao mesmo tempo');
+});
+t('teste dos horários: simula de 08/01 a 04/02 e todo horário tem 1 vídeo, pronto antes da hora, com o GitHub na hora ou atrasado', () => {
+  const h = require('./historias'), dd = require('./diaadia');
+  for (const atraso of [0, 4, 6]) {   // horas de atraso do cron
+    const pautas = [], tem = tipo => iso => pautas.some(p => p.tipo === tipo && p.edicao.publicar_em === iso);
+    const debates = () => pautas.filter(p => p.tipo !== 'historia'), rodadas = [];
+    for (let d = 7; d <= 35; d++) {
+      for (const [hh, mm] of [[9, 37], [10, 17]]) rodadas.push([Date.UTC(2027, 0, d, hh + 3 + atraso, mm), 'historia']);
+      for (const [hh, mm] of [[16, 37], [17, 17], [17, 47]]) rodadas.push([Date.UTC(2027, 0, d, hh + 3 + atraso, mm), 'debate']);
+    }
+    for (const [ms, tipo] of rodadas.sort((a, b) => a[0] - b[0])) {
+      const agora = new Date(ms);
+      const e = tipo === 'historia' ? h.edicaoDaHistoria(cfgH, agora, tem('historia')) : pa.edicaoDestaRodada(cfgH, debates(), agora);
+      if (tipo === 'historia' ? tem('historia')(e.publicar_em) : pa.jaTemGiro(debates(), e)) continue;
+      assert.ok(Date.parse(e.publicar_em) - ms >= 3600000, 'sem tempo de produzir: ' + e.publicar_em);
+      pautas.push({ tipo: tipo === 'historia' ? tipo : dd.eDiaDePergunta(cfgH, debates(), e) ? 'dia_a_dia' : 'noticia', edicao: e, status: 'video_aprovado' });
+    }
+    const slot = (d, hh) => pautas.filter(p => p.edicao.publicar_em === new Date(Date.UTC(2027, 0, d, hh + 3)).toISOString()).map(p => p.tipo === 'historia' ? 'h' : 'd').join('');
+    for (let d = 9; d <= 35; d++) {
+      const trocado = agd.diaTrocado(cfgH, new Date(Date.UTC(2027, 0, d, 15)));
+      assert.deepStrictEqual([slot(d, 12), slot(d, 19)], trocado ? ['d', 'h'] : ['h', 'd'], 'dia ' + d + ', atraso ' + atraso + ' h');
+    }
+    // a pergunta do dia a dia sai nos dois horários (não fica presa em um)
+    const noTeste = pautas.filter(p => p.tipo === 'dia_a_dia' && agd.diaDoTeste(cfgH, p.edicao.publicar_em) >= 0);
+    const meioDia = noTeste.filter(p => p.edicao.texto === '12:00').length;
+    assert.ok(meioDia >= 4 && noTeste.length - meioDia >= 4, 'pergunta presa num horário: ' + meioDia + ' de ' + noTeste.length);
+    assert.ok(pautas.every(p => p.edicao.nome === (p.tipo === 'historia' ? 'história' : 'dia')), 'as métricas separam pelo nome da edição');
+  }
+});
+t('teste dos horários: giro descartado busca outro para o mesmo horário; fora do teste nada adianta', () => {
+  const ed = iso => ({ edicao: { publicar_em: iso }, status: 'video_aprovado' });
+  const agora = new Date('2027-01-11T19:37:00Z'), hoje = '2027-01-11T22:00:00.000Z', amanha = '2027-01-12T15:00:00.000Z';
+  assert.strictEqual(pa.edicaoDestaRodada(cfgH, [], agora).publicar_em, hoje);
+  assert.strictEqual(pa.edicaoDestaRodada(cfgH, [ed(hoje), Object.assign(ed(amanha), { status: 'descartada' })], agora).publicar_em, amanha);
+  assert.strictEqual(pa.edicaoDestaRodada(cfgH, [ed(hoje), ed(amanha)], agora).publicar_em, hoje, 'tudo pronto: a de sempre, e a rodada termina');
+  assert.strictEqual(pa.edicaoDestaRodada(cfgH, [ed('2027-03-01T22:00:00.000Z')], new Date('2027-03-01T19:37:00Z')).publicar_em, '2027-03-01T22:00:00.000Z');
+  const h = require('./historias'), marco = new Date('2027-03-01T12:37:00Z');
+  assert.strictEqual(h.edicaoDaHistoria(cfgH, marco, () => true).publicar_em, '2027-03-01T15:00:00.000Z');
+  assert.strictEqual(h.edicaoDaHistoria(cfgH, new Date('2027-03-01T14:30:00Z')).publicar_em, '2027-03-02T15:00:00.000Z', 'menos de 1 h: amanhã');
+});
+
 // ------------------------------------------------------------------ histórias desenhadas (05/12/2026)
 // ================================================================== estoque de reserva (21/12/2026)
 const rsv = require('./reserva');

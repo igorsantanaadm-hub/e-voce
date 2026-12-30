@@ -357,3 +357,8 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 ## 29/12/2026 — legenda na hora da fala também no debate e na pergunta do dia a dia
 - Pedido do Igor. `robo/palavras.js` (igual ao do Giro 60): o faster-whisper dá a hora de cada palavra; falhou, usa as pausas do áudio (`robo/longo/sincronia.js`). Vale também para os debates da semana.
 - Os elementos da balança (marcos, cartões) já seguiam a legenda, então também entram na hora da fala. +1 teste. Falta ver o primeiro debate no Actions.
+
+## 30/12/2026 — teste dos horários (debate às 12h, história às 19h)
+- Pedido do Igor. A história sempre saiu às 12h e o debate às 19h: não dava para saber se o que rende é o horário ou o formato. De 11 a 31/01, 11 dos 21 dias trocam; depois volta sozinho.
+- Começa depois do teste das histórias curtas (acaba 10/01). Não é "dia sim, dia não": a pergunta do dia a dia já reveza assim e cairia sempre às 12h; a sequência de 8 dias divide por igual.
+- No teste, a rodada que acha o vídeo de hoje pronto faz o de amanhã (o das 12h não daria tempo no dia). Não muda cron nem a recepção da Cloudflare. +3 testes, um simula as 3 semanas com o GitHub na hora e atrasado.

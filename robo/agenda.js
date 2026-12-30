@@ -25,12 +25,37 @@ function edicoes(cfg) {
   return lista.sort((a, b) => a.hora * 60 + a.minuto - (b.hora * 60 + b.minuto));
 }
 
+// ------------------------------------------------------------------ teste dos horários (30/12/2026, pedido do Igor)
+// Entre teste_horarios.de e .ate (dia em que o vídeo sai), em metade dos dias a história e o debate TROCAM de horário
+// (debate às 12h, história às 19h), para saber se o que rende mais é o horário ou o formato.
+// Por que não "dia sim, dia não": a pergunta do dia a dia já reveza com a notícia de 2 em 2 dias, e os 4 templates da história
+// de 4 em 4. Trocando dia sim, dia não, a pergunta cairia sempre no mesmo horário. Esta sequência de 8 dias divide tudo por igual.
+const SEQUENCIA = [0, 1, 1, 0, 1, 0, 0, 1];   // 1 = dia trocado; começa normal
+const DIA_MS = 86400000;
+const diaBR = d => new Date(new Date(d).getTime() - 3 * 3600000).toISOString().slice(0, 10);   // "2027-01-11" em Brasília
+// número do dia dentro do teste (0, 1, 2…), ou -1 se está fora dele. Só vale com 1 debate por dia e as histórias ligadas.
+function diaDoTeste(cfg, quando) {
+  const t = cfg && cfg.teste_horarios, h = (cfg && cfg.historias) || {}, data = x => /^\d{4}-\d{2}-\d{2}$/.test(String(x));
+  if (!t || !data(t.de) || !data(t.ate) || !h.ativo || (cfg.edicoes || []).length !== 1) return -1;
+  const dia = diaBR(quando);
+  return dia < t.de || dia > t.ate ? -1 : Math.round((Date.parse(dia) - Date.parse(t.de)) / DIA_MS);
+}
+const diaTrocado = (cfg, quando) => { const n = diaDoTeste(cfg, quando); return n >= 0 && SEQUENCIA[n % SEQUENCIA.length] === 1; };
+// O teste mexe com hoje ou com amanhã? Então o robô deixa o vídeo de amanhã pronto na véspera (o das 12h não dá tempo no dia).
+const preparaVespera = (cfg, agora = new Date()) => [0, 1].some(d => diaDoTeste(cfg, new Date(agora).getTime() + d * DIA_MS) >= 0);
+// As edições (debate) e o horário da história NAQUELE dia, já com a troca
+const horaDaHistoria = (cfg, quando) => diaTrocado(cfg, quando) ? edicoes(cfg)[0].texto : String(((cfg && cfg.historias) || {}).publica || '12:00');
+function edicoesDoDia(cfg, quando) {
+  if (!diaTrocado(cfg, quando)) return edicoes(cfg);
+  return edicoes({ edicoes: [Object.assign({}, cfg.edicoes[0], { publica: String(cfg.historias.publica || '12:00') })] });
+}
+
 // A qual edição pertence uma rodada de pautas feita agora? A próxima cujo horário ainda está a mais de 20 min.
 // Devolve { nome, texto, publicar_em (ISO) }. Ex.: pautas às 5h37 → manhã (7h30); às 15h37 → noite (18h30).
 function edicaoDaRodada(cfg, agora = new Date()) {
   const p = c.partesBR(agora);
   for (let dia = 0; dia <= 1; dia++) {
-    for (const e of edicoes(cfg)) {
+    for (const e of edicoesDoDia(cfg, agora.getTime() + dia * DIA_MS)) {
       const d = new Date(emBR(p.ano, p.mes, p.dia, e.hora, e.minuto).getTime() + dia * 86400000);
       if (d.getTime() > agora.getTime() + 20 * 60000) return { nome: e.nome, texto: e.texto, publicar_em: d.toISOString() };
     }
@@ -43,7 +68,7 @@ function proximoLivre(cfg, ocupados = [], agora = new Date()) {
   const usados = new Set(ocupados.map(iso => new Date(iso).toISOString()));
   const p = c.partesBR(agora);
   for (let i = 0; i <= MAX_DIAS; i++) {
-    for (const e of edicoes(cfg)) {
+    for (const e of edicoesDoDia(cfg, agora.getTime() + i * DIA_MS)) {
       const d = new Date(emBR(p.ano, p.mes, p.dia, e.hora, e.minuto).getTime() + i * 86400000);
       if (d.getTime() > agora.getTime() + 10 * 60000 && !usados.has(d.toISOString())) return d.toISOString();
     }
@@ -95,4 +120,4 @@ function interpretarHorario(texto, agora = new Date()) {
 const diaHoraBR = iso => new Intl.DateTimeFormat('pt-BR', { timeZone: c.FUSO, weekday: 'short', day: '2-digit', month: '2-digit',
   hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
-module.exports = { quandoHora, edicoes, edicaoDaRodada, proximoLivre, interpretarHorario, diaHoraBR, MAX_DIAS };
+module.exports = { diaDoTeste, diaTrocado, preparaVespera, horaDaHistoria, edicoesDoDia, quandoHora, edicoes, edicaoDaRodada, proximoLivre, interpretarHorario, diaHoraBR, MAX_DIAS };

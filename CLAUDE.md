@@ -33,6 +33,9 @@ Sem fonte porque não tem fato: o código barra número, lei e pesquisa. Falhou,
 (desenho, Three.js) filmado por `historias/filmar3d.js`; `render.py` decide elenco e plano e põe legenda por cima; falhou, sai em 2D. Cenário novo = catálogo + `desenho.py` + `cena3d.js`.
 **Bonecos das histórias (26/12/2026):** `historias/bonecos.py` (corpo, braços, gestos); `historias.bonecos: antigo` volta aos de antes.
 
+**Teste dos horários (11 a 31/01/2027, `config.yml → teste_horarios`, `robo/agenda.js`):** em metade dos dias o debate sai às 12h e a história às 19h.
+Sequência de 8 dias (não é dia sim, dia não, senão a pergunta cairia sempre no mesmo horário). No teste, os vídeos de amanhã são feitos na véspera.
+
 **Debates da semana (16/12/2026, vídeo longo):** todo domingo às 12h27, um vídeo LONGO e DEITADO (16:9, 4 a 9 min) para o
 YouTube com os debates que foram ao ar na semana; histórias (ficção) não entram (`robo/semana.js`, `robo/horizontal.js`,
 `semana.yml`). Sobe direto pela API do YouTube (`robo/youtube_envio.js`; o Buffer só publica Shorts).

@@ -77,13 +77,17 @@ const AVISO_CURTA_REVISOR = `
 Esta é uma VERSÃO CURTA de propósito (30 a 40 s): ter poucas cenas, só 1 cartela ou frases curtas NÃO é problema. Continue barrando
 se faltar o motivo de um dos lados, se não houver nenhum detalhe concreto ou se ninguém entender de primeira.`;
 
-// Horário de hoje (ou de amanhã, se o de hoje já passou ou está a menos de 2 h): publicar_em em ISO
-function edicaoDaHistoria(cfg, agora = new Date()) {
-  const [hh, mm] = String(cfgHist(cfg).publica).split(':').map(Number);
-  // quandoHora devolve hoje (ou amanhã, se já passou); perto demais (menos de 1 h para produzir), fica para amanhã
-  let iso = ag.quandoHora(hh, agora, mm || 0);
-  if (Date.parse(iso) < agora.getTime() + 3600000) iso = ag.quandoHora(hh, new Date(Date.parse(iso) + 60000), mm || 0);
-  return { nome: 'história', texto: cfgHist(cfg).publica, publicar_em: iso };
+// Horário de hoje (ou de amanhã, se o de hoje já passou ou está a menos de 1 h para produzir): publicar_em em ISO.
+// No teste dos horários (agenda.js) o horário muda conforme o dia e, se a história de hoje já existe ("jaTem"), adianta a de amanhã.
+function edicaoDaHistoria(cfg, agora = new Date(), jaTem = () => false) {
+  const p = c.partesBR(agora), opcoes = [];
+  for (const d of [0, 1]) {
+    const texto = ag.horaDaHistoria(Object.assign({}, cfg, { historias: cfgHist(cfg) }), agora.getTime() + d * 86400000);
+    const [hh, mm] = texto.split(':').map(Number);
+    const quando = Date.UTC(p.ano, p.mes - 1, p.dia + d, hh + 3, mm || 0);
+    if (quando >= agora.getTime() + 3600000) opcoes.push({ nome: 'história', texto, publicar_em: new Date(quando).toISOString() });
+  }
+  return (ag.preparaVespera(cfg, agora) && opcoes.find(e => !jaTem(e.publicar_em))) || opcoes[0];
 }
 
 // ------------------------------------------------------------------ formato que a IA devolve
@@ -924,7 +928,7 @@ async function principal() {
     // rodada da noite: só completa o estoque (robo/reserva.js); a história do dia não muda
     const paraReserva = process.env.RESERVA === 'true';
     if (paraReserva && !rsv.faltaReserva(cfg, todasAsPautas(), agora)) { c.log('estoque de reserva completo (ou desligado): nada a fazer'); return; }
-    const edicao = paraReserva ? { nome: 'reserva', texto: 'reserva', publicar_em: null } : edicaoDaHistoria(cfg, agora);
+    const edicao = paraReserva ? { nome: 'reserva', texto: 'reserva', publicar_em: null } : edicaoDaHistoria(cfg, agora, iso => pautasDoDia(iso).length > 0);
     if (!paraReserva && pautasDoDia(edicao.publicar_em).length) { c.log('já existe história para ' + edicao.publicar_em); return; }
     const registros = lerRegistros();
     const template = process.env.TEMPLATE && TEMPLATES.includes(process.env.TEMPLATE) ? process.env.TEMPLATE : escolherTemplate(cfg, registros);
@@ -952,7 +956,7 @@ async function principal() {
     fs.writeFileSync(ARQ_ULTIMA, id);
     if (pauta.status === 'aprovada') {
       await c.telegram((paraReserva ? '🧯 História de reserva escrita e aprovada pelo editor. O vídeo fica guardado e só sai se um horário ficar vazio.\n\n'
-        : '🤖 Editor aprovou a história do dia. O vídeo vem a seguir; sai às ' + h.publica + '.\n\n') + textoDaHistoria(pauta) +
+        : '🤖 Editor aprovou a história do dia. O vídeo vem a seguir; sai ' + ag.diaHoraBR(edicao.publicar_em) + '.\n\n') + textoDaHistoria(pauta) +
         (avisos.length ? '\n\nℹ️ ' + avisos.join(' · ') : ''));
     } else {
       const { BOTOES } = require('./cliques');
