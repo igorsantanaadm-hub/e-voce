@@ -1,0 +1,116 @@
+{
+  "id": "E261230-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Cobrar consumação mínima em bar ou restaurante é proibido por lei?",
+  "template": "sou_obrigado",
+  "criada_em": "2026-12-30T19:52:18.770Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-30T19:52:18.770Z",
+  "producao_pedida": "2026-12-30T19:52:18.770Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2026-12-31T15:00:00.000Z"
+  },
+  "vence_em": "2026-12-31T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Cobrar consumação mínima em bar ou restaurante é proibido por lei?",
+    "capa": "CONSUMAÇÃO MÍNIMA",
+    "elenco": [
+      {
+        "personagem": "garcom",
+        "nome": "Garçom"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Você entra num bar com os amigos e a recepção avisa: a consumação mínima é de cinquenta reais por pessoa. Mas cobrar esse valor mínimo é ilegal?",
+        "cenario": "restaurante",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "É a regra da casa pra manter a música ao vivo e a estrutura pra vocês aproveitarem o show.",
+        "quem": "garcom",
+        "cenario": "restaurante",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Muitos clientes acham essa cobrança justa. Afinal, o lugar investe em atrações e precisa cobrir os custos do evento.",
+        "cenario": "restaurante",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Mas outros reclamam. Dizem que só querem encontrar os amigos e não deveriam ser forçados a gastar sem necessidade.",
+        "cenario": "restaurante",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Afinal, o estabelecimento pode impor um valor de consumo mínimo na entrada?",
+        "cenario": "restaurante",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E você, aceita a consumação mínima ou exige pagar só o ingresso? Comenta.",
+      "opcoes": [
+        "ACEITO A CONSUMAÇÃO",
+        "EXIJO PAGAR INGRESSO"
+      ]
+    },
+    "descricao": "Saiba se os estabelecimentos podem cobrar valor mínimo de consumo na entrada segundo o Código de Defesa do Consumidor.",
+    "hashtags": [
+      "direitodoconsumidor",
+      "consumacaominima",
+      "direitos",
+      "evoce"
+    ],
+    "lei": {
+      "codigo": "CDC",
+      "artigo": "Art. 39, I",
+      "resumo": "Consumação mínima é venda casada e prática abusiva.",
+      "pena": "Prática abusiva: multa ao local",
+      "texto": "Pelo Código de Defesa do Consumidor, exigir consumação mínima é considerado venda casada e prática abusiva. O bar pode cobrar pela entrada ou pelo show, mas nunca obrigar você a gastar um valor mínimo em produtos. A multa para o estabelecimento é administrativa.",
+      "busca": "CDC artigo 39 inciso I consumacao minima venda casada",
+      "fonte": "mpce.mp.br",
+      "url": "https://mpce.mp.br/decon-orienta-consumidores-sobre-lei-estadual-que-proibe-que-estabelecimentos-cobrem-consumacao-minima"
+    },
+    "capa_caixa": "PAGA OU RECLAMA?",
+    "template": "sou_obrigado",
+    "gancho_fala": "Você entra num bar com os amigos e a recepção avisa: a consumação mínima é de cinquenta reais por pessoa. Mas cobrar esse valor mínimo é ilegal?",
+    "duracao_estimada": 53
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-30T19:52:18.770Z",
+      "acao": "história escrita pela IA (sou_obrigado) e aprovada pelo editor"
+    }
+  ]
+}
