@@ -5,7 +5,7 @@
   "tema": "Cobrar consumação mínima em bar ou restaurante é proibido por lei?",
   "template": "sou_obrigado",
   "criada_em": "2026-12-30T19:52:18.770Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-30T19:52:18.770Z",
   "producao_pedida": "2026-12-30T19:52:18.770Z",
   "edicao": {
@@ -111,6 +111,42 @@
     {
       "ts": "2026-12-30T19:52:18.770Z",
       "acao": "história escrita pela IA (sou_obrigado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-30T19:58:36.736Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-30T19:58:36.739Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-30T19:58:36.740Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo_historia": "plastico",
+  "video": {
+    "produzido_em": "2026-12-30T19:58:36.736Z",
+    "duracao": 50.6,
+    "tamanho_mb": 8.3,
+    "file_id": "BAACAgEAAxkDAAIBxWs1YmvRO28Zc4OlFYBKktCibxryAAIWCQACXzypRTVzHNsNk4fIPQQ",
+    "telegram_msg": 453,
+    "prompts": [],
+    "minutos_producao": 4.3,
+    "voz": "Gemini (gemini-3.8-flash-tts, 2 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [
+      "imagem parada por 6,5 s (a partir de 30,5 s)",
+      "imagem parada por 8,2 s (a partir de 37,2 s)"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-30T19:58:36.739Z"
+  },
+  "mensagens": [
+    453
+  ],
+  "revisor_agendar": "2026-12-30T19:58:36.740Z"
 }
