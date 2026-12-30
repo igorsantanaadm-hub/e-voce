@@ -357,3 +357,10 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 ## 29/12/2026 — legenda na hora da fala também no debate e na pergunta do dia a dia
 - Pedido do Igor. `robo/palavras.js` (igual ao do Giro 60): o faster-whisper dá a hora de cada palavra; falhou, usa as pausas do áudio (`robo/longo/sincronia.js`). Vale também para os debates da semana.
 - Os elementos da balança (marcos, cartões) já seguiam a legenda, então também entram na hora da fala. +1 teste. Falta ver o primeiro debate no Actions.
+
+## 30/12/2026 — teste: história também às 19h, de 01 a 14/01/2027
+- Pedido do Igor: a história rende muito mais que o debate (YouTube 1.080 x 80), mas o horário é outro. `robo/teste19.js` põe uma história às 19h por 14 dias; liga/desliga em `config.yml → historias.teste_19h`. Vale o dia em que o vídeo sai (o cron do GitHub costuma fazer a pauta na véspera).
+- Plano B: história falhou ou o vídeo foi reprovado → reserva sem repetir tema/template da das 12h → sem reserva, debate. Sem vídeo há 90 min: pede a produção mais 1 vez antes de trocar. Encomenda do Igor em dia de teste ainda ocupa o horário.
+- Crons, vigia, largada das 16h37 e despertadores da reserva já serviam: a recepção da Cloudflare não precisa ser reinstalada. `pautas.yml`: limite de 60 min e conflito de cotas resolvido sozinho; `.gitattributes` junta as linhas dos `.jsonl`.
+- Cotas: em dezembro o texto foi a 104 pedidos/dia e a voz a 17, sem parar o robô; o teste troca os pedidos do debate pelos da história (~6 a 8 de voz/dia, mais 3 a 4 da reserva). O 3.8 Flash já estourou 2 vezes e o Flash-Lite cobriu.
+- Compilado da semana: menos de 3 debates por causa do teste, pula calado. O YouTube não dá a porcentagem assistida ao robô. +5 testes; falta ver a primeira no Actions.

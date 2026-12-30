@@ -13,6 +13,7 @@ const c = require('./comum');
 const r = require('./regras');
 const ag = require('./agenda');
 const rsv = require('./reserva');
+const t19 = require('./teste19');
 const P = require('./prompts');
 
 const CAT = require('../historias/catalogo.json');
@@ -43,8 +44,10 @@ function cfgHist(cfg) {
 
 // ------------------------------------------------------------------ rodízio dos templates (puro, testável)
 // O template que está há mais tempo sem sair (nunca usado vem primeiro, na ordem do config).
-function escolherTemplate(cfg, registros = []) {
+// evitar = templates da outra história do mesmo dia (teste das 19h): só voltam se não sobrar nenhum
+function escolherTemplate(cfg, registros = [], evitar = []) {
   const h = cfgHist(cfg);
+  if (evitar.length && h.templates.some(t => !evitar.includes(t))) h.templates = h.templates.filter(t => !evitar.includes(t));
   const ultimo = t => { let i = -1; registros.forEach((x, j) => { if (x.template === t) i = j; }); return i; };
   return h.templates.slice().sort((a, b) => ultimo(a) - ultimo(b))[0];
 }
@@ -925,30 +928,9 @@ async function principal() {
     const paraReserva = process.env.RESERVA === 'true';
     if (paraReserva && !rsv.faltaReserva(cfg, todasAsPautas(), agora)) { c.log('estoque de reserva completo (ou desligado): nada a fazer'); return; }
     const edicao = paraReserva ? { nome: 'reserva', texto: 'reserva', publicar_em: null } : edicaoDaHistoria(cfg, agora);
+    // olha o HORÁRIO, não só o dia: no teste das 19h há duas histórias no mesmo dia, uma às 12h e outra às 19h
     if (!paraReserva && pautasDoDia(edicao.publicar_em).length) { c.log('já existe história para ' + edicao.publicar_em); return; }
-    const registros = lerRegistros();
-    const template = process.env.TEMPLATE && TEMPLATES.includes(process.env.TEMPLATE) ? process.env.TEMPLATE : escolherTemplate(cfg, registros);
-    const usados = registros.slice(-h.memoria).map(x => x.titulo + (x.resumo ? ' — ' + x.resumo : ''));
-    // lista do template acabando? o robô gera premissas novas a partir das métricas (se falhar, segue)
-    try {
-      const rb = await reabastecerBanco(cfg, registros);
-      if (rb.novas.length) c.log('banco de histórias reabastecido: ' + rb.novas.length + ' premissas novas (' + Object.keys(rb.cotas).join(', ') + ')');
-    } catch (e) { c.log('reabastecer o banco de histórias falhou (a história segue): ' + e.message.slice(0, 200)); }
-    const banco = lerBanco();
-    const ideias = ideiasDoBanco(banco, template, registros).slice(0, template === 'sou_obrigado' ? 3 : 1);
-    const t = h.teste_curtas, planejada = ehCurta(cfg, template, edicao.publicar_em, registros);
-    // a repescagem (a 1ª rodada falhou) vai direto no tamanho normal: aí o que importa é o dia não ficar sem história
-    const escreveCurta = planejada && process.env.REPESCAGEM !== 'true';
-    // "emTeste": planejada curta ou normal; fora do período do teste (ou reserva) nada é anotado
-    const emTeste = !!edicao.publicar_em && !!t && [0, 1].some(i => ehCurta(cfg, template, edicao.publicar_em, Array(i).fill({ template, teste_curta: false })));
-    if (emTeste) c.log('teste das histórias curtas: esta é ' + (escreveCurta ? 'CURTA (30 a 40 s)' : planejada ? 'normal (era curta, mas é repescagem)' : 'normal'));
-    c.log('história de ' + (edicao.publicar_em || 'reserva') + ': template ' + template + (ideias.length ? ' · ideia do banco: ' + ideias[0] : ' · sem ideia no banco (a IA inventa)'));
-    const { k, avisos, tentativas, ideia } = await criarHistoria(cfg, template, usados, ideias, {}, escreveCurta);
-    const id = c.novoId(require('./pautas').proximoNumero(agora), agora);
-    const pauta = montarPauta(k, id, edicao, cfg, agora);
-    if (avisos.length) pauta.alertas = avisos;
-    c.salvarJson(path.join(c.ARQ.pautas, id + '.json'), pauta);
-    c.acrescentarJsonl(ARQ_HIST, { data: agora.toISOString(), id, template, titulo: k.titulo, resumo: k.descricao.slice(0, 120), tentativas, ...(emTeste ? { teste_curta: planejada, saiu_curta: !!k.curta } : {}), ...(ideia ? { ideia_banco: ideia } : {}) });
+    const { id, pauta, avisos } = await escreverPauta(cfg, edicao, paraReserva, agora);
     fs.writeFileSync(ARQ_ULTIMA, id);
     if (pauta.status === 'aprovada') {
       await c.telegram((paraReserva ? '🧯 História de reserva escrita e aprovada pelo editor. O vídeo fica guardado e só sai se um horário ficar vazio.\n\n'
@@ -964,8 +946,60 @@ async function principal() {
   }
 }
 
+// A história das 19h do teste (robo/teste19.js, chamada pelo pautas.js). Lança erro se não der: quem chama usa a reserva ou o debate.
+async function fazerHistoria19(cfg, pautas, edicao, agora = new Date()) {
+  const { pauta, avisos } = await escreverPauta(cfg, Object.assign({}, edicao, { nome: t19.NOME }), false, agora, true);
+  await c.telegram('🕖 Teste das 19h: editor aprovou a história. O vídeo vem a seguir; sai ' + ag.diaHoraBR(edicao.publicar_em) + '.\n\n' + textoDaHistoria(pauta) +
+    (avisos.length ? '\n\nℹ️ ' + avisos.join(' · ') : '')).catch(e => c.log('Telegram: ' + e.message));
+  if (pauta.status === 'aprovada' && !(await c.dispararWorkflow('producao.yml', {}))) await c.avisarErro('história das 19h — chamar a produção', 'a pauta ' + pauta.id +
+    ' foi aprovada, mas não consegui começar a produção. Abra a aba Actions, escolha "Produzir vídeo" e clique em "Run workflow".');
+  return pauta;
+}
+
+// Escolhe o template e a ideia, escreve com a IA, confere e grava a pauta. Vale para a das 12h, a de reserva e a das 19h (teste).
+async function escreverPauta(cfg, edicao, paraReserva, agora, das19 = false) {
+    const h = cfgHist(cfg), todos = lerRegistros();
+    // cada horário tem o seu rodízio: num rodízio só, com 4 templates e 2 por dia, as 12h ficariam sempre com os mesmos 2
+    const registros = todos.filter(x => !!x.teste_19h === das19);
+    // as duas histórias do dia não repetem template nem tema
+    const outras = edicao.publicar_em && t19.noPeriodo(cfg, t19.diaBR(edicao.publicar_em)) ? t19.outrasDoDia(todasAsPautas(), edicao.publicar_em) : [];
+    const template = process.env.TEMPLATE && TEMPLATES.includes(process.env.TEMPLATE) ? process.env.TEMPLATE : escolherTemplate(cfg, registros, outras.map(p => p.template));
+    const usados = todos.slice(-(t19.noPeriodo(cfg, t19.diaBR(agora.toISOString())) ? 2 : 1) * h.memoria).map(x => x.titulo + (x.resumo ? ' — ' + x.resumo : ''));
+    // lista do template acabando? o robô gera premissas novas a partir das métricas (se falhar, segue)
+    try {
+      const rb = await reabastecerBanco(cfg, todos);
+      if (rb.novas.length) c.log('banco de histórias reabastecido: ' + rb.novas.length + ' premissas novas (' + Object.keys(rb.cotas).join(', ') + ')');
+    } catch (e) { c.log('reabastecer o banco de histórias falhou (a história segue): ' + e.message.slice(0, 200)); }
+    const banco = lerBanco();
+    const ideias = ideiasDoBanco(banco, template, todos).filter(x => !outras.some(o => r.mesmoAssunto(x, o.tema || ''))).slice(0, template === 'sou_obrigado' ? 3 : 1);
+    const t = h.teste_curtas, planejada = !das19 && ehCurta(cfg, template, edicao.publicar_em, registros);
+    // a repescagem (a 1ª rodada falhou) vai direto no tamanho normal: aí o que importa é o dia não ficar sem história
+    const escreveCurta = planejada && process.env.REPESCAGEM !== 'true';
+    // "emTeste": planejada curta ou normal; fora do período do teste (ou reserva) nada é anotado
+    const emTeste = !das19 && !!edicao.publicar_em && !!t && [0, 1].some(i => ehCurta(cfg, template, edicao.publicar_em, Array(i).fill({ template, teste_curta: false })));
+    if (emTeste) c.log('teste das histórias curtas: esta é ' + (escreveCurta ? 'CURTA (30 a 40 s)' : planejada ? 'normal (era curta, mas é repescagem)' : 'normal'));
+    c.log('história de ' + (edicao.publicar_em || 'reserva') + ': template ' + template + (ideias.length ? ' · ideia do banco: ' + ideias[0] : ' · sem ideia no banco (a IA inventa)'));
+    let feita = await criarHistoria(cfg, template, usados, ideias, {}, escreveCurta);
+    if (t19.mesmoTema({ tema: feita.k.titulo, roteiro: feita.k }, outras)) {
+      c.log('a história repetiu o tema da outra do dia ("' + feita.k.titulo + '"): escrevendo outra, sem ideia do banco');
+      feita = await criarHistoria(cfg, template, usados.concat(feita.k.titulo + ' — ' + feita.k.descricao.slice(0, 120)), [], {}, escreveCurta);
+    }
+    const { k, avisos, tentativas, ideia } = feita;
+    if (t19.mesmoTema({ tema: k.titulo, roteiro: k }, outras)) throw new Error('a história repetiu o tema da outra do mesmo dia ("' + k.titulo + '")');
+    // a das 19h usa números a partir de 19: a das 12h roda em outra fila e as duas podem estar escrevendo ao mesmo tempo
+    let numero = require('./pautas').proximoNumero(agora);
+    if (das19) numero = Math.max(19, numero);
+    const id = c.novoId(numero, agora);
+    const pauta = montarPauta(k, id, edicao, cfg, agora);
+    if (avisos.length) pauta.alertas = avisos;
+    if (das19) pauta.teste_19h = true;   // marca do teste: vai também para as métricas
+    c.salvarJson(path.join(c.ARQ.pautas, id + '.json'), pauta);
+    c.acrescentarJsonl(ARQ_HIST, { data: agora.toISOString(), id, template, titulo: k.titulo, resumo: k.descricao.slice(0, 120), tentativas, ...(emTeste ? { teste_curta: planejada, saiu_curta: !!k.curta } : {}), ...(ideia ? { ideia_banco: ideia } : {}), ...(das19 ? { teste_19h: true } : {}) });
+    return { id, pauta, avisos };
+}
+
 if (require.main === module) principal();
-module.exports = { redatorDaHistoria, ESTILOS_HISTORIA, estiloDaHistoria, lugaresRecentes, normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
+module.exports = { fazerHistoria19, redatorDaHistoria, ESTILOS_HISTORIA, estiloDaHistoria, lugaresRecentes, normalizarVolume, medirVolume, VOLUME, cfgModeloHistoria, lerBanco, lerArquivoBanco, ideiaDoBanco, restantesPorTemplate, desempenhoHistorias, filtrarIdeias, reabastecerBanco, CAT, TEMPLATES, cfgHist, escolherTemplate, edicaoDaHistoria, pedidoDaHistoria, validarHistoria, estimarDuracao,
   montarPauta, textoDaHistoria, legendaHistoria, AVISO_FICCAO, produzirHistoria, assistirHistoria, decidirVideoHistoria, SCHEMA, schemaDaHistoria, pedidoDeCorrecao, respostaRuim, MAX_PENA,
   numerosDosArtigos, recortarArtigos, checarLei, criarHistoria, escreverHistoria, ehCurta, cfgCurta, pelaMetade, semRepetidas, encurtarPena,
   cortarNaPalavra, dilemaNoComeco, OBJETOS, MAX_OPCAO, gravarVozes, agruparFalas, vozDaChave, estiloGemini, estiloCurto, audioDemais };

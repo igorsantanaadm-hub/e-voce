@@ -10,7 +10,7 @@ on:
       tarefa:
         description: 'coletar (só guarda) · relatorio (só manda) · tudo (coleta e manda)'
         type: choice
-        options: [tudo, coletar, relatorio]
+        options: [tudo, coletar, relatorio, comparar]   # comparar = parcial do teste das 19h
         default: tudo
 
 permissions:
@@ -63,6 +63,7 @@ jobs:
           git config user.email "robo-evoce@users.noreply.github.com"
           git add dados/metricas.jsonl 2>/dev/null || true
           git add dados/seguidores.jsonl 2>/dev/null || true
+          git add dados/teste_19h.json 2>/dev/null || true   # comparação do teste das 19h já enviada
           # 20/12/2026: até 4 tentativas (outro robô pode ter salvo no meio; a rede do GitHub às vezes cai no push)
           git diff --cached --quiet || (git commit -m "métricas: $(TZ=America/Sao_Paulo date +%d/%m\ %Hh%M)" && for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 5)); done; exit 1)
 

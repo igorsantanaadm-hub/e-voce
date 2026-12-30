@@ -35,3 +35,4 @@ com o Jararaca e o Sabia Não? tudo o que usa a mesma conta ou a mesma chave. Es
    Saída grátis: uma conta Tavily só do E Você? (um e-mail novo seu) e o segredo
    `TAVILY_API_KEY` deste repositório com a chave nova.
 3. **faster-whisper (29/12/2026, legenda das histórias).** Grátis, sem conta e sem chave: roda no servidor do GitHub (modelo "base", ~145 MB, guardado no cache). Gasta cerca de 1 min do Actions por história.
+4. **Teste das 19h (01 a 14/01/2027).** 2 histórias por dia: ~6 a 8 pedidos de voz (+3 a 4 no dia de repor a reserva), no lugar dos 3 do debate; o texto cai, porque a história não checa notícias. O maior dia de dezembro teve 17 pedidos de voz e 104 de texto e coube. Tavily gasta menos.

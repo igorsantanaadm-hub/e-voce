@@ -488,6 +488,11 @@ async function principal() {
         (pauta.agendado ? ' (sai ' + ag.diaHoraBR(pauta.agendado) + ')' : '') + '.\n' + decisao.motivos.map(m => '• ' + m).join('\n').slice(0, 800));
       return;
     }
+    // teste das 19h: vídeo reprovado não fica esperando ninguém; entra a reserva ou, sem ela, um debate (robo/teste19.js)
+    if (pauta.teste_19h && modoRev === 'sozinho' && decisao.acao === 'descartar') {
+      await require('./teste19').videoReprovado(cfg, lerPautas(), pauta, decisao.motivos);
+      return;
+    }
     const aprovaSozinho = modoRev === 'sozinho' && decisao.acao === 'aprovar';
     const notaRevisor = decisao ? '\n' + (decisao.acao === 'aprovar' && modoRev === 'sozinho'
       ? (pauta.reserva ? '🧯 Editor aprovou a reserva: fica guardada e só sai se um horário ficar vazio.' : '🤖 Editor aprovou o vídeo: agenda no horário da edição.') + ((decisao.avisos || []).length

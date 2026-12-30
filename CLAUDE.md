@@ -29,6 +29,10 @@ vale aqui no que couber: nada de pessoa/marca real, preconceito, crime ou polít
 **Pergunta do dia a dia (26/12/2026):** dia sim, dia não, o vídeo das 19h troca a notícia por uma pergunta do cotidiano
 (`perguntas_dia.yml`), com SIM e NÃO na tela o vídeo todo (`robo/diaadia.js`, pauta `tipo: "dia_a_dia"`, `config.yml → dia_a_dia`).
 Sem fonte porque não tem fato: o código barra número, lei e pesquisa. Falhou, sai notícia. Não entra nos debates da semana.
+**Teste das 19h (01 a 14/01/2027):** nesses dias o vídeo das 19h é uma HISTÓRIA, no lugar do debate e da pergunta (`robo/teste19.js`, chamado pelo
+`pautas.js` na mesma largada; `config.yml → historias.teste_19h`, `ativo: false` desliga). Vale a data em que o vídeo SAI. Falhou: reserva que não repete
+tema/template da das 12h → sem reserva, debate de notícia. Pauta marcada com `teste_19h: true` (métricas: `teste: "historia_19h"`). A comparação sai sozinha
+no Telegram ~3 dias depois do fim. Depois da data, tudo volta ao normal sozinho; aí este bloco e o `teste19.js` podem sair.
 **Estilos das histórias (26/12/2026):** rodízio em `config.yml → historias.estilos`: `normal` (2D), `plastico`, `massinha`, `cenario3d`. Os 3D: `historias/cena3d.js`
 (desenho, Three.js) filmado por `historias/filmar3d.js`; `render.py` decide elenco e plano e põe legenda por cima; falhou, sai em 2D. Cenário novo = catálogo + `desenho.py` + `cena3d.js`.
 **Bonecos das histórias (26/12/2026):** `historias/bonecos.py` (corpo, braços, gestos); `historias.bonecos: antigo` volta aos de antes.

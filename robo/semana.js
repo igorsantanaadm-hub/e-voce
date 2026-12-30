@@ -296,6 +296,10 @@ async function principal() {
     const debates = debatesDaSemana(lerPautas(), agora, sc.dias);
     c.log('1/5 semana ' + semana + ': ' + debates.length + ' debates que foram ao ar');
     if (debates.length < sc.debates_min) {
+      // teste das 19h (30/12/2026): nesses dias não há debate, então faltar debate é o esperado: pula sem aviso de problema
+      const t19 = require('./teste19');
+      if (Array.from({ length: sc.dias + 1 }, (_, i) => t19.diaBR(new Date(agora.getTime() - i * 86400000).toISOString())).some(d => t19.noPeriodo(cfg, d))) {
+        c.log('teste das histórias às 19h: ' + debates.length + ' debate(s) na semana, o vídeo longo fica para depois do teste'); return; }
       await c.telegram('📺 Debates da semana: só ' + debates.length + ' debate(s) foram ao ar nos últimos ' + sc.dias +
         ' dias (mínimo ' + sc.debates_min + '). Esta semana fica sem vídeo longo.');
       return;

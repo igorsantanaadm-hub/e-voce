@@ -654,7 +654,7 @@ async function cobrirHorarios(cfg, agora = new Date(), m = {}) {
   const marcar = m.marcar || avisarAgenda, pautas = m.pautas || todasPautas();
   for (const { slot, pauta } of rsv.plano(cfg, pautas, agora)) {
     if (!pauta) { c.log('⚠️ nada saiu no horário de ' + ag.diaHoraBR(slot) + ' e o estoque de reserva está vazio'); continue; }
-    rsv.usar(pauta, slot, agora);
+    rsv.usar(pauta, slot, agora, cfg);
     salvar(pauta);
     await avisar('🧯 Nada saiu no horário de ' + ag.diaHoraBR(slot) + '. Publicando a reserva ' + pauta.id + ': ' + pauta.roteiro.titulo +
       '\nReservas que sobraram: ' + rsv.prontas(pautas, agora).length);

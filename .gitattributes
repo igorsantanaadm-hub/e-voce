@@ -1,0 +1,2 @@
+# 30/12/2026: dois robôs podem acrescentar linhas no mesmo arquivo ao mesmo tempo (história das 12h e das 19h): o git guarda as duas
+dados/*.jsonl merge=union
