@@ -168,7 +168,7 @@
   "noticias_fora": [],
   "roteiro": {
     "formato": "balanca",
-    "gancho_fala": "A prefeitura prorrogou contrato de transporte sem nova licitação. Foi correto? Escolha um lado.",
+    "gancho_fala": "A prefeitura prorrogou contrato de transporte sem licitação. Foi correto? Escolha um lado.",
     "gancho_tela": "Bonde sem *licitação* em São Paulo?",
     "pergunta_curta": "Bonde sem licitação em SP?",
     "cenas": [
@@ -179,7 +179,7 @@
         "imagem_prompt": "",
         "imagem_ia": "",
         "papel": "fato",
-        "fala": "A gestão municipal autorizou a extensão de contrato e verba para o consórcio. A medida foi oficializada recentemente.",
+        "fala": "A gestão municipal prorrogou o contrato do consórcio sem nova licitação. A medida foi oficializada.",
         "tela": "O fato",
         "destaque": "",
         "fonte_tela": "Prefeitura de São Paulo",
@@ -187,12 +187,12 @@
           {
             "data": "28/12",
             "texto": "Prorrogação de contrato",
-            "quando": "autorizou"
+            "quando": "prorrogou"
           },
           {
             "data": "Dezembro",
-            "texto": "Remanejamento orçamentário",
-            "quando": "medida"
+            "texto": "Repasse de verba",
+            "quando": "oficializada"
           }
         ]
       },
@@ -208,7 +208,7 @@
         "destaque": "",
         "rotulo_valor": "",
         "quando_valor": "",
-        "fonte_tela": "Administração municipal"
+        "fonte_tela": "Administração"
       },
       {
         "noticia": 1,
@@ -225,7 +225,7 @@
         "fonte_tela": "Vereadores"
       }
     ],
-    "fechamento_fala": "Agora é com você. A dispensa de licitação foi certa? Comenta sim ou não.",
+    "fechamento_fala": "Agora é com você. A dispensa foi certa? Comenta sim ou não.",
     "fechamento_tela": "Bonde sem licitação em SP?",
     "serie": "Debate do dia",
     "titulo": "Bonde sem licitação em São Paulo foi correto? | E Você?",
@@ -237,7 +237,7 @@
       "saopaulo"
     ]
   },
-  "duracao_estimada": 50,
+  "duracao_estimada": 46,
   "alertas": [],
   "historico": [
     {
@@ -259,6 +259,14 @@
     {
       "ts": "2026-12-30T01:26:00.762Z",
       "acao": "aprovada pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-30T01:35:29.572Z",
+      "acao": "ajuste: O vídeo saiu com 208 s e o máximo é 50 s. Deixe as falas 40% mais curtas (abertura, fato, os dois lados e o fim), sem ti"
+    },
+    {
+      "ts": "2026-12-30T01:35:29.573Z",
+      "acao": "revisor: refazer vídeo (longo demais: 208.4 s)"
     }
   ],
   "descartes_edicao": 0,
@@ -275,7 +283,7 @@
     ],
     "em": "2026-12-30T01:26:00.281Z"
   },
-  "versao": 2,
+  "versao": 3,
   "redator": {
     "corrigiu": [],
     "recusou": [],
@@ -289,5 +297,16 @@
     443
   ],
   "aprovada_em": "2026-12-30T01:26:00.762Z",
-  "producao_pedida": "2026-12-30T01:26:00.762Z"
+  "producao_pedida": "2026-12-30T01:35:29.573Z",
+  "estilo": "natural",
+  "tema_visual": "pixel",
+  "revisor_video": {
+    "refeitos": 1,
+    "motivos": [
+      "longo demais: 208.4 s"
+    ],
+    "trocas": [],
+    "sem_imagem": []
+  },
+  "imagens_recusadas": []
 }
