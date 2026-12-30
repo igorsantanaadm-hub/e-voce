@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-30T00:58:54.789Z",
+  "atualizado_em": "2026-12-30T01:26:02.596Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 17,
+      "usado": 37,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2026-12-30T08:00:00.000Z",
@@ -21,7 +21,7 @@
     },
     {
       "nome": "Busca (Tavily)",
-      "usado": 404,
+      "usado": 417,
       "limite": 1000,
       "unidade": "créditos",
       "zera_em": "2027-01-01T00:00:00.000Z",

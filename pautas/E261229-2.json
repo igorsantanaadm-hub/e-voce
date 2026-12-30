@@ -1,0 +1,293 @@
+{
+  "id": "E261229-2",
+  "criada_em": "2026-12-30T01:22:58.242Z",
+  "status": "aprovada",
+  "categoria": "giro",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-30T22:00:00.000Z"
+  },
+  "vence_em": "2026-12-31T01:22:58.242Z",
+  "tema": "Autorização de verba bilionária para bonde sem licitação",
+  "noticias": [
+    {
+      "manchete": "Nunes autoriza R$ 1,4 bilhão a consórcio que vai implantar bonde no centro de SP sem licitação",
+      "veiculo": "Folha de S.Paulo",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSHdrbXJIR3lMR1JzNGFycWd2OU5odmppN2ZOMEdMVTZMMEl0YlFkVzRKd0xRYzhUX3p1VndzRFktdFR4NVc4M3hEbWc4TDBoMThFZXRnT2QybVZrYzlLMkhNaVlBTVN6Skhmd2tQWkxsMThLQlN2a0VoQWlla3RSaVlLTnVpRmdMbmRSR2FQajBnOWdxQjJsUVFhYkVFeHVoWXl4U1h2Slh1RzdHSmZpaTNmR0VoQ2JLYVdSazVMeUJXbUVBZTVKc1ZSMWdQU2RLdmNRdHFOM1MxUnNCU1Zv?oc=5",
+      "assunto": "Autorização de verba bilionária para bonde sem licitação",
+      "editoria": "economia",
+      "nota": 9,
+      "violencia": false,
+      "checagem": {
+        "afirmacoes": [
+          {
+            "texto": "A gestão do prefeito Ricardo Nunes autorizou a extensão de contrato e verba para o consórcio responsável pelo Bonde São Paulo sem nova licitação.",
+            "status": "CONFIRMADO",
+            "fontes": [
+              4,
+              5
+            ],
+            "independentes": 2,
+            "oficial": false,
+            "veiculos": [
+              "Folha",
+              "diariodotransporte.com.br"
+            ],
+            "reconhecidos": 1
+          },
+          {
+            "texto": "A Prefeitura suplementou em R$ 20 milhões os recursos para a implantação do bonde e transferiu R$ 5 milhões do projeto para o monitoramento de ônibus.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              5
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "diariodotransporte.com.br"
+            ],
+            "reconhecidos": 0
+          },
+          {
+            "texto": "O contrato prorrogado pertence ao Consórcio Transvida.",
+            "status": "FONTE ÚNICA",
+            "fontes": [
+              5
+            ],
+            "independentes": 1,
+            "oficial": false,
+            "veiculos": [
+              "diariodotransporte.com.br"
+            ],
+            "reconhecidos": 0
+          }
+        ],
+        "fato_central": "A gestão do prefeito Ricardo Nunes autorizou a prorrogação de contrato do Consórcio Transvida, permitindo a implantação do Bonde São Paulo sem nova licitação, além de realizar remanejamentos e suplementações orçamentárias.",
+        "ressalvas": "A manchete original menciona um valor específico de R$ 1,4 bilhão, detalhe que não é o foco principal das movimentações orçamentárias imediatas de R$ 20 milhões e R$ 5 milhões detalhadas na matéria de apoio.",
+        "lados": "A administração municipal defende que o aproveitamento da concessão existente reduz o tempo de implantação e traz vantagens econômicas. Críticos, incluindo vereadores, questionam o modelo de contratação sem nova licitação.",
+        "lado_a": {
+          "quem": "A administração municipal",
+          "argumento": "O aproveitamento da concessão reduz o tempo de implantação e apresenta vantagens econômicas.",
+          "dado": "",
+          "fontes": [
+            5
+          ]
+        },
+        "lado_b": {
+          "quem": "Vereadores",
+          "argumento": "O modelo de contratação que dispensa nova concorrência é questionado.",
+          "dado": "",
+          "fontes": [
+            5
+          ]
+        },
+        "data_do_fato": "28/12/2026",
+        "veredito": "PASSA",
+        "motivo": "O fato central está confirmado pelas matérias e é recente.",
+        "ajustes": [
+          "rebaixei \"A Prefeitura suplementou em R$ 20 milhões os recur…\" (só 1 veículo independente, sem fonte oficial)",
+          "rebaixei \"O contrato prorrogado pertence ao Consórcio Transv…\" (só 1 veículo independente, sem fonte oficial)"
+        ]
+      },
+      "fontes": [
+        {
+          "n": 1,
+          "titulo": "Além da concessão bilionária do lixo, grupo Orizon acumula R$ 198 milhões em contrato sem licitação em Caxias - Diário do Rio",
+          "url": "https://diariodorio.com/politica/2026/12/28/alem-da-concessao-bilionaria-do-lixo-grupo-orizon-acumula-rs-198-milhoes-em-contrato-sem-licitacao-em-caxias.html",
+          "dominio": "diariodorio.com",
+          "data": "Mon, 28 Dec 2026 14:00:00 GMT",
+          "trecho": "Concessão bilionária chegou a ser parcialmente anulada A concorrência que resultou na concessão de R$ 1,58 bilhão também acumulou questionamentos. Em novembro de 2024, a Prefeitura chegou a publicar um aviso de anulação parcial do certame por determinação do Tribunal de Contas do Estado do Rio de Janeiro (TCE-RJ). [...] Em setembro deste ano, a nova concessionária ainda era classificada pela própria Orizon como empresa em fase pré-operacional. A minuta contratual da parceria previa um período inicial estimado em 24 meses para a implantação e obtenção das licenças de operação. [...] Enquanto isso, permanece vigente o contrato da outra empresa do grupo, renovado por inexigibilidade de licitação. Essa modalidade de contratação, prevista na Lei Federal nº 14.133/2021, exige que a administração pública demonstre a inviabilidade de competição. O DIÁRIO DO RIO mantém aberto o espaço para manife",
+          "completo": "Os negócios do grupo Orizon com a Prefeitura de Duque de Caxias vão muito além da concessão de R$ 1,58 bilhão para a implantação da Central de Processamento de Resíduos Sólidos Urbanos do município. Um levantamento do DIÁRIO DO RIO nos documentos oficiais da administração municipal e nas demonstrações financeiras do grupo empresarial identificou outro contrato, celebrado sem licitação e prorrogado duas vezes, que soma R$ 198,45 milhões. As duas prorrogações, realizadas durante a gestão do prefeito Netinho Reis (MDB) , correspondem a R$ 132,3 milhões. A beneficiária é a ETR Jardim Gramacho S.A. , empresa integralmente controlada, de forma indireta, pela Orizon Valorização de Resíduos S.A., companhia de capital aberto. O contrato original, de número 01-024/2024, foi celebrado em agosto de 2024, ainda na administração do então prefeito Wilson Reis , pelo valor de R$ 66,15 milhões e com prazo de 12 meses. O objeto é o recebimento, transbordo, transporte e destinação final dos resíduos sólidos urbanos recolhidos no município. Em 1º de agosto de 2025, a administração de Netinho Reis assinou o primeiro termo aditivo, prorrogando a contratação por mais um ano, pelos mesmos R$ 66,15 milhões. Apenas 12 dias depois, em 13 de agosto, a Prefeitura assinaria a concessão de R$ 1,58 bilhão com outra empresa do grupo Orizon. Em 31 de julho de 2026, a Prefeitura voltou a renovar o contrato da ETR Jardim Gramacho. O segundo aditivo, publicado em 14 de agosto, estabeleceu outros R$ 66,15 milhões e assegurou a continuidade da contratação até julho de 2027. Os três períodos contratuais somam, portanto, R$ 198,45 milhões, em valores pactuados pela administração municipal. Tanto a empresa responsável pelo contrato de prestação de serviços quanto a concessionária bilionária aparecem nas demonstrações financeiras da Orizon, referentes a setembro de 2026, como sociedades integralmente controladas pelo grupo. As duas empresas têm, inclusive, dirigentes em comum. Leonardo Roberto Pereira dos Santos e Milton Pilão Júnior , identificados como representantes da ETR Jardim Gramacho no contrato de 2024, também figuram como diretores da nova concessionária no convênio de regulação e fiscalização celebrado com a Agenersa em janeiro de 2026. Uma diferença de R$ 300 mil nos documentos municipais O levantamento identificou ainda uma inconsistência nos valores divulgados pela própria Secretaria Municipal de Obras. Embora o contrato original e os dois aditivos indiquem R$ 66,15 milhões por período, portarias de designação dos responsáveis pela fiscalização do contrato, publicadas em novembro de 2024, fevereiro de 2025 e maio de 2026, registram o valor do contrato original como R$ 66,45 milhões. São R$ 300 mil de diferença entre os documentos contratuais e os atos administrativos destinados justamente à fiscalização da contratação. A divergência se repetiu em publicações de três anos diferentes. O responsável pela Secretaria Municipal de Obras é o engenheiro Valber Rodrigues Januário , que também subscreveu os instrumentos de contratação e prorrogação. Uma relação comercial que vem da gestão Washington Reis A relação da ETR Jardim Gramacho com a administração municipal é antiga. Em dezembro de 2017, durante a gestão do prefeito Washington Reis , a Prefeitura publicou um ato de inexigibilidade de licitação em favor da empresa no valor de R$ 29,22 milhões, destinado ao transbordo e à destinação final do lixo urbano. A importância econômica de Duque de Caxias para o grupo era tamanha que, no prospecto de abertura de capital da Orizon, a própria companhia informou que o município representava 11% de toda a sua receita operacional líquida em 2019, percentual que se repetiu nos primeiros nove meses de 2020. Segundo informações financeiras divulgadas pelo grupo, a estação de Jardim Gramacho recebe cerca de 50 mil toneladas mensais de resíduos provenientes do município e de clientes privados. O material é encaminhado integralmente à Central de Tratamento de Resíduos de Nova Iguaçu, que também pertence ao grupo Orizon. Concessão bilionária chegou a ser parcialmente anulada A concorrência que resultou na concessão de R$ 1,58 bilhão também acumulou questionamentos. Em novembro de 2024, a Prefeitura chegou a publicar um aviso de anulação parcial do certame por determinação do Tribunal de Contas do Estado do Rio de Janeiro (TCE-RJ). Em fevereiro de 2025, o vereador Vitinho Grandão (PL) , então presidente da Comissão de Fiscalização da Câmara Municipal, solicitou a anulação ou o cancelamento da concorrência, provocando a interrupção temporária da sessão. O procedimento foi posteriormente retomado, tendo a Orizon como única participante. Na última sexta-feira (18/12), foram publicados no Diário Oficial do Estado os resultados de dois julgamentos do TCE relativos à concorrência. O plenário considerou parcialmente procedentes as representações, expedindo determinações e recomendações. Em setembro deste ano, a nova concessionária ainda era classificada pela própria ",
+          "manchete": false
+        },
+        {
+          "n": 2,
+          "titulo": "O escândalo que abalou o INSS: relembre os principais capítulos da fraude bilionária – R7 Notícias",
+          "url": "https://noticias.r7.com/brasilia/o-escandalo-que-abalou-o-inss-relembre-os-principais-capitulos-da-fraude-26122026",
+          "dominio": "noticias.r7.com",
+          "data": "Sat, 26 Dec 2026 05:00:00 GMT",
+          "trecho": "O escândalo que abalou o INSS: relembre os principais capítulos da fraude bilionária Revelado pela Operação Sem Desconto, da PF (Polícia Federal) e da CGU (Controladoria-Geral da União), o esquema expôs cobranças associativas realizadas sem autorização de aposentados e pensionistas e levantou suspeitas sobre a participação de servidores públicos, empresários e dirigentes de entidades. [...] Sinais de fraude O mecanismo permitia que entidades conveniadas ao INSS retirassem mensalidades diretamente dos pagamentos de aposentadorias e pensões. Embora a cobrança associativa fosse prevista nas regras do instituto, ela dependia de autorização expressa do beneficiário. A investigação apontou que essa exigência teria sido burlada por meio de filiações e autorizações irregulares. [...] Devolução do dinheiro O processo de contestação começou em maio de 2025. Em julho daquele ano, teve início o ress",
+          "completo": "O escândalo que abalou o INSS: relembre os principais capítulos da fraude bilionária Esquema atingiu aposentados e pensionistas, derrubou a cúpula da Previdência, levou a prisões e à abertura de uma CPMI no Congresso Brasília Mariana Saraiva, do R7, em Brasília Um dos maiores escândalos envolvendo a Previdência Social nos últimos anos, a fraude nos descontos de benefícios do INSS (Instituto Nacional do Seguro Social) completa um ano e oito meses desde que veio a público, em abril de 2025. Revelado pela Operação Sem Desconto, da PF (Polícia Federal) e da CGU (Controladoria-Geral da União), o esquema expôs cobranças associativas realizadas sem autorização de aposentados e pensionistas e levantou suspeitas sobre a participação de servidores públicos, empresários e dirigentes de entidades . As investigações apontaram que os descontos irregulares ocorreram entre 2019 e 2024 e poderiam ter provocado um prejuízo de R$ 6,3 bilhões aos beneficiários . Ao longo dos meses seguintes, o caso ganhou novas dimensões, com afastamentos de autoridades, prisões, apreensões de bens, abertura de uma comissão parlamentar de inquérito e medidas para devolver o dinheiro retirado indevidamente dos pagamentos. Veja Também - Brasília Bancos, INSS e Correios: veja o que abre e o que fecha no recesso de fim de ano - Conta em Dia Benefícios concedidos pelo INSS a pessoas com deficiência e idosos batem recorde - R7 Planalto Ações ajuizadas contra o INSS: Piauí tem 5,9 vezes mais demandas que São Paulo Sinais de fraude Embora a fraude tenha ganhado repercussão nacional em abril de 2025, as apurações começaram antes. Em 2023, a CGU passou a investigar o crescimento do número de entidades associativas com acordos para realizar descontos diretamente nos benefícios previdenciários, além do aumento dos valores arrecadados. Auditorias realizadas em 29 entidades identificaram problemas na documentação e na capacidade operacional de parte das organizações. Segundo os levantamentos, 70% delas não haviam apresentado todos os documentos exigidos para comprovar a regularidade dos serviços oferecidos. As suspeitas foram reforçadas por entrevistas com beneficiários. Em uma amostra analisada pela CGU, 97,6% dos aposentados e pensionistas ouvidos afirmaram não ter autorizado os descontos, enquanto 95,9% disseram sequer integrar as associações responsáveis pelas cobranças . O mecanismo permitia que entidades conveniadas ao INSS retirassem mensalidades diretamente dos pagamentos de aposentadorias e pensões. Embora a cobrança associativa fosse prevista nas regras do instituto, ela dependia de autorização expressa do beneficiário . A investigação apontou que essa exigência teria sido burlada por meio de filiações e autorizações irregulares. Operação Sem Desconto O caso ganhou dimensão nacional em 23 de abril de 2025, quando a PF e a CGU deflagraram a Operação Sem Desconto. Na primeira fase, cerca de 700 policiais federais e 80 servidores da CGU participaram do cumprimento de 211 mandados de busca e apreensão, além de medidas de sequestro de bens que ultrapassavam R$ 1 bilhão. As ações ocorreram no Distrito Federal e em 13 estados. A operação determinou ainda o afastamento de servidores públicos e de integrantes da estrutura administrativa do INSS. Entre os alvos estava o então presidente do instituto, Alessandro Stefanutto, que acabou afastado e posteriormente deixou o cargo . A investigação atingiu ainda servidores ligados à Diretoria de Benefícios e Relacionamento com o Cidadão e o então procurador-geral do INSS, Virgílio Oliveira Filho. Na ocasião, o governo federal anunciou medidas para interromper os acordos considerados suspeitos e suspender os descontos associativos. O escândalo provocou uma crise na área da Previdência e aumentou a pressão política sobre o governo do presidente Luiz Inácio Lula da Silva (PT). Queda de Carlos Lupi A repercussão da operação atingiu o primeiro escalão do governo. O então ministro da Previdência Social, Carlos Lupi, passou a ser pressionado diante dos questionamentos sobre a fiscalização dos convênios e a atuação do ministério no controle das entidades. Lupi deixou o comando da pasta em maio de 2025. A crise levou a mudanças na direção do INSS e intensificou as cobranças por explicações sobre como o sistema de descontos permaneceu vulnerável durante anos . O episódio passou a ser explorado por integrantes da oposição e da base governista no Congresso, que divergiam sobre as responsabilidades políticas e administrativas pelo esquema. Devolução do dinheiro Uma das principais respostas do governo foi a criação de um procedimento para que aposentados e pensionistas contestassem os descontos que não reconheciam e solicitassem a devolução dos valores. O processo de contestação começou em maio de 2025. Em julho daquele ano, teve início o ressarcimento administrativo, após a homologação de um acordo entre órgãos públicos para viabilizar a devolução dos recursos. O pagamento, no entanto, não ocorreu de forma imediata para todos o",
+          "manchete": false
+        },
+        {
+          "n": 3,
+          "titulo": "Metrô e VLT: Bahia anuncia expansão bilionária até 2029",
+          "url": "https://www.politicaaovivo.com/metro-e-vlt-bahia-anuncia-expansao-bilionaria-ate-2029",
+          "dominio": "politicaaovivo.com",
+          "data": "Mon, 28 Dec 2026 10:18:10 GMT",
+          "trecho": "Uma das medidas já formalizadas é a compra de dez novos trens, em um contrato de R$ 632,7 milhões. Cada composição terá capacidade para transportar até 1.250 passageiros. Os veículos devem reforçar a operação das duas linhas do metrô e atender à expansão do sistema até o bairro do Campo Grande. [...] Outra frente é a ampliação do VLT em mais 3,75 quilômetros. O projeto está em fase de licitação e prevê investimento de R$ 667,2 milhões. Com a conclusão das obras, a rede deverá alcançar 43,7 quilômetros de extensão e aproximadamente 50 paradas.",
+          "completo": "Política ao Vivo. Siga a gente no Instagram: @politicaaovivo Foto: Divulgação/Flickr/Jerônimo Rodrigues O Governo da Bahia prepara um pacote de aproximadamente R$ 1,3 bilhão em investimentos para ampliar os sistemas de metrô e Veículo Leve sobre Trilhos (VLT) em Salvador e na Região Metropolitana. Os projetos fazem parte da política de expansão do transporte público sobre trilhos conduzida pela gestão do governador Jerônimo Rodrigues (PT), conforme reportagem publicada pela Folha de S.Paulo . Uma das medidas já formalizadas é a compra de dez novos trens, em um contrato de R$ 632,7 milhões. Cada composição terá capacidade para transportar até 1.250 passageiros. Os veículos devem reforçar a operação das duas linhas do metrô e atender à expansão do sistema até o bairro do Campo Grande. Outra frente é a ampliação do VLT em mais 3,75 quilômetros. O projeto está em fase de licitação e prevê investimento de R$ 667,2 milhões. Com a conclusão das obras, a rede deverá alcançar 43,7 quilômetros de extensão e aproximadamente 50 paradas. A previsão do governo estadual é entregar toda a rede do VLT até 2029. A expansão dos dois sistemas coloca a Bahia entre os estados que apostam no transporte sobre trilhos como alternativa para ampliar a capacidade de deslocamento e reduzir a dependência do transporte rodoviário.",
+          "manchete": false
+        },
+        {
+          "n": 4,
+          "titulo": "Nunes autoriza R$ 1,4 bilhão a consórcio que vai implantar bonde no centro de SP sem licitação",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSHdrbXJIR3lMR1JzNGFycWd2OU5odmppN2ZOMEdMVTZMMEl0YlFkVzRKd0xRYzhUX3p1VndzRFktdFR4NVc4M3hEbWc4TDBoMThFZXRnT2QybVZrYzlLMkhNaVlBTVN6Skhmd2tQWkxsMThLQlN2a0VoQWlla3RSaVlLTnVpRmdMbmRSR2FQajBnOWdxQjJsUVFhYkVFeHVoWXl4U1h2Slh1RzdHSmZpaTNmR0VoQ2JLYVdSazVMeUJXbUVBZTVKc1ZSMWdQU2RLdmNRdHFOM1MxUnNCU1Zv?oc=5",
+          "dominio": "folha.uol.com.br",
+          "data": "2026-12-29",
+          "trecho": "Nunes autoriza R$ 1,4 bilhão a consórcio que vai implantar bonde no centro de SP sem licitação",
+          "completo": "",
+          "manchete": true
+        },
+        {
+          "n": 5,
+          "titulo": "Nunes suplementa R$ 20 milhões para Bonde São Paulo e transfere R$ 5 milhões do projeto para sistema de monitoramento dos ônibus, que acumula atrasos",
+          "url": "https://diariodotransporte.com.br/2026/12/28/nunes-suplementa-r-20-milhoes-para-bonde-sao-paulo-e-transfere-r-5-milhoes-do-projeto-para-sistema-de-monitoramento-dos-onibus-que-acumula-atrasos",
+          "dominio": "diariodotransporte.com.br",
+          "data": "Mon, 28 Dec 2026 13:01:48 GMT",
+          "trecho": "Os dois decretos foram publicados no Diário Oficial da Cidade desta segunda-feira, 28 de dezembro de 2026, poucos dias depois de a gestão do prefeito Ricardo Nunes autorizar a prorrogação antecipada, sem nova licitação, por mais 15 anos do contrato do Consórcio Transvida, responsável pelos serviços que deverão incorporar o Bonde São Paulo. Consideradas conjuntamente, as duas movimentações representam um aumento líquido de R$ 15 milhões nas dotações orçamentárias do Bonde São Paulo em 2026. [...] Bonde prevê duas linhas, 37 estações e alterações em 65 linhas de ônibus A proposta oficial prevê duas linhas na região central: Característica Previsão divulgada --- --- Extensão 17,4 quilômetros Linhas Sibipiruna e Jequitibá Estações 37 Atendimento potencial Mais de 120 mil passageiros por dia Integrações com terminais de ônibus 5 Integrações com estações de Metrô 8 Integrações com estações da ",
+          "completo": "Nunes suplementa R$ 20 milhões para Bonde São Paulo e transfere R$ 5 milhões do projeto para sistema de monitoramento dos ônibus, que acumula atrasos Publicado em: 28 de dezembro de 2026 Movimentações ocorrem após autorização de prorrogação por mais 15 anos da concessão do Consórcio Transvida e em meio aos atrasos na implantação da tecnologia contratada da Clever por R$ 908 milhões ADAMO BAZANI A Prefeitura de São Paulo suplementou em R$ 20 milhões os recursos destinados à implantação do Bonde São Paulo, mas, em outro decreto, transferiu R$ 5 milhões de uma dotação do empreendimento para a manutenção e operação do novo sistema de monitoramento dos ônibus municipais, cuja implantação completa acumula atrasos. Os dois decretos foram publicados no Diário Oficial da Cidade desta segunda-feira, 28 de dezembro de 2026, poucos dias depois de a gestão do prefeito Ricardo Nunes autorizar a prorrogação antecipada, sem nova licitação, por mais 15 anos do contrato do Consórcio Transvida, responsável pelos serviços que deverão incorporar o Bonde São Paulo. Consideradas conjuntamente, as duas movimentações representam um aumento líquido de R$ 15 milhões nas dotações orçamentárias do Bonde São Paulo em 2026. Destinação Movimentação --- --- Suplementação para implantação do Bonde \\+ R$ 20 milhões Transferência para o monitoramento dos ônibus – R$ 5 milhões Acréscimo líquido para o Bonde R$ 15 milhões A abertura do crédito de R$ 20 milhões integra um decreto mais amplo, de R$ 102,62 milhões, que também contempla despesas de outras áreas da administração municipal. Prefeitura retira recursos do Bonde para sistema de monitoramento contratado por R$ 908 milhões Os R$ 5 milhões transferidos do projeto do Bonde serão destinados ao SMGO (Sistema de Monitoramento e Gestão Operacional), ferramenta que deverá permitir à SPTrans acompanhar com maior precisão o cumprimento das viagens e a qualidade dos serviços prestados pelas empresas de ônibus. O projeto não é novo. Conforme acompanha o Diário do Transporte , a SPTrans firmou em maio de 2024 contrato de R$ 908,15 milhões com o Consórcio Clever para fornecimento de licenças, implantação, manutenção e operação do sistema durante dez anos. A previsão inicial das concessões assinadas em 2019 era de implantação da tecnologia em até 48 meses. A contratação seria originalmente realizada pelas próprias empresas de transporte, mas passou para a responsabilidade da SPTrans após dificuldades para a constituição da pessoa jurídica responsável pela contratação conjunta. O processo sofreu sucessivas alterações de cronograma. Em outubro de 2026, questionamentos apresentados ao Tribunal de Contas do Município apontaram uma projeção de implantação completa do sistema em julho ou agosto de 2027. Também está em obras o novo Centro de Operações da SPTrans, no Complexo Santa Rita, no Pari, contratado separadamente por R$ 84,55 milhões. Para quem depende dos ônibus, a importância do SMGO está na possibilidade de acompanhar com maior precisão os horários, identificar partidas não realizadas, intervalos excessivos e problemas de distribuição da frota. Os dados poderão servir também para a fiscalização da remuneração das concessionárias. Bonde prevê duas linhas, 37 estações e alterações em 65 linhas de ônibus O Bonde São Paulo, apesar da denominação, utilizará veículos elétricos articulados sobre pneus, com tecnologia de guiagem que dispensa os trilhos metálicos tradicionais. A proposta oficial prevê duas linhas na região central: Característica Previsão divulgada --- --- Extensão 17,4 quilômetros Linhas Sibipiruna e Jequitibá Estações 37 Atendimento potencial Mais de 120 mil passageiros por dia Integrações com terminais de ônibus 5 Integrações com estações de Metrô 8 Integrações com estações da CPTM 2 Investimento estimado Aproximadamente R$ 2,8 bilhões A primeira etapa tem implantação prevista para dezembro de 2027, de acordo com o cronograma anunciado pela administração municipal. Em reportagem especial de novembro, o Diário do Transporte mostrou que os estudos municipais apontam intervenções em 65 linhas de ônibus, sendo 33 desvios de itinerários, 19 encurtamentos e 13 cancelamentos. Por isso, o resultado do empreendimento para a população dependerá não apenas da velocidade e frequência do novo serviço, mas também das alternativas oferecidas aos passageiros que hoje realizam seus deslocamentos diretamente por ônibus. Consórcio Transvida poderá ter contrato até 2049 A Prefeitura autorizou a extensão do contrato do Consórcio Transvida, que reúne, entre suas operadoras, a Ambiental, a Transppass e a Campo Belo. O modelo de contratação, que dispensa uma nova concorrência específica para o Bonde, vem sendo questionado por vereadores e acompanhado pelo Tribunal de Contas do Município. A administração municipal defende que o aproveitamento de uma concessão existente reduziria o tempo necessário à implantação do sistema e apresentaria vantagens econômicas. Para 2027, foram previstos R$ 1,38 bilhão em recursos p",
+          "manchete": false
+        },
+        {
+          "n": 6,
+          "titulo": "STF forma maioria contra defesa obrigatória em licitações | not journal",
+          "url": "https://notjournal.com.br/stf-forma-maioria-contra-defesa-obrigatoria-em-licitacoes",
+          "dominio": "notjournal.com.br",
+          "data": "Sun, 27 Dec 2026 06:31:33 GMT",
+          "trecho": "STF forma maioria contra defesa obrigatória em licitações Maioria no STF aponta que defesa de agentes em licitações não deve ser automática. Plenário do Supremo está a um voto de formar maioria na matéria (Alejandro Zambrana/STF) Plenário do Supremo está a um voto de formar maioria na matéria (Alejandro Zambrana/STF) [...] O Supremo Tribunal Federal (STF) formou maioria inicial, com cinco votos favoráveis, para afastar a obrigatoriedade de as procuradorias públicas defenderem agentes públicos em processos relacionados a licitações e contratos administrativos. A tese em discussão no plenário virtual estabelece que a representação judicial ou extrajudicial desses servidores deve ser uma faculdade da administração pública, e não um dever automático. [...] Até o momento, os ministros Nunes Marques (relator), Alexandre de Moraes, Cristiano Zanin, Dias Toffoli e Flávio Dino votaram a favor do ",
+          "completo": "STF forma maioria contra defesa obrigatória em licitações Maioria no STF aponta que defesa de agentes em licitações não deve ser automática. Plenário do Supremo está a um voto de formar maioria na matéria (Alejandro Zambrana/STF) Plenário do Supremo está a um voto de formar maioria na matéria (Alejandro Zambrana/STF) O Supremo Tribunal Federal (STF) formou maioria inicial, com cinco votos favoráveis, para afastar a obrigatoriedade de as procuradorias públicas defenderem agentes públicos em processos relacionados a licitações e contratos administrativos. A tese em discussão no plenário virtual estabelece que a representação judicial ou extrajudicial desses servidores deve ser uma faculdade da administração pública, e não um dever automático. A discussão ocorre no âmbito da Ação Direta de Inconstitucionalidade (ADIn) 6.915, movida pela Associação Nacional dos Procuradores dos Estados e do Distrito Federal (Anape). A entidade questiona o artigo 10 da Lei 14.133/2021, a nova Lei de Licitações, argumentando que a imposição de defesa obrigatória interfere na autonomia administrativa e financeira de estados, Distrito Federal e municípios. Leia também: STF forma maioria para validar Lei da Dosimetria Até o momento, os ministros Nunes Marques (relator), Alexandre de Moraes, Cristiano Zanin, Dias Toffoli e Flávio Dino votaram a favor do afastamento da obrigatoriedade. O relator, ministro Nunes Marques, argumentou que a defesa pessoal de servidores e gestores só se justifica quando também estiver voltada à proteção dos interesses institucionais do ente público. Segundo ele, a representação depende de avaliação e autorização da administração. Nunes Marques reconheceu que o objetivo da lei de conferir segurança aos gestores que seguem a orientação jurídica institucional é legítimo. No entanto, ressaltou que isso não transforma a advocacia pública em um serviço automático de defesa individual de servidores, mesmo quando tenham seguido parecer jurídico. Assine o Not Journal Receba notícias em tempo real, análises profissionais e acesso ao Terminal Web. - Notícias dos seus temas - Terminal no celular - Aviso de notícia nova Criar minha conta - Temas personalizados - Terminal Web completo - Análises profissionais Começar agora Quer ver mais da Not Journal no Google? Adicionar aos favoritos",
+          "manchete": false
+        },
+        {
+          "n": 7,
+          "titulo": "STF forma maioria por defesa facultativa de agentes públicos em licitações - Revista Sapiências",
+          "url": "https://revistasapiencias.com.br/stf-forma-maioria-por-defesa-facultativa-de-agentes-publicos-em-licitacoes",
+          "dominio": "revistasapiencias.com.br",
+          "data": "Sat, 26 Dec 2026 11:24:54 GMT",
+          "trecho": "Em resumo: o Supremo Tribunal Federal (STF) caminha para entender que a defesa judicial de servidores e gestores em casos ligados a licitações e contratos não é um direito automático. Pela posição já formada por cinco ministros, a advocacia pública só deve atuar quando a proteção do agente também significar proteção do próprio ente público. A forma de oferecer essa assistência ficará a cargo de cada estado, município, Distrito Federal e da própria União. [...] O que diz a lei Nunes Marques ressaltou ainda que o STF já havia adotado entendimento semelhante ao examinar mudanças na Lei de Improbidade Administrativa, ocasião em que afastou a obrigatoriedade de defesa judicial dos gestores pela advocacia pública, mantendo a possibilidade de representação mediante autorização. O que isso muda para você Para servidores e gestores públicos, o caminho apontado até agora pelo STF indica que, em ca",
+          "completo": "",
+          "manchete": false
+        }
+      ],
+      "n": 1
+    }
+  ],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "gancho_fala": "A prefeitura prorrogou contrato de transporte sem nova licitação. Foi correto? Escolha um lado.",
+    "gancho_tela": "Bonde sem *licitação* em São Paulo?",
+    "pergunta_curta": "Bonde sem licitação em SP?",
+    "cenas": [
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "fato",
+        "fala": "A gestão municipal autorizou a extensão de contrato e verba para o consórcio. A medida foi oficializada recentemente.",
+        "tela": "O fato",
+        "destaque": "",
+        "fonte_tela": "Prefeitura de São Paulo",
+        "marcos": [
+          {
+            "data": "28/12",
+            "texto": "Prorrogação de contrato",
+            "quando": "autorizou"
+          },
+          {
+            "data": "Dezembro",
+            "texto": "Remanejamento orçamentário",
+            "quando": "medida"
+          }
+        ]
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem defende afirma que o aproveitamento da concessão reduz o tempo de implantação e traz vantagens.",
+        "tela": "Reduz o tempo de implantação",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Administração municipal"
+      },
+      {
+        "noticia": 1,
+        "editoria": "economia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem critica aponta que o modelo de contratação que dispensa nova concorrência deve ser questionado.",
+        "tela": "Dispensa nova concorrência",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": "Vereadores"
+      }
+    ],
+    "fechamento_fala": "Agora é com você. A dispensa de licitação foi certa? Comenta sim ou não.",
+    "fechamento_tela": "Bonde sem licitação em SP?",
+    "serie": "Debate do dia",
+    "titulo": "Bonde sem licitação em São Paulo foi correto? | E Você?",
+    "descricao": "Prefeitura prorrogou contrato para o Bonde São Paulo sem nova licitação. Debate sobre a dispensa de concorrência.",
+    "pergunta": "A dispensa de licitação para o transporte foi correta? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "transportesp",
+      "licitacao",
+      "saopaulo"
+    ]
+  },
+  "duracao_estimada": 50,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-30T01:22:58.242Z",
+      "acao": "criada"
+    },
+    {
+      "ts": "2026-12-30T01:25:51.046Z",
+      "acao": "ajuste: O revisor do canal achou estes problemas. Corrija TODOS, mudando só o texto (os fatos e as fontes não mudam):\n- detalhe "
+    },
+    {
+      "ts": "2026-12-30T01:26:00.281Z",
+      "acao": "revisor: aprovar depois de 1 correção(ões)"
+    },
+    {
+      "ts": "2026-12-30T01:26:00.762Z",
+      "acao": "aprovada"
+    },
+    {
+      "ts": "2026-12-30T01:26:00.762Z",
+      "acao": "aprovada pelo agente revisor"
+    }
+  ],
+  "descartes_edicao": 0,
+  "revisor": {
+    "modo": "sozinho",
+    "problemas": [],
+    "decisao": "aprovar",
+    "motivos": [],
+    "avisos": [],
+    "tentativas": 1,
+    "passos": [
+      "ajustar (2 problemas)",
+      "aprovar"
+    ],
+    "em": "2026-12-30T01:26:00.281Z"
+  },
+  "versao": 2,
+  "redator": {
+    "corrigiu": [],
+    "recusou": [],
+    "barrou": [],
+    "avisos": [],
+    "em": "2026-12-30T01:26:00.281Z",
+    "vez": 1
+  },
+  "telegram_msg": 443,
+  "mensagens": [
+    443
+  ],
+  "aprovada_em": "2026-12-30T01:26:00.762Z",
+  "producao_pedida": "2026-12-30T01:26:00.762Z"
+}
