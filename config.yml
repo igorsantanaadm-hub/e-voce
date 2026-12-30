@@ -21,6 +21,10 @@ edicoes:
 # 🏁 Largada (02/12/2026): a recepção da Cloudflare começa as pautas no minuto certo (o horário do GitHub atrasa).
 # Hora de Brasília. Se mudar, mude também o cron do pautas.yml e rode de novo "Instalar a recepção (Cloudflare)".
 largadas: ["16:37"]
+# 🧪 Teste dos horários (30/12/2026): nesses dias (de publicação), em metade deles a história e o debate TROCAM de horário
+# (debate às 12h, história às 19h), para saber se o que rende mais é o horário ou o formato. Começa quando acaba o teste das
+# histórias curtas, para um não atrapalhar o outro. Acaba sozinho. Para parar antes, apague a linha.
+teste_horarios: { de: "2027-01-11", ate: "2027-01-31" }
 validade_horas: 24                # tema de debate dura mais que notícia, mas não publica depois de 1 dia
 
 # ---------------------------------------------------------------- pergunta do dia a dia (26/12/2026)

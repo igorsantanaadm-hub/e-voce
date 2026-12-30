@@ -39,6 +39,16 @@ function edicaoLivre(cfg, pautas, agora = new Date(), desdeAmanha = false) {
   return e;
 }
 
+// A edição desta rodada. No teste dos horários (agenda.js), se a de hoje já tem giro, adianta a de amanhã:
+// nos dias trocados o debate sai às 12h, e as rodadas das 16h37 em diante só dariam tempo para o dia seguinte.
+// As duas prontas? Devolve a de sempre, e a rodada termina na hora.
+function edicaoDestaRodada(cfg, pautas, agora = new Date()) {
+  const e = ag.edicaoDaRodada(cfg, agora);
+  if (!e || !ag.preparaVespera(cfg, agora) || !jaTemGiro(pautas, e)) return e;
+  const livre = edicaoLivre(cfg, pautas, agora);
+  return livre && Date.parse(livre.publicar_em) < agora.getTime() + 27 * 3600000 ? livre : e;
+}
+
 // Próximo número de pauta do dia
 function proximoNumero(agora = new Date()) {
   const prefixo = c.novoId(0, agora).replace(/-0$/, '-');
@@ -443,7 +453,7 @@ async function principal() {
   const cfg = c.lerConfig();
   const agora = new Date();
   const hoje = agora.toISOString();
-  const edicao = ag.edicaoDaRodada(cfg, agora);
+  const edicao = edicaoDestaRodada(cfg, lerPautas(), agora);
   // As rodadas de repescagem só trabalham se a principal não entregou o giro desta edição.
   // Rodando pelo botão (Run workflow), FORCAR=true e sempre gera.
   if (process.env.FORCAR !== 'true' && jaTemGiro(lerPautas(), edicao)) { c.log('já tem giro da edição ' + edicao.nome + '; nada a fazer'); return; }
@@ -578,4 +588,4 @@ async function principal() {
 if (require.main === module) principal();
 module.exports = { arrumarRoteiro, arrumarRoteiroBalanca, separarNoticias, principal, coletar, formatarPauta, escrever, revisar, refazerRoteiro, assuntosUsados, proximoNumero, ordemDeChecagem, jaTemGiro, blocoNoticias,
   // usados pela pauta sob encomenda (encomenda.js)
-  lerPautas, edicaoLivre, triagem, pesquisarNoticia, checar, noticiaAprovada, montarGiro, registrosDoGiro, gravarRegistros, passarNoRevisor, aprovarPeloRevisor, descartarPeloEditor };
+  lerPautas, edicaoLivre, edicaoDestaRodada, triagem, pesquisarNoticia, checar, noticiaAprovada, montarGiro, registrosDoGiro, gravarRegistros, passarNoRevisor, aprovarPeloRevisor, descartarPeloEditor };
