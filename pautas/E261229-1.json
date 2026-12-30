@@ -177,6 +177,18 @@
     {
       "ts": "2026-12-29T21:00:41.744Z",
       "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-30T15:00:49.389Z",
+      "acao": "publicado no instagram pela Cloudflare"
+    },
+    {
+      "ts": "2026-12-30T15:00:49.389Z",
+      "acao": "publicado no facebook pela Cloudflare"
+    },
+    {
+      "ts": "2026-12-30T15:01:20.087Z",
+      "acao": "publicado no youtube"
     }
   ],
   "estilo_historia": "massinha",
@@ -200,9 +212,6 @@
     435,
     438
   ],
-  "youtube_pendente": {
-    "quando": "2026-12-30T15:00:00.000Z"
-  },
   "buffer_auto": {
     "tiktok": {
       "id": "6b341f782a68e87cc685b5e7",
@@ -211,5 +220,24 @@
       "criado_em": "2026-12-29T21:00:41.744Z"
     }
   },
-  "agendado": "2026-12-30T15:00:00.000Z"
+  "redes": {
+    "instagram": {
+      "id": "18495497344112165",
+      "permalink": "https://www.instagram.com/reel/Dhk7I_6NOw_/",
+      "quando": "2026-12-30T15:00:49.389Z",
+      "via": "cloudflare"
+    },
+    "facebook": {
+      "id": "1181368401472098",
+      "permalink": "https://www.facebook.com/reel/1181368401472098/",
+      "quando": "2026-12-30T15:00:49.389Z",
+      "via": "cloudflare"
+    },
+    "youtube": {
+      "id": "g2kRyXgz1i8",
+      "permalink": "https://youtu.be/g2kRyXgz1i8",
+      "quando": "2026-12-30T15:01:20.087Z",
+      "via": "youtube"
+    }
+  }
 }
