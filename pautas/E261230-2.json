@@ -5,7 +5,7 @@
   "tema": "Pode reclinar o banco do ônibus sem avisar quem está atrás?",
   "pergunta_banco": "Pode reclinar o banco do ônibus sem avisar quem está atrás?",
   "criada_em": "2026-12-31T00:38:24.630Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-31T00:38:24.630Z",
   "producao_pedida": "2026-12-31T00:38:24.630Z",
   "edicao": {
@@ -72,6 +72,48 @@
     {
       "ts": "2026-12-31T00:38:24.630Z",
       "acao": "pergunta do dia a dia escrita pela IA e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-31T00:41:57.327Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-31T00:41:57.330Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-31T00:41:57.331Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo": "natural",
+  "tema_visual": "classico",
+  "video": {
+    "produzido_em": "2026-12-31T00:41:57.327Z",
+    "duracao": 26.583008,
+    "tamanho_mb": 2.9,
+    "file_id": "BAACAgEAAxkDAAIByms1pNSxqbDRQ2Z5KRa5-TCczRghAALfCwACRb-xRYdLjC2ByYIuPQQ",
+    "telegram_msg": 458,
+    "prompts": [],
+    "minutos_producao": 1.1,
+    "voz": "Gemini (Kore, Charon, Aoede)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "id": "propria-pulso",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-31T00:41:57.330Z"
+  },
+  "mensagens": [
+    458
+  ],
+  "revisor_agendar": "2026-12-31T00:41:57.331Z"
 }
