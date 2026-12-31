@@ -119,7 +119,7 @@ function contextoDaCena(pauta, cena) {
 }
 
 // Imagem n de uma cena: percorre a ordem_imagens (bancos com conferência; IA conferida) e devolve
-// { arquivo, credito, id, banco, video?, ia?, conferida } ou null. A de IA vem marcada (ia: true): a tela diz "Imagem gerada por IA".
+// { arquivo, credito, id, banco, video?, ia?, conferida } ou null. A de IA vem marcada (ia: true); a tela diz só "Imagem ilustrativa".
 async function imagemDaCena(pauta, cena, n, termo, destino, usadas, cfg = c.lerConfig()) {
   const ctx = contextoDaCena(pauta, cena);
   const conta = { feitas: 0 };

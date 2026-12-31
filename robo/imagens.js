@@ -1,7 +1,7 @@
 // 🖼️ Imagens geradas por IA para cada notícia (28/11/2026: liberado pelo Igor; antes eram só fotos de banco)
 // e a CONFERÊNCIA de toda imagem que entra no vídeo (07/12/2026: antes só a de IA era conferida).
 // FLUX.1-schnell no Cloudflare Workers AI (cota grátis diária). Base: robo/imagens.js do Sabia.
-// Regras: toda imagem de IA aparece na tela como "Imagem gerada por IA" (as redes exigem); nunca rosto reconhecível de
+// Regras: na tela a imagem de IA aparece como "Imagem ilustrativa" (31/12/2026, pedido do Igor; a marcação de IA do TikTok e do YouTube segue ligada); nunca rosto reconhecível de
 // pessoa real (deepfake); sem texto nem logotipo. Se falhar ou a cota acabar, o vídeo usa a foto de banco (robo/fotos.js).
 // [motor] Este arquivo é igual no Varzeiro: o que muda por canal fica no config.yml.
 const fs = require('fs');
