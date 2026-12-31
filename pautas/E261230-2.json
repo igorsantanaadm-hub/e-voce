@@ -84,6 +84,14 @@
     {
       "ts": "2026-12-31T00:41:57.331Z",
       "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-31T00:42:27.466Z",
+      "acao": "agendado para 2026-12-31T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-31T00:42:29.766Z",
+      "acao": "tiktok agendado pelo Buffer"
     }
   ],
   "estilo": "natural",
@@ -115,5 +123,16 @@
   "mensagens": [
     458
   ],
-  "revisor_agendar": "2026-12-31T00:41:57.331Z"
+  "agendado": "2026-12-31T22:00:00.000Z",
+  "youtube_pendente": {
+    "quando": "2026-12-31T22:00:00.000Z"
+  },
+  "buffer_auto": {
+    "tiktok": {
+      "id": "6b35a4f56fcef7f14c434c39",
+      "quando": "2026-12-31T22:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-31T00:42:29.766Z"
+    }
+  }
 }

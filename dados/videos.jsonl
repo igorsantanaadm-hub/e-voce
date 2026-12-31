@@ -288,3 +288,4 @@
 {"video_id":"E261229-2","data":"2026-12-30T22:01:10.425Z","status":"publicado","rede":"youtube","url":"https://youtu.be/U2JmwTHeAsA","via":"youtube_api","titulo":"Bonde sem licitação em São Paulo foi correto? | E Você?"}
 {"video_id":"E261230-2","data":"2026-12-31T00:41:57.327Z","status":"aguardando_aprovacao","categoria":"dia_a_dia","duracao":26.583008,"gancho":"Você quer deitar a poltrona na viagem e pensa na pessoa atrás. Pode reclinar o banco?","titulo":"Pode reclinar o banco do ônibus sem avisar?","cenas":2,"imagens":0,"minutos_producao":1.1,"trilha":"propria-pulso.mp3"}
 {"video_id":"E261230-2","data":"2026-12-31T00:41:57.330Z","status":"aprovado","titulo":"Pode reclinar o banco do ônibus sem avisar?","duracao":26.583008,"edicao":"dia"}
+{"video_id":"E261230-2","data":"2026-12-31T00:42:29.766Z","status":"agendado","via":"buffer_api","rede":"tiktok","publica_em":"2026-12-31T22:00:00.000Z","titulo":"Pode reclinar o banco do ônibus sem avisar?"}
