@@ -19,7 +19,7 @@ const LADO = { fato: ['O fato', COR.amarelo, 'meio'], a: ['Quem defende', EST.a,
 function ficha(tipo, cena, reg) {
   const n = new Set(reg.roteiro.cenas.map(x => x.noticia)).size;
   if (tipo === 'gancho') return { etiqueta: 'Debates da semana', lado: 'meio', numero: n + ' temas', texto: 'Os dois lados, com dados', fonte: 'Semana de ' + (reg.semana || '') };
-  if (tipo === 'fechamento') return { etiqueta: 'Agora é com você', lado: 'meio', texto: 'Comenta o número do debate + SIM ou NÃO', fonte: 'Narração por IA · desenhos ilustrativos' };
+  if (tipo === 'fechamento') return { etiqueta: 'Agora é com você', lado: 'meio', texto: 'Comenta o número do debate + SIM ou NÃO', fonte: 'Desenhos ilustrativos' };
   const [etiqueta, cor, lado] = LADO[cena.papel] || LADO.fato, lados = cena.papel === 'a' || cena.papel === 'b';
   return { etiqueta, cor, lado, numero: lados ? limpo(cena.destaque) : '', texto: lados ? limpo(cena.rotulo_valor) : '', fonte: limpo(cena.fonte_tela) ? 'Fonte: ' + limpo(cena.fonte_tela) : '' };
 }
