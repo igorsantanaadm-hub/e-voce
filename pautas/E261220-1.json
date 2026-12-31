@@ -200,6 +200,10 @@
     {
       "ts": "2026-12-30T13:02:14.306Z",
       "acao": "youtube: vídeo de arquivo marcado para 2026-12-31T17:30:00.000Z (não tinha saído pelo Buffer)"
+    },
+    {
+      "ts": "2026-12-31T20:17:11.290Z",
+      "acao": "publicado no youtube"
     }
   ],
   "video": {
@@ -237,9 +241,12 @@
       "id": "1505988625069177",
       "permalink": "https://www.facebook.com/reel/1505988625069177/",
       "quando": "2026-12-21T15:02:34.065Z"
+    },
+    "youtube": {
+      "id": "HcULiASBYuM",
+      "permalink": "https://youtu.be/HcULiASBYuM",
+      "quando": "2026-12-31T20:17:11.290Z",
+      "via": "youtube"
     }
-  },
-  "youtube_pendente": {
-    "quando": "2026-12-31T17:30:00.000Z"
   }
 }
