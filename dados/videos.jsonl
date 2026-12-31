@@ -296,3 +296,6 @@
 {"video_id":"E261231-1","data":"2026-12-31T20:16:13.241Z","status":"aprovado","titulo":"Esqueceram de cobrar a sobremesa no restaurante: o que fazer?","duracao":34.913991,"edicao":"história"}
 {"video_id":"E261231-1","data":"2026-12-31T20:17:10.011Z","status":"agendado","via":"buffer_api","rede":"tiktok","publica_em":"2027-01-01T15:00:00.000Z","titulo":"Esqueceram de cobrar a sobremesa no restaurante: o que fazer?"}
 {"video_id":"E261220-1","data":"2026-12-31T20:17:11.290Z","status":"publicado","rede":"youtube","url":"https://youtu.be/HcULiASBYuM","via":"youtube_api","titulo":"Quem comeu a marmita da colega de trabalho?"}
+{"video_id":"E261230-2","data":"2026-12-31T22:00:30.072Z","status":"publicado","rede":"instagram","url":"https://www.instagram.com/reel/DhoP_Waht-X/","agendada":true,"via":"cloudflare","titulo":"Pode reclinar o banco do ônibus sem avisar?"}
+{"video_id":"E261230-2","data":"2026-12-31T22:00:30.072Z","status":"publicado","rede":"facebook","url":"https://www.facebook.com/reel/1488269593514385/","agendada":true,"via":"cloudflare","titulo":"Pode reclinar o banco do ônibus sem avisar?"}
+{"video_id":"E261230-2","data":"2026-12-31T22:01:02.699Z","status":"publicado","rede":"youtube","url":"https://youtu.be/U2y0naU8uGs","via":"youtube_api","titulo":"Pode reclinar o banco do ônibus sem avisar?"}

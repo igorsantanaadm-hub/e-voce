@@ -92,6 +92,18 @@
     {
       "ts": "2026-12-31T00:42:29.766Z",
       "acao": "tiktok agendado pelo Buffer"
+    },
+    {
+      "ts": "2026-12-31T22:00:30.072Z",
+      "acao": "publicado no instagram pela Cloudflare"
+    },
+    {
+      "ts": "2026-12-31T22:00:30.072Z",
+      "acao": "publicado no facebook pela Cloudflare"
+    },
+    {
+      "ts": "2026-12-31T22:01:02.699Z",
+      "acao": "publicado no youtube"
     }
   ],
   "estilo": "natural",
@@ -123,16 +135,32 @@
   "mensagens": [
     458
   ],
-  "agendado": "2026-12-31T22:00:00.000Z",
-  "youtube_pendente": {
-    "quando": "2026-12-31T22:00:00.000Z"
-  },
   "buffer_auto": {
     "tiktok": {
       "id": "6b35a4f56fcef7f14c434c39",
       "quando": "2026-12-31T22:00:00.000Z",
       "conta": "canalevoce",
       "criado_em": "2026-12-31T00:42:29.766Z"
+    }
+  },
+  "redes": {
+    "instagram": {
+      "id": "18117631301186388",
+      "permalink": "https://www.instagram.com/reel/DhoP_Waht-X/",
+      "quando": "2026-12-31T22:00:30.072Z",
+      "via": "cloudflare"
+    },
+    "facebook": {
+      "id": "1488269593514385",
+      "permalink": "https://www.facebook.com/reel/1488269593514385/",
+      "quando": "2026-12-31T22:00:30.072Z",
+      "via": "cloudflare"
+    },
+    "youtube": {
+      "id": "U2y0naU8uGs",
+      "permalink": "https://youtu.be/U2y0naU8uGs",
+      "quando": "2026-12-31T22:01:02.699Z",
+      "via": "youtube"
     }
   }
 }
