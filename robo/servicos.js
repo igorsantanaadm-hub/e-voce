@@ -1,5 +1,6 @@
 // 🌐 Serviços externos: Gemini (IA) e Tavily (busca). Aqui sim usa internet e as chaves.
 const c = require('./comum');
+const buscaReserva = require('fabrica/robos/busca')(c);   // Parallel, You.com e Firecrawl (este, só com o segredo)
 const r = require('./regras');
 const cotas = require('./cotas');   // anota o gasto das cotas grátis em dados/cotas.json (a Central lê)
 const contaGemini = () => cotas.apelido('gemini', process.env.GEMINI_API_KEY);
@@ -201,24 +202,27 @@ async function apagarArquivo(a) {
 async function pesquisar(consulta, cfg = {}, dominios) {
   const q = String(consulta || '').slice(0, 380);
   if (!q.trim()) return [];
-  USO.tavily += 1;
-  const resp = await c.buscar('https://api.tavily.com/search', {
-    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + c.segredo('TAVILY_API_KEY') },
-    // cfg.topico_busca = 'general' (05/12/2026, fato real das histórias): busca na web toda, sem janela de datas
-    body: JSON.stringify({ query: q, topic: cfg.topico_busca || 'news',
-      // 02/12/2026: janela por start_date (AAAA-MM-DD), como no Jararaca v12.4: o 'days' saiu da documentação da Tavily
-      ...(cfg.topico_busca === 'general' ? {} : { start_date: new Date(Date.now() - (cfg.dias_busca || 2) * 86400000).toISOString().slice(0, 10) }),
-      search_depth: 'basic', max_results: 8,
-      include_answer: false, include_raw_content: true, ...(dominios && dominios.length ? { include_domains: dominios } : {}) }),
-  }, 90000);
-  cotas.contar('tavily', 1, cotas.apelido('tavily', process.env.TAVILY_API_KEY));
-  if (!resp.ok) {
-    const txt = (await resp.text()).slice(0, 200);
-    if (resp.status === 432) cotas.esgotou('tavily', cotas.apelido('tavily', process.env.TAVILY_API_KEY));   // 432 = acabou o plano do mês
-    throw new Error('Tavily: HTTP ' + resp.status + ' ' + txt + (resp.status === 401 ? ' → confira o segredo TAVILY_API_KEY' : '') +
-      (resp.status === 432 || resp.status === 429 ? ' → acabou a cota do mês da Tavily' : ''));
-  }
-  const j = await resp.json();
+  // 31/12/2026: a Tavily falhou (cota, fora do ar)? Entram as buscas grátis da fábrica, no mesmo formato.
+  const j = await buscaReserva.comReserva({ consulta: q, dias: cfg.topico_busca === 'general' ? 0 : cfg.dias_busca || 2, dominios }, async () => {
+    USO.tavily += 1;
+    const resp = await c.buscar('https://api.tavily.com/search', {
+      method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + c.segredo('TAVILY_API_KEY') },
+      // cfg.topico_busca = 'general' (05/12/2026, fato real das histórias): busca na web toda, sem janela de datas
+      body: JSON.stringify({ query: q, topic: cfg.topico_busca || 'news',
+        // 02/12/2026: janela por start_date (AAAA-MM-DD), como no Jararaca v12.4: o 'days' saiu da documentação da Tavily
+        ...(cfg.topico_busca === 'general' ? {} : { start_date: new Date(Date.now() - (cfg.dias_busca || 2) * 86400000).toISOString().slice(0, 10) }),
+        search_depth: 'basic', max_results: 8,
+        include_answer: false, include_raw_content: true, ...(dominios && dominios.length ? { include_domains: dominios } : {}) }),
+    }, 90000);
+    cotas.contar('tavily', 1, cotas.apelido('tavily', process.env.TAVILY_API_KEY));
+    if (!resp.ok) {
+      const txt = (await resp.text()).slice(0, 200);
+      if (resp.status === 432) cotas.esgotou('tavily', cotas.apelido('tavily', process.env.TAVILY_API_KEY));   // 432 = acabou o plano do mês
+      throw new Error('Tavily: HTTP ' + resp.status + ' ' + txt + (resp.status === 401 ? ' → confira o segredo TAVILY_API_KEY' : '') +
+        (resp.status === 432 || resp.status === 429 ? ' → acabou a cota do mês da Tavily' : ''));
+    }
+    return resp.json();
+  });
   return (j.results || []).filter(x => x && x.url && !r.naoConta(r.host(x.url), cfg.fontes_ignoradas || []))
     .filter(x => r.ehOficial(r.host(x.url)) || r.emPortugues((x.title || '') + ' ' + (x.content || '')))
     .map(x => ({
