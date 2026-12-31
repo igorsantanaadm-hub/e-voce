@@ -1,0 +1,118 @@
+{
+  "id": "E261231-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Esqueceram de cobrar a sobremesa no restaurante: o que fazer?",
+  "template": "e_se_fosse_voce",
+  "criada_em": "2026-12-31T20:09:14.871Z",
+  "status": "aprovada",
+  "aprovada_em": "2026-12-31T20:09:14.871Z",
+  "producao_pedida": "2026-12-31T20:09:14.871Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2027-01-01T15:00:00.000Z"
+  },
+  "vence_em": "2027-01-01T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Esqueceram de cobrar a sobremesa no restaurante: o que fazer?",
+    "capa": "ERRO NA CONTA",
+    "elenco": [
+      {
+        "personagem": "garcom",
+        "nome": "Garçom"
+      },
+      {
+        "personagem": "lu",
+        "nome": "Lu"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Você tá num restaurante com os seus amigos e pede a conta pro garçom.",
+        "cenario": "restaurante",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "O rapaz é novato, tá no primeiro dia de trabalho e chega super nervoso.",
+        "cenario": "restaurante",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você confere o papel da comanda e percebe que a sobremesa caríssima não veio.",
+        "cenario": "restaurante",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Não fala nada! O restaurante é gigante e esse prejuízo é todo do dono!",
+        "quem": "lu",
+        "cenario": "restaurante",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Só que se o caixa fechar com falta, o valor é descontado do salário dele.",
+        "cenario": "restaurante",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Deu tudo certinho com o valor da conta ou o senhor quer o troco?",
+        "quem": "garcom",
+        "cenario": "restaurante",
+        "presentes": [
+          "garcom"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, você avisa do erro na conta ou paga sem a sobremesa? Comenta.",
+      "opcoes": [
+        "AVISA DO ERRO",
+        "PAGA COMO TÁ"
+      ]
+    },
+    "descricao": "A sobremesa caríssima não veio na conta e o garçom é novato. Qual atitude você tomaria nessa situação?",
+    "hashtags": [
+      "restaurante",
+      "dilema",
+      "honestidade",
+      "esefossevoce"
+    ],
+    "capa_caixa": "AVISA OU PAGA?",
+    "template": "e_se_fosse_voce",
+    "curta": true,
+    "gancho_fala": "Você tá num restaurante com os seus amigos e pede a conta pro garçom.",
+    "duracao_estimada": 35
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-31T20:09:14.871Z",
+      "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    }
+  ]
+}
