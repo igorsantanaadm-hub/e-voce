@@ -84,7 +84,7 @@ Mudou aqui? Leve o mesmo arquivo para os outros canais (`[motor]`). Desliga em `
 - O tema: fato central confirmado por **2 veículos independentes** ou **1 fonte oficial** (.gov.br, .leg.br, .jus.br…);
   os lados só com o que as matérias registram (`checagem.lados`). Agência republicada conta como 1 veículo.
 - Imagens neutras: nunca rosto de político ou pessoa real gerado por IA, nunca bandeira, cor ou símbolo de partido.
-  Imagem de IA marcada "Imagem gerada por IA" e com rótulo de IA ligado nas redes.
+  Imagem de IA aparece como "Imagem ilustrativa" (31/12/2026, pedido do Igor), com o rótulo de IA ligado no TikTok e no YouTube.
 - Legenda da narração palavra por palavra e telas animadas. Números por extenso na fala, em algarismos na tela.
 - Legenda da rede sempre com os veículos e o aviso de IA (montada por código em `legendaRede`).
 

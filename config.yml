@@ -169,7 +169,7 @@ duracao_folga_seg: 1                # 12/12/2026: passou de 51 s, o editor refaz
 # Vídeo animado (28/11/2026): legenda palavra por palavra, manchete entrando, número contando, fotos trocando.
 # false = volta às telas paradas com zoom (o robô também volta sozinho se a animação falhar).
 animacao: true
-# Imagens (28/11/2026): "ia" = gerada por IA para cada notícia (Cloudflare, grátis; marcada "Imagem gerada por IA"), com foto de
+# Imagens (28/11/2026): "ia" = gerada por IA para cada notícia (Cloudflare, grátis; na tela: "Imagem ilustrativa"), com foto de
 # banco de reserva se falhar; "banco" = só fotos de banco (Pexels/Pixabay). A de IA precisa do segredo CF_API_TOKEN.
 # Fontes de imagem dos vídeos com foto (28/12/2026, mesma trava do Giro 60): a 1ª que a IA conferir e aprovar CONTRA A NOTÍCIA fica.
 # Ninguém conferiu ou nada passou? Tela só de texto. O formato balança não usa foto.

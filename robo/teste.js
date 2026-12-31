@@ -818,7 +818,7 @@ t('animação: a página da cena tem a manchete palavra por palavra, os dados da
   assert.strictEqual(cfg.animacao, true);
 });
 
-t('imagem de IA: descrição da cena + foco de cada termo; estilo proíbe rosto reconhecível e texto; tela diz "gerada por IA"', () => {
+t('imagem de IA: descrição da cena + foco de cada termo; estilo proíbe rosto reconhecível e texto; tela diz só "Imagem ilustrativa"', () => {
   const im = require('./imagens');
   const cena = { imagem_ia: 'a supermarket aisle with price tags', imagens: ['supermarket prices', 'shopping cart'] };
   assert.strictEqual(im.promptDaImagem(cena, 0), 'a supermarket aisle with price tags');
@@ -827,7 +827,7 @@ t('imagem de IA: descrição da cena + foco de cada termo; estilo proíbe rosto 
   assert.ok(/no recognizable faces/.test(im.ESTILO) && /No text/.test(im.ESTILO));
   const h = v.htmlAnimado({ tipo: 'cena', duracao: 3, legendas: [], fotos: [{ arquivo: '/tmp/a.jpg', credito: '', ia: true, inicio: 0, fim: 3 }],
     dados: { tela: 'x', indice: 1, total: 1 } });
-  assert.ok(h.includes('"ia":true') && h.includes('Imagem gerada por IA'), 'a página sabe que a imagem é de IA e mostra o aviso');
+  assert.ok(h.includes('"ia":true') && h.includes('Imagem ilustrativa') && !h.includes('gerada por IA'), 'a página sabe que a imagem é de IA, sem o aviso na tela (31/12)');
   assert.ok(h.includes('class="sombra cima"'), 'tela cheia: imagem no fundo com escurecimento');
   assert.strictEqual(cfg.imagens, 'ia');
   const k = pa.arrumarRoteiro({ cenas: [{ noticia: 1, imagens: ['a'], imagem_ia: '' }] }, pautaTeste().noticias, r.serieDaEdicao('manhã'));
