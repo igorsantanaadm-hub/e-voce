@@ -5,7 +5,7 @@
   "tema": "Esqueceram de cobrar a sobremesa no restaurante: o que fazer?",
   "template": "e_se_fosse_voce",
   "criada_em": "2026-12-31T20:09:14.871Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2026-12-31T20:09:14.871Z",
   "producao_pedida": "2026-12-31T20:09:14.871Z",
   "edicao": {
@@ -113,6 +113,41 @@
     {
       "ts": "2026-12-31T20:09:14.871Z",
       "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-31T20:16:13.237Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-31T20:16:13.241Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-31T20:16:13.243Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
-  ]
+  ],
+  "estilo_historia": "cenario3d",
+  "video": {
+    "produzido_em": "2026-12-31T20:16:13.237Z",
+    "duracao": 34.913991,
+    "tamanho_mb": 8.3,
+    "file_id": "BAACAgEAAxkDAAIB02s2uAw8JJlg4AcDKBx1GzsIxwUOAALjCAACRb-5RYi0GkiK8XKDPQQ",
+    "telegram_msg": 467,
+    "prompts": [],
+    "minutos_producao": 3.9,
+    "voz": "Gemini (gemini-3.8-flash-tts, 3 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [
+      "volume em -15,3 LUFS (o certo é -14)"
+    ],
+    "versao": 1,
+    "aprovado_em": "2026-12-31T20:16:13.241Z"
+  },
+  "mensagens": [
+    467
+  ],
+  "revisor_agendar": "2026-12-31T20:16:13.243Z"
 }
