@@ -15,8 +15,8 @@ Publica no Instagram e no Facebook (API da Meta) e no YouTube e no TikTok (Buffe
 O **motor** (Telegram, cliques, Cloudflare, produção, voz, Meta, Buffer, editor automático) veio do Giro 60, que juntou o
 do **Sabia Não?** com a coleta e checagem do **Jararaca**. O que vale para todos leva **[motor]** no diário.
 
-**Histórias desenhadas (05/12/2026):** 2º vídeo do dia (12h), uma história INVENTADA do cotidiano em rodízio entre 4 templates
-(`quem_esta_errado`, `e_se_fosse_voce`, `na_minha_cidade`, `sou_obrigado`). O `sou_obrigado` (15/12/2026) traz uma LEI real no
+**Histórias desenhadas (05/12/2026):** 2º vídeo do dia (12h), uma história INVENTADA do cotidiano em rodízio entre 5 templates
+(`quem_esta_errado`, `e_se_fosse_voce`, `na_minha_cidade`, `sou_obrigado`, `teste_da_regra`). O `sou_obrigado` (15/12/2026) traz uma LEI real no
 campo `lei`, checada em fonte oficial antes de aprovar (sem lei confirmada, não sai). A IA escreve com o catálogo `historias/catalogo.json`, o código e o
 editor conferem (`robo/historias.js`), e a produção desenha em Python (`historias/render.py`: Pillow). Pauta com
 `tipo: "historia"`; legenda própria com aviso de ficção.
@@ -35,6 +35,9 @@ tema/template da das 12h → sem reserva, debate de notícia. Pauta marcada com 
 no Telegram ~3 dias depois do fim. Depois da data, tudo volta ao normal sozinho; aí este bloco e o `teste19.js` podem sair.
 **Estilos das histórias (26/12/2026):** rodízio em `config.yml → historias.estilos`: `normal` (2D), `plastico`, `massinha`, `cenario3d`. Os 3D: `historias/cena3d.js`
 (desenho, Three.js) filmado por `historias/filmar3d.js`; `render.py` decide elenco e plano e põe legenda por cima; falhou, sai em 2D. Cenário novo = catálogo + `desenho.py` + `cena3d.js`.
+**Teste da regra (31/12/2026, a balança-juíza):** template `teste_da_regra`, com roteiro e desenho próprios: `robo/juiza.js` (formato da IA, conferência, tempos, som, filmagem) e
+`historias/juiza3d.js` (desenho). A IA só escolhe objeto e ação das listas `OBJETOS` e `ACOES`; a lei E cada veredito são conferidos na fonte (`checarLei`). Falhou a filmagem: sai em 2D e
+avisa no Telegram. Objeto ou ação nova = nome em `juiza.js` + função em `juiza3d.js`. Teste sem publicar: `historia_teste.yml` com `balanca`.
 **Bonecos das histórias (26/12/2026):** `historias/bonecos.py` (corpo, braços, gestos); `historias.bonecos: antigo` volta aos de antes.
 
 **Debates da semana (16/12/2026, vídeo longo):** todo domingo às 12h27, um vídeo LONGO e DEITADO (16:9, 4 a 9 min) para o

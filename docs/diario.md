@@ -377,3 +377,14 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Pedido do Igor: a imagem de IA agora mostra "Imagem ilustrativa".
 - O revisor não cobra mais a frase, mas continua barrando rosto que parece real em imagem de IA (reconhece pela falta do autor).
 - A marcação oficial de IA continua ligada no TikTok e no YouTube. No Instagram e no Facebook não há mais aviso de IA nenhum vindo do robô.
+
+## 31/12/2026 — piloto "Dirigir de chinelo dá multa?" (prévia, não publicado)
+- Pedido do Igor: testar no `sou_obrigado` o estilo de um reel (só o estilo): mascote juiz, cada regra vira uma demonstração, o cenário do começo volta no fim. Mascote: uma balança com rosto.
+- Tudo em `testes/piloto-chinelo/` (fora do Git): roteiro, cena 3D e vídeo de 59,7 s. Nada mudou no robô.
+- Lei conferida no Planalto e no CETRAN-GO. Falta a ficha 734-00 do manual em vigor (gov.br em manutenção) e a voz do Gemini (a da prévia é a do Windows).
+
+## 31/12/2026 — "Teste da regra": o formato da balança-juíza entra no rodízio das histórias
+- Pedido do Igor ("gostei do formato, pode add como mais uma variação"). 5º template: a IA escreve o tema, o código confere e o robô filma em 3D (`robo/juiza.js`, `historias/juiza3d.js`).
+- Cada veredito também passa pela checagem da lei, não só o artigo. Falhou a filmagem: a mesma história sai em 2D e avisa no Telegram.
+- A ideia do chinelo saiu da lista `sou_obrigado` e abre a lista nova (`historias/banco.yml`). Fica fora do teste das curtas.
+- Falta: medir o tempo da filmagem no GitHub (Actions → "Teste de voz da história" → `balanca`). Passou de 40 min previstos, o robô desiste e faz em 2D.

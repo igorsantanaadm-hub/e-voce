@@ -274,6 +274,11 @@
       "nome": "Sou obrigado? É multa?",
       "referencia": "@organize.io (15/12/2026: situação comum que dá briga + o artigo da lei; o reel do farol alto fez ~460x a mediana do perfil)",
       "como": "Situação comum do dia a dia que dá briga, contada em 2ª PESSOA ('Você tá na faixa da esquerda...'), com a DÚVIDA na 1ª frase ('você é obrigado a...?', 'isso dá multa?', 'é crime?'). Mostra o que a maioria acha, alguém puxando para cada lado, e então a LEI de verdade (campo 'lei': código, artigo, o que diz, a pena e a exceção), checada em fonte oficial. Termina com 'E você, X ou Y? Comenta.' com 2 opções."
+    },
+    "teste_da_regra": {
+      "nome": "Teste da regra",
+      "referencia": "piloto do chinelo, aprovado pelo Igor em 31/12/2026 (3D, robo/juiza.js)",
+      "como": "Uma regra de LEI FEDERAL que quase todo mundo conhece errado. Dois personagens discutem, a balança-juíza traz a lei e testa de 2 a 4 CASOS concretos (pode, não pode ou depende), e a dupla volta com um desfecho leve. A premissa é uma dúvida com casos que dão respostas DIFERENTES pela mesma lei."
     }
   },
   "_vozes": "09/12/2026: cada voz tem 3 jeitos. 'voz/rate/pitch' = Edge (só se historias.voz_motor = edge). 'gemini' + 'gemini_jeito' = voz principal (Gemini TTS, modelos próprios das histórias: Flash e, de reserva, Flash-Lite). 'kokoro' + 'kokoro_tom' (1 = normal, maior = mais aguda) + 'kokoro_velocidade' = reserva, roda no servidor. 09/12: o Kokoro saiu 'muito travado' no teste: velocidade normal (1.0) e tom leve, mais forte só nas crianças."

@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       motores:
-        description: 'O que testar, separado por vírgula: gemini, gemini-lite, kokoro, edge (história), pergunta (do dia a dia), voz (só confere a fala, sem vídeo), curta (escreve 4 histórias curtas no log, sem vídeo) ou ouvir:ID (transcreve um vídeo pronto)'
+        description: 'O que testar, separado por vírgula: gemini, gemini-lite, kokoro, edge (história), balanca (o Teste da regra, em 3D), pergunta (do dia a dia), voz (só confere a fala, sem vídeo), curta (escreve 4 histórias curtas no log, sem vídeo) ou ouvir:ID (transcreve um vídeo pronto)'
         default: 'gemini,pergunta'
       pergunta:
         description: 'Pergunta do dia a dia para testar (vazio = a primeira do perguntas_dia.yml)'
@@ -29,7 +29,7 @@ concurrency:
 jobs:
   teste:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90   # 31/12/2026 (era 30): a balança-juíza filma quadro a quadro
     steps:
       - name: Baixar o código
         uses: actions/checkout@v4

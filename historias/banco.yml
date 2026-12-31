@@ -7,8 +7,8 @@
 # Como mexer (pelo site do GitHub, no lápis ✏️):
 #   - Uma ideia por linha, começando com "  - " (dois espaços, traço, espaço). Uma ou duas frases bastam.
 #   - Ideia que já saiu não sai de novo (o robô anota em dados/historias.jsonl, campo "ideia_banco").
-#   - Os 4 nomes de lista têm que ficar como estão (são os formatos do config.yml → historias → templates).
-#   - Cada formato sai 1 vez a cada 4 dias: 8 ideias por formato dão uns 32 dias de histórias.
+#   - Os 5 nomes de lista têm que ficar como estão (são os formatos do config.yml → historias → templates).
+#   - Cada formato sai 1 vez a cada 5 dias: 8 ideias por formato dão uns 40 dias de histórias.
 #   - Não precisa reabastecer: quando um formato fica com menos de 3 (config.yml → historias → banco_minimo), o robô gera
 #     sozinho mais 8 em dados/historias_banco_auto.yml, no estilo das histórias que deram mais visualizações. As suas saem primeiro.
 #
@@ -51,9 +51,20 @@ na_minha_cidade:
 sou_obrigado:
   - Caiu um Pix de 800 reais na sua conta por engano, de alguém que você não conhece. Você é obrigado a devolver?
   - Você acha uma carteira com dinheiro e documento na calçada. Ficar com o dinheiro é crime?
-  - Dirigir de chinelo dá multa?
   - O preço na prateleira do mercado é menor que o que passou no caixa. Você tem direito de pagar o da prateleira?
   - O bar cobra consumação mínima na entrada. Pode cobrar isso?
   - A loja cobra mais caro no cartão de crédito do que no Pix. Isso é permitido?
   - O vizinho buzina na frente do prédio às 6 da manhã para chamar a carona. Buzinar assim dá multa?
   - Parar em fila dupla na porta da escola "só um minutinho" para pegar o filho. Dá multa?
+
+# 31/12/2026: "Teste da regra" (a balança-juíza, em 3D). Escreva uma dúvida com casos que dão respostas diferentes pela mesma lei
+# federal; o robô confere a lei e cada veredito em fonte oficial antes de aprovar (não confirmou = passa para a ideia seguinte).
+teste_da_regra:
+  - Dirigir de chinelo dá multa? E de salto, de sandália presa ou descalço?
+  - Comprou e se arrependeu. Pode devolver? Pela internet, na loja física e depois do prazo, a resposta muda.
+  - Buzinar dá multa? Um toque rápido de aviso, chamar a carona de madrugada e buzinar sem parar são casos diferentes.
+  - Cobraram a mais na sua conta. Quando a devolução é em dobro e quando é só o valor?
+  - Dirigir com o braço para fora ou com o cachorro no colo dá multa? E com o cachorro preso no banco de trás?
+  - Faltar ao trabalho sem desconto. Casamento, doação de sangue e ressaca dão no mesmo?
+  - Chegou em casa um produto que você nunca pediu. Tem que pagar? Tem que devolver?
+  - Vender dias de férias pode? Dez dias, o mês inteiro e quando o chefe obriga são casos diferentes.
