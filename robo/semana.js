@@ -225,7 +225,7 @@ function descricaoYoutube(roteiro, capitulosTexto, fontes) {
   if (capitulosTexto) partes.push('Capítulos:\n' + capitulosTexto);
   if ((fontes || []).length) partes.push('Fontes (os dados de cada lado foram checados em 2 veículos ou fonte oficial):\n' +
     fontes.slice(0, 25).map(f => '• ' + r.nomeVeiculo(f.dominio) + ': ' + f.url).join('\n'));
-  partes.push('O canal não toma lado: o debate é seu. Vídeo narrado por IA.');
+  partes.push('O canal não toma lado: o debate é seu.');
   if (roteiro.pergunta) partes.push(roteiro.pergunta);
   partes.push(r.hashtagsFinais(roteiro.hashtags).join(' '));
   return partes.join('\n\n').replace(/[<>]/g, '').slice(0, 5000);

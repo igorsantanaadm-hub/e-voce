@@ -1,0 +1,138 @@
+{
+  "id": "E261230-2",
+  "tipo": "dia_a_dia",
+  "categoria": "dia_a_dia",
+  "tema": "Pode reclinar o banco do ônibus sem avisar quem está atrás?",
+  "pergunta_banco": "Pode reclinar o banco do ônibus sem avisar quem está atrás?",
+  "criada_em": "2026-12-31T00:38:24.630Z",
+  "status": "video_aprovado",
+  "aprovada_em": "2026-12-31T00:38:24.630Z",
+  "producao_pedida": "2026-12-31T00:38:24.630Z",
+  "edicao": {
+    "nome": "dia",
+    "texto": "19:00",
+    "publicar_em": "2026-12-31T22:00:00.000Z"
+  },
+  "vence_em": "2027-01-01T00:38:24.630Z",
+  "noticias": [],
+  "noticias_fora": [],
+  "roteiro": {
+    "formato": "balanca",
+    "dia_a_dia": true,
+    "sobre": "Sim ou não?",
+    "fixa_rotulo": "SIM OU NÃO?",
+    "gancho_fala": "Você quer deitar a poltrona na viagem e pensa na pessoa atrás. Pode reclinar o banco?",
+    "gancho_tela": "Pode reclinar o banco *sem* avisar?",
+    "pergunta_curta": "Reclinar o banco?",
+    "cenas": [
+      {
+        "noticia": 0,
+        "editoria": "dia a dia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "a",
+        "fala": "Quem diz sim lembra que o espaço é seu por direito e o conforto vale para todos durante o trajeto longo.",
+        "tela": "O espaço é seu por *direito*.",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": ""
+      },
+      {
+        "noticia": 0,
+        "editoria": "dia a dia",
+        "imagens": [],
+        "imagem_prompt": "",
+        "imagem_ia": "",
+        "papel": "b",
+        "fala": "Quem diz não lembra que a pessoa atrás perde o espaço e pode ter o café ou o notebook derrubados.",
+        "tela": "O colega de trás perde *espaço*.",
+        "destaque": "",
+        "rotulo_valor": "",
+        "quando_valor": "",
+        "fonte_tela": ""
+      }
+    ],
+    "fechamento_fala": "Agora é com você. Comenta sim ou não, e conta o porquê.",
+    "fechamento_tela": "Reclinar o banco?",
+    "serie": "Sim ou não?",
+    "titulo": "Pode reclinar o banco do ônibus sem avisar?",
+    "descricao": "Uma dúvida clássica de viagens longas que divide opiniões. Deixe sua opinião nos comentários.",
+    "pergunta": "Pode reclinar o banco sem avisar? Comenta SIM ou NÃO 👇",
+    "hashtags": [
+      "viagem",
+      "onibus",
+      "debate"
+    ]
+  },
+  "duracao_estimada": 45,
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2026-12-31T00:38:24.630Z",
+      "acao": "pergunta do dia a dia escrita pela IA e aprovada pelo editor"
+    },
+    {
+      "ts": "2026-12-31T00:41:57.327Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2026-12-31T00:41:57.330Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2026-12-31T00:41:57.331Z",
+      "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2026-12-31T00:42:27.466Z",
+      "acao": "agendado para 2026-12-31T22:00:00.000Z"
+    },
+    {
+      "ts": "2026-12-31T00:42:29.766Z",
+      "acao": "tiktok agendado pelo Buffer"
+    }
+  ],
+  "estilo": "natural",
+  "tema_visual": "classico",
+  "video": {
+    "produzido_em": "2026-12-31T00:41:57.327Z",
+    "duracao": 26.583008,
+    "tamanho_mb": 2.9,
+    "file_id": "BAACAgEAAxkDAAIByms1pNSxqbDRQ2Z5KRa5-TCczRghAALfCwACRb-xRYdLjC2ByYIuPQQ",
+    "telegram_msg": 458,
+    "prompts": [],
+    "minutos_producao": 1.1,
+    "voz": "Gemini (Kore, Charon, Aoede)",
+    "trilha": {
+      "arquivo": "propria-pulso.mp3",
+      "id": "propria-pulso",
+      "titulo": "Pulso — eletrônico, baixo pulsando, bumbo reto (110 bpm)",
+      "autor": "Robô Jararaca (ferramentas/compor.py)",
+      "licenca": "própria",
+      "fonte": "composta por código, sem amostras de terceiros; copiada do Jararaca (mesmo dono)",
+      "adicionada_em": "2026-11-24T00:00:00.000Z"
+    },
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2026-12-31T00:41:57.330Z"
+  },
+  "mensagens": [
+    458
+  ],
+  "agendado": "2026-12-31T22:00:00.000Z",
+  "youtube_pendente": {
+    "quando": "2026-12-31T22:00:00.000Z"
+  },
+  "buffer_auto": {
+    "tiktok": {
+      "id": "6b35a4f56fcef7f14c434c39",
+      "quando": "2026-12-31T22:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2026-12-31T00:42:29.766Z"
+    }
+  }
+}

@@ -717,8 +717,8 @@ function textoDaHistoria(p) {
 }
 
 // Legenda das redes (regras.legendaRede chama esta quando a pauta é história)
-const AVISO_FICCAO = '📖 História fictícia, criada para o debate: personagens e situações são inventados. Desenho próprio; narração por IA.';
-const AVISO_LEI = '📖 Situação fictícia, criada para o debate; a lei citada é real e foi conferida na fonte. Não é orientação jurídica. Desenho próprio; narração por IA.';
+const AVISO_FICCAO = '📖 História fictícia, criada para o debate: personagens e situações são inventados. Desenho próprio.';
+const AVISO_LEI = '📖 Situação fictícia, criada para o debate; a lei citada é real e foi conferida na fonte. Não é orientação jurídica. Desenho próprio.';
 function legendaHistoria(pauta, rede) {
   const k = pauta.roteiro || {};
   const l = [];

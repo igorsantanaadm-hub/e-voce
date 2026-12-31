@@ -371,3 +371,8 @@ aviso diz o "quem" errado e os ids que valem. Teste novo em `robo/teste.js`.
 - Crons, vigia, largada das 16h37 e despertadores da reserva já serviam: a recepção da Cloudflare não precisa ser reinstalada. `pautas.yml`: limite de 60 min e conflito de cotas resolvido sozinho; `.gitattributes` junta as linhas dos `.jsonl`.
 - Cotas: em dezembro o texto foi a 104 pedidos/dia e a voz a 17, sem parar o robô; o teste troca os pedidos do debate pelos da história (~6 a 8 de voz/dia, mais 3 a 4 da reserva). O 3.8 Flash já estourou 2 vezes e o Flash-Lite cobriu.
 - Compilado da semana: menos de 3 debates por causa do teste, pula calado. O YouTube não dá a porcentagem assistida ao robô. +5 testes; falta ver a primeira no Actions.
+
+## 31/12/2026 — legendas sem aviso de IA
+- Pedido do Igor: saiu "Vídeo narrado por IA" / "narração por IA" dos debates, das perguntas do dia a dia, das histórias e dos debates da semana. A história continua dizendo que é fictícia.
+- A marcação oficial de IA continua ligada no TikTok e no YouTube. No Instagram e no Facebook o robô não manda marcação: a frase era o único aviso.
+- Vale para tudo o que for publicado daqui em diante; o que já está no ar ou agendado no Buffer não muda.
