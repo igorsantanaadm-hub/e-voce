@@ -151,7 +151,7 @@ function htmlPainel(dados) {
   });
   h += '</div>';
   h += `<div style="position:absolute;left:${X}px;right:80px;bottom:30px;font-size:22px;font-weight:600;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden">` +
-    'Dados checados em 2 fontes · o canal não toma lado · narração por IA</div>';
+    'Dados checados em 2 fontes · o canal não toma lado</div>';
   return h + AJUSTE;
 }
 
