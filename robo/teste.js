@@ -471,7 +471,8 @@ t('legenda por rede: lista as manchetes, veículos sem link no Instagram, link n
   assert.ok(!ig.includes('https://') && yt.includes('https://g1.globo.com/materia-1'));
   // g1 e ge são do mesmo grupo (globo.com): aparece uma vez só
   assert.strictEqual((ig.match(/\bg1\b/g) || []).length, 1);
-  assert.ok(ig.includes(r.AVISO_IA_META) && !yt.includes(r.AVISO_IA_META), 'aviso de IA só onde a rede não marca (02/12)');
+  for (const l of [ig, yt, r.legendaRede(p, 'tiktok')]) assert.ok(!/(narrad|feit)[oa]s? (por|com) IA/i.test(l), 'legenda sem aviso de IA (31/12)');
+  for (const k of ['AVISO_FICCAO']) assert.ok(!/ IA\b/.test(require('./historias')[k]) && /fictícia/.test(require('./historias')[k]), 'a história continua dizendo que é ficção');
   for (const l of [ig, yt]) assert.ok(l.includes(r.AVISO_IA) && l.includes('#evoce') && l.length <= 2200);
   assert.deepStrictEqual(r.hashtagsFinais(['#Debate', 'congresso', 'EVoce']), ['#Debate', '#congresso', '#EVoce']);
 });

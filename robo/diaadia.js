@@ -139,7 +139,7 @@ function legenda(pauta, rede) {
   const k = pauta.roteiro, sem = s => String(s || '').replace(/\*/g, ''), l = [];
   if (rede !== 'youtube') l.push(k.titulo, '');
   l.push(k.descricao, '', '🔵 SIM: ' + sem(k.cenas[0].tela), '🟠 NÃO: ' + sem(k.cenas[1].tela), '', k.pergunta, '',
-    (['instagram', 'facebook'].includes(rede) ? r.AVISO_IA_META + ' ' : '') + AVISO, '', r.hashtagsFinais(k.hashtags).join(' '));
+    AVISO, '', r.hashtagsFinais(k.hashtags).join(' '));
   const t = l.join('\n');
   return rede === 'youtube' ? t.replace(/[<>]/g, '').slice(0, 5000) : t.slice(0, 2200);
 }

@@ -363,11 +363,9 @@ function travasBalanca(roteiro, noticias) {
 // ------------------------------------------------------------------ legenda de cada rede
 // Instagram, Facebook e TikTok: link na legenda NÃO abre, então as fontes vão só com o nome do veículo.
 // YouTube: o título vai em campo próprio (não repete) e os links abrem, então as fontes vão com o link.
-// 02/12/2026 (Igor): o aviso de IA sai da legenda onde a própria rede marca o vídeo como IA (TikTok e YouTube,
-// marcados pelo Buffer). A API da Meta não tem essa marcação, então Instagram e Facebook continuam com AVISO_IA_META.
+// 31/12/2026 (pedido do Igor): nenhuma legenda traz mais "narrado por IA". A marcação oficial de IA
+// do TikTok e do YouTube continua SEMPRE ligada; a Meta não recebe marcação do robô (no Instagram e no Facebook a frase era o único aviso).
 const AVISO_IA = 'Os dados de cada lado foram checados em 2 veículos (ou fonte oficial). O canal não toma lado: o debate é seu. Imagens ilustrativas.';
-const AVISO_IA_META = 'Vídeo narrado por IA.';
-const REDES_SEM_MARCA_IA = ['instagram', 'facebook'];
 const TAG_MARCA = 'evoce';
 const LIMITE_LEGENDA = { youtube: 5000, instagram: 2200, facebook: 2200, tiktok: 2200 };
 
@@ -419,7 +417,7 @@ function legendaRede(pauta, rede) {
   if (rede === 'youtube') { linhas.push('Fontes:'); for (const f of fontes) linhas.push('• ' + nomeVeiculo(f.dominio) + ' — ' + f.url); }
   else linhas.push('Fontes: ' + [...new Set(fontes.map(f => nomeVeiculo(f.dominio)))].join(', '));
   const aviso = k.formato === 'balanca' ? AVISO_IA.replace(' Imagens ilustrativas.', '') : AVISO_IA;
-  linhas.push('', (REDES_SEM_MARCA_IA.includes(rede) ? AVISO_IA_META + ' ' : '') + aviso, '', hashtagsFinais(k.hashtags).join(' '));
+  linhas.push('', aviso, '', hashtagsFinais(k.hashtags).join(' '));
   let texto = linhas.join('\n');
   if (rede === 'youtube') texto = texto.replace(/[<>]/g, '');   // o YouTube recusa descrição com < ou >
   return texto.slice(0, LIMITE_LEGENDA[rede] || 2200);
@@ -430,5 +428,5 @@ module.exports = { ehConfiavel, FONTES_UNICAS_CONFIAVEIS,
   dec, lerRss, naoENoticia, intercalar, STATUS, aplicarRegras, fontesUsadas, escolherNoticias,
   PALAVRAS_POR_SEG, PALAVRAS_POR_SEG_BALANCA, palavrasQueCabem, FECHAMENTO_FALA, FECHAMENTO_TELA, SERIES, serieDaEdicao, nomeDoCanal, foraDoFormato, estimarDuracao, numeros, travas,
   ladoQueFalta, travasBalanca,
-  legendaRede, hashtagsFinais, fontesDoGiro, fontesParaMostrar, AVISO_IA, AVISO_IA_META,
+  legendaRede, hashtagsFinais, fontesDoGiro, fontesParaMostrar, AVISO_IA,
 };
