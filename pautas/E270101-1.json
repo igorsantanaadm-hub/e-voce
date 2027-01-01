@@ -148,6 +148,14 @@
     {
       "ts": "2027-01-01T20:47:58.166Z",
       "acao": "vídeo aprovado pelo agente revisor"
+    },
+    {
+      "ts": "2027-01-01T20:48:28.681Z",
+      "acao": "agendado para 2027-01-02T15:00:00.000Z"
+    },
+    {
+      "ts": "2027-01-01T20:48:33.422Z",
+      "acao": "tiktok agendado pelo Buffer"
     }
   ],
   "estilo_historia": "massinha",
@@ -170,5 +178,16 @@
   "mensagens": [
     480
   ],
-  "revisor_agendar": "2027-01-01T20:47:58.166Z"
+  "agendado": "2027-01-02T15:00:00.000Z",
+  "youtube_pendente": {
+    "quando": "2027-01-02T15:00:00.000Z"
+  },
+  "buffer_auto": {
+    "tiktok": {
+      "id": "6b3811217dc5efb2736f891b",
+      "quando": "2027-01-02T15:00:00.000Z",
+      "conta": "canalevoce",
+      "criado_em": "2027-01-01T20:48:33.422Z"
+    }
+  }
 }
