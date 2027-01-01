@@ -1,0 +1,141 @@
+{
+  "id": "E270101-1",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Não dar seta proíbe virar à esquerda?",
+  "template": "na_minha_cidade",
+  "criada_em": "2027-01-01T20:23:48.578Z",
+  "status": "aprovada",
+  "aprovada_em": "2027-01-01T20:23:48.578Z",
+  "producao_pedida": "2027-01-01T20:23:48.578Z",
+  "edicao": {
+    "nome": "história",
+    "texto": "12:00",
+    "publicar_em": "2027-01-02T15:00:00.000Z"
+  },
+  "vence_em": "2027-01-02T21:00:00.000Z",
+  "roteiro": {
+    "titulo": "Não dar seta proíbe virar à esquerda?",
+    "capa": "SEM VIRAR À ESQUERDA",
+    "elenco": [
+      {
+        "personagem": "biel",
+        "nome": "Biel"
+      },
+      {
+        "personagem": "pai",
+        "nome": "Pai"
+      },
+      {
+        "personagem": "ze",
+        "nome": "Seu Zé"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "Esqueceu de dar a seta? Na minha cidade, quem não dá seta no trânsito fica vinte e quatro horas sem poder virar à esquerda.",
+        "cenario": "rua",
+        "presentes": [
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "É a regra do trânsito local. Se esquecer o pisca, o motorista só pode virar à direita o dia todo.",
+        "cenario": "rua",
+        "presentes": [
+          "biel",
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Essa regra é ótima, Biel! Assim todo mundo aprende a respeitar o trânsito.",
+        "quem": "pai",
+        "cenario": "rua",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Só que hoje cedo meu pai dobrou a esquina distraído e esqueceu de dar a seta.",
+        "cenario": "rua",
+        "presentes": [
+          "pai",
+          "ze"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Eu vi, vizinho! Hoje você não vira para a esquerda de jeito nenhum!",
+        "quem": "ze",
+        "cenario": "rua",
+        "presentes": [
+          "ze"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Pra chegar na padaria, que ficava bem na esquerda, meu pai teve que dar a volta na cidade inteira virando só à direita.",
+        "cenario": "rua",
+        "presentes": [
+          "pai"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Ele demorou quarenta minutos pra comprar três pães, mas cumpriu a punição direitinho.",
+        "cenario": "rua",
+        "presentes": [
+          "pai",
+          "biel"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, isso é justo? Ficar sem virar à esquerda ou só pagar a multa? Comenta aí.",
+      "opcoes": [
+        "SEM VIRAR ESQUERDA",
+        "APENAS A MULTA"
+      ]
+    },
+    "descricao": "Na cidade do Biel, quem não dá seta no trânsito fica um dia inteiro sem virar à esquerda. Veja o perrengue do pai dele para chegar na padaria!",
+    "hashtags": [
+      "transito",
+      "humor",
+      "biel",
+      "regras",
+      "historia"
+    ],
+    "capa_caixa": "SEM VIRAR ESQUERDA",
+    "template": "na_minha_cidade",
+    "gancho_fala": "Esqueceu de dar a seta? Na minha cidade, quem não dá seta no trânsito fica vinte e quatro horas sem poder virar à esquerda.",
+    "duracao_estimada": 58
+  },
+  "noticias": [],
+  "alertas": [
+    "fato real não confirmado (\"Aqui no mundo de verdade é diferente: segundo o Código de Trânsito Brasileiro, d\"): saiu do vídeo"
+  ],
+  "historico": [
+    {
+      "ts": "2027-01-01T20:23:48.578Z",
+      "acao": "história escrita pela IA (na_minha_cidade) e aprovada pelo editor"
+    }
+  ]
+}

@@ -1,32 +1,41 @@
 {
-  "atualizado_em": "2027-01-01T00:59:29.761Z",
+  "atualizado_em": "2027-01-01T20:37:24.880Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 9,
+      "usado": 7,
       "limite": null,
       "unidade": "pedidos",
-      "zera_em": "2027-01-01T08:00:00.000Z",
+      "zera_em": "2027-01-02T08:00:00.000Z",
       "esgotada_em": null,
       "conta": "gemini-d302fd"
     },
     {
       "nome": "Voz (Gemini TTS)",
-      "usado": 7,
+      "usado": 0,
       "limite": null,
       "unidade": "pedidos",
-      "zera_em": "2027-01-01T08:00:00.000Z",
+      "zera_em": "2027-01-02T08:00:00.000Z",
       "esgotada_em": null,
       "conta": "gemini-d302fd"
     },
     {
       "nome": "Busca (Tavily)",
-      "usado": 0,
+      "usado": 1,
       "limite": 1000,
       "unidade": "créditos",
       "zera_em": "2027-02-01T00:00:00.000Z",
       "esgotada_em": null,
       "conta": "tavily-9b2d30"
+    },
+    {
+      "nome": "IA reserva (Groq)",
+      "usado": 1,
+      "limite": 1000,
+      "unidade": "pedidos",
+      "zera_em": null,
+      "esgotada_em": null,
+      "conta": "groq-d4693c"
     }
   ],
   "producao": {
