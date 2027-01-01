@@ -1,0 +1,26 @@
+name: Teste do cofre (temporário)
+on:
+  push:
+    branches: [claude/receita-no-cofre]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar a receita do canal (cofre privado)
+        uses: actions/checkout@v4
+        with:
+          repository: igorsantanaadm-hub/cofre
+          ssh-key: ${{ secrets.COFRE_CHAVE }}
+          path: .cofre
+          sparse-checkout: e-voce
+          persist-credentials: false
+      - run: bash ferramentas/cofre.sh && git status --short
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --no-audit --no-fund
+      - run: python3 -m pip install -q pillow numpy imageio-ffmpeg; sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: npm test 2>&1 | tail -3; test ${PIPESTATUS[0]} -eq 0
