@@ -5,7 +5,7 @@
   "tema": "Quem está errado na briga entre o cachorro e o galo no prédio?",
   "template": "quem_esta_errado",
   "criada_em": "2027-01-01T00:54:28.894Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2027-01-01T00:54:28.894Z",
   "producao_pedida": "2027-01-01T00:54:28.894Z",
   "edicao": {
@@ -174,7 +174,40 @@
     {
       "ts": "2027-01-01T00:54:28.894Z",
       "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    },
+    {
+      "ts": "2027-01-01T00:59:28.688Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2027-01-01T00:59:28.692Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2027-01-01T00:59:28.694Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
-  "teste_19h": true
+  "teste_19h": true,
+  "estilo_historia": "normal",
+  "video": {
+    "produzido_em": "2027-01-01T00:59:28.688Z",
+    "duracao": 71.5,
+    "tamanho_mb": 4.7,
+    "file_id": "BAACAgEAAxkDAAIB2Ws2-nAdUwMkLkPZQKB11uQtipUZAALwCAACRb-5RbrNwiBnrOS1PQQ",
+    "telegram_msg": 473,
+    "prompts": [],
+    "minutos_producao": 2.1,
+    "voz": "Gemini (gemini-3.8-flash-tts, 4 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2027-01-01T00:59:28.692Z"
+  },
+  "mensagens": [
+    473
+  ],
+  "revisor_agendar": "2027-01-01T00:59:28.694Z"
 }
