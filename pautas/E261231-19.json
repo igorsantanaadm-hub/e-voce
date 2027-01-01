@@ -1,0 +1,180 @@
+{
+  "id": "E261231-19",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Quem está errado na briga entre o cachorro e o galo no prédio?",
+  "template": "quem_esta_errado",
+  "criada_em": "2027-01-01T00:54:28.894Z",
+  "status": "aprovada",
+  "aprovada_em": "2027-01-01T00:54:28.894Z",
+  "producao_pedida": "2027-01-01T00:54:28.894Z",
+  "edicao": {
+    "nome": "história 19h",
+    "texto": "19:00",
+    "publicar_em": "2027-01-01T22:00:00.000Z"
+  },
+  "vence_em": "2027-01-02T04:00:00.000Z",
+  "roteiro": {
+    "titulo": "Quem está errado na briga entre o cachorro e o galo no prédio?",
+    "capa": "BRIGA DO GALO NO PRÉDIO",
+    "elenco": [
+      {
+        "personagem": "lu",
+        "nome": "Lu"
+      },
+      {
+        "personagem": "cida",
+        "nome": "Dona Cida"
+      },
+      {
+        "personagem": "ze",
+        "nome": "Seu Zé"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "fala",
+        "texto": "Dona Cida, o seu cachorro não para de latir um minuto! Ninguém consegue trabalhar em paz!",
+        "quem": "lu",
+        "cenario": "cozinha",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Ele é um filhote, Lu! E você não tem moral pra reclamar com esse galo na sua varanda.",
+        "quem": "cida",
+        "cenario": "cozinha",
+        "presentes": [
+          "cida"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Galo canta de manhã e pronto! É a natureza. Cachorro latindo a tarde toda é falta de treino.",
+        "quem": "lu",
+        "cenario": "cozinha",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "O prédio proíbe barulho fora do horário.",
+        "cenario": "portaria",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Acordar o prédio às cinco da manhã é um desrespeito! Ninguém dorme por causa daquele bicho.",
+        "quem": "cida",
+        "cenario": "portaria",
+        "presentes": [
+          "cida"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Pelo menos o galo fica em silêncio o resto do dia inteiro!",
+        "quem": "lu",
+        "cenario": "portaria",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Que gritaria é essa na portaria? O barulho de vocês dá pra ouvir no meu apartamento!",
+        "quem": "ze",
+        "cenario": "portaria",
+        "presentes": [
+          "ze"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Seu Zé, a Lu reclama do meu cachorro, mas cria um galo barulhento na varanda dela!",
+        "quem": "cida",
+        "cenario": "portaria",
+        "presentes": [
+          "cida"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Fala pra ela, Seu Zé! O cachorro dela uiva a tarde inteira e atrapalha tudo!",
+        "quem": "lu",
+        "cenario": "portaria",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "cartela",
+        "texto": "Só que tinha um detalhe...",
+        "cenario": "portaria",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Na verdade, esse galo é meu... Pedi pra Lu cuidar dele enquanto pinto meu apartamento.",
+        "quem": "ze",
+        "cenario": "portaria",
+        "presentes": [
+          "ze"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "Quem está errado? Comenta, e não vale mentir.",
+      "opcoes": [
+        "Lu",
+        "Dona Cida",
+        "Seu Zé"
+      ]
+    },
+    "descricao": "Uma briga sobre barulho de animais no condomínio esquenta o clima na portaria até uma revelação mudar tudo.",
+    "hashtags": [
+      "barulho",
+      "vizinhos",
+      "predio",
+      "quemestaerrado"
+    ],
+    "capa_caixa": "QUEM TÁ ERRADO?",
+    "template": "quem_esta_errado",
+    "gancho_fala": "Dona Cida, o seu cachorro não para de latir um minuto! Ninguém consegue trabalhar em paz!",
+    "duracao_estimada": 60
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2027-01-01T00:54:28.894Z",
+      "acao": "história escrita pela IA (quem_esta_errado) e aprovada pelo editor"
+    }
+  ],
+  "teste_19h": true
+}
