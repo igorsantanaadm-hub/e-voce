@@ -10,3 +10,12 @@ historias/.cache/
 historias/.videos/
 __pycache__/
 testes/
+
+# receita do canal: fica no repositório privado "cofre" (ferramentas/cofre.sh copia para cá)
+.cofre/
+/config.yml
+/CLAUDE.md
+/robo/prompts.js
+/perguntas_dia.yml
+/historias/banco.yml
+/docs/
