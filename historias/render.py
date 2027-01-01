@@ -419,7 +419,7 @@ def overlay_de(k):
             txt(d, (W / 2, 330), capa, fit(capa, "black", 140, 1000), WHITE, stroke=12, sf=INK)
             if k.get("capa_caixa"):
                 cx = k["capa_caixa"].upper(); box_text(d, (W / 2, 490), cx, fit(cx, "black", 72, 900), BLACK, YEL)
-        selo_ficcao(d, "SITUAÇÃO FICTÍCIA · LEI REAL" if tpl == "sou_obrigado" else "HISTÓRIA FICTÍCIA")
+        selo_ficcao(d, "SITUAÇÃO FICTÍCIA · LEI REAL" if k.get("lei") else "HISTÓRIA FICTÍCIA")
     return ov
 
 # ------------------------------------------------------------------ direção (o CÓDIGO decide o plano)
@@ -427,7 +427,7 @@ def voz_de(quem, k):
     """Quem fala este trecho. "chave" é o nome da voz no catálogo (personagem, "narrador" ou "narrador_voce"):
     o robo/historias.js grava as vozes por chave (Gemini ou Kokoro); voice/rate/pitch são da voz do Edge."""
     if quem in P: chave = quem
-    elif k["template"] in ("e_se_fosse_voce", "sou_obrigado"): chave = "narrador_voce"
+    elif k["template"] in ("e_se_fosse_voce", "sou_obrigado", "teste_da_regra"): chave = "narrador_voce"
     elif k["template"] == "na_minha_cidade" and k.get("elenco"): chave = k["elenco"][0]["personagem"]   # a criança narra
     else: chave = "narrador"
     v = P.get(chave) or CAT[chave]
@@ -517,6 +517,13 @@ def segmentos(k):
     lei = k.get("lei")
     if lei and lei.get("texto"):
         segs.append(dict(say=lei["texto"], scene=cena_lei(lei), sfx=[("dun", 0.05)], **voz_de(None, k)))
+    # "Teste da regra" (31/12/2026): estes trechos só são DESENHADOS aqui se a filmagem 3D (robo/juiza.js) falhar
+    for i, x in enumerate(k.get("testes") or []):
+        cartela = dict(texto="%d. %s: %s" % (i + 1, x["nome"].upper(), x["placa"].upper()), cenario=ultimo_cenario)
+        segs.append(dict(say=x["texto"], scene=cena_cartela(cartela), sfx=[("whoosh", 0)], **voz_de(None, k)))
+    if k.get("volta"):
+        c = dict(k["cenas"][-1], texto=k["volta"]["texto"], plano="dupla")
+        segs.append(dict(say=c["texto"], scene=cena_pessoas(c, None, tpl, voce=False), sfx=[("whoosh", 0)], **voz_de(None, k)))
     pf = k["pergunta"]
     segs.append(dict(say=pf["fala"], scene=cena_voto(k), sfx=[("pop", 0.3), ("pop", 0.6), ("pop", 0.9)],
                      **(voz_de(None, k) if tpl != "quem_esta_errado" else dict(voice=CAT["narrador"]["voz"], rate=CAT["narrador"]["rate"], pitch=CAT["narrador"]["pitch"], chave="narrador"))))
@@ -555,6 +562,10 @@ if __name__ == "__main__":
     if sys.argv[1] == "--falas":
         json.dump(falas(json.load(open(sys.argv[2], encoding="utf-8"))), open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False)
         print(json.dumps({"ok": True})); sys.exit(0)
+    # python render.py --gente roteiro.json gente.json   → a aparência do elenco, para a balança-juíza (robo/juiza.js)
+    if sys.argv[1] == "--gente":
+        elenco = json.load(open(sys.argv[2], encoding="utf-8"))["elenco"]
+        json.dump([aparencia(e["personagem"], "neutro", False, 0) for e in elenco], open(sys.argv[3], "w", encoding="utf-8")); sys.exit(0)
     roteiro = json.load(open(sys.argv[1], encoding="utf-8"))
     vozes = json.load(open(sys.argv[3], encoding="utf-8")) if len(sys.argv) > 3 else None
     out = renderizar(roteiro, sys.argv[2], vozes)

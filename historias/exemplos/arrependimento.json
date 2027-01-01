@@ -1,0 +1,29 @@
+{
+  "titulo": "Comprou e se arrependeu: a loja é obrigada a aceitar de volta?",
+  "capa": "COMPREI E ME ARREPENDI",
+  "capa_caixa": "DEVOLVE OU NÃO?",
+  "descricao": "Pela internet a regra é uma, na loja física é outra. A balança testou caso por caso.",
+  "hashtags": ["direitodoconsumidor", "compras", "voceSabia"],
+  "lugar": "loja",
+  "elenco": [{ "personagem": "bia", "nome": "Bia" }, { "personagem": "garcom", "nome": "Vendedor" }],
+  "cenas": [
+    { "texto": "Comprou pela internet e se arrependeu? Devolve. Na loja, nem sempre." },
+    { "texto": "Explica isso pra moça que voltou com a camiseta no dia seguinte, com etiqueta e tudo." },
+    { "texto": "Ela jura que tem sete dias pra devolver. O vendedor jura que ali não tem isso." }
+  ],
+  "placas": [{ "texto": "INTERNET: DEVOLVE", "veredito": "pode" }, { "texto": "LOJA: NEM SEMPRE", "veredito": "depende" }],
+  "briga": [{ "personagem": "bia", "placa": "TENHO 7 DIAS!" }, { "personagem": "garcom", "placa": "AQUI NÃO TEM" }],
+  "lei": {
+    "codigo": "Defesa do Consumidor", "artigo": "Art. 49", "resumo": "Compra feita fora da loja: sete dias para desistir",
+    "regras": ["COMPRA FORA DA LOJA", "ATÉ 7 DIAS"], "pena": "Dinheiro de volta, corrigido",
+    "texto": "Quem decide é o Código de Defesa do Consumidor: comprou fora da loja, por internet ou telefone, você tem sete dias pra desistir, sem explicar o motivo. E recebe de volta tudo o que pagou.",
+    "busca": "Código de Defesa do Consumidor artigo 49 direito de arrependimento sete dias", "fonte": "Planalto"
+  },
+  "testes": [
+    { "nome": "Internet", "objeto": "caixa", "acao": "devolve", "texto": "Teste um, compra pela internet. A caixa chegou, você não gostou, e ela volta no terceiro dia. Pode.", "veredito": "pode", "placa": "PODE DEVOLVER", "medida": "3º DIA" },
+    { "nome": "Fora do prazo", "objeto": "relogio", "acao": "cresce", "texto": "Teste dois, a mesma compra, só que no décimo dia. O prazo de sete já passou. Reprovado.", "veredito": "nao_pode", "placa": "PASSOU DO PRAZO", "medida": "10º DIA" },
+    { "nome": "Loja física", "objeto": "roupa", "acao": "barrado", "texto": "Teste três, a camiseta da loja. Você viu, provou e levou. Sem defeito, a troca depende da loja.", "veredito": "depende", "placa": "DEPENDE DA LOJA" }
+  ],
+  "volta": { "texto": "No fim, o vendedor trocou por gentileza. E ela saiu com a mesma camiseta, em outra cor.", "personagem": "bia", "objeto": "roupa" },
+  "pergunta": { "fala": "E você, já devolveu alguma compra? Comenta sim ou não.", "opcoes": ["JÁ DEVOLVI", "NUNCA"] }
+}

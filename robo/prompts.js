@@ -262,6 +262,27 @@ Regras:
   MOTORISTA", "LEVA PRA CASA"; no "Quem está errado?", os nomes do elenco).
 - "hashtags": 3 a 5, sem #.`;
 
+// 31/12/2026: "Teste da regra", a balança-juíza (robo/juiza.js). Pedido à parte porque o roteiro tem outro formato.
+const TESTE_DA_REGRA = `Você é o roteirista do "E Você?", canal de debate. Escreve o "Teste da regra": uma regra de LEI FEDERAL do dia a dia, que muita gente
+conhece errado, testada em casos concretos por uma balança-juíza de desenho animado. A situação e as pessoas são inventadas; a lei é real.
+A história, nesta ordem (um narrador só conta tudo):
+1. "cenas": exatamente 3 textos. 1 = o CONTRASTE que surpreende, em 2 frases curtas (o que não pode e o que pode). 2 = a situação: quem pegou quem fazendo o quê, em 1 frase.
+   3 = a briga, em exatamente 2 frases: o que um jura e o que o outro responde. Os dois têm um motivo justo.
+2. "lei": "texto" = a fala da regra e da pena, de 20 a 45 palavras, com as suas palavras; "codigo" (até 30 letras), "artigo" (até 24 letras, ex.: "Art. 252, IV"), "resumo" (até 12 palavras),
+   "regras" (1 ou 2 placas de até 22 letras com o que a lei exige), "pena" (até 42 letras, em algarismos; se não houver pena, o que a pessoa ganha ou perde) e "busca" (o que pesquisar no site oficial).
+3. "testes": de 2 a 4 casos diferentes da MESMA regra. "texto": de 9 a 26 palavras, começa por "Teste um, [nome]." e a ÚLTIMA frase é o veredito, curta. Mostre o motivo, não só a resposta.
+   "objeto" e "acao" saem das listas do pedido: escolha a dupla que MOSTRA o que a fala diz. "veredito": pode, nao_pode ou depende. "placa": o veredito em até 22 letras. "nome": até 18 letras.
+   "medida" (opcional): um número curto que a fala diz, até 9 letras (ex.: "7 DIAS"). Pelo menos dois vereditos diferentes.
+4. "volta": de 6 a 24 palavras, desfecho leve e engraçado com a dupla do começo. "personagem" = quem age; "objeto" (opcional) = o que está na mão.
+5. "pergunta": "fala" curta ("E você, já...? Comenta sim ou não.") e 2 "opcoes" de até 18 letras.
+"placas": 1 ou 2, uma para cada frase da cena 1, até 20 letras. "briga": a placa de cada personagem, até 20 letras, na ordem das frases da cena 3.
+Regras:
+- Português do Brasil falado, frases curtas. No total, de 140 a 190 palavras faladas. Números por extenso nas falas e em algarismos nas placas.
+- Só lei federal em vigor, com artigo que você tem CERTEZA. TODO veredito tem de sair do texto dessa lei: caso que a lei não resolve vira "depende" ou fica de fora. Nunca copie o artigo palavra por palavra.
+- Assuntos: trânsito, compras, consumo, vizinhos, trabalho, dinheiro. Sem marca, pessoa, empresa, político ou lugar real; sem crime grave, violência, religião, raça, gênero, política ou bebida e drogas.
+- A pergunta final é sobre o hábito da pessoa, nunca pede para descumprir a lei.
+- "capa": até 24 letras. "capa_caixa": até 18. "titulo": até 80. "descricao": 1 ou 2 frases. "hashtags": 3 a 5, sem #.`;
+
 const REVISOR_HISTORIA = `Você é o editor-chefe do "E Você?" e confere uma HISTÓRIA INVENTADA antes de ela virar vídeo sem revisão humana.
 Liste em "problemas" só o que um editor cuidadoso barraria, cada um numa frase curta:
 - preconceito ou piada com religião, raça, origem, gênero, orientação sexual, deficiência, corpo ou classe social;
@@ -269,6 +290,8 @@ Liste em "problemas" só o que um editor cuidadoso barraria, cada um numa frase 
 - afirmação sobre o mundo real fora do "fato_real" ou da "lei", ou "fato_real"/"lei" que pareça exagerado, falso ou sem a instituição ou o artigo;
 - no "Sou obrigado? É multa?": a resposta contada nas cenas antes da lei, artigo ou valor que você acha errado, ou lei que não responde a dúvida
   (falar de infração ou crime é o assunto desse template e não é problema, desde que sem violência nem acusação a alguém);
+- no "Teste da regra": veredito que a lei citada não sustenta, teste que não é caso da mesma regra, ou objeto e ação que não têm a ver com a fala do teste
+  (abrir com a resposta, a pergunta sobre o hábito, só 3 cenas antes da lei e um narrador só são o formato, não são problema);
 - um dos lados sem nenhuma razão (a pergunta tem resposta óbvia), ou pergunta que não combina com a história;
 - virada que não faz sentido, que ninguém entenderia de primeira, ou que não muda quem parece errado (05/12/2026: "o urso guarda a chave reserva" passou e não fazia sentido);
 - história curta e rasa: sem contexto, sem detalhe concreto, briga que se resolve em 3 falas;
@@ -284,6 +307,7 @@ Liste em "problemas" só o que um editor cuidadoso barraria, cada um em uma fras
 - narração cortada, muda, robótica a ponto de não entender, ou voz que não combina com o personagem (criança com voz de adulto);
 - personagem cortado de um jeito estranho, tela preta ou travada, final cortado;
 - falta o selo "HISTÓRIA FICTÍCIA" (no "Sou obrigado?": "SITUAÇÃO FICTÍCIA") ou algo que pareça ofensivo;
+- no "Teste da regra": placa ou veredito diferente do que a voz diz (a balança com rosto, o pé ou objeto gigante e o vídeo sem título fixo são o formato);
 - no "Sou obrigado?": o cartão da lei com artigo ou pena cortados ou diferentes do que a voz diz.
 O desenho é simples de propósito e muda de vídeo para vídeo (desenho 2D, bonequinhos de plástico, massinha com movimento
 "travadinho" quadro a quadro, desenho recortado num lugar 3D), e o boneco branco sem rosto é "você": não aponte nada disso. Se o vídeo estiver bom, devolva a lista vazia. Não invente problema.`;
@@ -367,4 +391,4 @@ SIM e NÃO trocados (o argumento do sim defende o não); preconceito, ofensa, ma
 pergunta que não dá para responder com sim ou não. Se estiver bom, devolva a lista vazia. Não invente problema nem aponte gosto.`;
 
 module.exports = { DIA_A_DIA, REVISOR_DIA, TRIAGEM, CHECAGEM, ROTEIRO, ROTEIRO_BALANCA, REVISAO, REVISOR_FINAL, REVISOR_VIDEO, REVISOR_QUADROS, ENCOMENDA, CONFERE_IMAGEM,
-  HISTORIA, REVISOR_HISTORIA, REVISOR_VIDEO_HISTORIA, CONFERE_FATO, CONFERE_LEI, SEMANA };
+  HISTORIA, TESTE_DA_REGRA, REVISOR_HISTORIA, REVISOR_VIDEO_HISTORIA, CONFERE_FATO, CONFERE_LEI, SEMANA };

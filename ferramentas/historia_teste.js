@@ -76,6 +76,20 @@ async function testarCurtas(cfg, so) {
   }));
 }
 
+// 31/12/2026: balanca = desenha o exemplo do "Teste da regra" (balança-juíza 3D) com a voz de verdade e manda no Telegram. Não publica.
+// Serve também para ver no log quanto tempo a filmagem leva no servidor.
+async function testarBalanca(cfg) {
+  const bruto = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'historias', 'exemplos', 'arrependimento.json'), 'utf8'));
+  const { k, problemas } = hs.validarHistoria(bruto, 'teste_da_regra', cfg);
+  if (problemas.length) throw new Error('o exemplo não passou na conferência: ' + problemas.join(' | '));
+  const pauta = { id: 'TESTE-balanca', tipo: 'historia', roteiro: k }, t0 = Date.now();
+  const res = await hs.produzirHistoria(pauta, fs.mkdtempSync(path.join(os.tmpdir(), 'balanca-')), cfg);
+  const legenda = '🧪 TESTE da balança-juíza — não publica\nDesenho: ' + (pauta.estilo_historia === 'balanca' ? 'balança 3D' : '⚠️ 2D (a filmagem 3D falhou, veja o log)') + '\nVoz: ' + res.voz +
+    '\nDuração: ' + res.checagem.duracao.toFixed(1) + ' s · pronto em ' + Math.round((Date.now() - t0) / 60000) + ' min' + (res.checagem.problemas.length ? '\nProblemas: ' + res.checagem.problemas.join('; ') : '');
+  c.log(legenda.replace(/\n/g, ' | '));
+  await c.telegramArquivo('sendVideo', { caption: legenda.slice(0, 1000), supports_streaming: true, width: 1080, height: 1920, duration: Math.round(res.checagem.duracao) }, { video: res.mp4 });
+}
+
 async function main() {
   const roteiro = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'historias', 'exemplos', 'envelope.json'), 'utf8'));
   const motores = (process.env.MOTORES || 'gemini,kokoro').split(',').map(x => x.trim()).filter(Boolean);
@@ -85,6 +99,7 @@ async function main() {
     if (/^ouvir:E\d{6}-\d+$/.test(motor)) { await ouvir(cfg, motor.slice(6)); continue; }
     if (/^curta(:\w+)?$/.test(motor)) { await testarCurtas(cfg, motor.split(':')[1]); continue; }
     if (motor === 'pergunta') { await testarPergunta(cfg); continue; }
+    if (motor === 'balanca') { await testarBalanca(cfg); continue; }
     // gemini = a ordem normal (Flash, Flash-Lite, Kokoro); gemini-lite = só o Flash-Lite (e o Kokoro se falhar); kokoro; edge
     const extra = motor === 'gemini-lite' ? { voz_motor: 'gemini', voz_gemini_modelo: '', voz_gemini_modelos: ['gemini-3.8-flash-lite-tts'] } : { voz_motor: motor };
     cfg.historias = Object.assign({}, cfg.historias, extra);

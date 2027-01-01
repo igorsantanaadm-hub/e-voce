@@ -1493,6 +1493,41 @@ t('histórias: "Sou obrigado? É multa?" exige a lei inteira, a dúvida no come�
   const leg = hs.legendaHistoria(pauta, 'instagram');
   assert.ok(/a lei citada é real/.test(leg) && /CTB, Art\. 30/.test(leg) && !/personagens e situações são inventados/.test(leg), leg);
 });
+t('histórias: "Teste da regra" — o exemplo passa, a conferência barra o que não cabe e a lista da IA tem desenho (31/12/2026)', () => {
+  const jz = require('./juiza'), ex = () => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'historias', 'exemplos', 'arrependimento.json'), 'utf8'));
+  const ver = (muda, o) => { const x = ex(); if (muda) muda(x); return hs.validarHistoria(x, jz.TEMPLATE, cfgReal, o); }, barra = (muda, re) => { const p = ver(muda).problemas.join(' | '); assert.ok(re.test(p), re + ' não apareceu em: ' + p); };
+  const a = ver(); assert.deepStrictEqual(a.problemas, []);
+  assert.deepStrictEqual(hs.validarHistoria(JSON.parse(JSON.stringify(a.k)), jz.TEMPLATE, cfgReal).problemas, [], 'conferir de novo não estraga (o redator faz isso)');
+  assert.ok(a.k.lei.regras.length === 2 && !a.k.fato_real && a.k.cenas.every(x => x.cenario === 'loja' && x.tipo === 'narracao'), 'os campos do desenho 2D de reserva');
+  barra(x => { x.testes.length = 1; }, /de 2 a 4 testes/); barra(x => { x.testes.forEach(y => { y.veredito = 'pode'; }); }, /mesmo veredito/); barra(x => { x.testes[0].objeto = 'foguete'; }, /objeto fora da lista/);
+  barra(x => { x.testes[0].placa = 'UMA PLACA QUE NÃO CABE NA TELA'; }, /longa demais para a placa/); barra(x => { x.elenco[1].personagem = 'biel'; }, /2 personagens adultos/); barra(x => { x.cenas[2].texto = 'Os dois brigam feio na porta da loja'; }, /exatamente 2 frases/);
+  barra(x => { delete x.lei.pena; }, /falta: pena/); barra(x => { x.testes[1].texto = 'Teste dois, vale ' + cfgReal.palavras_proibidas[0] + '. O prazo de sete já passou. Reprovado.'; }, /palavra proibida/);
+  assert.strictEqual(ver(x => { x.testes[0].acao = 'pisa'; }).k.testes[0].acao, 'entra', 'caixa não pisa em pedal');
+  // tudo o que a IA pode escolher existe no desenho, e o que o desenho tem está na lista
+  const js = fs.readFileSync(path.join(__dirname, '..', 'historias', 'juiza3d.js'), 'utf8'), acoes = js.slice(js.indexOf('const ACOES = {'), js.indexOf('const bate ='));
+  Object.keys(jz.OBJETOS).filter(x => x !== 'pe_descalco').forEach(x => assert.ok(new RegExp('^(  ' + x + '\\(g|OBJ\\.' + x + ' =)', 'm').test(js), 'objeto sem desenho: ' + x));
+  Object.keys(jz.ACOES).filter(x => x !== 'pisa').forEach(x => assert.ok(new RegExp('^  ' + x + '\\(o', 'm').test(acoes), 'ação sem desenho: ' + x));
+  Object.entries(jz.LUGARES).forEach(([x, cen]) => assert.ok(new RegExp('\\b' + x + ': \\[').test(js) && hs.CAT.cenarios[cen], 'lugar: ' + x));
+  // textos do robô
+  a.k.lei.fonte = 'Planalto'; const p = hs.montarPauta(a.k, 'E270101-1', { nome: 'história', publicar_em: '2027-01-01T15:00:00.000Z' }, cfgReal);
+  assert.ok(/❌ Teste 2/.test(hs.textoDaHistoria(p)) && /a lei citada é real/.test(hs.legendaHistoria(p, 'instagram')));
+  assert.ok(!hs.ehCurta(cfgReal, jz.TEMPLATE, '2026-12-31T15:00:00Z'), 'fica fora do teste das curtas');
+  assert.ok(hs.pedidoDaHistoria(jz.TEMPLATE, ['Sogra'], 'Buzinar dá multa?').includes('Buzinar dá multa?') && hs.schemaDaHistoria(jz.TEMPLATE).required.includes('testes'));
+});
+t('histórias: "Teste da regra" — tempos, legendas e a ordem das falas igual à do desenho 2D (31/12/2026)', () => {
+  const jz = require('./juiza'), k = hs.validarHistoria(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'historias', 'exemplos', 'arrependimento.json'), 'utf8')), jz.TEMPLATE, cfgReal).k, lista = jz.trechos(k);
+  const sons = lista.map(f => { const ps = f.texto.split(' '); return { ini: .2, fim: .2 + ps.length * .3, palavras: ps.map((p, i) => ({ p, ini: .2 + i * .3 })) }; }), m = jz.marcar(lista, sons);
+  m.frases.forEach((f, i) => { assert.ok(f.ini < f.meio && f.meio < f.fim && f.ultima < f.fim && (!i || f.ini > m.frases[i - 1].fim), f.texto); assert.ok(f.palavras.every((w, j) => w[1] >= f.ini && w[1] < f.fim && (!j || w[1] >= f.palavras[j - 1][1]))); });
+  const passou = m.frases.find(f => /Reprovado/.test(f.texto)); assert.strictEqual(passou.ultima, passou.palavras.find(w => w[0] === 'Reprovado.')[1], 'o veredito cai junto com a palavra');
+  assert.strictEqual(m.legendas.flatMap(g => g.p.map(w => w[0])).join(' '), lista.map(f => f.texto).join(' '), 'a legenda tem tudo o que é falado'); assert.ok(m.legendas.every(g => g.p.length <= 3 && g.fim > g.t));
+  assert.deepStrictEqual([jz.ritmo(60, 1), jz.ritmo(60, 3), jz.ritmo(60, 9)], [15, 10, 0], 'servidor lento: menos quadros; lento demais: 2D');
+  // a parte em Python só roda onde o desenho está instalado (as rodadas de escrita testam sem ele)
+  if (require('child_process').spawnSync('python3', ['-c', 'import PIL, edge_tts'], { encoding: 'utf8' }).status !== 0) { console.log('   (sem o Pillow ou o edge-tts nesta máquina: pulei a comparação com o render.py)'); return; }
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'juiza-')), arq = path.join(pasta, 'r.json'), py = (...x) => { const r = require('child_process').spawnSync('python3', [path.join(__dirname, '..', 'historias', 'render.py'), ...x], { encoding: 'utf8' }); assert.strictEqual(r.status, 0, r.stderr); };
+  fs.writeFileSync(arq, JSON.stringify(k)); py('--falas', arq, path.join(pasta, 'f.json')); py('--gente', arq, path.join(pasta, 'g.json'));
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(pasta, 'f.json'), 'utf8')).map(x => x.texto), lista.map(f => f.texto)); assert.ok(JSON.parse(fs.readFileSync(path.join(pasta, 'g.json'), 'utf8')).every(x => /^#/.test(x.pele)));
+  fs.rmSync(pasta, { recursive: true, force: true });
+});
 t('histórias: pena de crime cabe, correção parte da versão anterior e RECITATION vira nova tentativa (16/12/2026)', () => {
   const cfgCurto = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { duracao_min_seg: 20 }) });
   const base = () => { const x = historiaTeste(); x.elenco = []; x.cenas = [
@@ -2208,7 +2243,7 @@ async function testesBancoHistorias() {
   // reabastece só o template que está acabando, sem mexer no seu arquivo
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'banco-hist-'));
   const seu = path.join(pasta, 'seu.yml'), auto = path.join(pasta, 'auto.yml');
-  const seuTexto = 'quem_esta_errado:\n  - Marmita trocada na geladeira do escritório\ne_se_fosse_voce:\n  - A\n  - B\n  - C\nna_minha_cidade:\n  - X\n  - Y\n  - Z\nsou_obrigado:\n  - L1\n  - L2\n  - L3\n';
+  const seuTexto = 'quem_esta_errado:\n  - Marmita trocada na geladeira do escritório\ne_se_fosse_voce:\n  - A\n  - B\n  - C\nna_minha_cidade:\n  - X\n  - Y\n  - Z\nsou_obrigado:\n  - L1\n  - L2\n  - L3\nteste_da_regra:\n  - R1\n  - R2\n  - R3\n';
   fs.writeFileSync(seu, seuTexto);
   fs.writeFileSync(auto, 'quem_esta_errado:\n  - Premissa velha do robô que já saiu\n');
   const usadas = [{ id: 'E9', template: 'quem_esta_errado', titulo: 'T', ideia_banco: 'Premissa velha do robô que já saiu' }];
@@ -2240,6 +2275,7 @@ async function testesLei() { // 21/12/2026: a carteira achada barrada 8 vezes pe
   const ok = await hs.checarLei(cfgReal, lei, serv);
   assert.ok(ok.ok && ok.ok.url === pagina.url && pedido.includes('Art. 169 - Apropriar-se'), 'a IA recebe o artigo citado');
   assert.ok(buscas.length === 2 && buscas[1].includes('planalto.gov.br'), 'sem fonte boa, procura nos sites oficiais');
+  const comCasos = await hs.checarLei(cfgReal, { ...lei, casos: '1. Internet: Pode.' }, serv); assert.ok(pedido.includes('CASOS (o veredito') && pedido.includes('1. Internet: Pode.') && !comCasos.ok.casos, 'os vereditos também são conferidos na lei');
   confirma = false;
   assert.deepStrictEqual(await hs.checarLei(cfgReal, lei, serv), { motivo: 'a pena é outra' });
 

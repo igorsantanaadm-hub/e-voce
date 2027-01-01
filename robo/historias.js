@@ -2,6 +2,7 @@
 // 2º vídeo do dia (config.yml → historias, publica 12h): uma história INVENTADA num dos 3 templates, em rodízio:
 //   quem_esta_errado (briga de família/vizinho com virada e voto) · e_se_fosse_voce (dilema em 2ª pessoa, boneco sem rosto)
 //   na_minha_cidade (criança narra uma regra absurda + 1 fato real checado + "isso é justo?")
+//   teste_da_regra (31/12/2026: a balança-juíza testa a regra em casos, em 3D; robo/juiza.js)
 //   sou_obrigado (15/12/2026: situação comum que dá briga + a LEI de verdade, checada em fonte oficial + "e você?")
 // Caminho: a IA escreve (Gemini; reserva Groq) → o CÓDIGO confere (catálogo, tamanho, palavras proibidas) → o editor (IA) lê →
 // fato real checado na web (na dúvida, sai) → pauta "aprovada" → producao.yml desenha (historias/render.py) → editor assiste → agenda 12h.
@@ -15,6 +16,8 @@ const ag = require('./agenda');
 const rsv = require('./reserva');
 const t19 = require('./teste19');
 const P = require('./prompts');
+const jz = require('./juiza');   // 31/12/2026: o "Teste da regra" (balança-juíza) tem roteiro e desenho próprios
+const COM_LEI = ['sou_obrigado', jz.TEMPLATE];   // templates em que a lei real é obrigatória e conferida
 
 const CAT = require('../historias/catalogo.json');
 const ARQ_HIST = path.join(c.RAIZ || path.join(__dirname, '..'), 'dados', 'historias.jsonl');
@@ -58,7 +61,7 @@ function escolherTemplate(cfg, registros = [], evitar = []) {
 // A 1ª de cada template também se alterna pela ordem do config. Reserva fica de fora (pode sair semanas depois). Puro, testável.
 function ehCurta(cfg, template, publicarEm, registros = []) {
   const h = cfgHist(cfg), t = h.teste_curtas;
-  if (!t || !t.de || !t.ate || !publicarEm) return false;
+  if (!t || !t.de || !t.ate || !publicarEm || template === jz.TEMPLATE) return false;   // o "Teste da regra" tem um tamanho só
   const dia = new Date(Date.parse(publicarEm) - 3 * 3600000).toISOString().slice(0, 10);   // Brasília
   if (dia < String(t.de) || dia > String(t.ate)) return false;
   // conta pelo que foi PLANEJADO: a curta que não passou e virou normal não emperra o rodízio
@@ -107,6 +110,7 @@ const SCHEMA = { type: 'OBJECT', properties: {
 }, required: ['titulo', 'capa', 'elenco', 'cenas', 'pergunta', 'descricao', 'hashtags'] };
 // 16/12/2026: o formato também trava o nº de cenas (veio 1 cena em duas tentativas) e, no "Sou obrigado?", exige a lei inteira
 function schemaDaHistoria(template) {
+  if (template === jz.TEMPLATE) return jz.esquema(PERSONAGENS);
   const s = JSON.parse(JSON.stringify(SCHEMA));
   Object.assign(s.properties.cenas, { minItems: 5, maxItems: 14 });
   // 27/12/2026: "quem" só pode ser um id do catálogo. Sem isto a IA às vezes escrevia centenas de letras sem sentido ali
@@ -324,6 +328,7 @@ function estiloDaHistoria(pauta, cfg) {
 // O que a IA recebe: o template da vez, o catálogo, a premissa do banco (se houver) e os assuntos que já saíram
 function pedidoDaHistoria(template, usados = [], ideia = null, lugares = lugaresRecentes()) {
   const t = CAT.templates[template];
+  if (template === jz.TEMPLATE) return jz.pedido(t, CAT.personagens, usados, ideia);
   return ['TEMPLATE: ' + t.nome + ' (id ' + template + ')', 'COMO É: ' + t.como,
     ...(t.abertura ? ['ABERTURA (obrigatório, conferido pelo código): ' + t.abertura + ' A pergunta termina em até ' + (t.abertura_palavras || 6) + ' palavras.'] : []),
     '', EXEMPLOS[template], '',
@@ -349,7 +354,7 @@ function semRepetidas(k) {
 }
 // Conserta o que dá (tira espaços, corta o que passou do limite, completa o elenco nos presentes) e lista o que não dá.
 function palavrasDe(k) {
-  return [].concat((k.cenas || []).filter(x => x.tipo !== 'cartela').map(x => x.texto), [(k.fato_real || {}).texto, (k.lei || {}).texto, (k.pergunta || {}).fala])
+  return [].concat((k.cenas || []).filter(x => x.tipo !== 'cartela').map(x => x.texto), [(k.fato_real || {}).texto, (k.lei || {}).texto, ...(k.testes || []).map(x => x.texto), (k.volta || {}).texto, (k.pergunta || {}).fala])
     .filter(Boolean).join(' ').split(/\s+/).filter(Boolean).length;
 }
 function estimarDuracao(k) {
@@ -377,6 +382,20 @@ function encurtarPena(p) {
   return p.replace(/(^|\s)(um|dois|três|quatro|cinco|seis|oito|dez)(?=\s+(?:a\s|mês|meses|anos?\b|dias?\b))/gi, (_, e, x) => e + n[x.toLowerCase()]);
 }
 
+// A lei (nos templates COM_LEI): arruma os campos e lista o que falta ou não cabe na tela
+function arrumarLei(k, limpa, problemas) {
+  const l = k.lei || {};
+  k.lei = { codigo: limpa(l.codigo).slice(0, 40), artigo: limpa(l.artigo), resumo: limpa(l.resumo), pena: encurtarPena(limpa(l.pena)),
+    texto: limpa(l.texto), ...(l.regras ? { regras: l.regras } : {}), busca: limpa(l.busca) || (limpa(l.codigo) + ' ' + limpa(l.artigo)) };
+  const faltam = ['codigo', 'artigo', 'resumo', 'pena', 'texto'].filter(x => !k.lei[x]);
+  if (faltam.length) problemas.push('a "lei" está incompleta (falta: ' + faltam.join(', ') + ')');
+  if (k.lei.artigo.length > 30) problemas.push('o "artigo" da lei está longo demais para a tela (até 30 letras): "' + k.lei.artigo + '"');
+  if (k.lei.resumo.split(' ').length > 14) problemas.push('o "resumo" da lei está longo demais para a tela (até 12 palavras)');
+  if (k.lei.pena.length > MAX_PENA) problemas.push('a "pena" está longa demais para a tela (até ' + MAX_PENA + ' letras, veio ' + k.lei.pena.length + '): "' + k.lei.pena + '"');
+  const pl = k.lei.texto.split(' ').length;
+  if (k.lei.texto && (pl < 15 || pl > 60)) problemas.push('a fala da lei precisa de 25 a 50 palavras (veio ' + pl + ')');
+}
+
 function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}) {
   const problemas = [];
   const h = cfgHist(cfg);
@@ -400,6 +419,12 @@ function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}
     x.quem = acharQuem(x.quem);
     if (PERSONAGENS.includes(x.quem) && !k.elenco.some(e => e.personagem === x.quem) && k.elenco.length < 3)
       k.elenco.push({ personagem: x.quem, nome: x.quem.charAt(0).toUpperCase() + x.quem.slice(1) });
+  }
+  if (template === jz.TEMPLATE) {   // 31/12/2026: conferência própria (robo/juiza.js); a lei e o fim são os mesmos de todas
+    delete k.fato_real;
+    arrumarLei(k, limpa, problemas);
+    problemas.push(...jz.validar(k, { personagens: CAT.personagens, maxOpcao: MAX_OPCAO, ultima }));
+    return fecharValidacao(k, cfg, h, limpa, problemas, ultima);
   }
   const ids = k.elenco.map(e => e.personagem);
   const n = k.elenco.length;
@@ -454,16 +479,7 @@ function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}
   // "Sou obrigado?": a lei é o coração do vídeo. Sem ela inteira, volta para a IA. Nos outros templates, não existe.
   if (template === 'sou_obrigado') {
     delete k.fato_real;
-    const l = k.lei || {};
-    k.lei = { codigo: limpa(l.codigo).slice(0, 40), artigo: limpa(l.artigo), resumo: limpa(l.resumo), pena: encurtarPena(limpa(l.pena)),
-      texto: limpa(l.texto), busca: limpa(l.busca) || (limpa(l.codigo) + ' ' + limpa(l.artigo)) };
-    const faltam = ['codigo', 'artigo', 'resumo', 'pena', 'texto'].filter(x => !k.lei[x]);
-    if (faltam.length) problemas.push('a "lei" está incompleta (falta: ' + faltam.join(', ') + ')');
-    if (k.lei.artigo.length > 30) problemas.push('o "artigo" da lei está longo demais para a tela (até 30 letras): "' + k.lei.artigo + '"');
-    if (k.lei.resumo.split(' ').length > 14) problemas.push('o "resumo" da lei está longo demais para a tela (até 12 palavras)');
-    if (k.lei.pena.length > MAX_PENA) problemas.push('a "pena" está longa demais para a tela (até ' + MAX_PENA + ' letras, veio ' + k.lei.pena.length + '): "' + k.lei.pena + '"');
-    const pl = k.lei.texto.split(' ').length;
-    if (k.lei.texto && (pl < 15 || pl > 60)) problemas.push('a fala da lei precisa de 25 a 50 palavras (veio ' + pl + ')');
+    arrumarLei(k, limpa, problemas);
     // 21/12/2026: faltou a dúvida no começo? O código põe a pergunta da ideia do banco no fim da 1ª narração
     const temDuvida = () => /\?/.test(k.cenas.slice(0, 3).map(x => x.texto).join(' '));
     const duvida = (String(ideia || '').match(/[^.!?]+\?/g) || []).pop();
@@ -473,11 +489,16 @@ function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}
   } else delete k.lei;
   k.cenas = semRepetidas(k);
   if (k.cenas.length < 5 && !problemas.some(x => /5 a 14 cenas/.test(x))) problemas.push('sobraram só ' + k.cenas.length + ' cenas depois de tirar as repetidas (mínimo 5): não repita nas cenas a fala da lei, do fato real ou da pergunta');
+  return fecharValidacao(k, cfg, h, limpa, problemas, ultima);
+}
+// O fim da conferência, igual em todos os templates: duração, palavras proibidas e os campos que o resto do robô espera
+function fecharValidacao(k, cfg, h, limpa, problemas, ultima) {
   const dur = estimarDuracao(k);
   if (dur < h.duracao_min_seg) problemas.push('curta demais: uns ' + Math.round(dur) + ' s (mínimo ' + h.duracao_min_seg + ')');
   const maximo = ultima ? h.duracao_max_seg : h.duracao_max_seg - 5;
   if (dur > maximo) problemas.push('longa demais: uns ' + Math.round(dur) + ' s (máximo ' + maximo + ')');
-  const tudo = r.norm([k.titulo, k.capa, k.capa_caixa, k.descricao, ...k.cenas.map(x => x.texto + ' ' + (x.destaque || '')), (k.fato_real || {}).texto, (k.lei || {}).texto, (k.lei || {}).resumo, k.pergunta.fala].join(' '));
+  const tudo = r.norm([k.titulo, k.capa, k.capa_caixa, k.descricao, ...k.cenas.map(x => x.texto + ' ' + (x.destaque || '')), (k.fato_real || {}).texto, (k.lei || {}).texto, (k.lei || {}).resumo, ...(k.testes || []).map(x => x.texto + ' ' + x.nome + ' ' + x.placa),
+    ...(k.placas || []).map(x => x.texto), ...(k.briga || []).map(x => x.placa), (k.volta || {}).texto, k.pergunta.fala].join(' '));
   for (const p of (cfg && cfg.palavras_proibidas) || []) if (new RegExp('\\b' + r.norm(p) + '\\b').test(tudo)) problemas.push('palavra proibida: ' + p);
   k.hashtags = (k.hashtags || []).map(x => String(x).replace(/[#\s]/g, '')).filter(Boolean).slice(0, 5);
   k.descricao = limpa(k.descricao).slice(0, 300);
@@ -511,7 +532,7 @@ async function escreverHistoria(cfg, template, usados, correcao, ideia = null, a
   const proibidas = (cfg.palavras_proibidas || []).join(', ');   // 26/12/2026: a IA só descobria a lista depois de barrada
   const pedido = pedidoDaHistoria(template, usados, ideia) + (proibidas ? '\n\nPALAVRAS PROIBIDAS (não use em lugar nenhum, nem na legenda): ' + proibidas : '') + pedidoDeCorrecao(correcao, anterior);
   const modelo = cfgHist(cfg).modelo;
-  return s.gemini(cfgModeloHistoria(cfg, modelo), P.HISTORIA + (cfgHist(cfg).curta ? AVISO_CURTA : ''), pedido, schemaDaHistoria(template), 1, 'História (' + template + ')');
+  return s.gemini(cfgModeloHistoria(cfg, modelo), (template === jz.TEMPLATE ? P.TESTE_DA_REGRA : P.HISTORIA) + (cfgHist(cfg).curta ? AVISO_CURTA : ''), pedido, schemaDaHistoria(template), 1, 'História (' + template + ')');
 }
 async function revisarHistoria(cfg, k) {
   const s = require('./servicos');
@@ -572,7 +593,9 @@ const SITES_DE_LEI = ['planalto.gov.br', 'senado.leg.br', 'camara.leg.br', 'tjdf
 // oficial ou veículo reconhecido. A fala da IA fica como está: ou confirma tudo, ou a história volta com o MOTIVO.
 // Devolve { ok: lei com a fonte } ou { motivo }. serv: trocável nos testes.
 async function checarLei(cfg, lei, serv = require('./servicos')) {
-  const frase = lei.texto + ' (' + lei.codigo + ', ' + lei.artigo + ': ' + lei.resumo + '; pena: ' + lei.pena + ')';
+  // casos (31/12/2026, "Teste da regra"): cada veredito também afirma algo sobre a lei e tem de sair dos mesmos textos
+  const { casos, ...soLei } = lei;
+  const frase = lei.texto + ' (' + lei.codigo + ', ' + lei.artigo + ': ' + lei.resumo + '; pena: ' + lei.pena + ')' + (casos ? '\n\nCASOS (o veredito de cada um tem de decorrer do que os textos dizem; um só que não decorra = não confirmado, e diga qual):\n' + casos : '');
   const numeros = numerosDosArtigos(lei.artigo);
   // no trânsito, o artigo diz só "infração média": o valor da multa está no 258 e os pontos no 259
   if (/ctb|tr[âa]nsito/i.test(lei.codigo)) for (const n of ['258', '259']) if (!numeros.includes(n)) numeros.push(n);
@@ -588,7 +611,7 @@ async function checarLei(cfg, lei, serv = require('./servicos')) {
     const v = await serv.gemini(cfg, P.CONFERE_LEI, pedido, { type: 'OBJECT', properties: { confirmado: { type: 'BOOLEAN' }, fonte: { type: 'INTEGER' },
       motivo: { type: 'STRING' } }, required: ['confirmado', 'fonte', 'motivo'] }, 0, 'Checagem da lei');
     const f = achados[(v.fonte || 0) - 1];
-    if (v.confirmado === true && f) return { ok: Object.assign({}, lei, { fonte: r.nomeVeiculo(f.dominio), url: f.url }) };
+    if (v.confirmado === true && f) return { ok: Object.assign({}, soLei, { fonte: r.nomeVeiculo(f.dominio), url: f.url }) };
     motivo = String(v.motivo || '').trim().slice(0, 250) || 'os textos encontrados não trazem tudo o que a fala diz';
   }
   return { motivo };
@@ -600,7 +623,7 @@ const TENTATIVAS = 4;
 // da correção seguinte, que piorava em cima dela. Reticências no meio de uma fala de verdade ("Mãe, Ju... era só") são normais (puro, testável)
 function pelaMetade(k) {
   const x = k || {}, vazio = t => typeof t === 'string' && (/\[\s*(\.{3}|…)\s*\]/.test(t) || /^[\s.…]*(\.{3}|…)[\s.…]*$/.test(t));
-  return [...(x.cenas || []).map(y => (y || {}).texto), (x.lei || {}).texto, (x.fato_real || {}).texto, (x.pergunta || {}).fala].some(vazio);
+  return [...(x.cenas || []).concat(x.testes || [], x.volta || []).map(y => (y || {}).texto), (x.lei || {}).texto, (x.fato_real || {}).texto, (x.pergunta || {}).fala].some(vazio);
 }
 // 27/12/2026: JSON quebrado no meio ("Expected ',' ... in JSON at position 303") derrubava o robô na hora; agora conta como tentativa barrada
 const respostaRuim = e => /resposta vazia|não veio em JSON|in JSON|JSON input|RECITATION/.test(String((e && e.message) || ''));
@@ -648,7 +671,7 @@ async function criarHistoria(cfg, template, usados, ideias = [], passos = {}, cu
     if (!todos.length && redator) todos = await redator(cfg, k, template, ideia);   // última leitura do texto (29/12/2026)
     let trocar = false;
     if (!todos.length && k.lei) {
-      const res = await conferirLei(cfg, k.lei).catch(e => { c.log('checagem da lei falhou: ' + e.message.slice(0, 100)); return { motivo: 'a checagem falhou' }; });
+      const res = await conferirLei(cfg, k.testes ? Object.assign({}, k.lei, { casos: jz.casos(k) }) : k.lei).catch(e => { c.log('checagem da lei falhou: ' + e.message.slice(0, 100)); return { motivo: 'a checagem falhou' }; });
       if (res.ok) k.lei = res.ok;
       else {
         leiBarrada++;
@@ -704,6 +727,7 @@ function textoDaHistoria(p) {
     ...k.cenas.map(x => x.tipo === 'cartela' ? '🟨 ' + x.texto : x.tipo === 'fala' ? nome(x.quem) + ': ' + x.texto : '🎙️ ' + x.texto),
     ...(k.fato_real ? ['', '✅ Fato real: ' + k.fato_real.texto + ' (' + k.fato_real.fonte + ')'] : []),
     ...(k.lei ? ['', '⚖️ ' + k.lei.codigo + ', ' + k.lei.artigo + ' — ' + k.lei.pena, '🎙️ ' + k.lei.texto + (k.lei.fonte ? ' (' + k.lei.fonte + ')' : '')] : []),
+    ...(k.testes ? ['', ...k.testes.map((x, i) => ({ pode: '✅', nao_pode: '❌', depende: '⚠️' }[x.veredito]) + ' Teste ' + (i + 1) + ': ' + x.texto + ' [' + x.placa + ']'), '🎙️ ' + k.volta.texto] : []),
     '', '❓ ' + k.pergunta.fala + ' [' + k.pergunta.opcoes.join(' / ') + ']'].join('\n');
 }
 
@@ -852,7 +876,8 @@ function normalizarVolume(mp4) {
 async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   const roteiro = path.join(pasta, 'roteiro.json');
   // estilo do desenho (24/12/2026, historias/estilos.py): roda sem repetir os últimos; "normal" é o de sempre
-  pauta.estilo_historia = estiloDaHistoria(pauta, cfg);
+  const juiza = (pauta.roteiro || {}).template === jz.TEMPLATE;   // a balança-juíza tem desenho 3D próprio; a reserva dela é o 2D normal
+  pauta.estilo_historia = juiza ? 'normal' : estiloDaHistoria(pauta, cfg);
   fs.writeFileSync(roteiro, JSON.stringify(Object.assign({}, pauta.roteiro, { estilo: pauta.estilo_historia, bonecos: cfgHist(cfg).bonecos || 'novo' })));
   const destino = path.join(pasta, pauta.id + '.mp4');
   const py = process.env.PYTHON || 'python3';
@@ -860,6 +885,19 @@ async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
   execFileSync(py, [RENDER, '--falas', roteiro, arqFalas], { encoding: 'utf8' });
   const { vozes, motor } = await gravarVozes(JSON.parse(fs.readFileSync(arqFalas, 'utf8')), cfg, pasta);
   c.log('vozes da história: ' + motor);
+  let pronto = false;
+  if (juiza && vozes) {
+    try {
+      const arqGente = path.join(pasta, 'gente.json');
+      execFileSync(py, [RENDER, '--gente', roteiro, arqGente], { encoding: 'utf8' });
+      await jz.filmar(pauta.roteiro, vozes, JSON.parse(fs.readFileSync(arqGente, 'utf8')), pasta, destino);
+      pauta.estilo_historia = 'balanca'; pronto = true;
+    } catch (e) {
+      c.log('AVISO: a filmagem da balança-juíza falhou; a história sai no desenho 2D. Motivo: ' + e.message.slice(0, 300));
+      await c.telegram('⚠️ ' + pauta.id + ': a filmagem 3D da balança-juíza falhou (' + e.message.slice(0, 200) + '). A história sai no desenho 2D.').catch(() => {});
+    }
+  }
+  if (!pronto) {
   const args = [RENDER, roteiro, destino];
   if (vozes) { fs.writeFileSync(arqVozes, JSON.stringify(vozes)); args.push(arqVozes); }
   c.log('desenhando a história (historias/render.py)');
@@ -867,6 +905,7 @@ async function produzirHistoria(pauta, pasta, cfg = c.lerConfig()) {
     { encoding: 'utf8', env: Object.assign({}, process.env, { HISTORIAS_CACHE: path.join(pasta, 'cache') }), maxBuffer: 20 * 1024 * 1024, timeout: 50 * 60000 });   // até 25 min são da filmagem 3D
   if (saida.includes('AVISO: as cenas 3D falharam')) { c.log(saida.split('\n').find(l => l.startsWith('AVISO'))); pauta.estilo_historia = 'normal'; }
   c.log(saida.trim().split('\n').slice(-2).join(' | '));
+  }
   const vol = normalizarVolume(destino);
   c.log('volume: ' + vol.antes.toFixed(1) + ' LUFS → ' + vol.alvo + ' LUFS');
   const h = cfgHist(pauta.roteiro.curta ? cfgCurta(cfg) : cfg);
@@ -971,7 +1010,7 @@ async function escreverPauta(cfg, edicao, paraReserva, agora, das19 = false) {
       if (rb.novas.length) c.log('banco de histórias reabastecido: ' + rb.novas.length + ' premissas novas (' + Object.keys(rb.cotas).join(', ') + ')');
     } catch (e) { c.log('reabastecer o banco de histórias falhou (a história segue): ' + e.message.slice(0, 200)); }
     const banco = lerBanco();
-    const ideias = ideiasDoBanco(banco, template, todos).filter(x => !outras.some(o => r.mesmoAssunto(x, o.tema || ''))).slice(0, template === 'sou_obrigado' ? 3 : 1);
+    const ideias = ideiasDoBanco(banco, template, todos).filter(x => !outras.some(o => r.mesmoAssunto(x, o.tema || ''))).slice(0, COM_LEI.includes(template) ? 3 : 1);
     const t = h.teste_curtas, planejada = !das19 && ehCurta(cfg, template, edicao.publicar_em, registros);
     // a repescagem (a 1ª rodada falhou) vai direto no tamanho normal: aí o que importa é o dia não ficar sem história
     const escreveCurta = planejada && process.env.REPESCAGEM !== 'true';
