@@ -23,4 +23,4 @@ jobs:
         with: { node-version: '22' }
       - run: npm ci --no-audit --no-fund
       - run: python3 -m pip install -q pillow numpy imageio-ffmpeg; sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null
-      - run: npm test 2>&1 | tail -3; test ${PIPESTATUS[0]} -eq 0
+      - run: rm .github/workflows/tmp-cofre.yml; npm test > /tmp/t 2>&1 || { grep -aA8 AssertionError /tmp/t; exit 1; }; grep -aoE "[0-9]+ testes passaram" /tmp/t
