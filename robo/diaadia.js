@@ -1,5 +1,5 @@
 // 💬 PERGUNTA DO DIA A DIA (26/12/2026, pedido do Igor): dia sim, dia não, o vídeo das 19h troca a notícia por uma
-// pergunta do cotidiano, com SIM e NÃO na tela o vídeo inteiro ("Comeu menos, racha a conta igual?").
+// pergunta do cotidiano, com os dois lados na tela o vídeo inteiro ("Comeu menos, racha a conta igual?").
 // Por quê: até 25/12, 21 debates de notícia somaram 1 comentário e 14 histórias do cotidiano somaram 20.
 // O visual é o da balança (robo/balanca.js), sem o cartão "O fato" e sem fonte: aqui não há notícia, só opinião comum.
 // Por isso o código barra número, lei, pesquisa e "estudo" no texto. O canal continua sem tomar lado.
@@ -9,6 +9,7 @@ const path = require('path');
 const c = require('./comum');
 const r = require('./regras');
 const P = require('./prompts');
+const voto = require('./voto');   // 28/12/2026: em vez de SIM e NÃO, a palavra que a pessoa comenta (RACHO ou SÓ O MEU)
 
 const ARQ = path.join(__dirname, '..', 'perguntas_dia.yml');
 const TIPO = 'dia_a_dia', TENTATIVAS = 3;
@@ -36,19 +37,20 @@ function escolherPergunta(perguntas, pautas) {
 
 // ------------------------------------------------------------------ roteiro
 const SCHEMA = { type: 'OBJECT', properties: Object.fromEntries(['gancho_fala', 'gancho_tela', 'pergunta_curta', 'sim_fala', 'sim_tela', 'nao_fala', 'nao_tela',
-  'titulo', 'descricao'].map(x => [x, { type: 'STRING' }]).concat([['hashtags', { type: 'ARRAY', items: { type: 'STRING' } }]])),
-required: ['gancho_fala', 'gancho_tela', 'pergunta_curta', 'sim_fala', 'sim_tela', 'nao_fala', 'nao_tela', 'titulo', 'descricao', 'hashtags'] };
+  'palavra_sim', 'palavra_nao', 'convite', 'titulo', 'descricao'].map(x => [x, { type: 'STRING' }]).concat([['hashtags', { type: 'ARRAY', items: { type: 'STRING' } }]])),
+required: ['gancho_fala', 'gancho_tela', 'pergunta_curta', 'sim_fala', 'sim_tela', 'nao_fala', 'nao_tela', 'palavra_sim', 'palavra_nao', 'convite', 'titulo', 'descricao', 'hashtags'] };
 
 // O que a IA devolveu → roteiro no formato que a produção já entende (o fim é sempre do código)
 function arrumar(k) {
   const t = (x, max) => String(x || '').trim().replace(/\s+/g, ' ').slice(0, max);
   const cena = (papel, fala, tela) => ({ noticia: 0, editoria: 'dia a dia', imagens: [], imagem_prompt: '', imagem_ia: '', papel, fala: t(fala, 300), tela: t(tela, 90),
     destaque: '', rotulo_valor: '', quando_valor: '', fonte_tela: '' });
-  return r.nomeDoCanal({ formato: 'balanca', dia_a_dia: true, sobre: 'Sim ou não?', fixa_rotulo: 'SIM OU NÃO?',
+  const opcoes = [k.palavra_sim, k.palavra_nao].map(voto.palavra);   // 1ª = lado do sim; 2ª = lado do não
+  return r.nomeDoCanal({ formato: 'balanca', dia_a_dia: true, sobre: 'E você?', opcoes, fixa_rotulo: voto.lista(opcoes).toLocaleUpperCase('pt-BR') + '?',
     gancho_fala: t(k.gancho_fala, 200), gancho_tela: t(k.gancho_tela, 80), pergunta_curta: t(k.pergunta_curta, 60),
     cenas: [cena('a', k.sim_fala, k.sim_tela), cena('b', k.nao_fala, k.nao_tela)],
-    fechamento_fala: 'Agora é com você. Comenta sim ou não, e conta o porquê.', fechamento_tela: t(k.pergunta_curta, 60),
-    serie: 'Sim ou não?', titulo: t(k.titulo, 100), descricao: t(k.descricao, 400), pergunta: t(k.gancho_tela, 80).replace(/\*/g, '') + ' Comenta SIM ou NÃO 👇',
+    fechamento_fala: 'Agora é com você. ' + voto.pedidoFalado(opcoes), fechamento_tela: t(k.pergunta_curta, 60),
+    serie: 'E você?', convite: voto.convite(k.convite), titulo: t(k.titulo, 100), descricao: t(k.descricao, 400), pergunta: t(k.gancho_tela, 80).replace(/\*/g, '') + ' ' + voto.pedidoEscrito(opcoes) + ' 👇',
     hashtags: (k.hashtags || []).slice(0, 4) });
 }
 
@@ -56,8 +58,9 @@ function arrumar(k) {
 const COM_FATO = /\d|%|por cento|\b(lei|leis|pesquisas?|estudos?|dados|especialistas?|cientistas?|m[ée]dicos?|segundo (o|a|os|as)|crime|multa|proibid[oa]|governo|pol[ií]tic[oa]s?|maioria d[oae]s?)(?![\wà-ú])/i;
 function validar(k, cfg = {}) {
   const p = [], [a, b] = k.cenas, n = r.palavras;
-  const textos = [k.gancho_fala, k.gancho_tela, k.pergunta_curta, a.fala, a.tela, b.fala, b.tela, k.titulo, k.descricao];
+  const textos = [k.gancho_fala, k.gancho_tela, k.pergunta_curta, a.fala, a.tela, b.fala, b.tela, k.titulo, k.descricao, k.convite, ...k.opcoes];
   if (textos.some(x => !String(x || '').trim())) p.push('faltou preencher algum campo');
+  p.push(...voto.problemas(k.opcoes));
   if (!/\?/.test(k.gancho_tela)) p.push('gancho_tela tem de ser a pergunta, com interrogação');
   if (n(k.gancho_fala) > 18) p.push('gancho_fala com ' + n(k.gancho_fala) + ' palavras (até 18)');
   if (k.pergunta_curta.length > 30) p.push('pergunta_curta com ' + k.pergunta_curta.length + ' letras (até 30)');
@@ -71,6 +74,15 @@ function validar(k, cfg = {}) {
   const junto = ' ' + r.norm(textos.join(' ')) + ' ';
   for (const w of cfg.palavras_proibidas || []) if (junto.includes(' ' + r.norm(w) + ' ')) p.push('palavra proibida: ' + w);
   return p;
+}
+
+// Redator final. O "Comenta X ou Y" é do código e tem de ser igual ao da tela: sai antes da leitura e volta depois (robo/voto.js)
+async function redatorDaPergunta(cfg, k, ia) {
+  const fim = ' ' + voto.pedidoFalado(k.opcoes), escrito = ' ' + voto.pedidoEscrito(k.opcoes) + ' 👇';
+  k.fechamento_fala = k.fechamento_fala.replace(fim, ''); k.pergunta = k.pergunta.replace(escrito, '');
+  const x = await require('./redator').passar(k, { cfg, log: c.log, ia, travas: r2 => validar(r2, cfg) });
+  k.fechamento_fala += fim; k.pergunta += escrito;
+  return x.graves;
 }
 
 // Escreve, confere pelo código e passa pelo editor (IA). ia = o serviço de IA (trocado no teste).
@@ -88,8 +100,7 @@ async function escrever(cfg, pergunta, extra = '', iaDoTeste = null) {
       problemas = (v.problemas || []).map(x => 'editor: ' + x);
     }
     // redator final (29/12/2026, robo/redator.js): última leitura, só com a IA de verdade
-    if (!problemas.length && !iaDoTeste) problemas = (await require('./redator').passar(k, { cfg, log: c.log, travas: x => validar(x, cfg),
-      ia: (a, b, e) => ia(cfg, a, b, e, 0, 'Redator final') })).graves;
+    if (!problemas.length && !iaDoTeste) problemas = await redatorDaPergunta(cfg, k, (a, b, e) => ia(cfg, a, b, e, 0, 'Redator final'));
     if (!problemas.length) return k;
     c.log('pergunta barrada (tentativa ' + i + '): ' + problemas.join(' | ').slice(0, 300));
     correcao = problemas; ultimo = bruto;
@@ -104,10 +115,11 @@ function montarPauta(k, pergunta, id, edicao, cfg, agora = new Date()) {
     noticias: [], noticias_fora: [], roteiro: k, duracao_estimada: r.estimarDuracao(k), alertas: [],
     historico: [{ ts: iso, acao: 'pergunta do dia a dia escrita pela IA e aprovada pelo editor' }] };
 }
+const ladosDe = k => k.opcoes || ['SIM', 'NÃO'];   // roteiro de antes de 28/12 não tem as palavras
 function texto(p) {
   const k = p.roteiro, l = x => x.fala + '  |  tela: ' + x.tela;
   return ['💬 E VOCÊ? — pergunta do dia a dia (' + require('./agenda').diaHoraBR(p.edicao.publicar_em) + ') · ' + p.id, '', '🎬 Roteiro (~' + p.duracao_estimada + ' s):',
-    'ABERTURA: ' + k.gancho_fala, 'SIM: ' + l(k.cenas[0]), 'NÃO: ' + l(k.cenas[1]), 'FIM: ' + k.fechamento_fala, '', '📝 Título: ' + k.titulo].join('\n');
+    'ABERTURA: ' + k.gancho_fala, ladosDe(k)[0] + ': ' + l(k.cenas[0]), ladosDe(k)[1] + ': ' + l(k.cenas[1]), 'FIM: ' + k.fechamento_fala, '', '📝 Título: ' + k.titulo].join('\n');
 }
 
 // Chamado pelo pautas.js. Devolve true se a pergunta do dia ficou pronta; false = segue com a notícia.
@@ -138,10 +150,10 @@ async function refazer(cfg, pauta, instrucao, ia) {
 function legenda(pauta, rede) {
   const k = pauta.roteiro, sem = s => String(s || '').replace(/\*/g, ''), l = [];
   if (rede !== 'youtube') l.push(k.titulo, '');
-  l.push(k.descricao, '', '🔵 SIM: ' + sem(k.cenas[0].tela), '🟠 NÃO: ' + sem(k.cenas[1].tela), '', k.pergunta, '',
+  l.push(k.descricao, '', '🔵 ' + ladosDe(k)[0] + ': ' + sem(k.cenas[0].tela), '🟠 ' + ladosDe(k)[1] + ': ' + sem(k.cenas[1].tela), '', k.pergunta, '', ...(k.convite ? [k.convite, ''] : []),
     AVISO, '', r.hashtagsFinais(k.hashtags).join(' '));
   const t = l.join('\n');
   return rede === 'youtube' ? t.replace(/[<>]/g, '').slice(0, 5000) : t.slice(0, 2200);
 }
 
-module.exports = { TIPO, ehDia, eDiaDePergunta, lerPerguntas, escolherPergunta, arrumar, validar, escrever, montarPauta, texto, rodada, refazer, legenda, AVISO };
+module.exports = { redatorDaPergunta, TIPO, ehDia, eDiaDePergunta, lerPerguntas, escolherPergunta, arrumar, validar, escrever, montarPauta, texto, rodada, refazer, legenda, AVISO };

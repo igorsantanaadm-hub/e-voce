@@ -1414,6 +1414,7 @@ t('histórias: o código conserta o que dá e barra o que não dá (catálogo, v
   const { k, problemas } = hs.validarHistoria(historiaTeste(), 'quem_esta_errado', cfgReal);
   assert.deepStrictEqual(k.elenco.map(e => e.personagem), ['lu', 'marcos'], 'personagem fora do catálogo sai do elenco');
   assert.deepStrictEqual(k.pergunta.opcoes, ['Dona Lu', 'Marcos'], 'no "Quem está errado?" as opções são o elenco');
+  assert.strictEqual(k.pergunta.fala, 'Quem está errado? Comenta Dona Lu ou Marcos.', 'o pedido é do código e diz os nomes');
   assert.strictEqual(k.cenas[1].cenario, 'rua', 'cena sem cenário herda o anterior');
   assert.strictEqual(k.cenas[3].expressoes[0].expressao, 'neutro', 'expressão fora do catálogo vira neutro');
   assert.deepStrictEqual(k.hashtags, ['vizinhos', 'debate']);
@@ -1450,6 +1451,22 @@ t('histórias: o catálogo do Node e do Python é o mesmo arquivo, e cada templa
   for (const x of Object.keys(hs.CAT.cenarios)) assert.ok(desenho.includes('"' + x + '":'), 'cenário sem desenho: ' + x);
   for (const tpl of hs.TEMPLATES) assert.ok(hs.pedidoDaHistoria(tpl, ['Sogra x nora']).includes('Sogra x nora'));
 });
+t('voto: o código escreve "Comenta X ou Y", tira o pedido da IA e barra palavra genérica (28/12/2026)', () => {
+  const v = require('./voto');
+  assert.strictEqual(v.pedidoFalado(['PAGO', 'NÃO PAGO']), 'Comenta pago ou não pago.');
+  assert.strictEqual(v.pedidoEscrito(['Lu', 'Bia', 'Marcos']), 'Comenta LU, BIA ou MARCOS');
+  assert.strictEqual(v.semPedido('E aí, isso é justo? Comenta aí.'), 'E aí, isso é justo?');
+  assert.strictEqual(v.semPedido('Quem está errado? Comenta, e não vale mentir.'), 'Quem está errado?');
+  assert.strictEqual(v.semPedido('Sua vizinha comenta a sua vida. Você liga?'), 'Sua vizinha comenta a sua vida. Você liga?', 'comentar na história não é pedido');
+  assert.deepStrictEqual(v.problemas(['Pago', 'Não pago.']), []);
+  assert.strictEqual(v.palavra('Nao pago'), 'NÃO PAGO', 'acento que a IA esqueceu');
+  assert.ok(v.problemas(['Pago', 'pago']).length && v.problemas(['A', 'B']).length && v.problemas(['Pago']).length);
+  assert.strictEqual(v.convite('Marca quem te ensinou isso'), 'Marca quem te ensinou isso.');
+  for (const x of ['', 'Comenta QUERO', 'Manda pra quem segue @fulano', 'Marca aí']) assert.strictEqual(v.convite(x), v.CONVITE, x);
+  // roteiro antigo (reserva guardada antes de 28/12): a legenda continua igual ao que o vídeo fala
+  const antiga = hs.legendaHistoria({ roteiro: { titulo: 'T', descricao: 'D', pergunta: { fala: 'E você, X ou Y? Comenta.', opcoes: ['X', 'Y'] }, hashtags: [] } }, 'instagram');
+  assert.ok(antiga.includes('🗣️ E você, X ou Y? Comenta.') && !antiga.includes('👇'), antiga);
+});
 t('histórias: opção do voto cabe inteira no botão e o objeto em close vem do catálogo (09/12/2026)', () => {
   assert.strictEqual(hs.cortarNaPalavra('Entregar pro motorista agora', 24), 'Entregar pro motorista');
   assert.strictEqual(hs.cortarNaPalavra('Leva pra casa', 24), 'Leva pra casa');
@@ -1477,10 +1494,11 @@ t('histórias: "Sou obrigado? É multa?" exige a lei inteira, a dúvida no come�
     x.lei = { codigo: 'CTB', artigo: 'Art. 30, I e Art. 198', resumo: 'Quem quer passar pela esquerda tem preferência: vá para a direita',
       pena: 'Infração média: R$ 130,16 e 4 pontos', texto: 'Pelo Código de Trânsito, quando alguém quer ultrapassar, você vai para a faixa da direita, sem acelerar. Não dar passagem é infração média: cento e trinta reais e quatro pontos. Só não precisa sair se a direita estiver fechada.' };
     x.fato_real = { texto: 'Segundo alguém, algo.', tela: 'algo' };
-    x.pergunta = { fala: 'E você, sai na hora ou segura no limite? Comenta.', opcoes: ['SAIO NA HORA', 'SEGURO NO LIMITE'] }; return x; };
+    x.pergunta = { fala: 'E você, sai na hora ou segura no limite? Comenta.', opcoes: ['Saio', 'Seguro.'] }; return x; };
   const cfgCurto = Object.assign({}, cfgReal, { historias: Object.assign({}, cfgReal.historias, { duracao_min_seg: 20 }) });
   const a = hs.validarHistoria(lei(), 'sou_obrigado', cfgCurto);
   assert.deepStrictEqual(a.problemas, []);
+  assert.strictEqual(a.k.pergunta.fala, 'E você, sai na hora ou segura no limite? Comenta saio ou seguro.');
   assert.ok(!a.k.fato_real && a.k.lei.busca, 'sem fato_real; a busca da lei é montada se a IA não mandar');
   assert.ok(a.k.cenas.every(c => c.cenario === 'pista'), 'a pista segue nas cenas seguintes');
   const semLei = lei(); delete semLei.lei.pena;
@@ -1491,6 +1509,7 @@ t('histórias: "Sou obrigado? É multa?" exige a lei inteira, a dúvida no come�
   assert.ok(hs.pedidoDaHistoria('sou_obrigado', []).includes('Obrigatório o campo "lei"'));
   const pauta = { roteiro: Object.assign(a.k, { lei: Object.assign(a.k.lei, { fonte: 'Planalto', url: 'https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm' }) }) };
   const leg = hs.legendaHistoria(pauta, 'instagram');
+  assert.ok(leg.includes('👇 Comenta SAIO ou SEGURO') && leg.includes('Manda pra quem ia escolher o outro lado.'), leg);
   assert.ok(/a lei citada é real/.test(leg) && /CTB, Art\. 30/.test(leg) && !/personagens e situações são inventados/.test(leg), leg);
 });
 t('histórias: pena de crime cabe, correção parte da versão anterior e RECITATION vira nova tentativa (16/12/2026)', () => {
@@ -1503,7 +1522,7 @@ t('histórias: pena de crime cabe, correção parte da versão anterior e RECITA
       { tipo: 'narracao', texto: 'Sua mãe diz que isso é coisa de quem não presta, e que o dinheiro tem que voltar hoje mesmo.', destaque: 'DEVOLVE?' }];
     x.lei = { codigo: 'Código Penal', artigo: 'Art. 169', resumo: 'Ficar com dinheiro recebido por engano é crime',
       pena: 'Crime: 1 mês a 1 ano de detenção ou multa', texto: 'Pelo Código Penal, ficar com dinheiro que caiu na sua conta por engano é apropriação de coisa havida por erro. Dá de um mês a um ano de detenção, ou multa. O certo é avisar o banco e devolver.', busca: 'Código Penal artigo 169 apropriação de coisa havida por erro' };
-    x.pergunta = { fala: 'E você, devolve na hora ou espera o dono pedir? Comenta.', opcoes: ['DEVOLVO NA HORA', 'ESPERO PEDIR'] }; return x; };
+    x.pergunta = { fala: 'E você, devolve na hora ou espera o dono pedir? Comenta.', opcoes: ['DEVOLVO', 'ESPERO PEDIR'] }; return x; };
   const a = hs.validarHistoria(base(), 'sou_obrigado', cfgCurto);
   assert.ok(!a.problemas.some(p => /pena/.test(p)), 'pena de crime com 42 letras passa: ' + a.problemas.join(' | '));
   const longa = base(); longa.lei.pena = 'Detenção de um mês a um ano, ou multa, conforme o artigo';
@@ -2634,12 +2653,20 @@ async function testeDiaADia() {
   const banco = d.lerPerguntas(); assert.ok(banco.length >= 20 && banco.every(q => q.endsWith('?') && q.length <= 64) && new Set(banco).size === banco.length);
   const boa = { gancho_fala: 'A conta chegou e você só comeu a salada. Racha igual?', gancho_tela: 'Comeu menos, *racha* igual?', pergunta_curta: 'Racha a conta igual?',
     sim_fala: 'Quem diz sim lembra que todo mundo combinou de sair junto. Ficar somando prato por prato estraga o clima da mesa.', sim_tela: 'Somar prato *estraga* o clima',
-    nao_fala: 'Quem diz não acha justo pagar só o que pediu. Quem comeu pouco não precisa bancar a sobremesa dos outros.', nao_tela: 'Cada um paga o que *pediu*',
+    nao_fala: 'Quem diz não acha justo pagar só o que pediu. Quem comeu pouco não precisa bancar a sobremesa dos outros.', nao_tela: 'Cada um paga o que *pediu*', palavra_sim: 'racho', palavra_nao: 'Só o meu', convite: 'Manda pra quem sempre pede a conta separada',
     titulo: 'Comeu menos, racha a conta igual?', descricao: 'A conta chegou. E agora?', hashtags: ['conta', 'amigos', 'restaurante'] };
   const k = d.arrumar(boa); assert.deepStrictEqual(d.validar(k, cfg), []);
   const ruim = x => d.validar(d.arrumar(Object.assign({}, boa, x)), cfg).join(' ');
+  // 28/12: o fim pede a palavra da pessoa; genérica, comprida ou faltando volta para a IA
+  assert.strictEqual(k.fechamento_fala, 'Agora é com você. Comenta racho ou só o meu.'); assert.deepStrictEqual(k.opcoes, ['RACHO', 'SÓ O MEU']);
+  assert.ok(/genérica/.test(ruim({ palavra_sim: 'Sim' }))); assert.ok(/longa demais/.test(ruim({ palavra_nao: 'pago só o que eu comi' }))); assert.ok(/2 opções/.test(ruim({ palavra_nao: '' })));
   assert.ok(/não use número/.test(ruim({ sim_tela: '70% racham a *conta*' }))); assert.ok(/não use número/.test(ruim({ descricao: 'A lei manda pagar.' })));
   assert.ok(/desequilibrados/.test(ruim({ nao_fala: 'Quem diz não acha justo pagar só o que pediu na mesa, sem bancar os outros.' }))); assert.ok(/proibida/.test(ruim({ descricao: 'Que vergonha.' })));
+  // 29/12: o redator final lê a pergunta sem o "Comenta X ou Y", que volta igual ao da tela
+  const lig = Object.assign({ redator_final: true }, cfg), semVoto = async (s0, p0) => { assert.ok(!/Comenta (racho|RACHO|dona|Dona)/.test(p0), p0); return { correcoes: [], barrar: [] }; };
+  const k2 = d.arrumar(boa); assert.deepStrictEqual(await d.redatorDaPergunta(lig, k2, semVoto), []); assert.deepStrictEqual(k2, k);
+  const h2 = hs.validarHistoria(historiaTeste(), 'quem_esta_errado', cfgReal).k; await hs.redatorDaHistoria(Object.assign({}, cfgReal, { redator_final: true }), h2, 'quem_esta_errado', null, semVoto);
+  assert.strictEqual(h2.pergunta.fala, 'Quem está errado? Comenta Dona Lu ou Marcos.');
   // barrada pelo código → a IA recebe o motivo e conserta; errou sempre → erro (e o pautas.js segue com a notícia)
   const pedidos = []; const ia = async (c0, sis, ped, esq, t, nome) => { if (/Revisor/.test(nome)) return { problemas: [] }; pedidos.push(ped); return pedidos.length === 1 ? Object.assign({}, boa, { sim_tela: '70% racham' }) : boa; };
   assert.strictEqual((await d.escrever(cfg, 'X?', '', ia)).cenas[0].papel, 'a'); assert.ok(/BARRADA/.test(pedidos[1]));
@@ -2649,10 +2676,12 @@ async function testeDiaADia() {
   assert.ok(require('./producao').precisaVideo(p, Date.parse('2026-12-27T20:00:00Z'))); assert.strictEqual(regras.foraDoFormato(p.roteiro, cfg), false);
   assert.deepStrictEqual(require('./producao').montarBlocos(k).map(b => b.voz || ''), ['', 'a', 'b', '']);
   assert.strictEqual(require('./semana').debatesDaSemana([Object.assign({}, p, { status: 'video_aprovado' })], new Date('2026-12-28T12:00:00Z')).length, 0);
-  const leg = regras.legendaRede(p, 'instagram'); assert.ok(/SIM: /.test(leg) && /opiniões comuns/.test(leg) && !/2 veículos|Fontes/.test(leg));
+  const leg = regras.legendaRede(p, 'instagram'); assert.ok(leg.includes('🔵 RACHO: ') && leg.includes('🟠 SÓ O MEU: ') && leg.includes('Comenta RACHO ou SÓ O MEU 👇') && leg.includes('Manda pra quem sempre pede a conta separada.') && /opiniões comuns/.test(leg) && !/2 veículos|Fontes/.test(leg));
   // tela: SIM e NÃO em todas as partes, com o lado de quem fala aceso; a balança das notícias não muda
   const tela = (tipo, papel, fixo) => require('./balanca').htmlBalanca({ tipo, duracao: 3, inicioGlobal: 0, legendas: [], dados: { formato: 'balanca', papel, tela: 'Oi *você*', pergunta_curta: 'A?', sim_nao_fixo: fixo } }, true);
   for (const [t, x] of [['gancho', ''], ['cena', 'a'], ['cena', 'b'], ['fechamento', '']]) { const h = tela(t, x, true); assert.ok(h.includes('class="fixo"') && h.includes('id="fxa"') && h.includes('data-lado="' + x + '"')); }
+  const comPalavra = require('./balanca').htmlBalanca({ tipo: 'fechamento', duracao: 3, inicioGlobal: 0, legendas: [], dados: { formato: 'balanca', pergunta_curta: 'A?', sim_nao_fixo: true, opcoes: k.opcoes } }, true);
+  assert.ok(comPalavra.includes('>RACHO</div>') && comPalavra.includes('>SÓ O MEU</div>') && />RACHO<\/b> ou <b[^>]*>SÓ O MEU</.test(comPalavra));
   assert.ok(/id="fxb" class="on"/.test(tela('cena', 'b', true))); assert.ok(!/<div class="fx"/.test(tela('cena', 'a', false)));
   n++; console.log('✅ pergunta do dia a dia: reveza com a notícia, texto conferido, SIM e NÃO na tela toda');
 }

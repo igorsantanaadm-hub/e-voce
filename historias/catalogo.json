@@ -221,7 +221,8 @@
     }
   },
   "limites": {
-    "opcao_voto": 24
+    "opcao_voto": 24,
+    "palavra_voto": 14
   },
   "expressoes": [
     "neutro",
@@ -255,17 +256,17 @@
     "quem_esta_errado": {
       "nome": "Quem está errado?",
       "referencia": "@e.se.fosse.voc4 (briga já começada, virada no fim) + voto em 3 opções",
-      "como": "Conflito do dia a dia entre 2 ou 3 personagens, contado em DIÁLOGO. Abre no meio da briga (a 1ª fala já é a acusação). Cada um tem razão em alguma coisa. Uma cartela de contexto no meio. No fim, uma VIRADA (cartela 'Só que tinha um detalhe...' e a revelação) que muda quem parece errado. Termina com o narrador: 'Quem está errado? Comenta, e não vale mentir.' As opções do voto são os personagens."
+      "como": "Conflito do dia a dia entre 2 ou 3 personagens, contado em DIÁLOGO. Abre no meio da briga (a 1ª fala já é a acusação). Cada um tem razão em alguma coisa. Uma cartela de contexto no meio. No fim, uma VIRADA (cartela 'Só que tinha um detalhe...' e a revelação) que muda quem parece errado. Termina com o narrador: 'Quem está errado?' As opções do voto são os nomes dos personagens."
     },
     "e_se_fosse_voce": {
       "nome": "E se fosse você?",
       "referencia": "@eoquevocefaria (boneco sem rosto = você, narração rápida em 2ª pessoa)",
-      "como": "Situação de dilema contada em 2ª PESSOA ('Você tá no ônibus...'), frases curtas, tensão crescendo a cada cena, pessoas ao redor puxando para lados opostos. O 'você' é um boneco branco sem rosto. Termina com 2 escolhas claras e a pergunta 'E aí, você X ou Y? Comenta.' Sem risco de morte, sem violência."
+      "como": "Situação de dilema contada em 2ª PESSOA ('Você tá no ônibus...'), frases curtas, tensão crescendo a cada cena, pessoas ao redor puxando para lados opostos. O 'você' é um boneco branco sem rosto. Termina com a pergunta 'E você, o que faria?' e 2 escolhas claras, cada uma numa palavra curta (ex.: SAIO e FICO). Sem risco de morte, sem violência."
     },
     "na_minha_cidade": {
       "nome": "Isso é justo? (Na minha cidade)",
       "referencia": "@stickerando (criança narra uma regra absurda da cidade dela, desenho plano)",
-      "como": "Uma CRIANÇA narra em 1ª pessoa. Abre com o DILEMA em forma de pergunta e logo depois diz: 'Na minha cidade, [regra absurda e engraçada do cotidiano]'. Mostra como a regra funciona, um caso na família dela que testa a regra, e um desfecho curioso. Depois volta ao mundo real com UM fato verdadeiro e checável sobre o tema (fato_real) e termina com 'Isso é justo? ... Comenta aí.' com 2 opções.",
+      "como": "Uma CRIANÇA narra em 1ª pessoa. Abre com o DILEMA em forma de pergunta e logo depois diz: 'Na minha cidade, [regra absurda e engraçada do cotidiano]'. Mostra como a regra funciona, um caso na família dela que testa a regra, e um desfecho curioso. Depois volta ao mundo real com UM fato verdadeiro e checável sobre o tema (fato_real) e termina com 'E aí, isso é justo?' e 2 opções, cada uma numa palavra curta (ex.: PAGO e NÃO PAGO).",
       "_abertura": "17/12/2026 (auditoria item 7): o dilema só ficava claro depois de 5 s ('Na minha cidade, ...'). O texto desta regra é decidido pelo Igor: troque só 'abertura' (o código lê daqui); 'abertura_palavras' = em até quantas palavras a pergunta tem de terminar (6 palavras ≈ 2 s de fala).",
       "abertura": "A 1ª FRASE falada pela criança é o DILEMA do vídeo em forma de pergunta, curta (ex.: 'Serviço ruim, e ainda paga os dez por cento?'). Só DEPOIS vem 'Na minha cidade, ...'.",
       "abertura_palavras": 6
@@ -273,7 +274,7 @@
     "sou_obrigado": {
       "nome": "Sou obrigado? É multa?",
       "referencia": "@organize.io (15/12/2026: situação comum que dá briga + o artigo da lei; o reel do farol alto fez ~460x a mediana do perfil)",
-      "como": "Situação comum do dia a dia que dá briga, contada em 2ª PESSOA ('Você tá na faixa da esquerda...'), com a DÚVIDA na 1ª frase ('você é obrigado a...?', 'isso dá multa?', 'é crime?'). Mostra o que a maioria acha, alguém puxando para cada lado, e então a LEI de verdade (campo 'lei': código, artigo, o que diz, a pena e a exceção), checada em fonte oficial. Termina com 'E você, X ou Y? Comenta.' com 2 opções."
+      "como": "Situação comum do dia a dia que dá briga, contada em 2ª PESSOA ('Você tá na faixa da esquerda...'), com a DÚVIDA na 1ª frase ('você é obrigado a...?', 'isso dá multa?', 'é crime?'). Mostra o que a maioria acha, alguém puxando para cada lado, e então a LEI de verdade (campo 'lei': código, artigo, o que diz, a pena e a exceção), checada em fonte oficial. Termina com 'E você, o que faz?' e 2 opções, cada uma numa palavra curta (ex.: SAIO e SEGURO)."
     }
   },
   "_vozes": "09/12/2026: cada voz tem 3 jeitos. 'voz/rate/pitch' = Edge (só se historias.voz_motor = edge). 'gemini' + 'gemini_jeito' = voz principal (Gemini TTS, modelos próprios das histórias: Flash e, de reserva, Flash-Lite). 'kokoro' + 'kokoro_tom' (1 = normal, maior = mais aguda) + 'kokoro_velocidade' = reserva, roda no servidor. 09/12: o Kokoro saiu 'muito travado' no teste: velocidade normal (1.0) e tom leve, mais forte só nas crianças."

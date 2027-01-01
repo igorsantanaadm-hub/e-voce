@@ -318,7 +318,7 @@ async function produzir(pauta, pasta, opcoes = {}) {
   if (balanca) pauta.tema_visual = (c.lerConfig().estilos || {}).ativo === false ? 'classico'
     : pauta.tema_visual || est.rodizio(Object.keys(require('./balanca').TEMAS), est.usadosNasPautas(c.ARQ.pautas, pauta.id, 'tema_visual'), pauta.id);
   const dadosBalanca = cena => ({ formato: 'balanca', tema: pauta.tema_visual, pergunta_curta: (cena && cena.pergunta_curta) || k.pergunta_curta || '', duracaoVideo,
-    sim_nao_fixo: !!k.dia_a_dia, fixa_rotulo: (cena && cena.fixa_rotulo) || k.fixa_rotulo || '', sobre: k.sobre || '', sem_botoes: !cena && !!k.sem_botoes,
+    sim_nao_fixo: !!k.dia_a_dia, opcoes: k.opcoes, fixa_rotulo: (cena && cena.fixa_rotulo) || k.fixa_rotulo || '', sobre: k.sobre || '', sem_botoes: !cena && !!k.sem_botoes,
     comenta: (cena && cena.comenta) || (!cena ? k.comenta || '' : ''),
     papel: cena ? cena.papel : '', marcos: cena ? cena.marcos || [] : [], rotulo_valor: cena ? cena.rotulo_valor || '' : '',
     quando_valor: cena ? cena.quando_valor || '' : '',

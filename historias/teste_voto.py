@@ -41,6 +41,10 @@ CASOS = [
     # o pior caso que o limite deixa passar: 24 letras, com palavras compridas
     ("e_se_fosse_voce", ["Desconstitucionalização", "Responsabilidades extras"]),
     ("sou_obrigado", ["Multa de quinhentos reais", "Nenhuma multa prevista"]),
+    # 28/12/2026: palavras curtas, uma de cada lado da tela
+    ("e_se_fosse_voce", ["Pago", "Não pago"]),
+    ("na_minha_cidade", ["Desconfio", "Só o meu"]),
+    ("sou_obrigado", ["Compartilharia", "Nem pensar não"]),
     # sem opções da IA: SIM e NÃO
     ("e_se_fosse_voce", []),
 ]

@@ -15,6 +15,7 @@ const ag = require('./agenda');
 const rsv = require('./reserva');
 const t19 = require('./teste19');
 const P = require('./prompts');
+const voto = require('./voto');   // 28/12/2026: "Comenta PAGO ou NÃO PAGO"
 
 const CAT = require('../historias/catalogo.json');
 const ARQ_HIST = path.join(c.RAIZ || path.join(__dirname, '..'), 'dados', 'historias.jsonl');
@@ -103,6 +104,7 @@ const SCHEMA = { type: 'OBJECT', properties: {
   lei: { type: 'OBJECT', properties: { codigo: { type: 'STRING' }, artigo: { type: 'STRING' }, resumo: { type: 'STRING' },
     pena: { type: 'STRING' }, texto: { type: 'STRING' }, busca: { type: 'STRING' } } },
   pergunta: { type: 'OBJECT', properties: { fala: { type: 'STRING' }, opcoes: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['fala', 'opcoes'] },
+  convite: { type: 'STRING' },   // 28/12/2026: "Manda pra quem...", só na legenda
   hashtags: { type: 'ARRAY', items: { type: 'STRING' } },
 }, required: ['titulo', 'capa', 'elenco', 'cenas', 'pergunta', 'descricao', 'hashtags'] };
 // 16/12/2026: o formato também trava o nº de cenas (veio 1 cena em duas tentativas) e, no "Sou obrigado?", exige a lei inteira
@@ -137,7 +139,7 @@ julia: Fala pra ela, Marcos. Fala que ela não pode entrar aqui quando quer.
 marcos: Mãe, Ju... era só um bolo. Vamos comer o que sobrou e pronto.
 [cartela] Só que tinha um detalhe...
 julia: Não sobrou nada, Marcos. Eu comi um pedaço. Quem comeu o resto foi você, ontem à noite.
-pergunta: Quem está errado? Comenta, e não vale mentir.
+pergunta: Quem está errado?
 POR QUE É BOM: abre na acusação; cada um tem um motivo justo (surpresa x privacidade); a cartela do meio dá um contexto que
 muda o peso da briga; a virada é um fato SIMPLES e lógico que ninguém tinha dito e que põe culpa em quem parecia neutro.`,
   e_se_fosse_voce: `EXEMPLO (só o nível; NÃO copie o tema): "A MARGINAL" / "SAI OU FICA?", cenário rua_chuva, clima chuva.
@@ -147,7 +149,7 @@ Você olha pra frente. Os faróis dos carros lá na frente estão mais baixos. N
 O motorista do lado abre a porta e sai correndo pra passarela. O cara de trás buzina e grita pra você ficar.
 O celular vibra. É a sua mãe. [destaque: MÃE]
 A passarela fica a uns cinquenta metros, do outro lado da água.
-pergunta: E aí, você sai do carro ou fica? Comenta.
+pergunta: E você, o que faria? [opções: SAIO / FICO]
 POR QUE É BOM: situação concreta (hora, lugar, detalhe), tensão que sobe a cada cena, duas pessoas puxando para lados
 opostos, e as duas escolhas têm um risco real. (No seu roteiro, sem nome de lugar real.)`,
   na_minha_cidade: `EXEMPLO (só o nível; NÃO copie o tema): criança biel narra, pai e garcom aparecem, cenário restaurante.
@@ -159,7 +161,7 @@ Na hora da conta, meu pai olhou pros dez por cento, olhou pra pia, e olhou pra m
 Ele dobrou a manga da camisa e foi lavar a louça. Quarenta e três pratos.
 Ele disse que preferia lavar prato do que pagar por um serviço que não existiu.
 fato_real: Aqui no mundo de verdade é diferente: segundo o Procon, os dez por cento não são obrigatórios.
-pergunta: E aí, isso é justo? Se o atendimento foi ruim, você paga os dez por cento, ou não paga? Comenta aí.
+pergunta: E aí, isso é justo? E se o atendimento foi ruim? [opções: PAGO / NÃO PAGO]
 POR QUE É BOM: o dilema é a 1ª coisa que se ouve (em 2 segundos); a regra absurda vem logo em seguida; o defensor da regra é quem é testado por ela; detalhes engraçados e
 concretos (43 pratos); o fato real é sobre o MESMO tema e tem a instituição que diz.`,
   sou_obrigado: `EXEMPLO (só o nível; NÃO copie o tema): "FAROL ALTO NA ESQUERDA" / "SAI OU SEGURA?", cenário pista, sem elenco.
@@ -170,7 +172,7 @@ Metade dos motoristas acha que não. A outra metade acha que quem segura a faixa
 lei: codigo "CTB", artigo "Art. 30, I e Art. 198", resumo "Quem quer passar pela esquerda tem preferência: vá para a direita", pena "Infração média: R$ 130,16 e 4 pontos",
   texto "Pelo Código de Trânsito, quando alguém quer ultrapassar, você vai para a faixa da direita, sem acelerar. Não dar passagem é infração média: cento e trinta reais e quatro pontos. Só não precisa sair se a direita estiver fechada.",
   busca "CTB artigo 30 artigo 198 deixar de dar passagem pela esquerda infração média"
-pergunta: E você, sai na hora ou segura no limite? Comenta. [opções: SAIO NA HORA / SEGURO NO LIMITE]
+pergunta: E você, o que faz? [opções: SAIO / SEGURO]
 POR QUE É BOM: a dúvida está na 1ª cena; a situação é comum e todo mundo já viveu um dos lados; mostra que a opinião se
 divide ANTES de dar a lei; a lei tem artigo, pena e a exceção; a pergunta final deixa a pessoa defender o próprio jeito.`,
 };
@@ -307,7 +309,7 @@ const INSTRUCAO_LEI = 'Elenco: 0 a 2 personagens (as pessoas ao redor). Quase tu
   + '"texto" (a fala: o que a lei diz + a pena + a exceção, de 25 a 50 palavras, números por extenso, começando por "Pelo [nome da lei]...") '
   + 'e "busca" (o que pesquisar para achar o artigo no site oficial). Só lei federal em vigor, com artigo que você tem CERTEZA que existe; '
   + 'na dúvida sobre o artigo ou o valor, escolha outra situação. NUNCA copie o texto do artigo palavra por palavra: explique com as suas palavras, '
-  + 'em linguagem de conversa (cópia literal de lei faz a resposta ser bloqueada). Sem "fato_real". Pergunta final: "E você, X ou Y? Comenta." com as 2 opções.';
+  + 'em linguagem de conversa (cópia literal de lei faz a resposta ser bloqueada). Sem "fato_real". Pergunta final: "E você, o que faz?" com as 2 opções.';
 
 // Os lugares das últimas histórias, para a IA variar (26/12/2026: 64 de 117 cenas eram na sala ou na cozinha)
 function lugaresRecentes(quantas = 4) {
@@ -429,16 +431,19 @@ function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}
   if (k.cenas.length < 5 || k.cenas.length > 14) problemas.push('a história precisa de 5 a 14 cenas (veio ' + k.cenas.length + ')');
   if (template === 'quem_esta_errado') {
     if (k.cenas.filter(x => x.tipo === 'fala').length < 4) problemas.push('o "Quem está errado?" precisa de pelo menos 4 falas');
-    k.pergunta = { fala: limpa((k.pergunta || {}).fala) || 'Quem está errado? Comenta, e não vale mentir.', opcoes: k.elenco.map(e => e.nome) };
+    const pg = voto.semPedido((k.pergunta || {}).fala), nomes = k.elenco.map(e => e.nome);
+    k.pergunta = { fala: (/\?/.test(pg) ? pg : 'Quem está errado?') + ' ' + voto.pedidoFalado(nomes, true), opcoes: nomes };
   } else {
-    const op = ((k.pergunta || {}).opcoes || []).map(limpa).filter(Boolean).slice(0, 2);
-    if (op.length < 2) problemas.push('a pergunta final precisa de 2 opções');
-    // a opção aparece INTEIRA no botão do voto: longa demais volta para a IA; na última tentativa, corta numa palavra inteira
-    for (const o of op) if (o.length > MAX_OPCAO && !ultima) problemas.push('opção do voto longa demais (até ' + MAX_OPCAO + ' letras): "' + o + '"');
-    k.pergunta = { fala: limpa((k.pergunta || {}).fala), opcoes: op.map(o => cortarNaPalavra(o, MAX_OPCAO)) };
+    // 28/12/2026: a opção é a palavra que a pessoa vai comentar. Longa ou genérica volta para a IA; na última tentativa
+    // passa como veio (cortada numa palavra inteira só se não couber na tela), para não deixar o dia sem história
+    const op = ((k.pergunta || {}).opcoes || []).map(voto.palavra).filter(Boolean).slice(0, 2);
+    if (op.length < 2 || !ultima) problemas.push(...voto.problemas(op));
+    const opcoes = op.map(o => cortarNaPalavra(o, MAX_OPCAO));
+    const pg = voto.semPedido((k.pergunta || {}).fala);
+    k.pergunta = { fala: pg + (opcoes.length === 2 ? ' ' + voto.pedidoFalado(opcoes) : ''), opcoes };
   }
   if (!/\?/.test(k.pergunta.fala)) problemas.push('a pergunta final não tem pergunta');
-  if (!/coment/i.test(k.pergunta.fala)) k.pergunta.fala = k.pergunta.fala.replace(/\s*$/, '') + ' Comenta aí.';   // sempre chama para comentar
+  k.convite = voto.convite(k.convite);
   if (template === 'quem_esta_errado' && !k.cenas.some(x => x.tipo === 'cartela' && /detalhe|só que|mas/i.test(x.texto)))
     problemas.push('falta a cartela da virada ("Só que tinha um detalhe...")');
   if (k.fato_real && limpa(k.fato_real.texto)) k.fato_real = { texto: limpa(k.fato_real.texto), tela: limpa(k.fato_real.tela).slice(0, 70), busca: limpa(k.fato_real.busca) || limpa(k.fato_real.texto) };
@@ -477,7 +482,7 @@ function validarHistoria(k, template, cfg, { ultima = false, ideia = null } = {}
   if (dur < h.duracao_min_seg) problemas.push('curta demais: uns ' + Math.round(dur) + ' s (mínimo ' + h.duracao_min_seg + ')');
   const maximo = ultima ? h.duracao_max_seg : h.duracao_max_seg - 5;
   if (dur > maximo) problemas.push('longa demais: uns ' + Math.round(dur) + ' s (máximo ' + maximo + ')');
-  const tudo = r.norm([k.titulo, k.capa, k.capa_caixa, k.descricao, ...k.cenas.map(x => x.texto + ' ' + (x.destaque || '')), (k.fato_real || {}).texto, (k.lei || {}).texto, (k.lei || {}).resumo, k.pergunta.fala].join(' '));
+  const tudo = r.norm([k.titulo, k.capa, k.capa_caixa, k.descricao, ...k.cenas.map(x => x.texto + ' ' + (x.destaque || '')), (k.fato_real || {}).texto, (k.lei || {}).texto, (k.lei || {}).resumo, k.pergunta.fala, k.convite].join(' '));
   for (const p of (cfg && cfg.palavras_proibidas) || []) if (new RegExp('\\b' + r.norm(p) + '\\b').test(tudo)) problemas.push('palavra proibida: ' + p);
   k.hashtags = (k.hashtags || []).map(x => String(x).replace(/[#\s]/g, '')).filter(Boolean).slice(0, 5);
   k.descricao = limpa(k.descricao).slice(0, 300);
@@ -522,7 +527,11 @@ async function revisarHistoria(cfg, k) {
 // Redator final (29/12/2026, robo/redator.js): conserta português e fala sem sentido, trecho por trecho. Devolve o que barrou.
 async function redatorDaHistoria(cfg, k, template, ideia, ia = (a, b, e) => require('./servicos').gemini(cfg, a, b, e, 0, 'Redator final')) {
   const copia = x => JSON.parse(JSON.stringify(x));
+  // o "Comenta X ou Y" é do código e tem de ser igual ao da tela: sai antes da leitura e volta depois (robo/voto.js)
+  const pg = k.pergunta, op = (pg || {}).opcoes || [];
+  if (op.length > 1) pg.fala = voto.semPedido(pg.fala);
   const x = await require('./redator').passar(k, { cfg, log: c.log, ia, travas: r2 => validarHistoria(copia(r2), template, cfg, { ideia }).problemas });
+  if (op.length > 1) pg.fala += ' ' + voto.pedidoFalado(op, template === 'quem_esta_errado');
   if (x.feitas.length) {   // refaz só o que sai do texto das cenas; validar tudo de novo mexeria na fonte da lei e nas cenas
     k.gancho_fala = (k.cenas.find(y => y.tipo !== 'cartela') || {}).texto || '';
     k.duracao_estimada = Math.round(estimarDuracao(k));
@@ -714,7 +723,10 @@ function legendaHistoria(pauta, rede) {
   const k = pauta.roteiro || {};
   const l = [];
   if (rede !== 'youtube') l.push(k.titulo || '', '');
-  l.push(k.descricao || '', '', '🗣️ ' + ((k.pergunta || {}).fala || ''), '');
+  const pg = k.pergunta || {};
+  // roteiro de antes de 28/12 (ex.: reserva guardada) não tem "convite": sai com a pergunta do jeito que está no vídeo
+  if (k.convite) l.push(k.descricao || '', '', '🗣️ ' + voto.semPedido(pg.fala), '👇 ' + voto.pedidoEscrito(pg.opcoes || []), '', k.convite, '');
+  else l.push(k.descricao || '', '', '🗣️ ' + (pg.fala || ''), '');
   if (k.fato_real && k.fato_real.fonte) l.push('Dado real: ' + k.fato_real.fonte + (rede === 'youtube' && k.fato_real.url ? ' — ' + k.fato_real.url : ''), '');
   if (k.lei && k.lei.fonte) l.push('⚖️ ' + k.lei.codigo + ', ' + k.lei.artigo + ' (' + k.lei.pena + '). Fonte: ' + k.lei.fonte + (rede === 'youtube' && k.lei.url ? ' — ' + k.lei.url : ''), '');
   l.push(k.lei ? AVISO_LEI : AVISO_FICCAO, '', r.hashtagsFinais(k.hashtags).join(' '));
