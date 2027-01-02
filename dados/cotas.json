@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2027-01-01T20:47:59.227Z",
+  "atualizado_em": "2027-01-02T00:55:50.831Z",
   "cotas": [
     {
       "nome": "Texto (Gemini)",
-      "usado": 7,
+      "usado": 10,
       "limite": null,
       "unidade": "pedidos",
       "zera_em": "2027-01-02T08:00:00.000Z",
@@ -30,7 +30,7 @@
     },
     {
       "nome": "IA reserva (Groq)",
-      "usado": 1,
+      "usado": 0,
       "limite": 1000,
       "unidade": "pedidos",
       "zera_em": null,

@@ -1,0 +1,144 @@
+{
+  "id": "E270101-19",
+  "tipo": "historia",
+  "categoria": "historia",
+  "tema": "Ganhei um presente repassado no meu aniversário",
+  "template": "e_se_fosse_voce",
+  "criada_em": "2027-01-02T00:55:14.295Z",
+  "status": "aprovada",
+  "aprovada_em": "2027-01-02T00:55:14.295Z",
+  "producao_pedida": "2027-01-02T00:55:14.295Z",
+  "edicao": {
+    "nome": "história 19h",
+    "texto": "19:00",
+    "publicar_em": "2027-01-02T22:00:00.000Z"
+  },
+  "vence_em": "2027-01-03T04:00:00.000Z",
+  "roteiro": {
+    "titulo": "Ganhei um presente repassado no meu aniversário",
+    "capa": "PRESENTE REPASSADO",
+    "elenco": [
+      {
+        "personagem": "marcos",
+        "nome": "Marcos"
+      },
+      {
+        "personagem": "lu",
+        "nome": "Lu"
+      }
+    ],
+    "cenas": [
+      {
+        "tipo": "narracao",
+        "texto": "No seu aniversário, o Marcos chega na sua festa com um embrulho elegante e uma fita bem bonita.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Você merece demais! Escolhi esse presente com muito carinho pra você!",
+        "quem": "marcos",
+        "cenario": "sala",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você abre a caixa e vê um relógio de última geração, muito caro, do jeitinho que você queria.",
+        "cenario": "sala",
+        "presentes": [],
+        "expressoes": [],
+        "plano": "objeto",
+        "objeto": "presente"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Mas na hora de guardar a embalagem, um bilhete cai do fundo. Nele tá escrito: Para o Marcos, com amor, da sua ex.",
+        "cenario": "sala",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Você percebe na hora: ele não comprou nada. Reaproveitou o presente que ganhou e fingiu que escolheu só pra você.",
+        "cenario": "sala",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Sua irmã Lu vê o papel e diz: guarda isso! O relógio é novo e lindo, não estraga o clima da festa!",
+        "quem": "lu",
+        "cenario": "sala",
+        "presentes": [
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "fala",
+        "texto": "Nisso, o Marcos volta rindo e pergunta: e aí, curtiu o modelo que eu escolhi a dedo pra você?",
+        "quem": "marcos",
+        "cenario": "sala",
+        "presentes": [
+          "marcos"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      },
+      {
+        "tipo": "narracao",
+        "texto": "Se você contar a verdade, o clima fica horrível. Se fingir que não viu nada, aceita a história inventada.",
+        "cenario": "sala",
+        "presentes": [
+          "marcos",
+          "lu"
+        ],
+        "expressoes": [],
+        "plano": "aberto"
+      }
+    ],
+    "pergunta": {
+      "fala": "E aí, você fala que descobriu a verdade ou finge que não viu o bilhete? Comenta.",
+      "opcoes": [
+        "REVELA A VERDADE",
+        "FINGE QUE NÃO VIU"
+      ]
+    },
+    "descricao": "Você ganha um presente caro no seu aniversário, mas descobre um bilhete mostrando que ele foi repassado por um amigo. O que você faria nessa situação?",
+    "hashtags": [
+      "presente",
+      "aniversario",
+      "dilema",
+      "amizade",
+      "evoce"
+    ],
+    "capa_caixa": "FALA OU FINGE?",
+    "template": "e_se_fosse_voce",
+    "gancho_fala": "No seu aniversário, o Marcos chega na sua festa com um embrulho elegante e uma fita bem bonita.",
+    "duracao_estimada": 58
+  },
+  "noticias": [],
+  "alertas": [],
+  "historico": [
+    {
+      "ts": "2027-01-02T00:55:14.295Z",
+      "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    }
+  ],
+  "teste_19h": true
+}
