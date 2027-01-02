@@ -314,3 +314,4 @@
 {"video_id":"E261231-19","data":"2027-01-01T22:01:08.587Z","status":"publicado","rede":"youtube","url":"https://youtu.be/wrk0Jr3UwqE","via":"youtube_api","titulo":"Quem está errado na briga entre o cachorro e o galo no prédio?"}
 {"video_id":"E270101-19","data":"2027-01-02T01:01:30.155Z","status":"aguardando_aprovacao","categoria":"historia","duracao":56.1,"gancho":"No seu aniversário, o Marcos chega na sua festa com um embrulho elegante e uma fita bem bonita.","titulo":"Ganhei um presente repassado no meu aniversário","cenas":8,"imagens":0,"minutos_producao":4.7,"trilha":null}
 {"video_id":"E270101-19","data":"2027-01-02T01:01:30.158Z","status":"aprovado","titulo":"Ganhei um presente repassado no meu aniversário","duracao":56.1,"edicao":"história 19h"}
+{"video_id":"E270101-19","data":"2027-01-02T01:02:11.164Z","status":"agendado","via":"buffer_api","rede":"tiktok","publica_em":"2027-01-02T22:00:00.000Z","titulo":"Ganhei um presente repassado no meu aniversário"}
