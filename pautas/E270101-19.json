@@ -5,7 +5,7 @@
   "tema": "Ganhei um presente repassado no meu aniversário",
   "template": "e_se_fosse_voce",
   "criada_em": "2027-01-02T00:55:14.295Z",
-  "status": "aprovada",
+  "status": "video_aprovado",
   "aprovada_em": "2027-01-02T00:55:14.295Z",
   "producao_pedida": "2027-01-02T00:55:14.295Z",
   "edicao": {
@@ -138,7 +138,40 @@
     {
       "ts": "2027-01-02T00:55:14.295Z",
       "acao": "história escrita pela IA (e_se_fosse_voce) e aprovada pelo editor"
+    },
+    {
+      "ts": "2027-01-02T01:01:30.155Z",
+      "acao": "vídeo produzido"
+    },
+    {
+      "ts": "2027-01-02T01:01:30.158Z",
+      "acao": "vídeo aprovado"
+    },
+    {
+      "ts": "2027-01-02T01:01:30.159Z",
+      "acao": "vídeo aprovado pelo agente revisor"
     }
   ],
-  "teste_19h": true
+  "teste_19h": true,
+  "estilo_historia": "plastico",
+  "video": {
+    "produzido_em": "2027-01-02T01:01:30.153Z",
+    "duracao": 56.1,
+    "tamanho_mb": 15.3,
+    "file_id": "BAACAgEAAxkDAAIB5Ws4TGn8r48ngnmURZEPnfMD-_tyAALnCQAC1d_ARUTZ1oGI7fS7PQQ",
+    "telegram_msg": 485,
+    "prompts": [],
+    "minutos_producao": 4.7,
+    "voz": "Gemini (gemini-3.8-flash-tts, 3 vozes)",
+    "trilha": null,
+    "problemas": [],
+    "avisos_fabrica": [],
+    "consertos_fabrica": [],
+    "versao": 1,
+    "aprovado_em": "2027-01-02T01:01:30.158Z"
+  },
+  "mensagens": [
+    485
+  ],
+  "revisor_agendar": "2027-01-02T01:01:30.159Z"
 }
